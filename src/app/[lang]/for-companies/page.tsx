@@ -27,17 +27,16 @@ export default async function ForCompanies({ params }: { params: Promise<{ lang:
       <PageHero eyebrow={d.nav.forCompanies} title={f.title} sub={f.subtitle} />
       <div className="container-x py-14">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {f.plans.map((p, i) => (
-            <div key={p.id} className={`card p-6 ${i === 1 ? "ring-2 ring-sun/40" : ""}`}>
-              <p className="eyebrow">0{i + 1}</p>
-              <h2 className="mt-2 text-xl font-bold">{p.name}</h2>
+          {f.plans.map((p) => (
+            <div key={p.id} className="card p-6">
+              <h2 className="text-[1.4rem] leading-tight font-bold">{p.name}</h2>
               <p className="mt-2 text-sm text-ink-muted">{p.desc}</p>
             </div>
           ))}
         </div>
         <p className="mt-4 text-xs text-ink-muted">{f.plansNote}</p>
         <div className="mx-auto mt-14 max-w-3xl">
-          <h2 className="text-2xl font-extrabold">{f.formTitle}</h2>
+          <h2 className="text-2xl font-bold">{f.formTitle}</h2>
           <CompanyApplicationForm lang={lang} countries={countries} categories={COMPANY_CATEGORIES.map((c) => ({ id: c, label: d.companies.categories[c] }))} />
         </div>
       </div>

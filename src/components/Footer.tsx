@@ -7,11 +7,11 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
   const f = d.footer;
   const col = (title: string, items: { href: string; label: string }[]) => (
     <div>
-      <h3 className="text-sm font-bold uppercase tracking-wider text-white/90">{title}</h3>
+      <h3 className="font-display text-[17px] font-semibold !text-sand">{title}</h3>
       <ul className="mt-4 space-y-2.5">
         {items.map((i) => (
           <li key={i.href}>
-            <Link href={i.href} className="text-sm text-white/65 transition hover:text-white">
+            <Link href={i.href} className="text-[15px] text-sand/70 transition hover:text-sand hover:underline hover:decoration-leaf">
               {i.label}
             </Link>
           </li>
@@ -20,17 +20,17 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
     </div>
   );
   return (
-    <footer className="bg-forest-900 text-white">
+    <footer className="bg-forest-900 text-sand">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="rounded-xl bg-white p-1.5">
+            <span className="rounded-md bg-sand px-1.5 py-1">
               <Image src="/brand/selfora-emblem.webp" alt="" width={60} height={30} className="h-7 w-auto" />
             </span>
-            <span className="font-display text-xl font-extrabold">SELFORA</span>
+            <span className="font-display text-[22px] font-bold tracking-[0.04em]">SELFORA</span>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-6 text-white/65">{f.about}</p>
-          <p className="mt-4 text-sm font-semibold text-leaf-300">{d.meta.tagline}</p>
+          <p className="mt-4 max-w-sm text-[15px] leading-6 text-sand/70">{f.about}</p>
+          <p className="mt-4 font-display text-[17px] font-semibold text-leaf-300">{d.meta.tagline}</p>
         </div>
         {col(f.platform, [
           { href: path(lang, "calculator"), label: d.nav.calculator },
@@ -50,8 +50,8 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
           { href: path(lang, "legal-notice"), label: f.legalNotice },
         ])}
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-3 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+      <div className="border-t border-sand/15">
+        <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-sand/60 md:flex-row md:items-center md:justify-between">
           <p className="max-w-3xl">{f.affiliate}</p>
           <p>© {new Date().getFullYear()} Selfora. {f.rights}</p>
         </div>

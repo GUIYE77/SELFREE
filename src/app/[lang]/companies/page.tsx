@@ -60,7 +60,7 @@ export default async function CompaniesPage({ params, searchParams }: { params: 
 
         {featured.length > 0 && (
           <section className="mt-12">
-            <h2 className="text-2xl font-extrabold">{d.companies.featured}</h2>
+            <h2 className="text-2xl font-bold">{d.companies.featured}</h2>
             <p className="mt-1 text-xs text-ink-muted">{d.companies.sponsorNote}</p>
             <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{featured.map((c) => <CompanyCard key={c.id} c={c} lang={lang} />)}</div>
           </section>
@@ -71,7 +71,7 @@ export default async function CompaniesPage({ params, searchParams }: { params: 
         )}
 
         {all.length === 0 && (
-          <div className="mt-12 rounded-3xl border border-dashed border-leaf/40 bg-leaf-100/40 p-10 text-center">
+          <div className="mt-12 rounded-xl border border-dashed border-leaf/40 bg-leaf-100/40 p-10 text-center">
             <p className="text-lg font-semibold text-forest">{d.companies.empty}</p>
             <Link href={path(lang, "for-companies")} className="btn-primary mt-6">{d.companies.emptyCta}</Link>
           </div>

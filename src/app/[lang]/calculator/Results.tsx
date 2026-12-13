@@ -8,6 +8,7 @@ import { path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, fmtNum, fmtPct, getDict, t } from "@/lib/i18n";
 import type { CountryOption } from "./Calculator";
 import { STEP_FOR_INPUT, stepForKey } from "./steps";
+import { DataBadge } from "@/components/badges";
 
 export type ProductLite = {
   id: number;
@@ -76,12 +77,11 @@ export default function Results({
       {/* Cabecera */}
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="eyebrow">{d.nav.calculator}</p>
-          <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{R.title}</h2>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{R.title}</h2>
           <p className="mt-2 text-ink-muted">{t(R.subtitle, { country: country.name, persons: output.persons, goal: goalLabel })}</p>
         </div>
         <div className="no-print flex flex-wrap gap-2">
-          <button className="btn-secondary !py-2.5" onClick={() => onEdit(0)}>✎ {d.calc.edit}</button>
+          <button className="btn-secondary !py-2.5" onClick={() => onEdit(0)}>{d.calc.edit}</button>
           <button
             className="btn-secondary !py-2.5"
             onClick={async () => {
@@ -99,21 +99,21 @@ export default function Results({
 
       {/* Avisos de datos faltantes */}
       {(allMissing.size > 0 || output.missingInputs.length > 0) && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-5">
           <p className="font-display font-bold text-amber-900">{R.missingTitle}</p>
           <p className="mt-1 text-sm text-amber-900/80">{R.missingText}</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {output.missingInputs.map((k) => (
               <li key={k}>
                 <button className="chip bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(STEP_FOR_INPUT[k] ?? 0)}>
-                  {R.missingInputs[k as keyof typeof R.missingInputs] ?? k} →
+                  {R.missingInputs[k as keyof typeof R.missingInputs] ?? k}
                 </button>
               </li>
             ))}
             {[...allMissing].map((k) => (
               <li key={k}>
                 <button className="chip bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(stepForKey(k))}>
-                  {keyMeta[k]?.[lang] ?? k} →
+                  {keyMeta[k]?.[lang] ?? k}
                 </button>
               </li>
             ))}
@@ -129,11 +129,11 @@ export default function Results({
             role="tab"
             aria-selected={sid === id}
             onClick={() => setSid(id)}
-            className={`rounded-2xl p-5 text-left transition ${sid === id ? "bg-forest text-white shadow-lift" : "bg-white shadow-soft ring-1 ring-forest/5 hover:ring-forest/20"}`}
+            className={`rounded-xl p-5 text-left transition ${sid === id ? "bg-forest text-white shadow-lift" : "bg-white border border-sand-300 hover:ring-forest/20"}`}
           >
             <p className={`font-display text-lg font-bold ${sid === id ? "text-white" : "text-forest"}`}>{R.scenarios[id]}</p>
             <p className={`mt-1 text-xs leading-5 ${sid === id ? "text-white/75" : "text-ink-muted"}`}>{R.scenarioDesc[id]}</p>
-            <p className={`mt-3 font-display text-xl font-extrabold ${sid === id ? "text-white" : "text-forest"}`}>
+            <p className={`mt-3 font-display text-xl font-bold ${sid === id ? "text-white" : "text-forest"}`}>
               {output.scenarios[id].investment.total !== null ? money(output.scenarios[id].investment.total) : "—"}
             </p>
           </button>
@@ -230,15 +230,15 @@ export default function Results({
               [
                 [R.sizing.pv, s.sizing.pvKwpNew > 0 ? `${fmtNum(s.sizing.pvKwpNew, lang)} kWp` : null],
                 [R.sizing.battery, s.sizing.batteryKwhNew > 0 ? `${fmtNum(s.sizing.batteryKwhNew, lang)} kWh` : null],
-                [R.sizing.generator, s.sizing.generator ? "✓" : null],
+                [R.sizing.generator, s.sizing.generator ? (lang === "es" ? "Sí" : "Yes") : null],
                 [R.sizing.rain, s.sizing.rainYieldM3Year !== null ? `${fmtNum(s.sizing.rainYieldM3Year, lang, 0)} m³/${lang === "es" ? "año" : "yr"}` : null],
                 [R.sizing.tank, s.sizing.tankM3New > 0 ? `${fmtNum(s.sizing.tankM3New, lang)} m³` : null],
-                [R.sizing.filtration, s.sizing.filtration ? "✓" : null],
-                [R.sizing.well, s.sizing.well ? "✓" : null],
+                [R.sizing.filtration, s.sizing.filtration ? (lang === "es" ? "Sí" : "Yes") : null],
+                [R.sizing.well, s.sizing.well ? (lang === "es" ? "Sí" : "Yes") : null],
                 [R.sizing.garden, s.sizing.gardenM2 > 0 ? `${fmtNum(s.sizing.gardenM2, lang, 0)} m²` : null],
-                [R.sizing.greenhouse, s.sizing.greenhouse ? "✓" : null],
-                [R.sizing.animals, s.sizing.animals ? "✓" : null],
-                [R.sizing.preservation, s.sizing.preservation ? "✓" : null],
+                [R.sizing.greenhouse, s.sizing.greenhouse ? (lang === "es" ? "Sí" : "Yes") : null],
+                [R.sizing.animals, s.sizing.animals ? (lang === "es" ? "Sí" : "Yes") : null],
+                [R.sizing.preservation, s.sizing.preservation ? (lang === "es" ? "Sí" : "Yes") : null],
                 [R.sizing.land, s.sizing.landM2 > 0 ? `${fmtNum(s.sizing.landM2, lang, 0)} m²` : null],
               ] as [string, string | null][]
             )
@@ -256,7 +256,7 @@ export default function Results({
             {[...output.warnings.map((w) => R.warnings[w as keyof typeof R.warnings]), ...s.notes.map((n) => R.notes[n as keyof typeof R.notes])]
               .filter(Boolean)
               .map((n) => (
-                <li key={n} className="flex gap-2 rounded-xl bg-amber-50 px-3 py-2 text-amber-900"><span aria-hidden>⚠</span>{n}</li>
+                <li key={n} className="flex gap-2 rounded-xl bg-amber-50 px-3 py-2 text-amber-900"><svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d="M8 2.5 14.5 13.5h-13L8 2.5Z" /><path d="M8 6.5v3.2M8 11.6v.1" strokeLinecap="round" /></svg>{n}</li>
               ))}
             {R.limitations.map((l) => (
               <li key={l} className="flex gap-2 text-ink-muted"><span aria-hidden className="text-leaf">•</span>{l}</li>
@@ -308,24 +308,24 @@ export default function Results({
               </li>
             ))}
           </ul>
-          <Link href={path(lang, "methodology")} className="mt-4 inline-block text-sm font-semibold text-forest underline">{d.footer.methodology} →</Link>
+          <Link href={path(lang, "methodology")} className="mt-4 inline-block text-sm font-semibold text-forest underline">{d.footer.methodology}</Link>
         </Panel>
       </div>
 
       {/* Productos */}
       <section>
-        <h3 className="text-2xl font-extrabold">{R.productsTitle}</h3>
+        <h3 className="text-2xl font-bold">{R.productsTitle}</h3>
         <p className="mt-1 text-ink-muted">{t(R.productsSubtitle, { scenario: R.scenarios[sid] })}</p>
         {(["energy", "water", "food", "housing"] as const).map((area) => {
           const items = recProducts.filter((x) => x.p.area === area);
           if (!items.length) return null;
           return (
             <div key={area} className="mt-8">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-leaf">{d.areas[area].short}</h4>
+              <h4 className="font-display text-[1.3rem] font-bold text-forest">{d.areas[area].short}</h4>
               <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {items.map(({ r, p }) => (
-                  <Link key={p.id + r.kind} href={path(lang, "products", p.slug)} className="card group p-5 transition hover:-translate-y-0.5 hover:shadow-lift">
-                    <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">{d.products.kinds[p.kind] ?? p.kind}</p>
+                  <Link key={p.id + r.kind} href={path(lang, "products", p.slug)} className="card group p-5 transition hover:border-forest">
+                    <p className="font-display text-[14px] font-semibold text-leaf">{d.products.kinds[p.kind] ?? p.kind}</p>
                     <p className="mt-1 font-display font-bold text-forest group-hover:text-leaf">{p.name}</p>
                     <p className="mt-1 text-xs font-semibold text-leaf">{reasonText(r.reason)}</p>
                     <p className="mt-3 text-xs text-ink-muted">
@@ -340,12 +340,12 @@ export default function Results({
       </section>
 
       {/* CTA */}
-      <div className="no-print flex flex-col items-start justify-between gap-6 rounded-3xl bg-forest p-8 text-white sm:flex-row sm:items-center sm:p-10">
+      <div className="no-print flex flex-col items-start justify-between gap-6 rounded-xl bg-forest p-8 text-white sm:flex-row sm:items-center sm:p-10">
         <div>
-          <p className="font-display text-2xl font-extrabold">{d.companies.title}</p>
+          <p className="font-display text-2xl font-bold">{d.companies.title}</p>
           <p className="mt-1 text-white/75">{d.companies.subtitle}</p>
         </div>
-        <Link href={quoteHref} className="btn-light shrink-0">{R.companiesCta} →</Link>
+        <Link href={quoteHref} className="btn-light shrink-0">{R.companiesCta}</Link>
       </div>
     </div>
   );
@@ -363,23 +363,18 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 
 function Kpi({ label, value, sub, muted, accent }: { label: string; value: string; sub?: string; muted?: boolean; accent?: boolean }) {
   return (
-    <div className={`rounded-2xl p-6 ${accent ? "bg-leaf-100" : "bg-white shadow-soft ring-1 ring-forest/5"}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{label}</p>
-      <p className={`mt-2 font-display text-3xl font-extrabold tabular-nums ${muted ? "!text-xl text-amber-700" : "text-forest"}`}>{value}</p>
+    <div className={`rounded-xl p-6 ${accent ? "bg-leaf-100" : "bg-white border border-sand-300"}`}>
+      <p className="font-display text-[15px] font-semibold text-ink-muted">{label}</p>
+      <p className={`mt-2 font-display text-3xl font-bold tabular-nums ${muted ? "!text-xl text-amber-700" : "text-forest"}`}>{value}</p>
       {sub && <p className="mt-2 text-xs leading-5 text-ink-muted">{sub}</p>}
     </div>
   );
 }
 
 function StatusChip({ status, labels }: { status: string; labels: Record<string, string> }) {
-  const cls: Record<string, string> = {
-    verified: "bg-leaf-100 text-forest",
-    estimate: "bg-amber-50 text-amber-800",
-    user: "bg-sky-50 text-sky-800",
-    missing: "bg-rose-50 text-rose-700",
-    assumption: "bg-sand-200 text-ink-muted",
-  };
-  return <span className={`chip ${cls[status] ?? ""}`}>{labels[status] ?? status}</span>;
+  const known = ["verified", "estimate", "user", "missing", "assumption"] as const;
+  const st = (known as readonly string[]).includes(status) ? (status as (typeof known)[number]) : "assumption";
+  return <DataBadge status={st} label={labels[status] ?? status} />;
 }
 
 function Meter({ label, value, lang, strong }: { label: string; value: number | null; lang: Locale; strong?: boolean }) {
@@ -388,7 +383,7 @@ function Meter({ label, value, lang, strong }: { label: string; value: number | 
     <div>
       <div className="flex items-baseline justify-between">
         <span className={`text-sm ${strong ? "font-bold text-forest" : "font-medium"}`}>{label}</span>
-        <span className={`tabular-nums ${strong ? "font-display text-xl font-extrabold text-forest" : "text-sm font-semibold"}`}>{fmtPct(value, lang)}</span>
+        <span className={`tabular-nums ${strong ? "font-display text-xl font-bold text-forest" : "text-sm font-semibold"}`}>{fmtPct(value, lang)}</span>
       </div>
       <div className="mt-2 h-3 rounded-full bg-sand" role="meter" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
         <div className={`h-3 rounded-full transition-all duration-700 ${strong ? "bg-forest" : "bg-leaf"}`} style={{ width: `${pct}%` }} />

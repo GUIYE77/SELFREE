@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Manrope } from "next/font/google";
+import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,8 +9,8 @@ import { LOCALES, isLocale, path } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", weight: ["600", "700", "800"], display: "swap" });
+const barlow = Barlow({ subsets: ["latin"], variable: "--font-barlow", weight: ["400", "500", "600", "700"], display: "swap" });
+const barlowSc = Barlow_Semi_Condensed({ subsets: ["latin"], variable: "--font-barlow-sc", weight: ["500", "600", "700"], display: "swap" });
 
 export const viewport: Viewport = { themeColor: "#183D32", width: "device-width", initialScale: 1 };
 
@@ -38,7 +38,7 @@ export default async function LangLayout({ children, params }: { children: React
     slogan: d.meta.tagline,
   };
   return (
-    <html lang={lang} className={`${inter.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
+    <html lang={lang} className={`${barlow.variable} ${barlowSc.variable}`} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Skip to content

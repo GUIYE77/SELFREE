@@ -34,7 +34,7 @@ export default function QuoteForm({
   );
   const chosen = eligible.filter((c) => selected.includes(c.id));
 
-  if (state?.ok) return <div className="card mx-auto max-w-2xl p-10 text-center"><p className="text-5xl">✓</p><div className="mt-4"><FormMessage state={state} /></div></div>;
+  if (state?.ok) return <div className="card mx-auto max-w-2xl p-10 text-center"><svg viewBox="0 0 48 48" className="mx-auto h-14 w-14 text-leaf" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="24" cy="24" r="20" /><path d="m15 24.5 6 6 12-13" /></svg><div className="mt-4"><FormMessage state={state} /></div></div>;
 
   return (
     <form action={action} className="relative mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_360px]">

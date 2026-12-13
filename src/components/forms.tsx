@@ -28,7 +28,7 @@ export function SpamGuard() {
 export function FormMessage({ state }: { state: FormState }) {
   if (!state?.message) return null;
   return (
-    <p role="status" className={`rounded-xl px-4 py-3 text-sm ${state.ok ? "bg-leaf-100 text-forest" : "bg-rose-50 text-rose-700"}`}>
+    <p role="status" className={`rounded-lg px-4 py-3 text-[15px] ${state.ok ? "bg-leaf-100 text-forest" : "bg-rose-50 text-rose-700"}`}>
       {state.message}
     </p>
   );
@@ -49,7 +49,7 @@ export function NewsletterForm({ lang, labels, interest = "newsletter", dark = f
           {labels.submit}
         </button>
       </div>
-      <label className={`flex items-start gap-2 text-xs ${dark ? "text-white/75" : "text-ink-muted"}`}>
+      <label className={`flex items-start gap-2 text-[13px] ${dark ? "text-sand/75" : "text-ink-muted"}`}>
         <input type="checkbox" name="consent" required className="mt-0.5 accent-leaf" /> {labels.consent}
       </label>
       <FormMessage state={state} />

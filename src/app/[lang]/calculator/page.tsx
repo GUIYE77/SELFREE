@@ -18,9 +18,19 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return pageMeta({ lang, route: "calculator", title: d.calc.title, description: d.home.calcSubtitle });
 }
 
-export default async function CalculatorPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ r?: string }> }) {
+export default async function CalculatorPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ r?: string; country?: string; adults?: string; children?: string }> }) {
   const { lang } = await params;
-  const { r } = await searchParams;
+  const sp = await searchParams;
+  const r = sp.r;
+  const int = (v: string | undefined, min: number, max: number) => {
+    const n = Number.parseInt(v ?? "", 10);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : undefined;
+  };
+  const prefill = {
+    country: sp.country && /^[A-Za-z]{2}$/.test(sp.country) ? sp.country.toUpperCase() : undefined,
+    adults: int(sp.adults, 1, 12),
+    children: int(sp.children, 0, 12),
+  };
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
 
@@ -50,7 +60,7 @@ export default async function CalculatorPage({ params, searchParams }: { params:
     <>
       <PageHero eyebrow={d.nav.calculator} title={d.calc.title} sub={d.calc.intro} />
       <div className="container-x py-12 sm:py-16">
-        <Calculator lang={lang} countries={countries} products={products} params={getMethodParams()} initial={initial} />
+        <Calculator lang={lang} countries={countries} products={products} params={getMethodParams()} initial={initial} prefill={prefill} />
       </div>
     </>
   );

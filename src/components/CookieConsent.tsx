@@ -36,8 +36,8 @@ export default function CookieConsent({ text, accept, reject, more, moreHref }: 
       {consent === "all" && plausible && <Script defer data-domain={plausible} src="https://plausible.io/js/script.js" />}
       {consent === "all" && adsense && <Script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense}`} crossOrigin="anonymous" />}
       {ready && consent === null && (
-        <div className="no-print fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl bg-white p-5 shadow-lift ring-1 ring-forest/10 sm:flex sm:items-center sm:gap-6" role="dialog" aria-live="polite">
-          <p className="text-sm text-ink">
+        <div className="no-print fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-[var(--radius-sign)] border-2 border-forest bg-white p-5 shadow-lift sm:flex sm:items-center sm:gap-6" role="dialog" aria-live="polite">
+          <p className="text-[15px] text-ink">
             {text}{" "}
             <Link href={moreHref} className="font-semibold text-forest underline">
               {more}

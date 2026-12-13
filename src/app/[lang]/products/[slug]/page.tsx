@@ -41,19 +41,19 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
     <div className="container-x py-10">
       <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfora" }, { href: path(lang, "products"), label: d.nav.products }, { label: p.name }]} />
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-3xl bg-sand shadow-soft">
+        <div className="overflow-hidden rounded-xl bg-sand shadow-soft">
           <div className="aspect-[4/3]"><ProductVisual area={p.area} imageUrl={p.imageUrl} alt={p.name} /></div>
         </div>
         <div>
-          <p className="eyebrow">{d.products.kinds[p.kind] ?? p.kind} · {d.areas[p.area].short}</p>
-          <h1 className="mt-2 text-4xl font-extrabold">{p.name}</h1>
+          <p className="flex flex-wrap gap-2"><span className="chip bg-forest font-display !text-[13px] text-sand">{d.products.kinds[p.kind] ?? p.kind}</span><span className="chip bg-sand font-display !text-[13px] text-forest ring-1 ring-inset ring-sand-300">{d.areas[p.area].short}</span></p>
+          <h1 className="mt-2 text-4xl font-bold">{p.name}</h1>
           {p.brand && <p className="mt-1 text-sm text-ink-muted">{p.brand}</p>}
           <p className="mt-4 text-lg leading-8 text-ink-muted">{p.desc}</p>
 
-          <div className="mt-6 rounded-2xl bg-sand/70 p-5">
+          <div className="mt-6 rounded-xl bg-sand/70 p-5">
             {p.price !== null && p.currency ? (
               <>
-                <p className="font-display text-3xl font-extrabold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</p>
+                <p className="font-display text-3xl font-bold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</p>
                 <p className="mt-1 text-xs text-ink-muted">{t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}</p>
               </>
             ) : (
@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
 
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="text-2xl font-extrabold">{d.products.related}</h2>
+          <h2 className="text-2xl font-bold">{d.products.related}</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((r) => <ProductCard key={r.id} p={r} lang={lang} />)}
           </div>

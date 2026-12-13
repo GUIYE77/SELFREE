@@ -4,12 +4,12 @@ import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { activeTier, listCompanies, type Article, type Company, type LocalizedProduct } from "@/lib/data";
 import { AREA_ART, AreaIcon } from "./illustrations";
 
-export function SectionHeader({ eyebrow, title, sub, action }: { eyebrow?: string; title: string; sub?: string; action?: React.ReactNode }) {
+/** Cabecera de sección. `eyebrow` se acepta por compatibilidad pero no se pinta: el titular basta. */
+export function SectionHeader({ title, sub, action }: { eyebrow?: string; title: string; sub?: string; action?: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h2 className="section-title mt-2">{title}</h2>
+        <h2 className="section-title">{title}</h2>
         {sub && <p className="section-sub">{sub}</p>}
       </div>
       {action}
@@ -17,24 +17,18 @@ export function SectionHeader({ eyebrow, title, sub, action }: { eyebrow?: strin
   );
 }
 
-const STATUS_STYLE = {
-  verified: "bg-leaf-100 text-forest",
-  estimate: "bg-amber-50 text-amber-800",
-  user: "bg-sky-50 text-sky-800",
-  missing: "bg-rose-50 text-rose-700",
-  assumption: "bg-sand-200 text-ink-muted",
-} as const;
-const STATUS_ICON = { verified: "✓", estimate: "≈", user: "✎", missing: "!", assumption: "ⓘ" } as const;
-export function DataBadge({ status, label }: { status: keyof typeof STATUS_STYLE; label: string }) {
-  return (
-    <span className={`chip ${STATUS_STYLE[status]}`}>
-      <span aria-hidden>{STATUS_ICON[status]}</span> {label}
-    </span>
-  );
-}
+export { DataBadge, StatusIcon } from "./badges";
+import { DataBadge } from "./badges";
 
 export function SponsorBadge({ label }: { label: string }) {
-  return <span className="chip bg-sun/15 text-[#8a5a00] ring-1 ring-sun/30">★ {label}</span>;
+  return (
+    <span className="chip bg-sun text-forest-900">
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
+        <path d="M3 2.5h10v11l-5-3-5 3v-11Z" />
+      </svg>
+      {label}
+    </span>
+  );
 }
 
 export function ProductVisual({ area, imageUrl, alt, className = "" }: { area: string; imageUrl?: string | null; alt: string; className?: string }) {
@@ -48,29 +42,29 @@ export function ProductVisual({ area, imageUrl, alt, className = "" }: { area: s
 export function ProductCard({ p, lang, reason }: { p: LocalizedProduct; lang: Locale; reason?: string }) {
   const d = getDict(lang);
   return (
-    <article className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lift">
-      <Link href={path(lang, "products", p.slug)} className="relative block aspect-[16/10] overflow-hidden bg-sand">
-        <ProductVisual area={p.area} imageUrl={p.imageUrl} alt={p.name} className="transition duration-500 group-hover:scale-[1.03]" />
-        <span className="absolute left-3 top-3 chip bg-white/90 text-forest">
+    <article className="card group relative flex flex-col overflow-hidden transition hover:border-forest">
+      <Link href={path(lang, "products", p.slug)} className="relative block aspect-[16/10] overflow-hidden border-b border-sand-300 bg-sand" tabIndex={-1} aria-hidden>
+        <ProductVisual area={p.area} imageUrl={p.imageUrl} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+        <span className="absolute left-3 top-3 chip bg-forest font-display !text-[13px] text-sand">
           <AreaIcon area={p.area} className="h-3.5 w-3.5" /> {d.products.kinds[p.kind] ?? p.kind}
         </span>
       </Link>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-bold leading-snug">
-          <Link href={path(lang, "products", p.slug)} className="hover:text-leaf">
+        <h3 className="text-[1.3rem] leading-tight font-bold">
+          <Link href={path(lang, "products", p.slug)} className="after:absolute after:inset-0 hover:underline hover:decoration-leaf hover:decoration-2">
             {p.name}
           </Link>
         </h3>
-        {reason && <p className="mt-1 text-xs font-semibold text-leaf">{reason}</p>}
-        <p className="mt-2 line-clamp-3 text-sm text-ink-muted">{p.desc}</p>
+        {reason && <p className="mt-1 font-display text-[14px] font-semibold text-leaf">{reason}</p>}
+        <p className="mt-2 line-clamp-3 text-[15px] leading-6 text-ink-muted">{p.desc}</p>
         <div className="mt-auto pt-4 text-sm">
           {p.price !== null && p.currency ? (
             <p>
-              <span className="text-lg font-extrabold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</span>
+              <span className="font-display text-xl font-bold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</span>
               <span className="block text-[11px] text-ink-muted">{t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}</span>
             </p>
           ) : (
-            <p className="text-xs text-ink-muted">{d.products.noPrice}</p>
+            <p className="text-[13px] text-ink-muted">{d.products.noPrice}</p>
           )}
         </div>
       </div>
@@ -82,39 +76,39 @@ export function CompanyCard({ c, lang }: { c: Company; lang: Locale }) {
   const d = getDict(lang);
   const tier = activeTier(c);
   return (
-    <article className={`card flex flex-col p-6 ${tier !== "none" ? "ring-2 ring-sun/40" : ""}`}>
+    <article className={`card flex flex-col p-6 ${tier !== "none" ? "!border-2 !border-sun" : ""}`}>
       <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-sand text-lg font-extrabold text-forest">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-forest font-display text-lg font-bold text-sand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {c.logoUrl ? <img src={c.logoUrl} alt={`${c.name} logo`} className="h-full w-full object-contain" /> : c.name.slice(0, 2).toUpperCase()}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-bold">
-              <Link href={path(lang, "companies", c.slug)} className="hover:text-leaf">
+            <h3 className="text-[1.3rem] leading-tight font-bold">
+              <Link href={path(lang, "companies", c.slug)} className="hover:underline hover:decoration-leaf hover:decoration-2">
                 {c.name}
               </Link>
             </h3>
             {tier !== "none" && <SponsorBadge label={d.common.sponsored} />}
-            {c.verified && <span className="chip bg-leaf-100 text-forest">✓ {d.common.verified}</span>}
+            {c.verified && <DataBadge status="verified" label={d.common.verified} />}
           </div>
-          <p className="mt-1 text-xs text-ink-muted">{c.countries.join(" · ") || d.companies.allCountries}</p>
+          <p className="mt-1 text-[13px] text-ink-muted">{c.countries.join(", ") || d.companies.allCountries}</p>
         </div>
       </div>
-      <p className="mt-4 line-clamp-3 text-sm text-ink-muted">{lang === "es" ? c.descEs : c.descEn}</p>
+      <p className="mt-4 line-clamp-3 text-[15px] leading-6 text-ink-muted">{lang === "es" ? c.descEs : c.descEn}</p>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {c.categories.map((cat) => (
-          <span key={cat} className="chip bg-sand text-forest">
+          <span key={cat} className="chip bg-sand text-forest ring-1 ring-inset ring-sand-300">
             {d.companies.categories[cat] ?? cat}
           </span>
         ))}
       </div>
       <div className="mt-auto flex gap-2 pt-5">
-        <Link href={path(lang, "companies", c.slug)} className="btn-secondary !px-4 !py-2 text-xs">
+        <Link href={path(lang, "companies", c.slug)} className="btn-secondary !px-4 !text-[15px]">
           {d.common.learnMore}
         </Link>
         {c.acceptsQuotes && c.email && (
-          <Link href={`${path(lang, "quote")}?company=${c.id}`} className="btn-primary !px-4 !py-2 text-xs">
+          <Link href={`${path(lang, "quote")}?company=${c.id}`} className="btn-primary !px-4 !text-[15px]">
             {d.companies.requestQuote}
           </Link>
         )}
@@ -127,19 +121,19 @@ export function ArticleCard({ a, lang }: { a: Article; lang: Locale }) {
   const d = getDict(lang);
   const area = { solar: "energy", water: "water", gardening: "food", homes: "housing" }[a.category] ?? "housing";
   return (
-    <article className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lift">
-      <Link href={path(lang, "blog", a.slug)} className="block aspect-[16/9] overflow-hidden bg-sand">
-        <ProductVisual area={area} imageUrl={a.coverImage} alt={a.title} className="transition duration-500 group-hover:scale-[1.03]" />
-      </Link>
-      <div className="flex flex-1 flex-col p-6">
+    <article className="group relative flex flex-col">
+      <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-sand-300 bg-sand">
+        <ProductVisual area={area} imageUrl={a.coverImage} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+      </div>
+      <div className="flex flex-1 flex-col pt-5">
         <p className="eyebrow">{d.blog.categories[a.category] ?? a.category}</p>
-        <h3 className="mt-2 text-xl font-bold leading-snug">
-          <Link href={path(lang, "blog", a.slug)} className="hover:text-leaf">
+        <h3 className="mt-1.5 text-[1.45rem] leading-tight font-bold">
+          <Link href={path(lang, "blog", a.slug)} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-leaf group-hover:decoration-2">
             {a.title}
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-sm text-ink-muted">{a.excerpt}</p>
-        <p className="mt-auto pt-4 text-xs text-ink-muted">{fmtDate(a.publishedAt, lang)}</p>
+        <p className="mt-2 line-clamp-3 text-[15px] leading-6 text-ink-muted">{a.excerpt}</p>
+        <p className="mt-auto pt-3 text-[13px] text-ink-muted">{fmtDate(a.publishedAt, lang)}</p>
       </div>
     </article>
   );
@@ -155,15 +149,15 @@ export function SponsorSlot({ lang, category, country }: { lang: Locale; categor
   const pick =
     (category && sponsors.find((c) => activeTier(c) === "category" && c.sponsorCategory === category)) || sponsors.find((c) => activeTier(c) === "main");
   return (
-    <aside className="rounded-2xl border border-dashed border-sand-300 bg-sand/50 p-5 text-sm" aria-label={d.common.adLabel}>
-      <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-ink-muted">{pick ? d.common.sponsor : d.common.adLabel}</p>
+    <aside className="rounded-[var(--radius-card)] border-2 border-dashed border-sand-300 bg-sand/50 p-5 text-[15px]" aria-label={d.common.adLabel}>
+      <p className="mb-2 font-display text-[13px] font-semibold text-ink-muted">{pick ? d.common.sponsor : d.common.adLabel}</p>
       {pick ? (
         <Link href={path(lang, "companies", pick.slug)} className="flex items-center gap-3 font-semibold text-forest hover:text-leaf">
-          {pick.name} <span className="font-normal text-ink-muted">— {(lang === "es" ? pick.descEs : pick.descEn).slice(0, 90)}…</span>
+          {pick.name} <span className="font-normal text-ink-muted">{(lang === "es" ? pick.descEs : pick.descEn).slice(0, 90)}…</span>
         </Link>
       ) : (
         <Link href={path(lang, "for-companies")} className="font-semibold text-forest hover:text-leaf">
-          {d.home.companiesEmptyCta} →
+          {d.home.companiesEmptyCta}
         </Link>
       )}
     </aside>
@@ -172,7 +166,7 @@ export function SponsorSlot({ lang, category, country }: { lang: Locale; categor
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-xs text-ink-muted">
+    <nav aria-label="Breadcrumb" className="text-[14px] text-ink-muted">
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((i, idx) => (
           <li key={idx} className="flex items-center gap-1.5">
@@ -191,15 +185,14 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
   );
 }
 
-export function PageHero({ eyebrow, title, sub, children }: { eyebrow?: string; title: string; sub?: string; children?: React.ReactNode }) {
+/** Tablero de cabecera de página: mismo tablero verde que la portada, en formato corto. */
+export function PageHero({ title, sub, children }: { eyebrow?: string; title: string; sub?: string; children?: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-sand">
-      <div className="bg-grain absolute inset-0 opacity-60" aria-hidden />
-      <div className="container-x relative py-14 sm:py-20">
-        {children}
-        {eyebrow && <p className="eyebrow mt-4">{eyebrow}</p>}
-        <h1 className="mt-2 max-w-3xl text-4xl font-extrabold sm:text-5xl">{title}</h1>
-        {sub && <p className="mt-4 max-w-2xl text-lg text-ink-muted">{sub}</p>}
+    <section className="sign-board">
+      <div className="container-x py-12 sm:py-16">
+        {children && <div className="mb-4 [&_a:hover]:text-sand [&_nav]:text-sand/70 [&_span]:text-sand">{children}</div>}
+        <h1 className="max-w-3xl text-[2.5rem] leading-[1.02] font-bold !text-sand sm:text-[3.4rem]">{title}</h1>
+        {sub && <p className="mt-4 max-w-2xl text-lg leading-8 text-sand/80">{sub}</p>}
       </div>
     </section>
   );

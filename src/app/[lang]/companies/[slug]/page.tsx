@@ -4,7 +4,7 @@ import { isLocale, path } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { activeTier, getCompany, getCountries } from "@/lib/data";
-import { Breadcrumbs, SponsorBadge } from "@/components/ui";
+import { Breadcrumbs, SponsorBadge, DataBadge } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -41,15 +41,15 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_340px]">
         <div>
           <div className="flex items-center gap-5">
-            <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl bg-sand text-2xl font-extrabold text-forest">
+            <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl bg-forest font-display text-2xl font-bold text-sand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {c.logoUrl ? <img src={c.logoUrl} alt={`${c.name} logo`} className="h-full w-full object-contain" /> : c.name.slice(0, 2).toUpperCase()}
             </div>
             <div>
-              <h1 className="text-4xl font-extrabold">{c.name}</h1>
+              <h1 className="text-4xl font-bold">{c.name}</h1>
               <div className="mt-2 flex flex-wrap gap-2">
                 {tier !== "none" && <SponsorBadge label={d.common.sponsored} />}
-                {c.verified && <span className="chip bg-leaf-100 text-forest">✓ {d.common.verified}</span>}
+                {c.verified && <DataBadge status="verified" label={d.common.verified} />}
                 {c.categories.map((k) => <span key={k} className="chip bg-sand text-forest">{d.companies.categories[k]}</span>)}
               </div>
             </div>
@@ -67,12 +67,12 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
         </div>
         <aside className="card h-fit space-y-5 p-6">
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">{d.companies.serviceArea}</h2>
+            <h2 className="font-display text-[17px] font-semibold text-forest">{d.companies.serviceArea}</h2>
             <p className="mt-2 text-sm">{c.countries.map((k) => names[k] ?? k).join(", ") || d.companies.allCountries}</p>
             {c.regions.length > 0 && <p className="mt-1 text-xs text-ink-muted">{c.regions.join(", ")}</p>}
           </div>
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-ink-muted">{d.companies.contact}</h2>
+            <h2 className="font-display text-[17px] font-semibold text-forest">{d.companies.contact}</h2>
             <ul className="mt-2 space-y-1 text-sm">
               {c.website && <li><a href={c.website} target="_blank" rel={`noopener ${tier !== "none" ? "sponsored" : ""}`} className="font-semibold text-forest underline">{d.companies.website} ↗</a></li>}
               {c.phone && <li><a href={`tel:${c.phone}`}>{c.phone}</a></li>}

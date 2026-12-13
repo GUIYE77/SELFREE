@@ -25,7 +25,7 @@ export default async function Premium({ params }: { params: Promise<{ lang: stri
             <div key={i.t} className="card p-8"><h2 className="text-xl font-bold">{i.t}</h2><p className="mt-2 text-ink-muted">{i.d}</p></div>
           ))}
         </div>
-        <div className="mx-auto mt-14 max-w-xl rounded-3xl bg-sand p-8">
+        <div className="mx-auto mt-14 max-w-xl rounded-xl bg-sand p-8">
           <h2 className="text-xl font-bold">{d.premium.waitlist}</h2>
           <div className="mt-4"><NewsletterForm lang={lang} labels={d.newsletter} interest="premium" /></div>
         </div>

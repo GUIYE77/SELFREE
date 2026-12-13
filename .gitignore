@@ -7,3 +7,8 @@ backups/
 .env.local
 *.tsbuildinfo
 next-env.d.ts
+
+# Impeccable: capturas y estado de ejecución
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/

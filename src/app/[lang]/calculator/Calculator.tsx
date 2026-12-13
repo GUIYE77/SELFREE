@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 import Results, { type ProductLite } from "./Results";
 import { STEP_DATA } from "./steps";
+import { DataBadge } from "@/components/badges";
 
 export type CountryOption = {
   code: string;
@@ -41,17 +42,27 @@ export default function Calculator({
   products,
   params,
   initial,
+  prefill,
 }: {
   lang: Locale;
   countries: CountryOption[];
   products: ProductLite[];
   params: MethodParams;
   initial: { id: string; input: CalcInput; output: CalcOutput } | null;
+  prefill?: { country?: string; adults?: number; children?: number };
 }) {
   const d = getDict(lang);
   const c = d.calc;
-  const defaultCountry = countries.find((x) => x.code === (lang === "es" ? "ES" : "US")) ?? countries[0];
-  const [input, setInput] = useState<CalcInput>(initial?.input ?? defaultInput(defaultCountry));
+  const defaultCountry =
+    countries.find((x) => x.code === prefill?.country) ?? countries.find((x) => x.code === (lang === "es" ? "ES" : "US")) ?? countries[0];
+  const hasPrefill = !initial && prefill?.country !== undefined && defaultCountry?.code === prefill.country;
+  const [input, setInput] = useState<CalcInput>(
+    initial?.input ?? {
+      ...defaultInput(defaultCountry),
+      ...(hasPrefill && prefill?.adults !== undefined ? { adults: prefill.adults } : {}),
+      ...(hasPrefill && prefill?.children !== undefined ? { children: prefill.children } : {}),
+    },
+  );
   const [step, setStep] = useState(0);
   const [result, setResult] = useState<{ id: string; output: CalcOutput } | null>(initial ? { id: initial.id, output: initial.output } : null);
   const [error, setError] = useState<string | null>(null);
@@ -107,21 +118,27 @@ export default function Calculator({
     <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
       {/* Progreso */}
       <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="text-sm font-semibold text-ink-muted">{c.stepOf.replace("{n}", String(step + 1)).replace("{total}", String(total))}</p>
-        <div className="mt-3 h-2 rounded-full bg-sand lg:hidden">
-          <div className="h-2 rounded-full bg-leaf transition-all" style={{ width: `${((step + 1) / total) * 100}%` }} />
-        </div>
-        <ol className="mt-4 hidden space-y-1 lg:block">
+        <p className="font-display text-[15px] font-semibold text-ink-muted">{c.stepOf.replace("{n}", String(step + 1)).replace("{total}", String(total))}</p>
+        <div className="mt-3 flex gap-1.5 lg:hidden" aria-hidden>
           {c.steps.map((s, i) => (
-            <li key={s}>
+            <span key={s} className={`h-2 flex-1 rounded-sm ${i <= step ? "bg-forest" : "bg-sand-300"}`} />
+          ))}
+        </div>
+        <ol className="relative mt-4 hidden lg:block">
+          <span className="absolute top-5 bottom-5 left-[29px] border-l-[3px] border-dashed border-sand-300" aria-hidden />
+          {c.steps.map((s, i) => (
+            <li key={s} className="relative">
               <button
                 onClick={() => setStep(i)}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${i === step ? "bg-forest text-white" : i < step ? "text-forest hover:bg-sand" : "text-ink-muted hover:bg-sand"}`}
+                aria-current={i === step ? "step" : undefined}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-display text-[16px] font-semibold transition hover:bg-sand ${i === step ? "text-forest" : i < step ? "text-forest/85" : "text-ink-muted"}`}
               >
-                <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${i === step ? "bg-white text-forest" : i < step ? "bg-leaf text-white" : "bg-sand-200"}`}>
-                  {i < step ? "✓" : i + 1}
+                <span
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-bold ring-4 ring-white ${i === step ? "bg-forest text-sand" : i < step ? "bg-leaf text-white" : "bg-sand-200 text-ink-muted"}`}
+                >
+                  {i < step ? <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3.5 8.5l3 3 6-6.5" /></svg> : i + 1}
                 </span>
-                {s}
+                <span className={i === step ? "underline decoration-leaf decoration-2 underline-offset-[6px]" : ""}>{s}</span>
               </button>
             </li>
           ))}
@@ -129,7 +146,7 @@ export default function Calculator({
       </aside>
 
       <div className="card p-6 sm:p-10">
-        <h2 className="text-2xl font-extrabold">{c.steps[step]}</h2>
+        <h2 className="text-[2rem] leading-tight font-bold">{c.steps[step]}</h2>
         <div className="mt-8 space-y-7">
           {step === 0 && (
             <>
@@ -354,11 +371,11 @@ export default function Calculator({
           </button>
           {step < total - 1 ? (
             <button className="btn-primary" onClick={() => setStep((s) => s + 1)} disabled={!input.country}>
-              {d.common.next} →
+              {d.common.next}
             </button>
           ) : (
             <button className="btn-primary" onClick={submit} disabled={pending || !input.country}>
-              {pending ? c.calculating : c.calculate} →
+              {pending ? c.calculating : c.calculate}
             </button>
           )}
         </div>
@@ -386,7 +403,7 @@ function ReferenceData({
   const d = getDict(lang);
   const meta = useMemo(() => Object.fromEntries(COUNTRY_DATA_KEYS.map((k) => [k.key, k])), []);
   return (
-    <details className="group rounded-2xl bg-sand/70 p-5" open={keys.some((k) => !(region?.data[k] ?? country.data[k])?.value)}>
+    <details className="group rounded-xl bg-sand/70 p-5" open={keys.some((k) => !(region?.data[k] ?? country.data[k])?.value)}>
       <summary className="flex cursor-pointer list-none items-center justify-between font-display font-bold text-forest">
         {d.calc.manual.title}
         <span className="text-xs font-normal text-ink-muted group-open:hidden">▾</span>
@@ -406,13 +423,14 @@ function ReferenceData({
               </div>
               <div className="text-right text-sm">
                 {override !== undefined ? (
-                  <span className="chip bg-sky-50 text-sky-800">✎ {d.dataStatus.user}</span>
+                  <DataBadge status="user" label={d.dataStatus.user} />
                 ) : has ? (
-                  <span className={`chip ${dp!.status === "verified" ? "bg-leaf-100 text-forest" : "bg-amber-50 text-amber-800"}`}>
-                    {dp!.value} {unit} · {d.dataStatus[dp!.status as "verified" | "estimate"]}
+                  <span className="inline-flex items-center gap-2">
+                    <span className="font-semibold tabular-nums">{dp!.value} {unit}</span>
+                    <DataBadge status={dp!.status === "verified" ? "verified" : "estimate"} label={d.dataStatus[dp!.status as "verified" | "estimate"]} />
                   </span>
                 ) : (
-                  <span className="chip bg-rose-50 text-rose-700">! {d.dataStatus.missing}</span>
+                  <DataBadge status="missing" label={d.dataStatus.missing} />
                 )}
               </div>
               <NumInput
@@ -471,14 +489,14 @@ function NumInput({ value, onChange, suffix, placeholder, ariaLabel }: { value: 
 
 function Stepper({ label, value, min, onChange }: { label: string; value: number; min: number; onChange: (v: number) => void }) {
   return (
-    <div className="rounded-2xl border border-sand-300 p-4">
+    <div className="rounded-xl border border-sand-300 p-4">
       <p className="text-sm font-semibold text-forest">{label}</p>
       <div className="mt-3 flex items-center justify-between">
-        <button className="h-10 w-10 rounded-full bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`${label} −1`}>
+        <button className="h-11 w-11 rounded-lg bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`${label} −1`}>
           −
         </button>
-        <span className="font-display text-3xl font-extrabold text-forest" aria-live="polite">{value}</span>
-        <button className="h-10 w-10 rounded-full bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.min(20, value + 1))} aria-label={`${label} +1`}>
+        <span className="font-display text-3xl font-bold text-forest" aria-live="polite">{value}</span>
+        <button className="h-11 w-11 rounded-lg bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.min(20, value + 1))} aria-label={`${label} +1`}>
           +
         </button>
       </div>
@@ -504,7 +522,7 @@ function Choice({ label, value, onChange, options }: { label: string; value: str
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-sand-300 px-4 py-3">
+    <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-sand-300 px-4 py-3">
       <span className="text-sm font-medium">{label}</span>
       <span className="relative">
         <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />

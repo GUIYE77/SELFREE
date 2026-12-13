@@ -1,77 +1,129 @@
 @import "tailwindcss";
 
+/*
+ * SELFORA — sistema visual «señalización de sendero».
+ * Paleta fijada por la marca: bosque #183D32, verde natural #5B8C65,
+ * beige #F4F1E8, blanco #FFFFFF, gris oscuro #292E2B. El resto son pasos derivados.
+ */
 @theme {
   --color-forest: #183d32;
-  --color-forest-900: #10291f;
-  --color-forest-700: #1f4d3f;
+  --color-forest-900: #0f2a21;
+  --color-forest-700: #22503f;
   --color-leaf: #5b8c65;
-  --color-leaf-300: #9fc2a6;
-  --color-leaf-100: #e3eee5;
+  --color-leaf-300: #a9c7ae;
+  --color-leaf-100: #e2ece2;
   --color-sand: #f4f1e8;
-  --color-sand-200: #ebe5d4;
-  --color-sand-300: #ddd4bd;
+  --color-sand-200: #ebe6d6;
+  --color-sand-300: #d9d1ba;
   --color-ink: #292e2b;
-  --color-ink-muted: #5c645f;
-  --color-sun: #e8a530;
+  --color-ink-muted: #565d58;
+  --color-sun: #d99a2b;
   --color-water: #2f8fc4;
   /* Series de gráficos (validadas: CVD ΔE ≥ 8 sobre blanco) */
   --color-series-before: #c08a2e;
   --color-series-after: #2e7d52;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-sc), var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgb(24 61 50 / 0.04), 0 8px 24px -8px rgb(24 61 50 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(24 61 50 / 0.05), 0 20px 40px -12px rgb(24 61 50 / 0.22);
+  --radius-card: 0.75rem;
+  --radius-sign: 0.625rem;
+  --shadow-soft: 0 1px 0 rgb(24 61 50 / 0.06), 0 6px 18px -10px rgb(24 61 50 / 0.25);
+  --shadow-lift: 0 2px 0 rgb(24 61 50 / 0.06), 0 18px 34px -16px rgb(24 61 50 / 0.4);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body {
     @apply bg-white text-ink antialiased;
-    font-feature-settings: "ss01", "cv11";
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
   }
-  h1, h2, h3, h4 { @apply font-display tracking-tight text-forest; }
-  :focus-visible { outline: 2px solid var(--color-leaf); outline-offset: 2px; border-radius: 6px; }
-  ::selection { background: var(--color-leaf-100); }
+  h1, h2, h3, h4 { @apply font-display text-forest; letter-spacing: -0.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-leaf); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-forest); color: var(--color-sand); }
+  input, select, textarea { caret-color: var(--color-forest); accent-color: var(--color-forest); }
+  html { scrollbar-color: var(--color-leaf) var(--color-sand); }
+  a { text-underline-offset: 0.2em; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
 }
 
 @utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
-@utility btn-primary { @apply btn bg-forest text-white shadow-soft hover:bg-forest-700 hover:shadow-lift; }
-@utility btn-secondary { @apply btn bg-white text-forest ring-1 ring-forest/15 hover:ring-forest/40; }
-@utility btn-light { @apply btn bg-white/95 text-forest hover:bg-white; }
-@utility btn-ghost { @apply btn bg-transparent text-white ring-1 ring-white/40 hover:bg-white/10; }
-@utility card { @apply rounded-[var(--radius-card)] bg-white shadow-soft ring-1 ring-forest/5; }
-@utility eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-leaf; }
-@utility section { @apply py-20 sm:py-28; }
-@utility section-title { @apply text-3xl font-extrabold sm:text-4xl; }
+
+/* Botones: placas de señal rectangulares, rótulo en semicondensada. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-display text-[16px] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  letter-spacing: 0.01em;
+}
+@utility btn-primary { @apply btn bg-forest text-sand shadow-[inset_0_0_0_2px_var(--color-forest),inset_0_0_0_3.5px_rgb(244_241_232/0.55)] hover:bg-forest-700; }
+@utility btn-secondary { @apply btn bg-white text-forest ring-2 ring-forest/80 ring-inset hover:bg-sand; }
+@utility btn-light { @apply btn bg-sand text-forest shadow-[inset_0_0_0_2px_var(--color-sand),inset_0_0_0_3.5px_rgb(24_61_50/0.45)] hover:bg-white; }
+@utility btn-ghost { @apply btn bg-transparent text-sand ring-2 ring-sand/50 ring-inset hover:bg-sand/10; }
+
+/* Tablero de contenido */
+@utility card { @apply rounded-[var(--radius-card)] border border-sand-300 bg-white; }
+/* Etiqueta de categoría (metadato, no titular): sin mayúsculas forzadas. */
+@utility eyebrow { @apply font-display text-sm font-semibold text-leaf; }
+@utility section { @apply py-20 sm:py-24; }
+@utility section-title { @apply text-[2.1rem] leading-[1.05] font-bold sm:text-[2.75rem]; }
 @utility section-sub { @apply mt-3 max-w-2xl text-lg text-ink-muted; }
-@utility label { @apply mb-1.5 block text-sm font-semibold text-forest; }
-@utility help { @apply mt-1 text-xs text-ink-muted; }
-@utility input { @apply w-full rounded-xl border border-sand-300 bg-white px-4 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-leaf focus:ring-4 focus:ring-leaf/15; }
-@utility chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold; }
-@utility option { @apply flex cursor-pointer items-start gap-3 rounded-2xl border border-sand-300 bg-white p-4 transition hover:border-leaf has-[:checked]:border-forest has-[:checked]:bg-leaf-100/60 has-[:checked]:ring-2 has-[:checked]:ring-forest/15; }
+@utility label { @apply mb-1.5 block font-display text-[15px] font-semibold text-forest; }
+@utility help { @apply mt-1 text-[13px] text-ink-muted; }
+@utility input { @apply min-h-11 w-full rounded-lg border-2 border-sand-300 bg-white px-3.5 py-2 text-[16px] text-ink outline-none transition placeholder:text-ink-muted/70 focus:border-forest; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[12px] font-semibold; }
+@utility option { @apply flex cursor-pointer items-start gap-3 rounded-lg border-2 border-sand-300 bg-white p-4 transition hover:border-leaf has-[:checked]:border-forest has-[:checked]:bg-leaf-100/60; }
+
+/* Fila de tablero de distancias: rótulo · guía punteada · cifra */
+@utility leader-row { @apply flex items-baseline gap-3; }
+@utility leader { @apply mb-[0.3em] flex-1 border-b-2 border-dotted border-current opacity-25; }
 
 @layer components {
-  .prose-selfora { @apply max-w-none text-[17px] leading-8 text-ink; }
-  .prose-selfora h2 { @apply mt-12 mb-4 scroll-mt-28 text-2xl font-extrabold; }
-  .prose-selfora h3 { @apply mt-8 mb-3 scroll-mt-28 text-xl font-bold; }
+  .prose-selfora { @apply max-w-none text-[18px] leading-8 text-ink; }
+  .prose-selfora h2 { @apply mt-12 mb-4 scroll-mt-28 text-[1.9rem] font-bold; }
+  .prose-selfora h3 { @apply mt-8 mb-3 scroll-mt-28 text-[1.4rem] font-semibold; }
   .prose-selfora p { @apply my-5; }
   .prose-selfora ul { @apply my-5 list-disc space-y-2 pl-6 marker:text-leaf; }
-  .prose-selfora ol { @apply my-5 list-decimal space-y-2 pl-6 marker:text-leaf; }
-  .prose-selfora a { @apply font-semibold text-forest underline decoration-leaf/50 underline-offset-4 hover:decoration-forest; }
+  .prose-selfora ol { @apply my-5 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-leaf; }
+  .prose-selfora a { @apply font-semibold text-forest underline decoration-leaf decoration-2 hover:decoration-forest; }
   .prose-selfora strong { @apply font-semibold text-forest; }
-  .prose-selfora blockquote { @apply my-6 rounded-r-xl border-l-4 border-leaf bg-sand px-5 py-3 text-ink-muted; }
-  .prose-selfora table { @apply my-6 w-full border-collapse text-sm; }
-  .prose-selfora th { @apply border-b-2 border-sand-300 px-3 py-2 text-left font-semibold text-forest; }
-  .prose-selfora td { @apply border-b border-sand-200 px-3 py-2; }
-}
+  .prose-selfora blockquote { @apply my-6 rounded-lg border-2 border-sand-300 bg-sand px-5 py-3 text-ink-muted; }
+  .prose-selfora table { @apply my-6 w-full border-collapse text-[15px]; }
+  .prose-selfora th { @apply border-b-2 border-forest px-3 py-2 text-left font-display font-semibold text-forest; }
+  .prose-selfora td { @apply border-b border-sand-300 px-3 py-2; }
 
-.bg-grain {
-  background-image: radial-gradient(rgb(24 61 50 / 0.06) 1px, transparent 1px);
-  background-size: 18px 18px;
+  /* Tablero de sendero: verde bosque con filete interior beige. */
+  .sign-board {
+    background-color: var(--color-forest);
+    color: var(--color-sand);
+    box-shadow: inset 0 0 0 6px var(--color-forest), inset 0 0 0 8px rgb(244 241 232 / 0.35);
+  }
+
+  /* Línea de ruta que se dibuja una vez al cargar. */
+  .trail-path { stroke-dasharray: 2 10; }
+  .trail-draw { animation: trail-draw 1.6s var(--ease-out-expo) 0.2s both; }
+  .waymark { animation: waymark-in 0.5s var(--ease-out-expo) both; }
+  @keyframes trail-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes waymark-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+
+  /* Brazo de poste indicador: extremo en punta según su dirección. */
+  .post-arm {
+    --tip: 1.6rem;
+    position: relative;
+    transition: transform 0.45s var(--ease-out-expo), background-color 0.2s;
+  }
+  .post-arm[data-dir="right"] { clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); padding-right: calc(var(--tip) + 1.25rem); }
+  .post-arm[data-dir="left"] { clip-path: polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%, 0 50%); padding-left: calc(var(--tip) + 1.25rem); }
+  @media (max-width: 639px) {
+    .post-arm[data-dir="left"] { clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); padding-left: 1.25rem; padding-right: calc(var(--tip) + 1.25rem); }
+    .post-arm[data-dir="left"]:hover, .post-arm[data-dir="left"]:focus-visible { transform: translateX(0.9rem); }
+  }
+  .post-arm[data-dir="right"]:hover, .post-arm[data-dir="right"]:focus-visible { transform: translateX(0.9rem); }
+  .post-arm[data-dir="left"]:hover, .post-arm[data-dir="left"]:focus-visible { transform: translateX(-0.9rem); }
 }
 
 @media print {

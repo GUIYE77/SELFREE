@@ -33,18 +33,18 @@ export default async function Hub({ params }: { params: Promise<{ lang: string; 
 
   return (
     <>
-      <section className="bg-sand">
-        <div className="container-x grid items-center gap-10 py-14 lg:grid-cols-2">
+      <section className="sign-board">
+        <div className="container-x grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-2">
           <div>
-            <p className="eyebrow flex items-center gap-2"><AreaIcon area={area} className="h-4 w-4" /> {d.nav.areas}</p>
-            <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">{d.areas[area].title}</h1>
-            <p className="mt-4 text-lg text-ink-muted">{d.areas[area].desc}</p>
+            <AreaIcon area={area} className="h-10 w-10 text-leaf-300" />
+            <h1 className="mt-4 text-[2.6rem] leading-[1.02] font-bold !text-sand sm:text-[3.4rem]">{d.areas[area].title}</h1>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-sand/80">{d.areas[area].desc}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={path(lang, "calculator")} className="btn-primary">{d.nav.cta} →</Link>
-              <Link href={`${path(lang, "quote")}?area=${area}`} className="btn-secondary">{d.companies.requestQuote}</Link>
+              <Link href={path(lang, "calculator")} className="btn-light">{d.nav.cta}</Link>
+              <Link href={`${path(lang, "quote")}?area=${area}`} className="btn-ghost">{d.companies.requestQuote}</Link>
             </div>
           </div>
-          <div className="overflow-hidden rounded-3xl shadow-lift">
+          <div className="overflow-hidden rounded-[var(--radius-sign)] ring-2 ring-sand/30">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {m ? <img src={m.url} alt={m.alt ?? d.areas[area].title} className="aspect-[3/2] w-full object-cover" /> : <Art className="block aspect-[3/2] w-full" title={d.areas[area].title} />}
           </div>
