@@ -1,0 +1,51 @@
+import { requirePermission } from "@/lib/auth/session";
+import { getMedia } from "@/lib/media";
+import { AdminPage, Badge, Box, F, Table } from "@/components/admin";
+import { saveMedia } from "../../actions";
+
+const INTEGRATIONS: [string, string[], string][] = [
+  ["Sesiones de administración", ["AUTH_SECRET"], "Obligatorio en producción (≥ 32 caracteres)."],
+  ["URL pública (SEO, canónicas, sitemap)", ["SITE_URL"], "p. ej. https://selfora.com"],
+  ["Email SMTP (envío de solicitudes)", ["SMTP_HOST", "SMTP_USER", "SMTP_PASS", "EMAIL_FROM"], "Sin SMTP las solicitudes quedan «pending» y se reenvían desde el panel."],
+  ["Amazon Associates (etiquetas)", ["AMAZON_ASSOCIATE_TAG_ES", "AMAZON_ASSOCIATE_TAG_US", "AMAZON_ASSOCIATE_TAG_UK"], "Se añaden automáticamente a enlaces de Amazon."],
+  ["Amazon PA-API (precios)", ["AMAZON_PAAPI_ACCESS_KEY", "AMAZON_PAAPI_SECRET_KEY"], "Para sincronizar precios y disponibilidad (ver docs/INTEGRATIONS.md)."],
+  ["Postback de conversiones", ["AFFILIATE_POSTBACK_TOKEN"], "Token para /api/affiliate/postback."],
+  ["Google Analytics 4", ["NEXT_PUBLIC_GA4_ID"], "Solo se carga tras consentimiento."],
+  ["Plausible", ["NEXT_PUBLIC_PLAUSIBLE_DOMAIN"], "Alternativa a GA4."],
+  ["Google AdSense", ["NEXT_PUBLIC_ADSENSE_CLIENT"], "Solo se carga tras consentimiento."],
+  ["Stripe (productos propios)", ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"], "Preparado para guías e informes premium."],
+  ["Cloudflare Turnstile (antispam)", ["NEXT_PUBLIC_TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY"], "Opcional; ya hay campo trampa, tiempo mínimo y límite por IP."],
+];
+
+export default async function Settings({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+  await requirePermission("settings.view");
+  const { saved } = await searchParams;
+  const media = getMedia();
+  return (
+    <AdminPage title="Ajustes e integraciones" notice={saved ? "Guardado." : null}>
+      <Box title="Estado de integraciones (variables de entorno)">
+        <Table head={["Servicio", "Variables", "Estado", "Notas"]} rows={INTEGRATIONS.map(([name, vars, note]) => {
+          const set = vars.filter((v) => !!process.env[v]);
+          return [name, <code key="v" className="text-xs">{vars.join(", ")}</code>,
+            set.length === vars.length ? <Badge key="s" tone="green">configurado</Badge> : set.length ? <Badge key="s" tone="amber">parcial</Badge> : <Badge key="s">sin configurar</Badge>, <span key="n" className="text-xs">{note}</span>];
+        })} />
+      </Box>
+      <form action={saveMedia} className="mt-8">
+        <Box title="Imágenes del sitio (fotografías con licencia)">
+          <p className="mb-4 text-sm text-ink-muted">Si se deja vacío se muestra la ilustración de marca. Usa imágenes propias o con licencia comercial y añade el crédito si la licencia lo exige.</p>
+          <div className="space-y-4">
+            {(["hero", "energy", "water", "food", "housing"] as const).map((k) => (
+              <div key={k} className="grid gap-3 sm:grid-cols-[120px_2fr_1fr_1fr] sm:items-end">
+                <span className="label">{k}</span>
+                <F label="URL" name={`${k}.url`} defaultValue={media[k]?.url} />
+                <F label="Texto alternativo" name={`${k}.alt`} defaultValue={media[k]?.alt} />
+                <F label="Crédito" name={`${k}.credit`} defaultValue={media[k]?.credit} />
+              </div>
+            ))}
+          </div>
+          <button className="btn-primary mt-6">Guardar imágenes</button>
+        </Box>
+      </form>
+    </AdminPage>
+  );
+}

@@ -1,0 +1,106 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { isLocale, path } from "@/lib/i18n/config";
+import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+import { getProduct, listProducts, localizeProduct } from "@/lib/data";
+import { Breadcrumbs, ProductCard, ProductVisual, SponsorSlot } from "@/components/ui";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
+  if (!isLocale(lang)) return {};
+  const p = getProduct(slug);
+  if (!p) return {};
+  const l = localizeProduct(p, lang);
+  return pageMeta({ lang, route: "products", rest: [slug], title: l.name, description: l.desc.slice(0, 160), image: l.imageUrl });
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
+  if (!isLocale(lang)) notFound();
+  const raw = getProduct(slug);
+  if (!raw) notFound();
+  const d = getDict(lang);
+  const p = localizeProduct(raw, lang);
+  const related = listProducts({ area: p.area }).filter((x) => x.id !== p.id).slice(0, 3).map((x) => localizeProduct(x, lang));
+  const hasOffer = !!p.affiliateUrl;
+
+  const ld: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    description: p.desc,
+    url: SITE_URL + path(lang, "products", p.slug),
+    ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+    ...(p.price !== null && p.currency ? { offers: { "@type": "Offer", price: p.price, priceCurrency: p.currency, url: p.affiliateUrl ?? undefined } } : {}),
+  };
+
+  return (
+    <div className="container-x py-10">
+      <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfora" }, { href: path(lang, "products"), label: d.nav.products }, { label: p.name }]} />
+      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-3xl bg-sand shadow-soft">
+          <div className="aspect-[4/3]"><ProductVisual area={p.area} imageUrl={p.imageUrl} alt={p.name} /></div>
+        </div>
+        <div>
+          <p className="eyebrow">{d.products.kinds[p.kind] ?? p.kind} · {d.areas[p.area].short}</p>
+          <h1 className="mt-2 text-4xl font-extrabold">{p.name}</h1>
+          {p.brand && <p className="mt-1 text-sm text-ink-muted">{p.brand}</p>}
+          <p className="mt-4 text-lg leading-8 text-ink-muted">{p.desc}</p>
+
+          <div className="mt-6 rounded-2xl bg-sand/70 p-5">
+            {p.price !== null && p.currency ? (
+              <>
+                <p className="font-display text-3xl font-extrabold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</p>
+                <p className="mt-1 text-xs text-ink-muted">{t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}</p>
+              </>
+            ) : (
+              <p className="text-sm text-ink-muted">{d.products.noPrice}</p>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {hasOffer && (
+                <a href={`/go/${p.id}?lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-primary">{d.products.buy} ↗</a>
+              )}
+              <Link href={`${path(lang, "quote")}?area=${p.area}`} className={hasOffer ? "btn-secondary" : "btn-primary"}>{d.products.ask}</Link>
+            </div>
+            {hasOffer && <p className="mt-3 text-[11px] text-ink-muted">{d.products.affiliateNote}</p>}
+            {p.isGeneric && <p className="mt-3 text-[11px] text-ink-muted">{d.products.genericNote}</p>}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-14 grid gap-6 md:grid-cols-3">
+        {(
+          [
+            [d.products.features, p.features, "•", "text-leaf"],
+            [d.products.pros, p.pros, "+", "text-leaf"],
+            [d.products.cons, p.cons, "−", "text-rose-600"],
+          ] as const
+        ).map(([title, list, sym, cls]) => (
+          <section key={title} className="card p-6">
+            <h2 className="text-lg font-bold">{title}</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {list.map((x) => (
+                <li key={x} className="flex gap-2"><span className={`font-bold ${cls}`} aria-hidden>{sym}</span>{x}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <div className="mt-10"><SponsorSlot lang={lang} /></div>
+
+      {related.length > 0 && (
+        <section className="mt-16">
+          <h2 className="text-2xl font-extrabold">{d.products.related}</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((r) => <ProductCard key={r.id} p={r} lang={lang} />)}
+          </div>
+        </section>
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+    </div>
+  );
+}

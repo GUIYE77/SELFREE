@@ -1,0 +1,56 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { Inter, Manrope } from "next/font/google";
+import "../globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import CookieConsent from "@/components/CookieConsent";
+import { LOCALES, isLocale, path } from "@/lib/i18n/config";
+import { getDict } from "@/lib/i18n";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", weight: ["600", "700", "800"], display: "swap" });
+
+export const viewport: Viewport = { themeColor: "#183D32", width: "device-width", initialScale: 1 };
+
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const d = getDict(lang);
+  return { metadataBase: new URL(SITE_URL), title: { default: d.meta.defaultTitle, template: "%s · Selfora" }, ...pageMeta({ lang }) };
+}
+
+export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const d = getDict(lang);
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Selfora",
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/selfora-logo.webp`,
+    slogan: d.meta.tagline,
+  };
+  return (
+    <html lang={lang} className={`${inter.variable} ${manrope.variable}`} data-scroll-behavior="smooth">
+      <body className="flex min-h-screen flex-col">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
+          Skip to content
+        </a>
+        <Header lang={lang} nav={d.nav} areas={d.areas} />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer lang={lang} d={d} />
+        <CookieConsent {...d.cookies} moreHref={path(lang, "cookies")} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+      </body>
+    </html>
+  );
+}

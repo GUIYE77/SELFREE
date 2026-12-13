@@ -1,0 +1,42 @@
+/**
+ * Carga inicial idempotente: países (sin datos económicos), fichas genéricas de
+ * producto, artículos iniciales y parámetros de método por defecto.
+ * NO crea empresas: el directorio solo contiene empresas reales dadas de alta desde el panel.
+ */
+import { db, schema } from "../src/lib/db";
+import { DEFAULT_METHOD_PARAMS } from "../src/lib/calc/params";
+import { SEED_COUNTRIES } from "./seed-data/countries";
+import { SEED_PRODUCTS } from "./seed-data/products";
+import { SEED_ARTICLES } from "./seed-data/articles";
+
+const slugify = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+let c = 0, p = 0, a = 0;
+for (const k of SEED_COUNTRIES) {
+  const r = db.insert(schema.countries).values({
+    code: k.code, nameEs: k.nameEs, nameEn: k.nameEn, currency: k.currency, units: k.units,
+    data: {}, regions: (k.regions ?? []).map((name) => ({ code: slugify(name), name })),
+  }).onConflictDoNothing().run();
+  c += r.changes;
+}
+for (const s of SEED_PRODUCTS) {
+  const r = db.insert(schema.products).values({
+    slug: s.slug, area: s.area, kind: s.kind, featured: !!s.featured, isGeneric: true,
+    nameEs: s.es.name, nameEn: s.en.name, descEs: s.es.desc, descEn: s.en.desc,
+    featuresEs: s.es.features, featuresEn: s.en.features, prosEs: s.es.pros, prosEn: s.en.pros, consEs: s.es.cons, consEn: s.en.cons,
+  }).onConflictDoNothing().run();
+  p += r.changes;
+}
+for (const art of SEED_ARTICLES) {
+  for (const lang of ["es", "en"] as const) {
+    const b = art[lang];
+    const r = db.insert(schema.articles).values({
+      slug: b.slug, lang, translationKey: art.key, title: b.title, seoTitle: b.seoTitle, metaDescription: b.meta, excerpt: b.excerpt,
+      category: art.category, content: b.content, sources: art.sources, relatedProductSlugs: art.related,
+      status: "published", featured: !!art.featured, publishedAt: new Date(),
+    }).onConflictDoNothing().run();
+    a += r.changes;
+  }
+}
+db.insert(schema.settings).values({ key: "methodParams", value: DEFAULT_METHOD_PARAMS }).onConflictDoNothing().run();
+console.log(`Seed OK · países +${c} · productos +${p} · artículos +${a}`);

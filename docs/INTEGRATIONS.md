@@ -1,0 +1,46 @@
+# Integraciones: qué está listo y qué credenciales hacen falta
+
+El estado de cada integración se ve en **Admin → Ajustes e integraciones**. Todas las variables están en `.env.example`.
+
+| Servicio | Estado en el código | Qué necesitas | Variables |
+|---|---|---|---|
+| Sesiones del panel | ✅ Listo | Un secreto aleatorio de ≥ 32 caracteres | `AUTH_SECRET` |
+| URL pública / SEO | ✅ Listo | Dominio definitivo | `SITE_URL` |
+| Email (envío de solicitudes a empresas) | ✅ Listo (nodemailer). Sin SMTP los envíos quedan *pending* y se reenvían desde el panel | Cuenta SMTP transaccional (Postmark, SES, Brevo, Mailgun…) con dominio verificado (SPF/DKIM) | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` |
+| Amazon Associates (enlaces) | ✅ Listo: `/go/[id]` añade la etiqueta del mercado a los enlaces de Amazon y registra el clic | Cuenta de Associates por mercado | `AMAZON_ASSOCIATE_TAG_ES`, `_US`, `_UK` (añadir más en `src/lib/affiliates.ts`) |
+| Amazon PA-API (precios y disponibilidad) | 🔌 Punto de conexión preparado (campos `externalId`=ASIN, `price`, `priceSource`, `priceUpdatedAt`); **falta el job de sincronización** | Acceso a PA-API 5 (requiere ventas cualificadas en Associates) | `AMAZON_PAAPI_ACCESS_KEY`, `AMAZON_PAAPI_SECRET_KEY` |
+| Otras redes (Awin, CJ, Impact, tiendas) | ✅ Enlaces con `subid=sf{clickId}` + webhook de conversiones `/api/affiliate/postback` | Alta como afiliado; configurar el postback S2S de la red con el token | `AFFILIATE_POSTBACK_TOKEN` |
+| Analítica | ✅ GA4 o Plausible, solo tras consentimiento. Además, analítica propia sin cookies en el panel | ID de medición | `NEXT_PUBLIC_GA4_ID` o `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` |
+| Publicidad | ✅ Carga de AdSense tras consentimiento; espacios `SponsorSlot` discretos y etiquetados que priorizan patrocinadores propios | Cuenta AdSense aprobada | `NEXT_PUBLIC_ADSENSE_CLIENT` |
+| Antispam | ✅ Campo trampa + tiempo mínimo + límite por IP; Turnstile opcional ya integrado | Claves de Cloudflare Turnstile | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` |
+| Pagos (guías, planes, informes premium) | 🔌 Preparado: página Premium con lista de espera; **falta checkout y webhook** | Cuenta Stripe | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` |
+| Datos de país | 🔌 Editor completo en el panel con fuente/estado/fecha; **sin importadores automáticos** | Elegir fuentes oficiales por país (ver abajo) | — |
+
+## Postback de conversiones
+
+```
+GET|POST /api/affiliate/postback?token=…&network=awin&subid=sf123&amount=99.90&commission=4.50&currency=EUR&txid=ABC
+```
+
+`subid` es el que `/go/[id]` añade a la URL del comercio; así cada conversión se asocia al clic y al producto. Se consultan en Admin → Estadísticas.
+
+## Fuentes recomendadas para los datos de país
+
+| Dato | Fuentes |
+|---|---|
+| Producción solar por kWp | PVGIS (Comisión Europea, JRC) · NREL PVWatts (EE. UU.) |
+| Precio de la electricidad | Eurostat (`nrg_pc_204`), reguladores nacionales, EIA (EE. UU.) |
+| Precio del agua | Operadores y reguladores locales; asociaciones nacionales del agua |
+| Salario neto, gasto en alimentación y coste de vida | Institutos nacionales de estadística, Eurostat (HBS), OCDE, BLS (EE. UU.) |
+| Alquiler | Institutos de estadística, índices oficiales de vivienda |
+| Precipitación | Servicios meteorológicos nacionales |
+| Costes de equipos (€/kWp, €/kWh batería…) | Estudios de mercado publicados, asociaciones del sector, tarifas de distribuidores con acuerdo |
+
+## Próximos pasos sugeridos
+
+1. Cargar datos verificados para los mercados prioritarios (p. ej. España, México, EE. UU.).
+2. Job programado de sincronización de precios PA-API / feeds de afiliados.
+3. Checkout Stripe para productos propios y entrega del informe avanzado.
+4. Confirmación del boletín por email (doble opt-in: el token ya se guarda en `subscribers`).
+5. Exportación/borrado de datos personales desde el panel (derechos RGPD) y purga automática por retención.
+6. Limitador distribuido (Redis) si se despliegan varias instancias.
