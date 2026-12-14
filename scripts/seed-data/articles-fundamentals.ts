@@ -26,6 +26,16 @@ const HALTON_MISTAKES = s("Town of Halton Hills — Urban hens: 10 common mistak
 const PSU_PULLETS = s("Penn State Extension — Management requirements for laying flocks", "https://extension.psu.edu/management-requirements-for-laying-flocks");
 const TAMU_FLOCK = s("Texas A&M AgriLife Extension — The small laying flock", "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/03/The-Small-Laying-Flock.pdf");
 const USU_CHICKS = s("Utah State University Extension — Managing chickens from chicks to peak egg production", "https://extension.usu.edu/small-acreage-livestock/research/managing-chickens-from-chicks-to-peak-egg-production");
+const MSU_BREEDS = s("Mississippi State University Extension — Chicken breeds for small flocks (P3036)", "https://extension.msstate.edu/sites/default/files/document/2026-02/P3036_web.pdf");
+const ALMANAC_BREEDS = s("The Old Farmer's Almanac — Raising chickens 101: choosing chicken breeds", "https://www.almanac.com/raising-chickens-101-choosing-chicken-breeds");
+const UKY_DUCKS = s("University of Kentucky — Raising ducks (ASC-198)", "https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/ASC198_0.pdf");
+const EXT_DUCK_BREEDS = s("Extension Foundation — Selecting a duck breed for small or backyard flocks", "https://poultry.extension.org/articles/getting-started-with-small-and-backyard-poultry/selecting-a-duck-breed-for-small-or-backyard-poultry-flocks/");
+const MEN_DUCK_BREEDS = s("Mother Earth News — Duck breeds", "https://www.motherearthnews.com/homesteading-and-livestock/raising-ducks-geese/duck-breeds-zm0z14fmzchr");
+const CHELSEA_DUCKS = s("Chelsea Green — Are you team duck or team chicken?", "https://www.chelseagreen.com/2023/ducks-vs-chickens/");
+const HOBBY_DUCKS = s("Hobby Farms — Chickens vs. ducks: are ducks the new chicken?", "https://www.hobbyfarms.com/chickens-vs-ducks-are-ducks-the-new-chicken/");
+const PERMIES_DUCKS = s("Permies (comunidad de usuarios) — Chickens or ducks", "https://permies.com/t/158075/Chickens-Ducks");
+const PERMIES_DUCKS2 = s("Permies (comunidad de usuarios) — Ducks or chickens for starting", "https://permies.com/t/53251/Ducks-Chickens-Starting");
+const BYC_DUCKS = s("BackYard Chickens (comunidad de usuarios) — Ducks or chickens? Pros and cons", "https://www.backyardchickens.com/threads/ducks-or-chickens-pros-cons.605398/page-13");
 const ENGORMIX_FEED = s("Engormix — Nutrición de gallinas ponedoras", "https://www.engormix.com/avicultura/nutricion-ponedoras/");
 
 // Agua de pozo
@@ -226,13 +236,13 @@ When the garden produces more than you eat, the next step is [preserving the har
     category: "rural_life",
     featured: true,
     related: ["gallinero", "equipamiento-rural", "herramientas-de-huerto"],
-    sources: [PSU_PULLETS, TAMU_FLOCK, USU_CHICKS, VT_SPACE, OSU_COOP, OSU_LAYING, ARIZONA_LAYING, ENGORMIX_FEED, DUMMIES_FLOCK, HALTON_MISTAKES],
+    sources: [PSU_PULLETS, TAMU_FLOCK, USU_CHICKS, VT_SPACE, OSU_COOP, OSU_LAYING, ARIZONA_LAYING, ENGORMIX_FEED, DUMMIES_FLOCK, HALTON_MISTAKES, MSU_BREEDS, ALMANAC_BREEDS, UKY_DUCKS, EXT_DUCK_BREEDS, MEN_DUCK_BREEDS, CHELSEA_DUCKS, HOBBY_DUCKS, PERMIES_DUCKS, PERMIES_DUCKS2, BYC_DUCKS],
     es: {
       slug: "gallinas-en-casa-guia-para-empezar",
-      title: "Gallinas en casa: cuántas tener, cuánto espacio necesitan y cómo empezar",
-      seoTitle: "Gallinas ponedoras en casa: guía para empezar | Selfree",
-      meta: "Cuántas gallinas por persona, pollitas o pollitos, espacio de gallinero, alimentación, puesta y depredadores: lo esencial antes de empezar.",
-      excerpt: "Las gallinas son el mejor primer animal para quien busca autosuficiencia. Antes de comprarlas: cuántas, qué edad, espacio, valla y alimentación.",
+      title: "Gallinas y patos en casa: cuántos tener, mejores razas y cómo empezar",
+      seoTitle: "Gallinas y patos en casa: comparativa, mejores razas y guía para empezar | Selfree",
+      meta: "Cuántas gallinas por persona, espacio, alimentación y depredadores, mejores razas ponedoras y gallinas o patos: ventajas y desventajas de cada uno.",
+      excerpt: "Las gallinas son el mejor primer animal para quien busca autosuficiencia. Cuántas, qué edad, espacio, valla, mejores razas y cuándo compensan los patos.",
       content: `Quienes ya viven de forma autosuficiente coinciden: las gallinas son el animal más agradecido para aprender. Dan huevos, aprovechan restos de cocina, producen estiércol para el compost y necesitan poco espacio. Pero también son el animal con el que más errores se cometen el primer año. Esta guía resume lo que recomiendan los servicios de extensión agraria y lo que cuentan los usuarios.
 
 ## 1. Pollitas a punto de poner o pollitos
@@ -242,7 +252,7 @@ Los servicios de extensión agraria coinciden en que, para empezar, lo más senc
 - **Huevos antes**: un pollito tarda unos **6 meses** en empezar a poner.
 - **Menos trabajo**: los pollitos necesitan una fuente de calor y cuidados diarios durante semanas.
 - **Paciencia con el cambio**: tras el traslado pueden tardar hasta **3 semanas** en poner, y las primeras puestas son irregulares.
-- Para empezar, elige **razas o híbridos ponedores** conocidos por ser dóciles y productivos.
+- Para empezar, elige **razas o híbridos ponedores** conocidos por ser dóciles y productivos (más abajo tienes las mejores razas).
 - Compra a un **criador de confianza** con aves sanas y vacunadas.
 
 Criar pollitos también es posible, y muchos lo disfrutan, pero deja esa experiencia para cuando ya tengas el gallinero en marcha.
@@ -299,6 +309,55 @@ Es el error más repetido: subestimar a zorros, garduñas, ratas, perros y aves 
 - **Separa las aves nuevas** unas semanas antes de juntarlas con las demás.
 - Ten el gallinero **lejos del pozo** y de las zonas donde captas agua.
 
+## 8. Las mejores razas de gallinas
+
+Las cifras de puesta varían mucho según la estirpe, la alimentación y el clima; tómalas como orientación. Estas son las razas que más recomiendan criadores y servicios de extensión para empezar:
+
+| Raza | Huevos al año (aprox.) | Carácter y uso |
+|---|---|---|
+| **Híbridas ponedoras** (ISA Brown, Golden Comet…) | Las más productivas | Dóciles y fáciles; la mejor opción si solo buscas huevos |
+| **Leghorn** | 250–300, blancos | Muy ponedora, pero nerviosa y voladora |
+| **Rhode Island Red** | 200–300, marrones | Resistente y adaptable; un clásico para empezar |
+| **Australorp** | ~250, marrones | Tranquila; aguanta bien el frío y el calor |
+| **Plymouth Rock** | 200–280, marrones | De las más dóciles; ideal con niños |
+| **Sussex** | Hasta ~260 | Buena ponedora y de doble propósito (huevos y carne) |
+
+Si vives en un clima muy frío, elige razas pesadas de cresta pequeña; en climas calurosos, razas ligeras y con sombra abundante en el parque.
+
+## 9. ¿Y los patos? Ventajas y desventajas
+
+Cada vez más personas combinan gallinas y patos, o eligen patos directamente. Lo que cuentan quienes tienen ambos:
+
+| | Patos | Gallinas |
+|---|---|---|
+| **Huevos** | Más grandes y, en razas ponedoras, tantos o más que las gallinas; siguen poniendo bien más años | Muy buena puesta los 2–3 primeros años |
+| **Recogida** | Suelen poner por la mañana | Ponen a lo largo del día, en nidales |
+| **Clima** | Aguantan mejor el frío y la lluvia | Sufren más con humedad constante |
+| **Huerto** | Comen babosas, caracoles e insectos y escarban poco | Escarban, destrozan plantones y remueven el compost |
+| **Ruido** | Suelen ser más silenciosos, según la raza | Las gallinas cacarean al poner; los gallos cantan |
+| **Agua** | Necesitan **mucha**: un recipiente donde metan toda la cabeza para limpiarse ojos y fosas nasales | Solo un bebedero |
+| **Suciedad** | Encharcan y embarran el suelo; el parque huele más | Parque más seco y fácil de limpiar |
+| **Depredadores** | Más vulnerables: no vuelan ni se defienden | Pueden escapar subiendo a un aseladero |
+| **Alojamiento** | Duermen en el suelo sobre cama seca; no usan perchas | Aseladero y nidales |
+| **Contención** | Las razas domésticas apenas vuelan: basta una valla baja | Algunas razas saltan vallas |
+
+**Conclusión de los usuarios:**
+- Elige **gallinas** si tienes poco espacio, poco agua o buscas el sistema más limpio y sencillo.
+- Elige **patos** si vives en un clima húmedo, tienes plaga de babosas o un huerto grande o un bosque comestible que mantener.
+- Si tienes ambos, muchos usan las gallinas para preparar terreno nuevo y los patos para mantener zonas ya plantadas. Cierra los dos cada noche.
+- Bastantes personas prueban los patos y vuelven solo a las gallinas por el agua y el barro: empieza con pocos.
+
+## 10. Las mejores razas de patos
+
+| Raza | Huevos al año (aprox.) | Carácter y uso |
+|---|---|---|
+| **Khaki Campbell** | 250–340 | La más ponedora; puede poner casi un huevo al día durante 10 meses |
+| **Welsh Harlequin** | 150–330, grandes y blancos | Muy buena ponedora, tranquila; algo menos común |
+| **Corredor indio** (Indian Runner) | 150–300 | Gran ponedora y excelente buscadora de babosas e insectos; muy activa |
+| **Pato criollo** (Muscovy) | Pocos huevos | Para carne; muy silencioso y excelente madre: incuba incluso huevos de otras aves |
+
+Para huevos, los criadores recomiendan sobre todo Khaki Campbell y Corredor indio; para carne y para tener una incubadora natural, el pato criollo.
+
 ## Errores más comunes
 
 - Comprar demasiadas el primer año.
@@ -306,14 +365,16 @@ Es el error más repetido: subestimar a zorros, garduñas, ratas, perros y aves 
 - Esperar la misma puesta en invierno que en primavera.
 - Darles solo restos de cocina.
 
-Cuando las gallinas funcionen sin problemas, puedes plantearte otros animales. Antes, ten agua, valla y pasto suficientes para ellos.`,
+- Comprar patos sin tener agua suficiente y un suelo que drene bien.
+
+Cuando las gallinas (o los patos) funcionen sin problemas, puedes plantearte otros animales. Antes, ten agua, valla y pasto suficientes para ellos.`,
     },
     en: {
       slug: "backyard-chickens-beginners-guide",
-      title: "Backyard chickens: how many to keep, how much space they need and how to start",
-      seoTitle: "Backyard laying hens: a beginner's guide | Selfree",
-      meta: "How many hens per person, pullets or chicks, coop and run space, feed, laying and predators: the essentials before you start.",
-      excerpt: "Chickens are the best first animal for anyone pursuing self-sufficiency. Before you buy: how many, what age, space, fencing and feed.",
+      title: "Backyard chickens and ducks: how many to keep, the best breeds and how to start",
+      seoTitle: "Backyard chickens vs ducks: pros, cons, best breeds and a beginner's guide | Selfree",
+      meta: "How many hens per person, space, feed and predators, the best laying breeds, and chickens or ducks: the pros and cons of each.",
+      excerpt: "Chickens are the best first animal for anyone pursuing self-sufficiency. How many, what age, space, fencing, the best breeds and when ducks make more sense.",
       content: `People who already live self-sufficiently agree: chickens are the most forgiving animal to learn with. They lay eggs, eat kitchen scraps, make manure for compost and need little space. They're also the animal people make the most mistakes with in year one. This guide sums up what agricultural extension services recommend and what keepers report.
 
 ## 1. Point-of-lay pullets or chicks
@@ -323,7 +384,7 @@ Agricultural extension services agree that the easiest way to start is to buy **
 - **Eggs sooner**: a chick takes about **6 months** to start laying.
 - **Less work**: chicks need a heat source and daily care for weeks.
 - **Patience after the move**: after moving, pullets can take up to **3 weeks** to lay, and early laying is irregular.
-- To start, choose **laying breeds or hybrids** known for being calm and productive.
+- To start, choose **laying breeds or hybrids** known for being calm and productive (see the best breeds below).
 - Buy from a **reputable breeder** with healthy, vaccinated birds.
 
 Raising chicks is possible too, and many people enjoy it, but leave it until your coop is running smoothly.
@@ -380,6 +441,55 @@ This is the most repeated mistake: underestimating foxes, raccoons, weasels, rat
 - **Keep new birds apart** for a few weeks before mixing them with the flock.
 - Keep the coop **away from your well** and water catchment.
 
+## 8. The best chicken breeds
+
+Laying figures vary a lot with strain, feed and climate; treat them as a guide. These are the breeds breeders and extension services recommend most for beginners:
+
+| Breed | Eggs per year (approx.) | Temperament and use |
+|---|---|---|
+| **Hybrid layers** (ISA Brown, Golden Comet…) | The most productive | Calm and easy; the best choice if you only want eggs |
+| **Leghorn** | 250–300, white | Heavy layer, but nervous and flighty |
+| **Rhode Island Red** | 200–300, brown | Hardy and adaptable; a classic first breed |
+| **Australorp** | ~250, brown | Calm; handles both cold and heat well |
+| **Plymouth Rock** | 200–280, brown | One of the most docile; great with children |
+| **Sussex** | Up to ~260 | Good layer and dual-purpose (eggs and meat) |
+
+In very cold climates choose heavy breeds with small combs; in hot climates, lighter breeds and plenty of shade in the run.
+
+## 9. What about ducks? Pros and cons
+
+More and more people keep ducks alongside chickens, or instead of them. Here's what keepers of both report:
+
+| | Ducks | Chickens |
+|---|---|---|
+| **Eggs** | Larger and, in laying breeds, as many as chickens or more; they keep laying well for more years | Very good laying in the first 2–3 years |
+| **Collecting** | Usually lay in the morning | Lay through the day, in nest boxes |
+| **Climate** | Handle cold and rain better | Suffer more with constant damp |
+| **Garden** | Eat slugs, snails and insects and scratch very little | Scratch, wreck seedlings and spread compost |
+| **Noise** | Usually quieter, depending on breed | Hens cackle when laying; roosters crow |
+| **Water** | Need **a lot**: a container deep enough to dunk their whole head and clean eyes and nostrils | Just a drinker |
+| **Mess** | Turn the ground to mud; the run smells more | Drier run, easier to clean |
+| **Predators** | More vulnerable: they can't fly or fight back | Can escape by flying up to a roost |
+| **Housing** | Sleep on the floor on dry bedding; don't use perches | Roost and nest boxes |
+| **Containment** | Domestic breeds barely fly: a low fence is enough | Some breeds jump fences |
+
+**What keepers conclude:**
+- Choose **chickens** if you have little space or water, or want the cleanest, simplest setup.
+- Choose **ducks** if you live in a wet climate, have a slug problem or a large garden or food forest to maintain.
+- With both, many use chickens to prepare new ground and ducks to maintain planted areas. Lock both up every night.
+- Quite a few people try ducks and go back to chickens only because of the water and mud: start with a few.
+
+## 10. The best duck breeds
+
+| Breed | Eggs per year (approx.) | Temperament and use |
+|---|---|---|
+| **Khaki Campbell** | 250–340 | The top layer; can lay close to an egg a day for 10 months |
+| **Welsh Harlequin** | 150–330, large and white | Very good layer, calm; less common |
+| **Indian Runner** | 150–300 | Great layer and excellent slug and insect forager; very active |
+| **Muscovy** | Few eggs | For meat; very quiet and an excellent mother that will even hatch other birds' eggs |
+
+For eggs, breeders mostly recommend Khaki Campbell and Indian Runner; for meat and a natural incubator, the Muscovy.
+
 ## Most common mistakes
 
 - Buying too many in year one.
@@ -387,7 +497,9 @@ This is the most repeated mistake: underestimating foxes, raccoons, weasels, rat
 - Expecting spring laying in winter.
 - Feeding only kitchen scraps.
 
-Once chickens run smoothly, you can consider other animals. Before that, make sure you have enough water, fencing and pasture for them.`,
+- Getting ducks without enough water and well-draining ground.
+
+Once your chickens (or ducks) run smoothly, you can consider other animals. Before that, make sure you have enough water, fencing and pasture for them.`,
     },
   },
 
