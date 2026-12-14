@@ -130,7 +130,7 @@ function SearchLink({ lang, label, active }: { lang: Locale; label: string; acti
   );
 }
 
-const SWITCH_LOCALES: Locale[] = ["es", "en"];
+const SWITCH_LOCALES: Locale[] = ["en", "es"];
 
 function LangSwitch({ lang, pathname, label }: { lang: Locale; pathname: string; label: string }) {
   return (

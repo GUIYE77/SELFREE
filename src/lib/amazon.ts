@@ -381,7 +381,7 @@ export function amazonUrl(market: Market, q: string) {
 
 /** Cookie where the visitor's chosen shopping country is kept (country selector in the header). */
 export const MARKET_COOKIE = "selfree_market";
-export const MARKET_LIST: Market[] = ["ES", "DE", "FR", "US", "CA", "UK", "IE", "AU"];
+export const MARKET_LIST: Market[] = ["US", "ES", "DE", "FR", "CA", "UK", "IE", "AU"];
 export const isMarket = (x: unknown): x is Market => typeof x === "string" && (MARKET_LIST as string[]).includes(x);
 
 /** Markets with an Associates tag configured: the ones you're an affiliate of. */
