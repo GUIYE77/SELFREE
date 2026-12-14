@@ -4,7 +4,7 @@ import { path, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
 import { RidgeEdge } from "./illustrations";
 import { DataBadge } from "./badges";
-import HomeOnly from "./HomeOnly";
+import OnlyOnPath from "./OnlyOnPath";
 
 const SIGNS = ["verified", "estimate", "user", "missing"] as const;
 
@@ -28,8 +28,8 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
     <footer className="text-sand">
       <RidgeEdge className="-mb-px block h-10 w-full sm:h-14" fill="var(--color-forest-900)" />
       <div className="bg-forest-900">
-      {/* Cómo calculamos: cada cifra lleva su señal (solo en la portada) */}
-      <HomeOnly lang={lang}>
+      {/* Cómo calculamos: cada cifra lleva su señal (solo en la calculadora) */}
+      <OnlyOnPath href={path(lang, "calculator")}>
       <div className="border-b border-sand/15">
         <div className="container-x flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
@@ -50,7 +50,7 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
           </div>
         </div>
       </div>
-      </HomeOnly>
+      </OnlyOnPath>
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
