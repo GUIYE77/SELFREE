@@ -1,206 +1,381 @@
-/** Artículos iniciales (contenido propio). Los ejemplos numéricos son ilustrativos y se indican como tales. */
+/**
+ * Artículos iniciales (contenido propio, basado en experiencias contrastadas de foros especializados
+ * y en fuentes técnicas). Los ejemplos numéricos son ilustrativos y se indican como tales; las cifras
+ * citadas de foros son experiencias de usuarios, no datos verificados.
+ */
 type A = { key: string; category: string; featured?: boolean; related: string[]; sources: { title: string; url?: string }[]; es: Body; en: Body };
 type Body = { slug: string; title: string; seoTitle: string; meta: string; excerpt: string; content: string };
+
+/**
+ * Huella (sha256, 16 caracteres) del contenido de versiones anteriores de cada artículo inicial.
+ * El seed solo sustituye un artículo ya cargado si su contenido sigue siendo exactamente uno de estos,
+ * es decir, si nadie lo ha editado desde el panel.
+ */
+export const PREVIOUS_SEED_HASHES: Record<string, string[]> = {
+  "start-self-sufficiency:es": ["0ffb008fb7803ef4"],
+  "start-self-sufficiency:en": ["a35f89d1d202fdff"],
+  "size-solar:es": ["292b7436027fcf06"],
+  "size-solar:en": ["348d97d69d02eb5b"],
+  "rainwater:es": ["1e76812147081141"],
+  "rainwater:en": ["4003ef456539c638"],
+};
 
 const PVGIS = { title: "PVGIS — Photovoltaic Geographical Information System (Comisión Europea, JRC)", url: "https://re.jrc.ec.europa.eu/pvg_tools/" };
 const OECD = { title: "OECD — What are equivalence scales?", url: "https://www.oecd.org/els/soc/OECD-Note-EquivalenceScales.pdf" };
 const WHO = { title: "WHO — Guidelines for drinking-water quality", url: "https://www.who.int/publications/i/item/9789240045064" };
+
+const PERMIES_COMMANDMENTS = { title: "Permies (foro) — Commandments for starting a homestead/farm", url: "https://permies.com/t/37413/Commandments-starting-homestead-farm" };
+const PERMIES_FAMILY = { title: "Permies (foro) — Tips for a family's first homestead", url: "https://permies.com/t/14776/Tips-family-st-homestead" };
+const PERMIES_SCRATCH = { title: "Permies (foro) — Starting from scratch", url: "https://permies.com/t/184022/Starting-scratch" };
+const PERMIES_BEGINNER = { title: "Permies (foro) — Advice for a beginner", url: "https://permies.com/t/117962/advice-beginner" };
+const DIYSOLAR_AUDIT = { title: "DIY Solar Power Forum — Energy audit", url: "https://diysolarforum.com/threads/energy-audit.35556/" };
+const DIYSOLAR_SIZE = { title: "DIY Solar Power Forum — Required off-grid system size using current daily kWh usage", url: "https://diysolarforum.com/threads/required-off-grid-system-size-using-current-daily-kwh-usage.81255/" };
+const DIYSOLAR_WINTER = { title: "DIY Solar Power Forum — Off-grid cabin in NY: winter months feasibility", url: "https://diysolarforum.com/threads/off-grid-cabin-in-ny-winter-months-feasibility-need-input-advice.20232/" };
+const DIYSOLAR_CLOUDY = { title: "DIY Solar Power Forum — After two cloudy days: sizing for battery recovery", url: "https://diysolarforum.com/threads/after-two-cloudy-days-sizing-for-battery-recovery-not-just-daily-consumption.130996/" };
+const DIYSOLAR_REALITY = { title: "DIY Solar Power Forum — Reality check on building a family-sized home off-grid", url: "https://diysolarforum.com/threads/reality-check-on-building-a-family-sized-home-off-grid.85458/" };
+const WINDSUN_COLD = { title: "Northern Arizona Wind & Sun (foro) — carga de baterías LiFePO4 con frío", url: "https://forum.solar-electric.com/discussion/comment/422465" };
+const SOLARWEB_NOVATO = { title: "Foro SolarWeb — Nueva instalación de autoconsumo conectada a red: novato con muchas dudas", url: "https://www.solarweb.net/forosolar/fotovoltaica-sistemas-conectados-red/42669-nueva-instalacion-autoconsumo-conectada-red-novato-muchas-dudas-17.html" };
+const SOLARWEB_BATERIAS = { title: "Foro SolarWeb — Dudas autoconsumo FV con baterías", url: "https://www.solarweb.net/forosolar/fotovoltaica-sistemas-conectados-red/56751-dudas-autoconsumo-pv-baterias.html" };
+const SOLARWEB_COMPENSACION = { title: "Foro SolarWeb — Compensación de excedentes", url: "https://www.solarweb.net/forosolar/fotovoltaica-aspectos-economicos-legales-administrativos/45511-compensacion-excedentes.html" };
+const RD244 = { title: "BOE — Real Decreto 244/2019, de autoconsumo", url: "https://www.boe.es/eli/es/rd/2019/04/05/244" };
+const DATADIS = { title: "Datadis — plataforma de datos de consumo de las distribuidoras", url: "https://datadis.es" };
+const PERMIES_FIRSTFLUSH = { title: "Permies (foro) — A first flush rainwater collection system that looked good on paper", url: "https://permies.com/t/71307/flush-rainwater-collection-system-looked" };
+const PERMIES_POTABLE = { title: "Permies (foro) — Potable water with rainwater", url: "https://permies.com/t/149103/Potable-water-rainwater" };
+const PERMIES_RAINADVICE = { title: "Permies (foro) — Rainwater harvesting advice", url: "https://permies.com/t/29132/Rainwater-harvesting-advice" };
+const PERMIES_BUILDING = { title: "Permies (foro) — Building a rainwater harvesting system", url: "https://permies.com/t/56728/Building-rainwater-harvesting-system-advise" };
+const GRAFMAN = { title: "Grafman, To Catch the Rain — First-flush sizing (LibreTexts)", url: "https://eng.libretexts.org/Bookshelves/Environmental_Engineering_(Sustainability_and_Conservation)/Book%3A_To_Catch_the_Rain_(Grafman)/04%3A_Calculations/4.04%3A_First-Flush_Sizing" };
+const TWDB = { title: "Texas Water Development Board — The effect of roof material on the quality of harvested rainwater", url: "https://www.twdb.texas.gov/innovativewater/rainwater/projects/rainquality/index.asp" };
+const BRANZ = { title: "BRANZ — Collecting drinking water from roofs", url: "https://www.branz.co.nz/design-build/articles/collecting-drinking-water-from-roofs" };
 
 export const SEED_ARTICLES: A[] = [
   {
     key: "start-self-sufficiency",
     category: "self_sufficiency",
     featured: true,
-    related: ["paneles-solares-monocristalinos", "kit-recogida-agua-lluvia", "riego-por-goteo", "aislamiento-termico"],
-    sources: [OECD, PVGIS],
+    related: ["paneles-solares-monocristalinos", "kit-recogida-agua-lluvia", "gallinero", "aislamiento-termico"],
+    sources: [PERMIES_COMMANDMENTS, PERMIES_FAMILY, PERMIES_SCRATCH, PERMIES_BEGINNER, DIYSOLAR_AUDIT, DATADIS, OECD],
     es: {
       slug: "como-empezar-a-ser-autosuficiente",
-      title: "Cómo empezar a ser autosuficiente: guía práctica en 7 pasos",
-      seoTitle: "Cómo ser autosuficiente: guía práctica en 7 pasos | Selfree",
-      meta: "Aprende por dónde empezar a ser autosuficiente en energía, agua y alimentos: diagnóstico, prioridades, inversión y errores comunes.",
-      excerpt: "La autosuficiencia no es todo o nada. Te explicamos cómo medir tu punto de partida, priorizar y avanzar por etapas sin malgastar dinero.",
-      content: `La autosuficiencia no es un interruptor que se enciende: es un camino en el que cada paso reduce tu dependencia de servicios externos. La buena noticia es que no hace falta mudarse al campo ni invertir una fortuna para empezar.
+      title: "Cómo empezar a ser autosuficiente: lo que aprenden quienes ya lo han hecho",
+      seoTitle: "Cómo empezar a ser autosuficiente: consejos reales | Selfree",
+      meta: "Lo que repiten quienes ya viven de forma autosuficiente: observar un año, medir el consumo, empezar cerca de casa, presupuestar de más y no endeudarse.",
+      excerpt: "Hemos leído cientos de mensajes de foros de autosuficiencia y homesteading. Estos son los consejos que más se repiten, y los errores que más caros salen.",
+      content: `Los foros donde la gente cuenta cómo ha montado su casa autosuficiente, como Permies o DIY Solar Power Forum, repiten la misma lección: casi nadie fracasa por falta de ganas, sino por hacer demasiado, demasiado pronto y sin medir. Esta guía resume los consejos que más se repiten.
 
-## 1. Mide tu punto de partida
+## 1. Observa un año entero antes de hacer obras grandes
 
-Antes de comprar nada, reúne tus últimas facturas y anota:
+Es el consejo más citado entre quienes empiezan en un terreno nuevo. Durante un año completo anota:
 
-- **Electricidad**: consumo mensual en kWh y precio por kWh.
-- **Agua**: consumo en m³ y precio.
-- **Alimentación**: cuánto gastáis al mes en comida.
-- **Vivienda**: alquiler o hipoteca y si dispones de terreno o tejado aprovechable.
+- **Sol**: dónde da y dónde hay sombra en invierno, cuando el sol está más bajo. Un árbol o un muro que en verano no molesta puede tapar tus placas de noviembre a febrero.
+- **Agua**: por dónde corre cuando llueve fuerte, dónde se encharca y qué zonas se secan antes.
+- **Heladas y viento**: primeras y últimas heladas, zonas donde se acumula el frío y de dónde vienen los vientos dominantes.
 
-Con estos datos, la [calculadora de autosuficiencia](/es/calculadora) estima tu inversión, ahorro y amortización.
+Mientras observas, puedes empezar por lo que no se equivoca de sitio: medir el consumo, aislar y montar un pequeño huerto junto a la casa.
 
-## 2. Reduce antes de producir
+## 2. Mide antes de comprar nada
 
-El kWh más barato es el que no consumes. Mejorar el aislamiento, cambiar a electrodomésticos eficientes o ajustar hábitos reduce el tamaño (y el coste) de cualquier instalación posterior.
+Quienes dimensionan una instalación solar en los foros insisten en lo mismo: **no se puede diseñar sin datos reales de consumo**.
 
-## 3. Elige un objetivo realista
+- **Electricidad**: en España puedes descargar tu curva de consumo hora a hora en [Datadis](https://datadis.es) con el CUPS de tu factura. Te dirá no solo cuánto gastas, sino *cuándo*, que es lo que decide si te compensa una batería.
+- **Aparatos concretos**: un medidor de enchufe barato revela consumos fantasma (routers, descodificadores, cargadores) y los aparatos que más gastan.
+- **Agua**: litros al día de la casa y, por separado, lo que necesitaría el riego en verano.
+- **Comida**: anota durante un mes qué compráis y cuánto cuesta. Te dirá qué merece la pena producir.
 
-Plantearse un 25 % o un 50 % de autosuficiencia es mucho más alcanzable que el 100 %. El último tramo suele ser el más caro: exige baterías grandes, respaldo y mucho terreno para alimentos.
+Con esos datos, la [calculadora de autosuficiencia](/es/calculadora) puede estimar inversión, ahorro y amortización.
 
-## 4. Prioriza por retorno
+## 3. Reduce antes de producir
 
-En la mayoría de hogares el orden lógico es:
+El kWh más barato es el que no consumes, y cada kWh diario que recortas reduce el tamaño de paneles **y** de baterías. En los foros es habitual que una auditoría de consumo reduzca de forma notable la instalación necesaria antes de gastar un euro en equipos. Lo mismo vale para el agua: un riego por goteo bien programado gasta mucho menos que la manguera.
 
-1. Eficiencia energética.
-2. Autoconsumo solar.
-3. Recogida de agua de lluvia para riego.
-4. Huerto y pequeños animales.
-5. Baterías y sistemas de respaldo.
+## 4. Empieza cerca de casa y crece hacia fuera
 
-## 5. Ajusta los gastos al tamaño del hogar
+La regla de Permies es empezar por lo que ves cada día: un huerto pequeño junto a la puerta, unas pocas gallinas, la recogida de agua del tejado. Lo que está lejos se descuida y se pierde. Amplía solo cuando lo anterior funcione sin que te esclavice.
 
-No cuesta lo mismo alimentar a una persona que a cuatro, pero tampoco es proporcional. Por eso usamos la **escala de equivalencia de la OCDE modificada**: el primer adulto cuenta 1, cada persona adicional de 14 años o más 0,5 y cada niño 0,3.
+## 5. Agua antes que comida, y vallas antes que animales
 
-## 6. Pide varios presupuestos
+- Sin agua asegurada no hay huerto en verano. Monta primero la [recogida de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar) y el riego.
+- Los foreros con experiencia coinciden: **haz las vallas al principio**. Los animales que se escapan y los depredadores que entran son la causa más común de disgustos.
+- Empieza con **gallinas**: son el animal más indulgente para aprender. No te llenes de animales el primer año; es uno de los errores más repetidos.
 
-Las cifras de cualquier calculadora son orientativas. Antes de invertir, solicita presupuestos a profesionales de tu zona y compara lo que incluye cada uno.
+## 6. Ten paciencia con la tierra
 
-## 7. Avanza por etapas
+Un suelo productivo tarda varias temporadas en construirse, y los primeros años el huerto suele dar menos de lo esperado. Empieza por lo que más coméis y más caro o perecedero resulta comprar (hierbas aromáticas, ensaladas, tomates, calabacines) en lugar de intentar cultivarlo todo.
 
-Empieza por lo que más ahorra con menos inversión, mide los resultados y reinvierte el ahorro en el siguiente paso.
+## 7. Presupuesta de más y evita las deudas
 
-> Consejo: guarda tus datos de consumo antes y después de cada mejora; es la mejor forma de comprobar el retorno real.`,
+Varios foreros con años de experiencia lo resumen así: todo lo que no sea el terreno cuesta entre un 20 % y un 40 % más de lo previsto, y lleva hasta el doble de tiempo. Es una experiencia de usuarios, no una estadística, pero conviene tenerla en cuenta:
+
+- Guarda un colchón para imprevistos.
+- Evita financiar con deuda proyectos cuya rentabilidad depende de que todo salga bien.
+- Avanza por fases que se puedan pagar y usar por separado.
+
+## 8. Elige un objetivo realista
+
+Un 25 % o un 50 % de autosuficiencia es alcanzable para muchos hogares. El último tramo hasta el 100 % es, con diferencia, el más caro: exige baterías grandes, respaldo para invierno y mucho terreno y trabajo para la comida.
+
+Para ajustar los gastos al tamaño del hogar usamos la **escala de equivalencia de la OCDE modificada**: el primer adulto cuenta 1, cada persona adicional de 14 años o más 0,5 y cada niño 0,3.
+
+## Errores que más se repiten en los foros
+
+- Comprar el equipo antes de medir el consumo.
+- Instalar placas donde en invierno hay sombra.
+- Empezar demasiados proyectos a la vez.
+- Llenarse de animales el primer año y sin vallas.
+- Endeudarse contando con un ahorro que aún no existe.
+
+Antes de invertir, pide varios presupuestos y compara qué incluye cada uno. Puedes hacerlo desde el [directorio de empresas](/es/empresas).`,
     },
     en: {
       slug: "how-to-start-being-self-sufficient",
-      title: "How to start becoming self-sufficient: a practical 7-step guide",
-      seoTitle: "How to become self-sufficient: a practical 7-step guide | Selfree",
-      meta: "Where to start with energy, water and food self-sufficiency: assess, prioritise, invest wisely and avoid common mistakes.",
-      excerpt: "Self-sufficiency isn't all or nothing. Here's how to measure your starting point, prioritise and progress in stages without wasting money.",
-      content: `Self-sufficiency isn't a switch you flip — it's a path where each step reduces your reliance on outside services. The good news: you don't need to move to the countryside or spend a fortune to begin.
+      title: "How to start becoming self-sufficient: lessons from people who've done it",
+      seoTitle: "How to start becoming self-sufficient: real-world advice | Selfree",
+      meta: "What experienced homesteaders keep repeating: observe for a year, measure your usage, start near the house, over-budget and avoid debt.",
+      excerpt: "We read hundreds of posts on homesteading and off-grid forums. These are the tips that come up again and again, and the mistakes that cost the most.",
+      content: `Forums where people describe building a self-sufficient home, such as Permies and DIY Solar Power Forum, keep teaching the same lesson: almost nobody fails for lack of enthusiasm. They fail by doing too much, too soon, without measuring. This guide sums up the advice that comes up most.
 
-## 1. Measure your starting point
+## 1. Observe a full year before big projects
 
-Before buying anything, gather your latest bills and note:
+It's the most repeated tip for anyone starting on new land. For a full year, note:
 
-- **Electricity**: monthly use in kWh and price per kWh.
-- **Water**: use in m³ and price.
-- **Food**: what your household spends each month.
-- **Housing**: rent or mortgage, and whether you have usable land or roof space.
+- **Sun**: where it falls and where the shade is in winter, when the sun is lowest. A tree or wall that doesn't matter in summer can shade your panels from November to February.
+- **Water**: where it runs in heavy rain, where it pools and which areas dry out first.
+- **Frost and wind**: first and last frosts, frost pockets and the prevailing winds.
 
-With these figures, the [self-sufficiency calculator](/en/calculator) estimates your investment, savings and payback.
+While you watch, start with things that can't go in the wrong place: measuring your usage, insulating and a small kitchen garden by the house.
 
-## 2. Reduce before you produce
+## 2. Measure before you buy anything
 
-The cheapest kWh is the one you don't use. Better insulation, efficient appliances and small habit changes shrink the size — and cost — of any later system.
+People sizing solar on the forums all say the same thing: **you can't design without real usage data**.
 
-## 3. Pick a realistic goal
+- **Electricity**: download your hourly or half-hourly usage from your utility or smart-meter app (in the US, many utilities offer a "Green Button" download). It shows not just how much you use, but *when*, which is what decides whether a battery pays.
+- **Individual appliances**: a cheap plug-in meter reveals phantom loads (routers, set-top boxes, chargers) and your biggest consumers.
+- **Water**: daily household use and, separately, what summer watering would need.
+- **Food**: log what you buy for a month and what it costs. It shows what's worth growing.
 
-Aiming for 25% or 50% self-sufficiency is far more achievable than 100%. The last stretch is usually the most expensive: it needs large batteries, backup and plenty of land for food.
+With that data, the [self-sufficiency calculator](/en/calculator) can estimate investment, savings and payback.
 
-## 4. Prioritise by return
+## 3. Reduce before you produce
 
-For most homes the logical order is:
+The cheapest kWh is the one you don't use, and every daily kWh you cut shrinks both the panels **and** the batteries. On the forums, an energy audit often cuts the required system noticeably before any money goes on equipment. The same applies to water: well-timed drip irrigation uses far less than a hose.
 
-1. Energy efficiency.
-2. Solar self-consumption.
-3. Rainwater harvesting for irrigation.
-4. A vegetable garden and small livestock.
-5. Batteries and backup systems.
+## 4. Start near the house and grow outward
 
-## 5. Scale costs to your household
+The Permies rule is to start with what you see every day: a small garden by the door, a few hens, rain catchment from the roof. What's far away gets neglected. Expand only when what you have runs without enslaving you.
 
-Feeding four people doesn't cost four times as much as feeding one. That's why we use the **OECD-modified equivalence scale**: the first adult counts 1, each additional person aged 14+ counts 0.5 and each child 0.3.
+## 5. Water before food, fences before animals
 
-## 6. Get several quotes
+- Without reliable water there's no summer garden. Set up [rain catchment](/en/blog/rainwater-harvesting-how-much-can-you-collect) and irrigation first.
+- Experienced posters agree: **fence first**. Escaping animals and predators getting in cause the most heartbreak.
+- Start with **chickens**: they're the most forgiving animal to learn with. Don't overstock in year one; it's one of the most repeated mistakes.
 
-Any calculator's figures are indicative. Before investing, get quotes from local professionals and compare what each includes.
+## 6. Be patient with the soil
 
-## 7. Progress in stages
+Productive soil takes several seasons to build, and early gardens often yield less than hoped. Start with what you eat most and what's expensive or perishable to buy (herbs, salad greens, tomatoes, courgettes/zucchini) rather than trying to grow everything.
 
-Start with what saves the most for the least investment, measure the results and reinvest the savings in the next step.
+## 7. Over-budget and avoid debt
 
-> Tip: keep your consumption data before and after each improvement — it's the best way to see your real return.`,
+Several long-time posters put it this way: everything except the land costs 20–40% more than planned and takes up to twice as long. That's lived experience, not a statistic, but worth planning for:
+
+- Keep a contingency fund.
+- Avoid borrowing for projects whose payback depends on everything going right.
+- Work in phases that can be paid for and used on their own.
+
+## 8. Pick a realistic goal
+
+25% or 50% self-sufficiency is achievable for many households. The last stretch to 100% is by far the most expensive: it needs large batteries, winter backup and a lot of land and work for food.
+
+To scale costs to household size we use the **modified OECD equivalence scale**: the first adult counts 1, each additional person aged 14+ counts 0.5 and each child 0.3.
+
+## Mistakes that come up most on the forums
+
+- Buying equipment before measuring usage.
+- Putting panels where there's winter shade.
+- Starting too many projects at once.
+- Overstocking animals in year one, without fences.
+- Taking on debt against savings that don't exist yet.
+
+Before investing, get several quotes and compare what each includes. You can request them through the [company directory](/en/companies).`,
     },
   },
   {
     key: "size-solar",
     category: "solar",
     featured: true,
-    related: ["paneles-solares-monocristalinos", "inversor-hibrido", "baterias-litio-lfp", "regulador-de-carga-mppt"],
-    sources: [PVGIS],
+    related: ["paneles-solares-monocristalinos", "inversor-hibrido", "baterias-litio-lfp", "generador-auxiliar"],
+    sources: [DIYSOLAR_SIZE, DIYSOLAR_WINTER, DIYSOLAR_CLOUDY, DIYSOLAR_REALITY, DIYSOLAR_AUDIT, WINDSUN_COLD, SOLARWEB_NOVATO, SOLARWEB_BATERIAS, SOLARWEB_COMPENSACION, RD244, DATADIS, PVGIS],
     es: {
       slug: "como-dimensionar-instalacion-solar",
-      title: "Cómo dimensionar una instalación solar para tu casa",
-      seoTitle: "Cómo calcular cuántos paneles solares necesitas | Selfree",
-      meta: "Calcula la potencia solar y la batería que necesitas a partir de tu consumo y de la producción solar de tu ubicación, paso a paso.",
-      excerpt: "La fórmula para saber cuántos kWp necesitas, cuándo merece la pena una batería y cómo obtener la producción real de tu ubicación.",
-      content: `Dimensionar bien una instalación solar evita dos errores caros: quedarse corto y seguir dependiendo de la red, o sobredimensionar y pagar energía que no vas a aprovechar.
+      title: "Cómo dimensionar una instalación solar: lo que no te cuentan las calculadoras",
+      seoTitle: "Cómo dimensionar paneles y baterías solares | Selfree",
+      meta: "Autoconsumo con red o aislada: cómo calcular paneles y baterías con tu curva horaria, el peor mes del año, el consumo del inversor y el frío.",
+      excerpt: "Una instalación conectada a red y una aislada se dimensionan de forma opuesta. Te explicamos cómo hacerlo con lo que enseñan los foros de instaladores y usuarios.",
+      content: `La pregunta «¿cuántos paneles necesito?» tiene dos respuestas muy distintas según si sigues conectado a la red o quieres prescindir de ella. Esta guía recoge lo que más se repite en foros como SolarWeb y DIY Solar Power Forum, donde usuarios e instaladores comparten sus datos reales.
 
-## Paso 1: tu consumo anual
+## Antes de nada: tu consumo hora a hora
 
-Suma los kWh de tus facturas de los últimos 12 meses. Si solo tienes una factura, multiplica el consumo mensual por 12, pero ten en cuenta que el consumo varía entre estaciones.
+El error número uno en los foros es dimensionar con el consumo anual de la factura. Lo que importa es **cuándo** consumes:
 
-## Paso 2: la producción solar de tu ubicación
+- En España, descarga tu curva horaria en [Datadis](https://datadis.es) con el CUPS. Bastan unos meses, pero lo ideal es un año entero.
+- Mira qué parte de tu consumo cae en horas de sol y qué parte por la tarde y la noche.
+- Mide los aparatos grandes por separado: termo eléctrico, bomba de calor, horno, bomba de pozo.
 
-Cada kWp instalado produce una cantidad distinta de energía al año según la radiación, la orientación y la inclinación. Herramientas públicas como **PVGIS**, de la Comisión Europea, calculan la producción anual por kWp para tu ubicación exacta.
+## Caso 1: autoconsumo conectado a la red
 
-## Paso 3: la fórmula
+### Paneles
 
-**Potencia necesaria (kWp) = consumo anual (kWh) × % a cubrir ÷ producción anual por kWp**
+**Potencia (kWp) ≈ consumo anual a cubrir (kWh) ÷ producción anual por kWp de tu ubicación**
 
-*Ejemplo ilustrativo:* un hogar que consume 3.600 kWh al año, quiere cubrir el 50 % y está en un lugar donde cada kWp produce 1.500 kWh/año necesitaría 3.600 × 0,5 ÷ 1.500 = 1,2 kWp.
+La producción por kWp de tu tejado exacto la da gratis [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/), de la Comisión Europea, según la orientación y la inclinación.
 
-## ¿Y las baterías?
+*Ejemplo ilustrativo:* para cubrir 2.000 kWh al año en un lugar donde cada kWp produce 1.500 kWh, harían falta unos 2.000 ÷ 1.500 ≈ 1,3 kWp.
 
-Sin baterías solo aprovechas la energía mientras la produces. En una vivienda típica eso limita el autoconsumo a una fracción del total, porque gran parte del consumo ocurre por la tarde y la noche. Para ir más allá necesitas almacenamiento:
+En autoconsumo con red no se busca cubrir el 100 % del consumo con producción propia, sino **aprovechar al máximo lo que produces**. Lo que no consumes en el momento se vierte a la red y, con la compensación simplificada del [Real Decreto 244/2019](https://www.boe.es/eli/es/rd/2019/04/05/244), se descuenta de tu factura a un precio bastante más bajo que el de compra.
 
-**Batería (kWh) ≈ consumo diario × % a cubrir × días de autonomía ÷ profundidad de descarga**
+### ¿Batería física sí o no?
 
-## Instalaciones aisladas
+La regla práctica que usan en SolarWeb:
 
-Si quieres prescindir de la red, dimensiona para el peor mes (normalmente invierno), añade varios días de autonomía y un generador de respaldo.
+**Batería útil (kWh) ≈ el menor de dos valores: tus excedentes diarios o tu consumo nocturno**
+
+Una batería mayor que tus excedentes nunca se llena; una mayor que tu consumo nocturno nunca se vacía. Cuenta además con usar en torno al 90 % de la capacidad nominal de una batería de litio.
+
+Lo que dicen los foreros, en hilos de 2021 a 2023:
+
+- La batería física **rara vez se amortiza** si los excedentes se compensan a buen precio o si tu comercializadora ofrece «batería virtual».
+- Se justifica más con consumos nocturnos altos (coche eléctrico, bomba de calor), tarifas con mucha diferencia entre horas o ayudas.
+- No hagas el cálculo de amortización contando con que el precio de los excedentes se mantendrá: varios usuarios advierten de que es el dato más inestable.
+
+Simula con tu propia curva horaria antes de decidir.
+
+## Caso 2: instalación aislada (sin red)
+
+Aquí la lógica se invierte. No dimensionas para la media, sino para **el peor momento del año**.
+
+### Paneles: para diciembre, no para el año
+
+En invierno hay menos horas de sol y más consumo (luz, calefacción). Un ejemplo citado en DIY Solar Power Forum con datos de PVWatts para Duluth (EE. UU.): 1 kW de paneles daba unos 69 kWh en noviembre frente a 130 kWh en agosto, casi la mitad.
+
+**Paneles (kWp) ≈ consumo diario de invierno ÷ producción diaria por kWp en el peor mes**
+
+Usa en PVGIS la producción **mensual** de diciembre o enero, no la anual. En las instalaciones aisladas se suele dar más inclinación a los paneles para aprovechar el sol bajo de invierno.
+
+### Baterías: días de autonomía
+
+**Batería (kWh) ≈ consumo diario × días de autonomía ÷ profundidad de descarga útil**
+
+- La referencia más repetida en los foros es **unos 3 días de autonomía**.
+- Si tienes un generador fiable, muchos se quedan en **1 día**.
+- Profundidad de descarga útil: en torno al 80–90 % en litio (LiFePO4) y alrededor del **50 % en plomo-ácido**, si no quieres acortar mucho su vida.
+
+### No olvides la recarga tras días nublados
+
+Un hilo muy comentado en DIY Solar Power Forum lo resume: tras dos días nublados, los paneles tienen que cubrir el consumo del día **y además** recargar la batería. Si están justos para el consumo diario, la batería nunca se recupera. Añade margen de paneles.
+
+### El generador no es un fracaso
+
+Casi todas las instalaciones aisladas de vivienda familiar que se comentan en los foros tienen un **generador de respaldo** para las semanas malas de invierno. Dimensionar paneles y baterías para no usarlo nunca suele disparar el coste.
+
+## Los «detalles» que hunden una instalación aislada
+
+- **Consumo en vacío del inversor.** Un inversor encendido consume aunque no haya nada conectado: según el modelo, del orden de 20 a 40 W, o cerca del 1 % de su potencia. Son entre 0,5 y 1 kWh al día, que en invierno pueden ser una parte importante de tu producción. Mídelo con un shunt con todo apagado.
+- **Picos de arranque.** Bombas de pozo, compresores y motores piden varias veces su potencia nominal al arrancar. Hay usuarios con inversores de 3.000 W que no consiguen arrancar una bomba de 1 CV.
+- **Tensión del sistema.** Con 3.000 W, a 12 V circulan 250 A; a 48 V, unos 62,5 A. Salvo en instalaciones muy pequeñas, 48 V permite cables más finos y menos pérdidas.
+- **Frío y baterías de litio.** Las LiFePO4 **no deben cargarse por debajo de 0 °C**: el BMS normalmente corta la carga y la reanuda en torno a 5 °C. Pueden descargarse con más frío. Si la batería va en un cobertizo sin calefacción, elige un modelo con calefactor integrado o aíslala.
 
 ## Antes de comprar
 
-- Comprueba sombras a lo largo del año.
-- Revisa la normativa y los permisos de tu municipio.
-- Pide presupuestos detallados con marcas, garantías y producción estimada.
+- Comprueba las sombras de invierno, no solo las de verano.
+- En España, revisa los trámites de tu municipio y comunidad autónoma, y la modalidad de autoconsumo del RD 244/2019.
+- Pide presupuestos detallados con marcas, garantías, producción estimada por meses y consumo en vacío del inversor.
 
-Puedes obtener una estimación completa para tu caso con la [calculadora de autosuficiencia](/es/calculadora).`,
+Puedes obtener una estimación completa para tu caso con la [calculadora de autosuficiencia](/es/calculadora) y pedir presupuestos en el [directorio de empresas](/es/empresas).`,
     },
     en: {
       slug: "how-to-size-a-home-solar-system",
-      title: "How to size a solar system for your home",
-      seoTitle: "How many solar panels do you need? Sizing guide | Selfree",
-      meta: "Work out the solar capacity and battery you need from your consumption and the solar yield of your location, step by step.",
-      excerpt: "The formula to find how many kWp you need, when a battery is worth it and how to get the real yield for your location.",
-      content: `Sizing a solar system properly avoids two costly mistakes: going too small and staying grid-dependent, or oversizing and paying for energy you can't use.
+      title: "How to size a home solar system: what calculators don't tell you",
+      seoTitle: "How to size solar panels and batteries | Selfree",
+      meta: "Grid-tied or off-grid: how to size panels and batteries from your hourly usage, the worst month of the year, inverter idle draw and the cold.",
+      excerpt: "Grid-tied and off-grid systems are sized in opposite ways. Here's how to do it, using what installers and owners teach on the solar forums.",
+      content: `"How many panels do I need?" has two very different answers depending on whether you stay on the grid or leave it. This guide gathers what comes up most on forums such as DIY Solar Power Forum, where owners and installers share their real numbers.
 
-## Step 1: your annual consumption
+## First: your usage hour by hour
 
-Add up the kWh on your bills for the last 12 months. If you only have one bill, multiply by 12 — but remember that usage varies by season.
+The number-one mistake on the forums is sizing from the annual total on your bill. What matters is **when** you use power:
 
-## Step 2: solar yield at your location
+- Download your hourly or half-hourly data from your utility or smart-meter app. A few months help; a full year is best.
+- See how much of your use falls in daylight and how much in the evening and night.
+- Measure big loads separately: water heater, heat pump, oven, well pump.
 
-Each installed kWp produces a different amount of energy per year depending on irradiation, orientation and tilt. Public tools such as the European Commission's **PVGIS** calculate the annual yield per kWp for your exact location.
+## Case 1: grid-tied solar
 
-## Step 3: the formula
+### Panels
 
-**Required capacity (kWp) = annual consumption (kWh) × share to cover ÷ annual yield per kWp**
+**Array size (kW) ≈ annual usage to cover (kWh) ÷ annual output per kW at your location**
 
-*Illustrative example:* a home using 3,600 kWh a year that wants to cover 50%, where each kWp produces 1,500 kWh/year, would need 3,600 × 0.5 ÷ 1,500 = 1.2 kWp.
+Free tools such as NREL's PVWatts (US) or the European Commission's [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/) give the output per kW for your exact roof, orientation and tilt.
 
-## What about batteries?
+*Illustrative example:* to cover 2,000 kWh a year where each kW produces 1,500 kWh, you'd need about 2,000 ÷ 1,500 ≈ 1.3 kW.
 
-Without batteries you can only use energy while it's being produced. In a typical home that caps self-consumption at a fraction of the total, because much of the demand happens in the evening and at night. To go further you need storage:
+With the grid, the aim isn't to cover 100% of your usage. It's to **use as much of what you produce as possible**. What you don't use is exported, and how it's credited depends on your country and utility: net metering, an export tariff such as the UK's Smart Export Guarantee, or something less generous. Check your local scheme, because it changes the maths more than anything else.
 
-**Battery (kWh) ≈ daily use × share to cover × days of autonomy ÷ depth of discharge**
+### Battery or not?
 
-## Off-grid systems
+A practical rule shared on the forums:
 
-If you want to leave the grid, size for the worst month (usually winter), add several days of autonomy and a backup generator.
+**Usable battery (kWh) ≈ the smaller of your daily exported surplus or your night-time usage**
+
+A battery bigger than your surplus never fills; one bigger than your night use never empties. Plan on using about 90% of a lithium battery's nominal capacity.
+
+What owners report:
+
+- A battery **rarely pays for itself** if exports are credited at a good rate (full net metering, for example).
+- It makes more sense with high evening use (EV, heat pump), big time-of-use price gaps, outage backup needs or subsidies.
+- Don't build your payback on today's export rate staying put. Many posters warn it's the least stable number.
+
+Simulate with your own hourly data before deciding.
+
+## Case 2: off-grid
+
+Here the logic flips. You don't size for the average; you size for **the worst time of year**.
+
+### Panels: size for December, not the year
+
+Winter brings fewer sun hours and more usage (lighting, heating). One example on DIY Solar Power Forum, using PVWatts data for Duluth, Minnesota: 1 kW of panels gave about 69 kWh in November versus 130 kWh in August, roughly half.
+
+**Panels (kW) ≈ winter daily usage ÷ daily output per kW in the worst month**
+
+Use the **monthly** output for December or January, not the annual figure. Off-grid arrays are often tilted steeper to favour the low winter sun.
+
+### Batteries: days of autonomy
+
+**Battery (kWh) ≈ daily usage × days of autonomy ÷ usable depth of discharge**
+
+- The most repeated rule of thumb on the forums is **about 3 days of autonomy**.
+- With a reliable generator, many settle for **1 day**.
+- Usable depth of discharge: around 80–90% for lithium (LiFePO4), and about **50% for lead-acid** if you don't want to shorten its life badly.
+
+### Don't forget recharging after cloudy days
+
+A much-discussed DIY Solar Power Forum thread sums it up: after two cloudy days, the panels must cover that day's usage **and** recharge the battery. If the array only just covers daily usage, the battery never recovers. Add array headroom.
+
+### A generator isn't failure
+
+Almost every off-grid family home discussed on the forums has a **backup generator** for the bad winter weeks. Sizing panels and batteries never to need it tends to send costs through the roof.
+
+## The "details" that sink an off-grid system
+
+- **Inverter idle draw.** An inverter that's switched on uses power even with nothing plugged in: roughly 20–40 W depending on the model, or about 1% of its rating. That's 0.5–1 kWh a day, which can be a big share of winter production. Measure it with a shunt and everything off.
+- **Surge loads.** Well pumps, compressors and motors draw several times their rated power to start. Some owners with 3,000 W inverters can't start a 1 HP pump.
+- **System voltage.** At 3,000 W, 12 V means 250 A; 48 V means about 62.5 A. Beyond small systems, 48 V allows thinner cables and lower losses.
+- **Cold and lithium batteries.** LiFePO4 **must not be charged below 0 °C (32 °F)**. The BMS usually blocks charging and resumes around 5 °C (41 °F). They can discharge in colder conditions. If the battery lives in an unheated shed, pick a self-heating model or insulate it.
 
 ## Before you buy
 
-- Check shading throughout the year.
-- Check local regulations and permits.
-- Get detailed quotes with brands, warranties and estimated output.
+- Check winter shading, not just summer.
+- Check permits, interconnection rules and your utility's export terms.
+- Get detailed quotes with brands, warranties, month-by-month estimated output and the inverter's idle draw.
 
-Get a full estimate for your situation with the [self-sufficiency calculator](/en/calculator).`,
+You can get a full estimate for your case with the [self-sufficiency calculator](/en/calculator) and request quotes through the [company directory](/en/companies).`,
     },
   },
   {
@@ -208,76 +383,143 @@ Get a full estimate for your situation with the [self-sufficiency calculator](/e
     category: "water",
     featured: true,
     related: ["kit-recogida-agua-lluvia", "deposito-de-agua", "sistema-filtracion-agua", "bomba-de-agua"],
-    sources: [WHO],
+    sources: [PERMIES_FIRSTFLUSH, PERMIES_POTABLE, PERMIES_RAINADVICE, PERMIES_BUILDING, GRAFMAN, TWDB, BRANZ, WHO],
     es: {
       slug: "recogida-agua-de-lluvia-cuanta-puedes-captar",
-      title: "Recogida de agua de lluvia: cuánta puedes captar y cómo usarla",
-      seoTitle: "Recogida de agua de lluvia: cálculo y usos | Selfree",
-      meta: "Calcula cuánta agua de lluvia puedes recoger en tu tejado, qué tamaño de depósito necesitas y qué tratamiento requiere según su uso.",
-      excerpt: "Un milímetro de lluvia sobre un metro cuadrado son un litro de agua. Con ese dato puedes calcular lo que tu tejado puede aportar.",
-      content: `La recogida de agua de lluvia es una de las formas más sencillas de reducir la dependencia del suministro municipal, sobre todo para riego.
+      title: "Recogida de agua de lluvia: cálculo, depósito y los fallos que más se repiten",
+      seoTitle: "Recogida de agua de lluvia: cálculo y errores comunes | Selfree",
+      meta: "Cuánta lluvia capta tu tejado, cómo dimensionar el depósito según los meses secos, cuánto desviar en primeras lluvias y cómo evitar algas y mosquitos.",
+      excerpt: "Un milímetro de lluvia sobre un metro cuadrado es un litro. Pero el tamaño del depósito, el desvío de primeras lluvias y el tipo de tejado deciden si el sistema funciona.",
+      content: `Captar agua de lluvia es sencillo sobre el papel. En los foros de quienes llevan años haciéndolo, como el foro de captación de lluvia de Permies, los problemas reales casi nunca son de cálculo: son algas, mosquitos, sedimentos removidos y depósitos que se quedan cortos justo en verano.
 
-## La regla básica
+## Cuánta agua capta tu tejado
 
-**1 mm de lluvia sobre 1 m² de superficie = 1 litro de agua.**
+**1 mm de lluvia sobre 1 m² = 1 litro.**
 
-Por tanto:
+**Agua captable (litros/año) ≈ superficie del tejado en planta (m²) × lluvia anual (mm) × coeficiente**
 
-**Agua captable (litros/año) = superficie de tejado (m²) × precipitación anual (mm) × coeficiente de escorrentía**
+- **Superficie en planta**: mide la proyección horizontal del tejado, no la superficie inclinada.
+- **Coeficiente**: recoge las pérdidas por evaporación, salpicaduras y el agua que se desvía. En tejados lisos se suele tomar en torno a 0,8.
 
-El coeficiente de escorrentía refleja las pérdidas por evaporación, salpicaduras y primeras lluvias. En cubiertas lisas suele tomarse un valor alrededor de 0,8.
+*Ejemplo ilustrativo:* 100 m² con 600 mm al año dan unos 100 × 600 × 0,8 = 48.000 litros (48 m³).
 
-*Ejemplo ilustrativo:* un tejado de 100 m² en una zona con 600 mm de lluvia al año podría captar unos 100 × 600 × 0,8 = 48.000 litros (48 m³) al año.
+## El tamaño del depósito lo decide el verano, no el año
 
-## ¿Qué tamaño de depósito?
+El dato anual engaña. En buena parte de España llueve poco justo cuando más agua necesita el huerto. Por eso los foreros recomiendan dimensionar el depósito para **el periodo seco más largo de tu zona**:
 
-Depende de cómo se reparte la lluvia. En climas con estaciones secas largas, el depósito debe cubrir varias semanas o meses de consumo. Un punto de partida razonable es dimensionarlo para el consumo de un mes y ajustarlo después.
+1. Busca la lluvia **mensual** de tu zona (en España, la publica AEMET).
+2. Calcula cuánto necesitas en los meses secos, sobre todo para riego.
+3. El depósito debe acumular lo suficiente en los meses de lluvia para llegar al final del verano.
+
+Si el depósito sale enorme, reduce primero la demanda: riego por goteo, acolchado del suelo y plantas adaptadas a tu clima.
+
+## El desvío de primeras lluvias: cuánto
+
+Las primeras lluvias arrastran polvo, polen, hojas y excrementos de pájaros. Si entran en el depósito, acaban como lodo en el fondo y alimento para bacterias y algas. Un desviador de primeras lluvias (*first flush*) aparta esa primera agua.
+
+No hay un valor único; depende de lo sucio que esté el tejado:
+
+- **Tejado limpio** (sin árboles cerca ni pájaros): en torno a **0,5 litros por m²** de tejado.
+- **Tejado con árboles, pájaros o polvo**: en torno a **2 litros por m²**.
+
+En Permies advierten de que un simple tubo desviador vertical suele quedarse corto en tejados grandes. Un tubo de mayor diámetro o un pequeño depósito de desvío permite ajustar el volumen. Desviar algo, aunque sea menos de lo ideal, es mejor que nada.
+
+## Algas, sedimentos y mosquitos
+
+- **Luz**: es la causa de las algas. El depósito debe ser **opaco** y estar tapado. Los depósitos translúcidos acaban verdes.
+- **Entrada tranquila**: que el agua entre por el fondo con un codo hacia arriba, sin remover el sedimento.
+- **Salida flotante**: toma el agua unos centímetros bajo la superficie con una boya, o al menos por encima del nivel del lodo. Es la parte más limpia del depósito.
+- **Mosquitos**: malla fina en todas las entradas, rebosaderos y ventilaciones. Un depósito sin malla en verano es un criadero.
+- **Rebosadero**: llévalo lejos de los cimientos de la casa y, si puedes, a una zona de infiltración.
+
+## Tu tejado decide para qué sirve el agua
+
+- **Metal sin pintar, teja cerámica o pizarra**: buenos para cualquier uso, con tratamiento.
+- **Tela asfáltica o tejas asfálticas**: aptos para riego, no para beber. Un estudio del Texas Water Development Board encontró mucho carbono orgánico disuelto en el agua de estos tejados.
+- **Madera tratada o pinturas no aptas**: solo para riego.
+- **Remates de plomo**: no bebas agua que haya tocado plomo sin recubrir.
+- **Tejado nuevo**: deja pasar una buena lluvia antes de conectar la bajante al depósito.
+- **Fibrocemento antiguo (uralita)**: puede contener amianto. No lo lijes, perfores ni limpies a presión. Consulta a un profesional.
 
 ## Usos y tratamiento
 
-- **Riego y limpieza**: basta con filtro de hojas y separador de primeras lluvias.
-- **Inodoros y lavadora**: filtración de sedimentos.
-- **Consumo humano**: requiere filtración y desinfección adecuadas y análisis periódicos. Consulta las guías de calidad del agua de la OMS y la normativa local.
+- **Riego y limpieza**: filtro de hojas y desvío de primeras lluvias.
+- **Inodoros y lavadora**: además, filtración de sedimentos.
+- **Consumo humano**: ningún tejado da agua potable sin tratamiento. Hace falta filtración por etapas, desinfección (por ejemplo, ultravioleta) y **análisis periódicos en laboratorio**. Sigue las guías de calidad del agua de la OMS y la normativa de tu comunidad autónoma.
 
-## Aspectos legales
+## Aspectos legales en España
 
-La captación de agua de lluvia está regulada de forma distinta en cada país e incluso en cada región. Infórmate antes de instalar.
+La recogida de pluviales del propio tejado para riego suele estar permitida, pero los usos interiores, la conexión con la red de la vivienda y los depósitos enterrados pueden requerir trámites municipales. Algunos municipios incluso la exigen en obra nueva. Consulta en tu ayuntamiento antes de instalar.
 
 Calcula cuánta agua podrías aportar en tu caso con la [calculadora de autosuficiencia](/es/calculadora).`,
     },
     en: {
       slug: "rainwater-harvesting-how-much-can-you-collect",
-      title: "Rainwater harvesting: how much can you collect and how to use it",
-      seoTitle: "Rainwater harvesting: calculation and uses | Selfree",
-      meta: "Work out how much rainwater your roof can collect, what tank size you need and what treatment it requires for each use.",
-      excerpt: "One millimetre of rain on one square metre is one litre of water. With that fact you can work out what your roof can provide.",
-      content: `Rainwater harvesting is one of the simplest ways to rely less on mains water — especially for irrigation.
+      title: "Rainwater harvesting: sizing, tanks and the mistakes people keep making",
+      seoTitle: "Rainwater harvesting: sizing and common mistakes | Selfree",
+      meta: "How much rain your roof collects, how to size a tank for your dry months, how much first flush to divert and how to keep algae and mosquitoes out.",
+      excerpt: "One millimetre of rain on one square metre is one litre. But tank size, first-flush diversion and roof material decide whether the system works.",
+      content: `Collecting rainwater is simple on paper. On the forums of people who've done it for years, such as the Permies rainwater catchment forum, the real problems are rarely the maths. They're algae, mosquitoes, stirred-up sediment and tanks that run dry right in summer.
 
-## The basic rule
+## How much your roof collects
 
-**1 mm of rain on 1 m² of surface = 1 litre of water.**
+**1 mm of rain on 1 m² = 1 litre** (in US units: 1 inch of rain on 1,000 sq ft ≈ 620 gallons).
 
-So:
+**Collectable water (litres/year) ≈ roof footprint (m²) × annual rainfall (mm) × coefficient**
 
-**Collectable water (litres/year) = roof area (m²) × annual rainfall (mm) × runoff coefficient**
+- **Footprint**: measure the horizontal projection of the roof, not the sloped surface.
+- **Coefficient**: covers losses to evaporation, splashing and diverted water. For smooth roofs, around 0.8 is commonly used.
 
-The runoff coefficient accounts for losses to evaporation, splashing and first-flush diversion. For smooth roofs a value around 0.8 is commonly used.
+*Illustrative example:* 100 m² with 600 mm a year gives about 100 × 600 × 0.8 = 48,000 litres (48 m³).
 
-*Illustrative example:* a 100 m² roof in an area with 600 mm of rain a year could collect about 100 × 600 × 0.8 = 48,000 litres (48 m³) a year.
+## Summer sets the tank size, not the year
 
-## What size tank?
+The annual figure is misleading. In many climates the least rain falls exactly when the garden needs the most water. That's why forum regulars size the tank for **the longest dry spell in your area**:
 
-It depends on how rainfall is spread over the year. In climates with long dry seasons, the tank needs to cover several weeks or months of use. A reasonable starting point is one month of consumption, adjusted later.
+1. Look up your **monthly** rainfall (from your national weather service).
+2. Work out what you need through the dry months, especially for irrigation.
+3. The tank must store enough during the wet months to last to the end of the dry season.
+
+If the tank comes out huge, cut demand first: drip irrigation, mulch and plants suited to your climate.
+
+## First-flush diversion: how much
+
+The first rain washes dust, pollen, leaves and bird droppings off the roof. If they reach the tank, they end up as sludge on the bottom and food for bacteria and algae. A first-flush diverter sends that first water away.
+
+There's no single figure; it depends on how dirty the roof is:
+
+- **Clean roof** (no trees or birds): about **0.5 litres per m²** of roof.
+- **Roof with trees, birds or dust**: about **2 litres per m²**.
+- Some US guidance uses **1–2 gallons per 100 sq ft** (about 0.4–0.8 litres per m²).
+
+Posters on Permies warn that a single vertical diverter pipe often holds too little for a large roof. A wider pipe or a small diversion tank lets you adjust the volume. Diverting some, even if less than ideal, beats none.
+
+## Algae, sediment and mosquitoes
+
+- **Light** causes algae. The tank must be **opaque** and covered. Translucent tanks turn green.
+- **Calmed inlet**: bring water in at the bottom through an upturned elbow so it doesn't stir the sediment.
+- **Floating outlet**: draw water a few inches below the surface with a float, or at least above the sludge line. It's the cleanest water in the tank.
+- **Mosquitoes**: fine mesh on every inlet, overflow and vent. An unscreened tank in summer is a breeding ground.
+- **Overflow**: send it well away from the house foundations, ideally to an infiltration area.
+
+## Your roof decides what the water is for
+
+- **Bare metal, clay tile or slate**: fine for any use, with treatment.
+- **Asphalt shingles**: fine for irrigation, not for drinking. A Texas Water Development Board study found high dissolved organic carbon in water from these roofs.
+- **Treated timber or unsuitable paints**: irrigation only.
+- **Lead flashing**: don't drink water that has touched uncoated lead.
+- **New roof**: let a good rain wash it before connecting the downpipe to the tank.
+- **Old asbestos-cement sheeting**: don't sand, drill or pressure-wash it. Get professional advice.
 
 ## Uses and treatment
 
-- **Irrigation and cleaning**: a leaf filter and first-flush diverter are enough.
-- **Toilets and laundry**: sediment filtration.
-- **Drinking**: requires proper filtration, disinfection and regular testing. See the WHO drinking-water quality guidelines and your local regulations.
+- **Irrigation and cleaning**: leaf screen plus first-flush diversion.
+- **Toilets and laundry**: add sediment filtration.
+- **Drinking**: no roof gives drinkable water without treatment. You need staged filtration, disinfection (UV, for example) and **regular laboratory testing**. Follow the WHO drinking-water quality guidelines and your local rules.
 
 ## Legal considerations
 
-Rainwater harvesting rules differ between countries and even regions. Check before installing.
+Rules vary a lot. In the UK and Australia, collecting roof water is generally allowed. In the US it's legal in every state, but a few (such as Colorado) limit how much you can store. Indoor use and connecting to household plumbing usually need permits and backflow protection. Check with your local authority before installing.
 
 Work out how much water you could provide with the [self-sufficiency calculator](/en/calculator).`,
     },

@@ -464,16 +464,6 @@ const en: Dictionary = {
     submit: "Send request",
     success: "Thank you. We'll review your request and get in touch.",
   },
-  premium: {
-    title: "Premium tools",
-    subtitle: "Personalised plans, advanced reports and downloadable guides. Coming soon.",
-    items: [
-      { t: "Personalised plan", d: "A step-by-step plan for your land, climate and budget." },
-      { t: "Advanced report", d: "Month-by-month solar and water simulation for your exact location." },
-      { t: "Digital guides", d: "In-depth guides on energy, water and gardening." },
-    ],
-    waitlist: "Notify me when it's available",
-  },
   newsletter: { email: "Your email", consent: "I agree to receive the Selfree newsletter and accept the privacy policy.", submit: "Subscribe", success: "Thanks! You're subscribed." },
   cookies: {
     text: "We use necessary technical cookies. With your permission we also use analytics and advertising cookies to improve the platform.",
@@ -490,7 +480,6 @@ const en: Dictionary = {
     privacy: "Privacy",
     cookies: "Cookies",
     legalNotice: "Legal notice",
-    premium: "Premium",
     affiliate: "Some links are affiliate links: if you buy, we may earn a commission at no extra cost to you. Sponsored content is always labelled.",
     rights: "All rights reserved.",
   },

@@ -13,7 +13,7 @@ const INTEGRATIONS: [string, string[], string][] = [
   ["Google Analytics 4", ["NEXT_PUBLIC_GA4_ID"], "Solo se carga tras consentimiento."],
   ["Plausible", ["NEXT_PUBLIC_PLAUSIBLE_DOMAIN"], "Alternativa a GA4."],
   ["Google AdSense", ["NEXT_PUBLIC_ADSENSE_CLIENT"], "Solo se carga tras consentimiento."],
-  ["Stripe (productos propios)", ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"], "Preparado para guías e informes premium."],
+  ["Stripe (productos propios)", ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"], "Preparado para vender productos propios (no activo)."],
   ["Cloudflare Turnstile (antispam)", ["NEXT_PUBLIC_TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY"], "Opcional; ya hay campo trampa, tiempo mínimo y límite por IP."],
 ];
 

@@ -36,7 +36,6 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
           { href: path(lang, "calculator"), label: d.nav.calculator },
           { href: path(lang, "products"), label: d.nav.products },
           { href: path(lang, "companies"), label: d.nav.companies },
-          { href: path(lang, "premium"), label: f.premium },
           { href: path(lang, "for-companies"), label: d.nav.forCompanies },
         ])}
         {col(f.resources, [

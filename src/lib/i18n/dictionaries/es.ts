@@ -462,16 +462,6 @@ const es = {
     submit: "Enviar solicitud",
     success: "Gracias. Revisaremos tu solicitud y te contactaremos.",
   },
-  premium: {
-    title: "Herramientas premium",
-    subtitle: "Planes personalizados, informes avanzados y guías descargables. Próximamente.",
-    items: [
-      { t: "Plan personalizado", d: "Un plan paso a paso adaptado a tu terreno, clima y presupuesto." },
-      { t: "Informe avanzado", d: "Simulación mensual de producción solar y agua con datos de tu ubicación exacta." },
-      { t: "Guías digitales", d: "Guías en profundidad sobre energía, agua y huerto." },
-    ],
-    waitlist: "Avísame cuando esté disponible",
-  },
   newsletter: { email: "Tu email", consent: "Acepto recibir el boletín de Selfree y la política de privacidad.", submit: "Suscribirme", success: "¡Gracias! Te hemos registrado." },
   cookies: {
     text: "Usamos cookies técnicas necesarias. Con tu permiso, también cookies de analítica y publicidad para mejorar la plataforma.",
@@ -488,7 +478,6 @@ const es = {
     privacy: "Privacidad",
     cookies: "Cookies",
     legalNotice: "Aviso legal",
-    premium: "Premium",
     affiliate: "Algunos enlaces son de afiliado: si compras, podemos recibir una comisión sin coste adicional para ti. El contenido patrocinado se identifica siempre.",
     rights: "Todos los derechos reservados.",
   },

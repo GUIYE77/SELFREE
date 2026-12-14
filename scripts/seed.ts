@@ -8,11 +8,12 @@ import { db, schema } from "../src/lib/db";
 import { DEFAULT_METHOD_PARAMS } from "../src/lib/calc/params";
 import { SEED_COUNTRIES } from "./seed-data/countries";
 import { SEED_PRODUCTS } from "./seed-data/products";
-import { SEED_ARTICLES } from "./seed-data/articles";
+import { SEED_ARTICLES, PREVIOUS_SEED_HASHES } from "./seed-data/articles";
+import { createHash } from "node:crypto";
 
 const slugify = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-let c = 0, p = 0, a = 0;
+let c = 0, p = 0, a = 0, u = 0;
 for (const k of SEED_COUNTRIES) {
   const r = db.insert(schema.countries).values({
     code: k.code, nameEs: k.nameEs, nameEn: k.nameEn, currency: k.currency, units: k.units,
@@ -37,9 +38,20 @@ for (const art of SEED_ARTICLES) {
       status: "published", featured: !!art.featured, publishedAt: new Date(),
     }).onConflictDoNothing().run();
     a += r.changes;
+    // Si el artículo ya existía con una versión anterior del texto inicial (sin editar en el panel), se actualiza.
+    const row = db.select({ id: schema.articles.id, content: schema.articles.content }).from(schema.articles)
+      .where(sql`${schema.articles.translationKey} = ${art.key} and ${schema.articles.lang} = ${lang}`).get();
+    const hash = row ? createHash("sha256").update(row.content).digest("hex").slice(0, 16) : "";
+    if (row && (PREVIOUS_SEED_HASHES[`${art.key}:${lang}`] ?? []).includes(hash)) {
+      db.update(schema.articles).set({
+        title: b.title, seoTitle: b.seoTitle, metaDescription: b.meta, excerpt: b.excerpt, content: b.content,
+        sources: art.sources, relatedProductSlugs: art.related, updatedAt: new Date(),
+      }).where(sql`${schema.articles.id} = ${row.id}`).run();
+      u++;
+    }
   }
 }
 // Cambio de marca: actualiza los títulos SEO de los artículos iniciales ya cargados.
 db.update(schema.articles).set({ seoTitle: sql`replace(${schema.articles.seoTitle}, '| Selfora', '| Selfree')` }).where(sql`${schema.articles.seoTitle} like '%| Selfora'`).run();
 db.insert(schema.settings).values({ key: "methodParams", value: DEFAULT_METHOD_PARAMS }).onConflictDoNothing().run();
-console.log(`Seed OK · países +${c} · productos +${p} · artículos +${a}`);
+console.log(`Seed OK · países +${c} · productos +${p} · artículos +${a} (actualizados ${u})`);
