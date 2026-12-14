@@ -23,8 +23,9 @@ const OSU_LAYING = s("Oregon State University Extension — Why did my chickens 
 const ARIZONA_LAYING = s("University of Arizona Extension — Nine common reasons your hens aren't laying", "https://extension.arizona.edu/publication/nine-common-reasons-your-hens-arent-laying");
 const DUMMIES_FLOCK = s("Dummies — How to determine your flock size and space requirements", "https://www.dummies.com/article/home-auto-hobbies/hobby-farming/chickens/how-to-determine-your-flock-size-and-space-requirements-163005/");
 const HALTON_MISTAKES = s("Town of Halton Hills — Urban hens: 10 common mistakes", "https://www.haltonhills.ca/en/residents/resources/Documents/Urban%20Hens/Urban%20Hens%20Infographics%2010%20mistakes.pdf");
-const NEWTRAL_REGA = s("Newtral — Multas por tener gallinas sin registrar (REGA)", "https://www.newtral.es/multas-gallinas-sin-registrar/20250321/");
-const RD637 = s("BOE — Real Decreto 637/2021, normas básicas de ordenación de las granjas avícolas", "https://boe.es/boe/dias/2021/07/28/pdfs/BOE-A-2021-12609.pdf");
+const PSU_PULLETS = s("Penn State Extension — Management requirements for laying flocks", "https://extension.psu.edu/management-requirements-for-laying-flocks");
+const TAMU_FLOCK = s("Texas A&M AgriLife Extension — The small laying flock", "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/03/The-Small-Laying-Flock.pdf");
+const USU_CHICKS = s("Utah State University Extension — Managing chickens from chicks to peak egg production", "https://extension.usu.edu/small-acreage-livestock/research/managing-chickens-from-chicks-to-peak-egg-production");
 const ENGORMIX_FEED = s("Engormix — Nutrición de gallinas ponedoras", "https://www.engormix.com/avicultura/nutricion-ponedoras/");
 
 // Agua de pozo
@@ -35,8 +36,9 @@ const CSU_BACTERIA = s("Colorado State University Extension — Bacteria in wate
 const MAINE_ECOLI = s("Maine CDC — What are coliform bacteria?", "https://www.maine.gov/dhhs/ecoli");
 const VT_COLIFORM = s("Vermont Department of Health — Coliform bacteria in drinking water", "https://healthvermont.gov/water/coliform-bacteria");
 const UGA_DISINFECT = s("University of Georgia Extension — Water disinfection methods and devices", "https://fieldreport.caes.uga.edu/?p=62371");
-const CHJ_7000 = s("Confederación Hidrográfica del Júcar — Hoja informativa: aguas subterráneas hasta 7.000 m³/año", "https://www.chj.es/es-es/ciudadano/tramitesysolicitudes/Documents/Usos%20privativos%20del%20agua/Hoja%20Informativa%20subterraneas%20hasta%207000%20art%2054%202%20TRLA%20CHJ%20v1_2024.pdf");
-const RD3 = s("BOE — Real Decreto 3/2023, criterios técnico-sanitarios del agua de consumo", "https://www.boe.es/buscar/act.php?id=BOE-A-2023-628");
+const WHO_NITRATE = s("WHO — Nitrate and nitrite in drinking-water (chemical fact sheet)", "https://www.who.int/docs/default-source/wash-documents/wash-chemicals/nitrate-nitrite-chemical-fact-sheet.pdf");
+const EXT_SETBACK = s("Extension Foundation — Setback distance from septic to drinking water well", "https://drinking-water.extension.org/setback-distance-from-septic-to-drinking-water-well");
+const MSU_SETBACK = s("Mississippi State University Extension — Private water well setback distances", "https://extension.msstate.edu/publications/private-water-well-setback-distances");
 const WHO = s("WHO — Guidelines for drinking-water quality", "https://www.who.int/publications/i/item/9789240045064");
 
 // Conservación
@@ -125,7 +127,7 @@ Deja para más adelante los cultivos lentos o exigentes (espárrago, coliflor, m
 Otro error muy repetido: plantar demasiado pronto porque llegan unos días cálidos en primavera, y perderlo todo con una helada tardía.
 
 - Averigua la **fecha media de la última helada** de tu zona y siembra los cultivos de verano después.
-- Usa un calendario de siembra local; el de tu cooperativa o de tu comunidad autónoma suele ser mejor que uno genérico.
+- Usa un calendario de siembra de tu zona (de una asociación de horticultores, un vivero o un servicio agrario local); suele ser mejor que uno genérico.
 - Para alargar la temporada, un **túnel o un invernadero** pequeño adelanta la primavera y retrasa el otoño.
 
 ## 7. Riego: ni mucho ni poco
@@ -199,7 +201,7 @@ Leave slow or demanding crops (asparagus, cauliflower, melons in cool areas) for
 Another common mistake: planting too early because of a few warm spring days, then losing everything to a late frost.
 
 - Find your area's **average last frost date** and plant summer crops after it.
-- Use a local planting calendar; your extension office's is usually better than a generic one.
+- Use a planting calendar for your area (from a gardening society, a local nursery or an agricultural advisory service); it's usually better than a generic one.
 - To extend the season, row covers, a cold frame or a small **greenhouse** start spring earlier and push autumn later.
 
 ## 7. Watering: not too much, not too little
@@ -224,24 +226,26 @@ When the garden produces more than you eat, the next step is [preserving the har
     category: "rural_life",
     featured: true,
     related: ["gallinero", "equipamiento-rural", "herramientas-de-huerto"],
-    sources: [NEWTRAL_REGA, RD637, VT_SPACE, OSU_COOP, OSU_LAYING, ARIZONA_LAYING, ENGORMIX_FEED, DUMMIES_FLOCK, HALTON_MISTAKES],
+    sources: [PSU_PULLETS, TAMU_FLOCK, USU_CHICKS, VT_SPACE, OSU_COOP, OSU_LAYING, ARIZONA_LAYING, ENGORMIX_FEED, DUMMIES_FLOCK, HALTON_MISTAKES],
     es: {
       slug: "gallinas-en-casa-guia-para-empezar",
       title: "Gallinas en casa: cuántas tener, cuánto espacio necesitan y cómo empezar",
       seoTitle: "Gallinas ponedoras en casa: guía para empezar | Selfree",
-      meta: "Registro obligatorio en España, cuántas gallinas por persona, espacio de gallinero, alimentación, puesta y depredadores: lo esencial antes de empezar.",
-      excerpt: "Las gallinas son el mejor primer animal para quien busca autosuficiencia. Antes de comprarlas: papeles, espacio, valla y alimentación.",
+      meta: "Cuántas gallinas por persona, pollitas o pollitos, espacio de gallinero, alimentación, puesta y depredadores: lo esencial antes de empezar.",
+      excerpt: "Las gallinas son el mejor primer animal para quien busca autosuficiencia. Antes de comprarlas: cuántas, qué edad, espacio, valla y alimentación.",
       content: `Quienes ya viven de forma autosuficiente coinciden: las gallinas son el animal más agradecido para aprender. Dan huevos, aprovechan restos de cocina, producen estiércol para el compost y necesitan poco espacio. Pero también son el animal con el que más errores se cometen el primer año. Esta guía resume lo que recomiendan los servicios de extensión agraria y lo que cuentan los usuarios.
 
-## 1. Antes de nada: los papeles
+## 1. Pollitas a punto de poner o pollitos
 
-**En España**, desde el 1 de enero de 2024 todas las explotaciones avícolas, **incluidas las de autoconsumo**, deben inscribirse en el **Registro General de Explotaciones Ganaderas (REGA)**, conforme al Real Decreto 637/2021.
+Los servicios de extensión agraria coinciden en que, para empezar, lo más sencillo es comprar **pollitas a punto de poner** (de unas 16 a 22 semanas):
 
-- No se multa por tener gallinas, sino por **no registrarlas**; según la prensa, las sanciones van de 600 a 3.000 €.
-- El trámite se hace en la **oficina comarcal agraria** o en la sede electrónica de tu comunidad autónoma, **antes** de traer las aves.
-- Algunas comunidades aplican condiciones propias, y tu **ordenanza municipal** puede limitar el número de aves o prohibir gallos en suelo urbano.
+- **Huevos antes**: un pollito tarda unos **6 meses** en empezar a poner.
+- **Menos trabajo**: los pollitos necesitan una fuente de calor y cuidados diarios durante semanas.
+- **Paciencia con el cambio**: tras el traslado pueden tardar hasta **3 semanas** en poner, y las primeras puestas son irregulares.
+- Para empezar, elige **razas o híbridos ponedores** conocidos por ser dóciles y productivos.
+- Compra a un **criador de confianza** con aves sanas y vacunadas.
 
-**En otros países**, consulta las ordenanzas locales: muchas ciudades limitan el número de gallinas o prohíben los gallos.
+Criar pollitos también es posible, y muchos lo disfrutan, pero deja esa experiencia para cuando ya tengas el gallinero en marcha.
 
 ## 2. Cuántas gallinas
 
@@ -297,7 +301,6 @@ Es el error más repetido: subestimar a zorros, garduñas, ratas, perros y aves 
 
 ## Errores más comunes
 
-- No registrarlas o no mirar la ordenanza municipal.
 - Comprar demasiadas el primer año.
 - Una valla débil o sin enterrar.
 - Esperar la misma puesta en invierno que en primavera.
@@ -309,15 +312,21 @@ Cuando las gallinas funcionen sin problemas, puedes plantearte otros animales. A
       slug: "backyard-chickens-beginners-guide",
       title: "Backyard chickens: how many to keep, how much space they need and how to start",
       seoTitle: "Backyard laying hens: a beginner's guide | Selfree",
-      meta: "Local rules, how many hens per person, coop and run space, feed, laying and predators: the essentials before you start.",
-      excerpt: "Chickens are the best first animal for anyone pursuing self-sufficiency. Before you buy: rules, space, fencing and feed.",
+      meta: "How many hens per person, pullets or chicks, coop and run space, feed, laying and predators: the essentials before you start.",
+      excerpt: "Chickens are the best first animal for anyone pursuing self-sufficiency. Before you buy: how many, what age, space, fencing and feed.",
       content: `People who already live self-sufficiently agree: chickens are the most forgiving animal to learn with. They lay eggs, eat kitchen scraps, make manure for compost and need little space. They're also the animal people make the most mistakes with in year one. This guide sums up what agricultural extension services recommend and what keepers report.
 
-## 1. First: the rules
+## 1. Point-of-lay pullets or chicks
 
-- **Check local ordinances.** Many towns and suburbs limit the number of hens and ban roosters.
-- **In Spain**, since 1 January 2024 every poultry holding, **including those kept for household use**, must be registered in the national livestock register (REGA) under Royal Decree 637/2021. Fines are for not registering, not for keeping hens.
-- Ask before you buy birds, not after.
+Agricultural extension services agree that the easiest way to start is to buy **point-of-lay pullets** (about 16 to 22 weeks old):
+
+- **Eggs sooner**: a chick takes about **6 months** to start laying.
+- **Less work**: chicks need a heat source and daily care for weeks.
+- **Patience after the move**: after moving, pullets can take up to **3 weeks** to lay, and early laying is irregular.
+- To start, choose **laying breeds or hybrids** known for being calm and productive.
+- Buy from a **reputable breeder** with healthy, vaccinated birds.
+
+Raising chicks is possible too, and many people enjoy it, but leave it until your coop is running smoothly.
 
 ## 2. How many chickens
 
@@ -373,7 +382,6 @@ This is the most repeated mistake: underestimating foxes, raccoons, weasels, rat
 
 ## Most common mistakes
 
-- Ignoring local rules.
 - Buying too many in year one.
 - Weak or unburied fencing.
 - Expecting spring laying in winter.
@@ -388,30 +396,21 @@ Once chickens run smoothly, you can consider other animals. Before that, make su
     key: "well-water",
     category: "water",
     related: ["sistema-filtracion-agua", "bomba-de-agua", "deposito-de-agua"],
-    sources: [CHJ_7000, RD3, CDC_WELL, EPA_WELL, HC_TREAT, CSU_BACTERIA, MAINE_ECOLI, VT_COLIFORM, UGA_DISINFECT, WHO],
+    sources: [CDC_WELL, WHO_NITRATE, EXT_SETBACK, MSU_SETBACK, EPA_WELL, HC_TREAT, CSU_BACTERIA, MAINE_ECOLI, VT_COLIFORM, UGA_DISINFECT, WHO],
     es: {
       slug: "agua-de-pozo-potable-analisis-y-tratamiento",
-      title: "Agua de pozo potable: papeles, análisis y tratamiento",
-      seoTitle: "Agua de pozo para beber: legalización, análisis y tratamiento | Selfree",
-      meta: "Cómo legalizar un pozo para uso doméstico en España, qué analizar cada año y qué hacer si aparecen bacterias: cloración, filtros y UV.",
-      excerpt: "Tener pozo no significa tener agua potable. Qué trámites hacen falta, qué hay que analizar cada año y en qué orden se instala el tratamiento.",
+      title: "Agua de pozo potable: análisis, protección y tratamiento",
+      seoTitle: "Agua de pozo para beber: análisis y tratamiento | Selfree",
+      meta: "Qué analizar cada año en el agua de tu pozo, cómo protegerlo y qué hacer si aparecen bacterias: cloración, filtros y UV en el orden correcto.",
+      excerpt: "Tener pozo no significa tener agua potable. Qué hay que analizar cada año, cómo proteger el pozo y en qué orden se instala el tratamiento.",
       content: `Un pozo es una de las piezas más valiosas de una casa autosuficiente, pero tener agua no significa que sea **potable**. Las guías de salud pública de varios países coinciden en lo esencial: analiza con regularidad, protege el pozo y trata solo lo que el análisis indique.
 
-## 1. Los papeles (España)
+## 1. Qué analizar y cuándo
 
-En España el agua subterránea es de dominio público. Para un pozo doméstico pequeño:
-
-- Si extraes **menos de 7.000 m³ al año** y usas el agua en la **misma finca** donde está el pozo, el trámite es una **comunicación o reconocimiento de derecho por disposición legal** ante la **Confederación Hidrográfica** de tu cuenca. Se inscribe en la sección B del Registro de Aguas.
-- Si el agua es para **beber**, suelen pedir un **certificado de potabilidad**.
-- Cada cuenca tiene condiciones propias (distancias a cauces, zonas protegidas, prohibiciones en suelo urbano). Consulta la tuya **antes de perforar**.
-- Por encima de 7.000 m³/año hace falta una concesión, un trámite mucho más largo.
-
-## 2. Qué analizar y cuándo
-
-Las autoridades sanitarias de EE. UU. (CDC y EPA) recomiendan, como mínimo, **un análisis al año** de:
+Las guías de salud pública (por ejemplo, las de los CDC y la EPA) recomiendan, como mínimo, **un análisis al año** de:
 
 - **Bacterias coliformes totales y E. coli**: indican contaminación.
-- **Nitratos**: llegan de abonos, estiércol y fosas sépticas. El límite europeo para agua de consumo es de **50 mg/l**; por encima, el agua no debe usarse para biberones.
+- **Nitratos**: llegan de abonos, estiércol y fosas sépticas. La OMS fija como valor guía **50 mg/l de nitrato** para proteger a los bebés alimentados con biberón; por encima, no uses esa agua para biberones.
 - **pH** y **sólidos disueltos totales**.
 
 Y además, analiza:
@@ -419,17 +418,18 @@ Y además, analiza:
 - Después de **inundaciones**, obras o reparaciones en el pozo.
 - Si cambian el **sabor, el color o el olor**.
 - Con más frecuencia si en casa hay **embarazadas o bebés**.
-- Una vez, un análisis más amplio (arsénico, hierro, manganeso, metales) para conocer tu punto de partida. Tu laboratorio o el centro de salud de la zona te dirá qué es habitual en tu comarca.
+- Una vez, un análisis más amplio (arsénico, hierro, manganeso, metales) para conocer tu punto de partida. Un laboratorio de análisis de aguas te dirá qué es habitual en tu zona.
 
-## 3. Protege el pozo
+## 2. Protege el pozo
 
 Casi todos los problemas de bacterias vienen de fuera:
 
 - **Tapa sellada** y brocal por encima del suelo, con el terreno en pendiente hacia fuera.
-- Lejos de **fosas sépticas, estercoleros y gallineros**.
+- Lejos de **fosas sépticas, estercoleros y gallineros**. Como referencia, muchas guías técnicas recomiendan al menos unos **15 m** hasta una fosa séptica y unos **30 m** hasta su campo de drenaje, y más en suelos arenosos.
+- Mejor **cuesta arriba** de cualquier fuente de contaminación, nunca en su camino.
 - Nada de productos químicos almacenados cerca.
 
-## 4. Si el análisis da bacterias
+## 3. Si el análisis da bacterias
 
 Las guías sanitarias siguen este orden:
 
@@ -441,7 +441,7 @@ Las guías sanitarias siguen este orden:
 
 Si las bacterias vuelven, instala una **desinfección continua**.
 
-## 5. Tratamiento continuo: en este orden
+## 4. Tratamiento continuo: en este orden
 
 1. **Filtro de sedimentos** (habitualmente de 5 micras o menos): las partículas protegen a las bacterias de la luz ultravioleta.
 2. **Carbón activo**, si hay sabores u olores.
@@ -460,24 +460,18 @@ Si también recoges lluvia, consulta la guía de [recogida de agua de lluvia](/e
     },
     en: {
       slug: "private-well-water-testing-and-treatment",
-      title: "Drinking water from a private well: permits, testing and treatment",
+      title: "Drinking water from a private well: testing, protection and treatment",
       seoTitle: "Private well water: testing schedule and treatment order | Selfree",
       meta: "What to test in your well every year, what to do if bacteria show up, and the right order for sediment filters, carbon and UV.",
       excerpt: "Having a well doesn't mean having safe water. What to test each year, how to respond to bacteria and in what order to install treatment.",
       content: `A well is one of the most valuable parts of a self-sufficient home, but having water doesn't mean it's **safe to drink**. Public health guidance from several countries agrees on the essentials: test regularly, protect the well, and treat only what testing shows.
 
-## 1. Permits
+## 1. What to test and when
 
-- In most places groundwater is regulated. Check with your county or state health department, or your water authority, **before drilling**.
-- **In Spain**, small domestic wells (under 7,000 m³ a year, used on the same property) are registered with the river basin authority (Confederación Hidrográfica); drinking use usually requires a potability certificate.
-- Rules on distances to septic systems, streams and property lines vary locally.
-
-## 2. What to test and when
-
-The CDC and EPA recommend testing **at least once a year** for:
+Public health guidance (for example from the CDC and EPA) recommends testing **at least once a year** for:
 
 - **Total coliform bacteria and E. coli**: signs of contamination.
-- **Nitrate**: from fertiliser, manure and septic systems. Above the limit (10 mg/L as nitrogen in the US; 50 mg/L as nitrate in the EU), don't use the water for infant formula.
+- **Nitrate**: from fertiliser, manure and septic systems. The WHO sets a guideline value of **50 mg/L as nitrate** to protect bottle-fed babies; above it, don't use the water for infant formula.
 - **pH** and **total dissolved solids**.
 
 Also test:
@@ -485,17 +479,18 @@ Also test:
 - After **flooding**, well work or repairs.
 - If the **taste, colour or smell** changes.
 - More often if someone in the home is **pregnant or there's an infant**.
-- Once, a broader panel (arsenic, iron, manganese, metals) to know your baseline. Your health department can tell you what's common locally.
+- Once, a broader panel (arsenic, iron, manganese, metals) to know your baseline. A water-testing laboratory can tell you what's common in your area.
 
-## 3. Protect the well
+## 2. Protect the well
 
 Most bacteria problems come from outside:
 
 - A **sealed cap** with the casing above ground and the soil sloping away.
-- Well away from **septic systems, manure piles and chicken coops**.
+- Well away from **septic systems, manure piles and chicken coops**. As a reference, many technical guides recommend at least about **15 m (50 ft)** from a septic tank and **30 m (100 ft)** from its drainfield, and more in sandy soil.
+- Ideally **uphill** of any contamination source, never in its path.
 - No chemicals stored nearby.
 
-## 4. If a test shows bacteria
+## 3. If a test shows bacteria
 
 Health guidance follows this order:
 
@@ -507,7 +502,7 @@ Health guidance follows this order:
 
 If bacteria come back, install **continuous disinfection**.
 
-## 5. Continuous treatment, in this order
+## 4. Continuous treatment, in this order
 
 1. **Sediment filter** (typically 5 microns or finer): particles shield bacteria from ultraviolet light.
 2. **Activated carbon**, if there are tastes or odours.
@@ -749,7 +744,7 @@ Wood is the most self-sufficient heat source if you have woodland or access to i
 - **Burn wood below 20% moisture**; ideally 15–20%.
 - Freshly cut **oak** is around **40%**, and **pine** around **50%**.
 - After a season properly stacked it drops to about 20%. Dense hardwoods such as oak can take **two years**.
-- Moisture **isn't visible from outside**: "seasoned" wood sold commercially is often around 30%.
+- Moisture **isn't visible from outside**: one municipal firewood guide warns that holm oak dried for six months can still be at 40%.
 - Use a **moisture meter**; they're cheap. Split a log and measure the fresh face.
 
 ## 3. How to season and store it

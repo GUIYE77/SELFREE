@@ -12,12 +12,22 @@ export type Body = { slug: string; title: string; seoTitle: string; meta: string
  * es decir, si nadie lo ha editado desde el panel.
  */
 export const PREVIOUS_SEED_HASHES: Record<string, string[]> = {
-  "start-self-sufficiency:es": ["0d0f3365d02f0343", "0ffb008fb7803ef4", "389d5a375f14885a"],
-  "start-self-sufficiency:en": ["99dc88b43eddbdad", "a35f89d1d202fdff", "593b10153217b93f"],
-  "size-solar:es": ["292b7436027fcf06", "8dd3e0964f864e8d"],
-  "size-solar:en": ["348d97d69d02eb5b", "1a75f474ded1796a"],
-  "rainwater:es": ["1e76812147081141", "2677d5a2fcb8f50f"],
-  "rainwater:en": ["4003ef456539c638", "a31fa0d3357ced62"],
+  "start-self-sufficiency:es": ["2708b3d511329cbb", "0d0f3365d02f0343", "0ffb008fb7803ef4", "389d5a375f14885a"],
+  "start-self-sufficiency:en": ["0acb42666e06b280", "99dc88b43eddbdad", "a35f89d1d202fdff", "593b10153217b93f"],
+  "size-solar:es": ["814e4537624d7470", "292b7436027fcf06", "8dd3e0964f864e8d"],
+  "size-solar:en": ["ded5ec9c53c38f00", "348d97d69d02eb5b", "1a75f474ded1796a"],
+  "rainwater:es": ["f8cbdd99bf50cb50", "1e76812147081141", "2677d5a2fcb8f50f"],
+  "rainwater:en": ["a35798d4ce41db0e", "4003ef456539c638", "a31fa0d3357ced62"],
+  "home-garden:es": ["5fa35622ca73a752"],
+  "home-garden:en": ["b2335438835b0842"],
+  "backyard-chickens:es": ["5f9b8149d04cedeb"],
+  "backyard-chickens:en": ["5fc23cba05457a9c"],
+  "well-water:es": ["6b8dd8681099161f"],
+  "well-water:en": ["a838271e42d9c8d0"],
+  "food-preservation:es": ["158c941898042e95"],
+  "food-preservation:en": ["0f384205ff723692"],
+  "home-heating:es": ["a947051f9ea46ce1"],
+  "home-heating:en": ["cfdc2c93529e5c51"],
 };
 
 const PVGIS = { title: "PVGIS — Photovoltaic Geographical Information System (Comisión Europea, JRC)", url: "https://re.jrc.ec.europa.eu/pvg_tools/" };
@@ -36,9 +46,6 @@ const DIYSOLAR_REALITY = { title: "DIY Solar Power Forum — Reality check on bu
 const WINDSUN_COLD = { title: "Northern Arizona Wind & Sun (comunidad de usuarios) — carga de baterías LiFePO4 con frío", url: "https://forum.solar-electric.com/discussion/comment/422465" };
 const SOLARWEB_NOVATO = { title: "SolarWeb (comunidad de usuarios) — Nueva instalación de autoconsumo conectada a red: novato con muchas dudas", url: "https://www.solarweb.net/forosolar/fotovoltaica-sistemas-conectados-red/42669-nueva-instalacion-autoconsumo-conectada-red-novato-muchas-dudas-17.html" };
 const SOLARWEB_BATERIAS = { title: "SolarWeb (comunidad de usuarios) — Dudas autoconsumo FV con baterías", url: "https://www.solarweb.net/forosolar/fotovoltaica-sistemas-conectados-red/56751-dudas-autoconsumo-pv-baterias.html" };
-const SOLARWEB_COMPENSACION = { title: "SolarWeb (comunidad de usuarios) — Compensación de excedentes", url: "https://www.solarweb.net/forosolar/fotovoltaica-aspectos-economicos-legales-administrativos/45511-compensacion-excedentes.html" };
-const RD244 = { title: "BOE — Real Decreto 244/2019, de autoconsumo", url: "https://www.boe.es/eli/es/rd/2019/04/05/244" };
-const DATADIS = { title: "Datadis — plataforma de datos de consumo de las distribuidoras", url: "https://datadis.es" };
 const PERMIES_FIRSTFLUSH = { title: "Permies (comunidad de usuarios) — A first flush rainwater collection system that looked good on paper", url: "https://permies.com/t/71307/flush-rainwater-collection-system-looked" };
 const PERMIES_POTABLE = { title: "Permies (comunidad de usuarios) — Potable water with rainwater", url: "https://permies.com/t/149103/Potable-water-rainwater" };
 const PERMIES_RAINADVICE = { title: "Permies (comunidad de usuarios) — Rainwater harvesting advice", url: "https://permies.com/t/29132/Rainwater-harvesting-advice" };
@@ -53,7 +60,7 @@ export const SEED_ARTICLES: A[] = [
     category: "self_sufficiency",
     featured: true,
     related: ["paneles-solares-monocristalinos", "kit-recogida-agua-lluvia", "gallinero", "aislamiento-termico"],
-    sources: [PERMIES_COMMANDMENTS, PERMIES_FAMILY, PERMIES_SCRATCH, PERMIES_BEGINNER, DIYSOLAR_AUDIT, DATADIS, OECD],
+    sources: [PERMIES_COMMANDMENTS, PERMIES_FAMILY, PERMIES_SCRATCH, PERMIES_BEGINNER, DIYSOLAR_AUDIT, OECD],
     es: {
       slug: "como-empezar-a-ser-autosuficiente",
       title: "Cómo empezar a ser autosuficiente: lo que aprenden quienes ya lo han hecho",
@@ -76,7 +83,7 @@ Mientras observas, puedes empezar por lo que no se equivoca de sitio: medir el c
 
 Los usuarios que ya han dimensionado su instalación solar insisten en lo mismo: **no se puede diseñar sin datos reales de consumo**.
 
-- **Electricidad**: en España puedes descargar tu curva de consumo hora a hora en [Datadis](https://datadis.es) con el CUPS de tu factura. Te dirá no solo cuánto gastas, sino *cuándo*, que es lo que decide si te compensa una batería.
+- **Electricidad**: descarga tu consumo hora a hora desde el área de clientes de tu compañía eléctrica o la app de tu contador inteligente. Te dirá no solo cuánto gastas, sino *cuándo*, que es lo que decide si te compensa una batería.
 - **Aparatos concretos**: un medidor de enchufe barato revela consumos fantasma (routers, descodificadores, cargadores) y los aparatos que más gastan.
 - **Agua**: litros al día de la casa y, por separado, lo que necesitaría el riego en verano.
 - **Comida**: anota durante un mes qué compráis y cuánto cuesta. Te dirá qué merece la pena producir.
@@ -149,7 +156,7 @@ While you watch, start with things that can't go in the wrong place: measuring y
 
 Owners who have sized their own solar systems all say the same thing: **you can't design without real usage data**.
 
-- **Electricity**: download your hourly or half-hourly usage from your utility or smart-meter app (in the US, many utilities offer a "Green Button" download). It shows not just how much you use, but *when*, which is what decides whether a battery pays.
+- **Electricity**: download your hourly usage from your power company's customer area or your smart-meter app. It shows not just how much you use, but *when*, which is what decides whether a battery pays.
 - **Individual appliances**: a cheap plug-in meter reveals phantom loads (routers, set-top boxes, chargers) and your biggest consumers.
 - **Water**: daily household use and, separately, what summer watering would need.
 - **Food**: log what you buy for a month and what it costs. It shows what's worth growing.
@@ -206,7 +213,7 @@ Before investing, get several quotes and compare what each includes. You can req
     category: "solar",
     featured: true,
     related: ["paneles-solares-monocristalinos", "inversor-hibrido", "baterias-litio-lfp", "generador-auxiliar"],
-    sources: [DIYSOLAR_SIZE, DIYSOLAR_WINTER, DIYSOLAR_CLOUDY, DIYSOLAR_REALITY, DIYSOLAR_AUDIT, WINDSUN_COLD, SOLARWEB_NOVATO, SOLARWEB_BATERIAS, SOLARWEB_COMPENSACION, RD244, DATADIS, PVGIS],
+    sources: [DIYSOLAR_SIZE, DIYSOLAR_WINTER, DIYSOLAR_CLOUDY, DIYSOLAR_REALITY, DIYSOLAR_AUDIT, WINDSUN_COLD, SOLARWEB_NOVATO, SOLARWEB_BATERIAS, PVGIS],
     es: {
       slug: "como-dimensionar-instalacion-solar",
       title: "Cómo dimensionar una instalación solar: lo que no te cuentan las calculadoras",
@@ -219,7 +226,7 @@ Before investing, get several quotes and compare what each includes. You can req
 
 El error número uno, según los propios usuarios, es dimensionar con el consumo anual de la factura. Lo que importa es **cuándo** consumes:
 
-- En España, descarga tu curva horaria en [Datadis](https://datadis.es) con el CUPS. Bastan unos meses, pero lo ideal es un año entero.
+- Descarga tu consumo hora a hora desde el área de clientes de tu compañía eléctrica o la app de tu contador inteligente. Bastan unos meses, pero lo ideal es un año entero.
 - Mira qué parte de tu consumo cae en horas de sol y qué parte por la tarde y la noche.
 - Mide los aparatos grandes por separado: termo eléctrico, bomba de calor, horno, bomba de pozo.
 
@@ -229,11 +236,11 @@ El error número uno, según los propios usuarios, es dimensionar con el consumo
 
 **Potencia (kWp) ≈ consumo anual a cubrir (kWh) ÷ producción anual por kWp de tu ubicación**
 
-La producción por kWp de tu tejado exacto la da gratis [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/), de la Comisión Europea, según la orientación y la inclinación.
+La producción por kWp de tu tejado exacto la dan gratis herramientas como [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/), de la Comisión Europea, que cubre casi todo el mundo, según la orientación y la inclinación.
 
 *Ejemplo ilustrativo:* para cubrir 2.000 kWh al año en un lugar donde cada kWp produce 1.500 kWh, harían falta unos 2.000 ÷ 1.500 ≈ 1,3 kWp.
 
-En autoconsumo con red no se busca cubrir el 100 % del consumo con producción propia, sino **aprovechar al máximo lo que produces**. Lo que no consumes en el momento se vierte a la red y, con la compensación simplificada del [Real Decreto 244/2019](https://www.boe.es/eli/es/rd/2019/04/05/244), se descuenta de tu factura a un precio bastante más bajo que el de compra.
+En autoconsumo con red no se busca cubrir el 100 % del consumo con producción propia, sino **aprovechar al máximo lo que produces**. Lo que no consumes en el momento se vierte a la red, y casi siempre te lo pagan o descuentan a un precio más bajo que el de la electricidad que compras. Por eso cada kWh que consumes en el momento vale más que uno que viertes. Mira qué precio te paga tu compañía por los excedentes: cambia las cuentas más que ningún otro dato.
 
 ### ¿Batería física sí o no?
 
@@ -245,8 +252,8 @@ Una batería mayor que tus excedentes nunca se llena; una mayor que tu consumo n
 
 Lo que cuentan los consumidores con autoconsumo (experiencias de 2021 a 2023):
 
-- La batería física **rara vez se amortiza** si los excedentes se compensan a buen precio o si tu comercializadora ofrece «batería virtual».
-- Se justifica más con consumos nocturnos altos (coche eléctrico, bomba de calor), tarifas con mucha diferencia entre horas o ayudas.
+- La batería física **rara vez se amortiza** si te pagan bien los excedentes o si tu compañía ofrece «batería virtual».
+- Se justifica más con consumos nocturnos altos (coche eléctrico, bomba de calor), tarifas con mucha diferencia entre horas o necesidad de respaldo ante apagones.
 - No hagas el cálculo de amortización contando con que el precio de los excedentes se mantendrá: varios usuarios advierten de que es el dato más inestable.
 
 Simula con tu propia curva horaria antes de decidir.
@@ -289,7 +296,6 @@ Casi todas las instalaciones aisladas de vivienda familiar de las que hablan sus
 ## Antes de comprar
 
 - Comprueba las sombras de invierno, no solo las de verano.
-- En España, revisa los trámites de tu municipio y comunidad autónoma, y la modalidad de autoconsumo del RD 244/2019.
 - Pide presupuestos detallados con marcas, garantías, producción estimada por meses y consumo en vacío del inversor.
 
 Puedes obtener una estimación completa para tu caso con la [calculadora de autosuficiencia](/es/calculadora) y pedir presupuestos en el [directorio de empresas](/es/empresas).`,
@@ -316,11 +322,11 @@ The number-one mistake, according to owners themselves, is sizing from the annua
 
 **Array size (kW) ≈ annual usage to cover (kWh) ÷ annual output per kW at your location**
 
-Free tools such as NREL's PVWatts (US) or the European Commission's [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/) give the output per kW for your exact roof, orientation and tilt.
+Free tools such as the European Commission's [PVGIS](https://re.jrc.ec.europa.eu/pvg_tools/), which covers most of the world, give the output per kW for your exact roof, orientation and tilt.
 
 *Illustrative example:* to cover 2,000 kWh a year where each kW produces 1,500 kWh, you'd need about 2,000 ÷ 1,500 ≈ 1.3 kW.
 
-With the grid, the aim isn't to cover 100% of your usage. It's to **use as much of what you produce as possible**. What you don't use is exported, and how it's credited depends on your country and utility: net metering, an export tariff such as the UK's Smart Export Guarantee, or something less generous. Check your local scheme, because it changes the maths more than anything else.
+With the grid, the aim isn't to cover 100% of your usage. It's to **use as much of what you produce as possible**. What you don't use is exported, and it's almost always paid or credited at a lower price than the power you buy. That's why every kWh you use as it's produced is worth more than one you export. Find out what your power company pays for exports: it changes the maths more than anything else.
 
 ### Battery or not?
 
@@ -332,8 +338,8 @@ A battery bigger than your surplus never fills; one bigger than your night use n
 
 What owners report:
 
-- A battery **rarely pays for itself** if exports are credited at a good rate (full net metering, for example).
-- It makes more sense with high evening use (EV, heat pump), big time-of-use price gaps, outage backup needs or subsidies.
+- A battery **rarely pays for itself** if exports are paid well or your power company offers a "virtual battery".
+- It makes more sense with high evening use (EV, heat pump), big time-of-use price gaps or a need for backup during outages.
 - Don't build your payback on today's export rate staying put. Many owners warn it's the least stable number.
 
 Simulate with your own hourly data before deciding.
@@ -376,7 +382,6 @@ Almost every off-grid family home whose owners share their experience has a **ba
 ## Before you buy
 
 - Check winter shading, not just summer.
-- Check permits, interconnection rules and your utility's export terms.
 - Get detailed quotes with brands, warranties, month-by-month estimated output and the inverter's idle draw.
 
 You can get a full estimate for your case with the [self-sufficiency calculator](/en/calculator) and request quotes through the [company directory](/en/companies).`,
@@ -409,9 +414,9 @@ You can get a full estimate for your case with the [self-sufficiency calculator]
 
 ## El tamaño del depósito lo decide el verano, no el año
 
-El dato anual engaña. En buena parte de España llueve poco justo cuando más agua necesita el huerto. Por eso los usuarios con experiencia recomiendan dimensionar el depósito para **el periodo seco más largo de tu zona**:
+El dato anual engaña. En muchos climas llueve poco justo cuando más agua necesita el huerto. Por eso los usuarios con experiencia recomiendan dimensionar el depósito para **el periodo seco más largo de tu zona**:
 
-1. Busca la lluvia **mensual** de tu zona (en España, la publica AEMET).
+1. Busca la lluvia **mensual** de tu zona en el servicio meteorológico de tu país.
 2. Calcula cuánto necesitas en los meses secos, sobre todo para riego.
 3. El depósito debe acumular lo suficiente en los meses de lluvia para llegar al final del verano.
 
@@ -449,11 +454,9 @@ Los usuarios advierten de que un simple tubo desviador vertical suele quedarse c
 
 - **Riego y limpieza**: filtro de hojas y desvío de primeras lluvias.
 - **Inodoros y lavadora**: además, filtración de sedimentos.
-- **Consumo humano**: ningún tejado da agua potable sin tratamiento. Hace falta filtración por etapas, desinfección (por ejemplo, ultravioleta) y **análisis periódicos en laboratorio**. Sigue las guías de calidad del agua de la OMS y la normativa de tu comunidad autónoma.
+- **Consumo humano**: ningún tejado da agua potable sin tratamiento. Hace falta filtración por etapas, desinfección (por ejemplo, ultravioleta) y **análisis periódicos en laboratorio**. Toma como referencia las guías de calidad del agua de la OMS.
 
-## Aspectos legales en España
-
-La recogida de pluviales del propio tejado para riego suele estar permitida, pero los usos interiores, la conexión con la red de la vivienda y los depósitos enterrados pueden requerir trámites municipales. Algunos municipios incluso la exigen en obra nueva. Consulta en tu ayuntamiento antes de instalar.
+Si usas el agua de lluvia dentro de casa, mantén su circuito **separado** del de agua potable y pon una válvula antirretorno: así nunca puede entrar agua sin tratar en las tuberías de beber.
 
 Calcula cuánta agua podrías aportar en tu caso con la [calculadora de autosuficiencia](/es/calculadora).`,
     },
@@ -480,7 +483,7 @@ Calcula cuánta agua podrías aportar en tu caso con la [calculadora de autosufi
 
 The annual figure is misleading. In many climates the least rain falls exactly when the garden needs the most water. That's why experienced users size the tank for **the longest dry spell in your area**:
 
-1. Look up your **monthly** rainfall (from your national weather service).
+1. Look up your **monthly** rainfall from your country's weather service.
 2. Work out what you need through the dry months, especially for irrigation.
 3. The tank must store enough during the wet months to last to the end of the dry season.
 
@@ -519,11 +522,9 @@ Users warn that a single vertical diverter pipe often holds too little for a lar
 
 - **Irrigation and cleaning**: leaf screen plus first-flush diversion.
 - **Toilets and laundry**: add sediment filtration.
-- **Drinking**: no roof gives drinkable water without treatment. You need staged filtration, disinfection (UV, for example) and **regular laboratory testing**. Follow the WHO drinking-water quality guidelines and your local rules.
+- **Drinking**: no roof gives drinkable water without treatment. You need staged filtration, disinfection (UV, for example) and **regular laboratory testing**. Use the WHO drinking-water quality guidelines as your reference.
 
-## Legal considerations
-
-Rules vary a lot. In the UK and Australia, collecting roof water is generally allowed. In the US it's legal in every state, but a few (such as Colorado) limit how much you can store. Indoor use and connecting to household plumbing usually need permits and backflow protection. Check with your local authority before installing.
+If you use rainwater indoors, keep its pipework **separate** from the drinking-water supply and fit a backflow preventer, so untreated water can never get into the drinking lines.
 
 Work out how much water you could provide with the [self-sufficiency calculator](/en/calculator).`,
     },
