@@ -54,8 +54,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
         </div>
       </header>
       <div className="container-x">
-        <div className="-mt-0 overflow-hidden rounded-b-3xl">
-          <div className="aspect-[21/7] max-h-[380px] w-full overflow-hidden rounded-xl"><ProductVisual area={area} kind={GUIDE_ART[a.translationKey] || undefined} imageUrl={a.coverImage} alt={a.title} /></div>
+        <div className="pt-8">
+          <div className="aspect-[20/13] w-full max-w-xl overflow-hidden rounded-xl"><ProductVisual area={area} kind={GUIDE_ART[a.translationKey] || undefined} imageUrl={a.coverImage} alt={a.title} /></div>
         </div>
         <div className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="max-w-3xl">
