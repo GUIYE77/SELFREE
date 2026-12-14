@@ -180,7 +180,7 @@ You can exercise your rights of access, rectification, erasure, objection, restr
 - **Analítica** (Google Analytics 4 o Plausible, si están activados): medir el uso de la web de forma agregada.
 - **Publicidad** (Google AdSense, si está activado): mostrar anuncios.
 
-Los clics en enlaces de afiliado se registran en nuestro servidor sin cookies y con la IP anonimizada.
+Los clics en enlaces de afiliado y las visitas se registran en nuestro servidor sin cookies: guardamos la página, el idioma, el país de compra, la web de procedencia y el tipo de dispositivo, con un identificador diario irreversible que no permite reconocerte de un día para otro. No guardamos tu IP.
 
 Puedes cambiar tu elección en cualquier momento borrando las cookies del navegador o desde el aviso de cookies.`,
     },
@@ -201,7 +201,7 @@ Puedes cambiar tu elección en cualquier momento borrando las cookies del navega
 - **Analytics** (Google Analytics 4 or Plausible, if enabled): aggregate usage measurement.
 - **Advertising** (Google AdSense, if enabled): displaying ads.
 
-Affiliate link clicks are logged on our server without cookies and with an anonymised IP.
+Affiliate link clicks and page views are logged on our server without cookies: we store the page, language, shopping country, referring site and device type, with a non-reversible daily identifier that cannot recognise you from one day to the next. We do not store your IP.
 
 You can change your choice at any time by clearing your browser cookies or from the cookie notice.`,
     },

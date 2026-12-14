@@ -268,6 +268,25 @@ export const conversions = sqliteTable("conversions", {
   createdAt: ts("created_at").notNull().default(now),
 });
 
+/**
+ * Page views (own analytics, no cookies). visitorHash = hash(IP + user agent + day + salt):
+ * counts unique visitors per day without being able to identify or follow anyone across days.
+ */
+export const pageviews = sqliteTable(
+  "pageviews",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    path: text("path").notNull(),
+    lang: text("lang"),
+    market: text("market"),
+    referrer: text("referrer"),
+    device: text("device"),
+    visitorHash: text("visitor_hash"),
+    createdAt: ts("created_at").notNull().default(now),
+  },
+  (t) => [index("pageviews_created").on(t.createdAt)],
+);
+
 export const events = sqliteTable(
   "events",
   {
