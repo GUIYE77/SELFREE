@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GUIDE_ART } from "@/lib/guides";
 import { notFound, redirect } from "next/navigation";
 import { isLocale, path, type Locale } from "@/lib/i18n/config";
-import { getDict, t } from "@/lib/i18n";
+import { getDict } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { articleSlugIn, getArticle, getArticleTranslations, listProducts, localizeProduct } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
     notFound();
   }
   const d = getDict(lang);
-  const { html, minutes } = renderMarkdown(a.content);
+  const { html } = renderMarkdown(a.content);
   const related = a.relatedProductSlugs.length ? listProducts().filter((p) => a.relatedProductSlugs.includes(p.slug)).map((p) => localizeProduct(p, lang)) : [];
   const area = { solar: "energy", water: "water", gardening: "food", homes: "housing", rural_life: "food", preparedness: "food" }[a.category] ?? "housing";
   const url = SITE_URL + path(lang, "blog", a.slug);
@@ -54,7 +54,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
           <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfree" }, { href: path(lang, "blog"), label: d.nav.blog }, { label: d.blog.categories[a.category] ?? a.category }]} />
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl">{a.title}</h1>
           <p className="mt-4 max-w-3xl text-lg text-ink-muted">{a.excerpt}</p>
-          <p className="mt-6 text-sm text-ink-muted">{t(d.blog.readingTime, { min: minutes })}</p>
         </div>
       </header>
       <div className="container-x">
