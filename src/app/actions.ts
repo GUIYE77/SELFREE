@@ -25,7 +25,7 @@ export async function runCalculation(raw: unknown, lang: string): Promise<{ ok: 
   const output = calculate({ ...input, currency: country.currency }, country.data, region?.data, getMethodParams());
 
   const id = newId(8);
-  db.insert(schema.calcResults).values({ id, lang: isLocale(lang) ? lang : "es", country: input.country, input, output }).run();
+  db.insert(schema.calcResults).values({ id, lang: isLocale(lang) ? lang : "en", country: input.country, input, output }).run();
   trackEvent("calc_complete", { lang, country: input.country, meta: { goal: input.goal } });
   return { ok: true, id, output };
 }
@@ -54,7 +54,7 @@ const quoteSchema = z.object({
 const emptyToUndef = (v: FormDataEntryValue | null) => (v === null || v === "" ? undefined : v);
 
 export async function submitQuote(_: FormState, form: FormData): Promise<FormState> {
-  const lang = (isLocale(form.get("lang") as string) ? form.get("lang") : "es") as Locale;
+  const lang = (isLocale(form.get("lang") as string) ? form.get("lang") : "en") as Locale;
   const d = getDict(lang).quote;
   if (!(await spamCheck(form))) return { ok: false, message: d.errors.spam };
   const ip = await clientIp();
@@ -161,7 +161,7 @@ const appSchema = z.object({
 });
 
 export async function submitCompanyApplication(_: FormState, form: FormData): Promise<FormState> {
-  const lang = (isLocale(form.get("lang") as string) ? form.get("lang") : "es") as Locale;
+  const lang = (isLocale(form.get("lang") as string) ? form.get("lang") : "en") as Locale;
   const d = getDict(lang);
   if (!(await spamCheck(form))) return { ok: false, message: d.quote.errors.spam };
   if (!rateLimit(`app:${await clientIp()}`, 5, 60 * 60_000)) return { ok: false, message: d.quote.errors.rate };
@@ -185,7 +185,7 @@ export async function submitCompanyApplication(_: FormState, form: FormData): Pr
 
 // ── Boletín / lista de espera ────────────────────────────────────────
 export async function subscribe(_: FormState, form: FormData): Promise<FormState> {
-  const lang = (isLocale(form.get("lang") as string) ? form.get("lang") : "es") as Locale;
+  const lang = (isLocale(form.get("lang") as string) ? form.get("lang") : "en") as Locale;
   const d = getDict(lang);
   if (!(await spamCheck(form))) return { ok: false, message: d.quote.errors.spam };
   if (!rateLimit(`sub:${await clientIp()}`, 5, 60 * 60_000)) return { ok: false, message: d.quote.errors.rate };

@@ -4,12 +4,8 @@ import { verifySessionToken, SESSION_COOKIE } from "@/lib/auth/token";
 
 function preferredLocale(req: NextRequest): Locale {
   const cookie = req.cookies.get("selfora_lang")?.value;
+  // Si el visitante ya eligió idioma, se respeta; si no, inglés por defecto.
   if (isLocale(cookie)) return cookie;
-  const header = req.headers.get("accept-language") ?? "";
-  for (const part of header.split(",")) {
-    const code = part.split(";")[0].trim().slice(0, 2).toLowerCase();
-    if (isLocale(code)) return code;
-  }
   return DEFAULT_LOCALE;
 }
 
