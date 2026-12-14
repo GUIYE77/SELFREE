@@ -451,6 +451,42 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
+  biomass: {
+    area: "housing",
+    body: (
+      <>
+        {ground(C.leaf, 210)}
+        <path d="M0 150 C70 120 140 140 210 118 C290 94 350 126 400 112 V210 H0Z" fill="#c9d8b9" opacity="0.6" />
+        {/* Leñero cubierto */}
+        <path d="M40 96 L196 80 L200 96 L44 112Z" fill={C.forest} />
+        <rect x="52" y="108" width="8" height="102" fill={C.wood} />
+        <rect x="182" y="94" width="8" height="116" fill={C.wood} />
+        {[0, 1, 2, 3].map((r) =>
+          [0, 1, 2, 3, 4].map((c) => (
+            <g key={`${r}-${c}`} transform={`translate(${70 + c * 23 + (r % 2) * 11} ${188 - r * 22})`}>
+              <circle r="11" fill={C.woodLight} stroke={C.wood} strokeWidth="3" />
+              <circle r="4" fill="none" stroke={C.wood} strokeWidth="2" />
+            </g>
+          )),
+        )}
+        {/* Tocón con hacha */}
+        <rect x="236" y="168" width="54" height="42" rx="4" fill={C.wood} />
+        <ellipse cx="263" cy="168" rx="27" ry="8" fill={C.woodLight} stroke={C.wood} strokeWidth="3" />
+        <path d="M262 166 L232 96" stroke={C.ink} strokeWidth="7" strokeLinecap="round" />
+        <path d="M250 150 l24 -6 l2 22 l-22 2Z" fill={C.red} />
+        <path d="M254 166 l18 -2" stroke={C.metal} strokeWidth="4" strokeLinecap="round" />
+        {/* Saco de pellets */}
+        <g transform="translate(296 128)">
+          <path d="M6 0 H62 L68 82 H0Z" fill={C.white} stroke={C.forest} strokeWidth="4" />
+          <rect x="14" y="22" width="40" height="22" rx="4" fill={C.leaf} />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <rect key={i} x={10 + i * 9} y="58" width="7" height="12" rx="3" fill={C.woodLight} />
+          ))}
+        </g>
+        {sun(320, 52, 22)}
+      </>
+    ),
+  },
   rural_equipment: {
     area: "housing",
     body: (
@@ -503,6 +539,8 @@ const ART: Record<string, Art> = {
     ),
   },
 };
+
+ART.beekeeping = ART.beehive;
 
 export function hasProductArt(kind: string) {
   return kind in ART;

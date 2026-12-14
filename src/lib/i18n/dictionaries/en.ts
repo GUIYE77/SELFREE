@@ -419,6 +419,8 @@ const en: Dictionary = {
       drip_irrigation: "Irrigation",
       preservation: "Preserving",
       chicken_coop: "Chicken coops",
+      beekeeping: "Beekeeping",
+      biomass: "Biomass",
       insulation: "Insulation",
       heating: "Heating & cooling",
       rural_equipment: "Rural equipment",

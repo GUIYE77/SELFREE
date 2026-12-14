@@ -77,8 +77,13 @@ export const SEED_PRODUCTS: Seed[] = [
   },
   {
     slug: "gallinero", area: "food", kind: "chicken_coop",
-    es: { name: "Gallinero", desc: "Refugio con ponederos, aseladeros y zona de paseo para un pequeño grupo de gallinas.", features: ["Ponederos y aseladeros", "Protección contra depredadores", "Fácil limpieza"], pros: ["Huevos frescos", "Aprovecha restos de cocina", "Abono para el huerto"], cons: ["Cuidado diario", "Normativa sobre animales en tu municipio", "Necesita espacio exterior"] },
-    en: { name: "Chicken coop", desc: "Shelter with nest boxes, roosts and a run for a small flock.", features: ["Nest boxes and roosts", "Predator protection", "Easy to clean"], pros: ["Fresh eggs", "Uses kitchen scraps", "Fertiliser for the garden"], cons: ["Daily care", "Local rules on keeping animals", "Needs outdoor space"] },
+    es: { name: "Gallinero", desc: "Refugio con ponederos, aseladeros y zona de paseo para un pequeño grupo de gallinas.", features: ["Ponederos y aseladeros", "Protección contra depredadores", "Fácil limpieza"], pros: ["Huevos frescos", "Aprovecha restos de cocina", "Abono para el huerto"], cons: ["Cuidado diario", "Hay que protegerlas de depredadores", "Necesita espacio exterior"] },
+    en: { name: "Chicken coop", desc: "Shelter with nest boxes, roosts and a run for a small flock.", features: ["Nest boxes and roosts", "Predator protection", "Easy to clean"], pros: ["Fresh eggs", "Uses kitchen scraps", "Fertiliser for the garden"], cons: ["Daily care", "Must be protected from predators", "Needs outdoor space"] },
+  },
+  {
+    slug: "equipo-de-apicultura", area: "food", kind: "beekeeping",
+    es: { name: "Equipo de apicultura", desc: "Colmenas, traje con velo, guantes, ahumador y palanca: lo básico para empezar con dos colmenas.", features: ["Colmena Langstroth, Layens o de barras superiores (top bar)", "Traje o chaqueta con velo y guantes", "Ahumador, palanca y cepillo de abejas"], pros: ["Miel, cera y polen propios", "Mejor polinización del huerto y los frutales", "Ocupa muy poco terreno"], cons: ["El primer año casi no hay miel", "Hay que controlar la varroa cada temporada", "No apto si alguien en casa es alérgico a las picaduras"] },
+    en: { name: "Beekeeping equipment", desc: "Hives, veiled suit, gloves, smoker and hive tool: the basics to start with two hives.", features: ["Langstroth, Layens or top-bar hive", "Veiled suit or jacket and gloves", "Smoker, hive tool and bee brush"], pros: ["Your own honey, wax and pollen", "Better pollination of garden and orchard", "Takes up very little land"], cons: ["Little or no honey in the first year", "Varroa must be monitored every season", "Not suitable if someone at home is allergic to stings"] },
   },
   {
     slug: "equipos-de-conservacion", area: "food", kind: "preservation",
@@ -94,6 +99,11 @@ export const SEED_PRODUCTS: Seed[] = [
     slug: "climatizacion-eficiente", area: "housing", kind: "heating",
     es: { name: "Climatización eficiente", desc: "Bombas de calor, estufas de biomasa y sistemas de ventilación con recuperación de calor.", features: ["Rendimiento estacional (SCOP/SEER)", "Compatibles con autoconsumo solar", "Opciones con combustible local (leña, pellet)"], pros: ["Grandes ahorros frente a sistemas antiguos", "La bomba de calor aprovecha la energía solar", "La biomasa usa recursos propios"], cons: ["Inversión inicial", "La biomasa requiere almacenamiento y limpieza", "Dimensionado profesional"] },
     en: { name: "Efficient heating & cooling", desc: "Heat pumps, biomass stoves and heat-recovery ventilation.", features: ["Seasonal efficiency (SCOP/SEER)", "Pairs with solar self-consumption", "Local-fuel options (wood, pellets)"], pros: ["Big savings vs. old systems", "Heat pumps use your solar power", "Biomass uses your own resources"], cons: ["Upfront investment", "Biomass needs storage and cleaning", "Needs professional sizing"] },
+  },
+  {
+    slug: "calefaccion-de-biomasa", area: "housing", kind: "biomass",
+    es: { name: "Calefacción de biomasa", desc: "Estufas y calderas de leña o pellet, y lo necesario para preparar tu propia leña: hacha, rajador y medidor de humedad.", features: ["Estufa de leña (sin electricidad) o de pellet (automática)", "Caldera de leña con depósito de inercia o caldera de pellet", "Medidor de humedad: la leña debe estar por debajo del 20 %"], pros: ["Puede usar leña de tu propia finca", "La estufa de leña calienta aunque se vaya la luz", "Coste de combustible estable"], cons: ["Necesita espacio para almacenar el combustible seco", "Limpieza de cenizas y deshollinado periódico", "La estufa de pellet no funciona sin electricidad"] },
+    en: { name: "Biomass heating", desc: "Wood and pellet stoves and boilers, plus the kit to prepare your own firewood: splitting axe, log splitter and moisture meter.", features: ["Wood stove (no electricity) or pellet stove (automatic)", "Log boiler with buffer tank, or pellet boiler", "Moisture meter: firewood should be below 20%"], pros: ["Can run on wood from your own land", "A wood stove keeps heating in a power cut", "Stable fuel cost"], cons: ["Needs dry storage space for fuel", "Ash removal and regular chimney sweeping", "Pellet stoves stop without electricity"] },
   },
   {
     slug: "equipamiento-rural", area: "housing", kind: "rural_equipment",

@@ -10,6 +10,7 @@ export const GUIDE_ORDER = [
   "size-solar",
   "food-preservation",
   "home-heating",
+  "biomass-heating",
 ];
 
 export const GUIDE_ART: Record<string, string> = {
@@ -23,6 +24,7 @@ export const GUIDE_ART: Record<string, string> = {
   "size-solar": "",
   "food-preservation": "preservation",
   "home-heating": "heating",
+  "biomass-heating": "biomass",
 };
 
 export function sortGuides<T extends { translationKey: string }>(list: T[]): T[] {
@@ -45,6 +47,7 @@ const GUIDE_AREAS: Record<string, GuideArea[]> = {
   "size-solar": ["energy"],
   "food-preservation": ["food"],
   "home-heating": ["housing", "energy"],
+  "biomass-heating": ["energy", "housing"],
 };
 const CATEGORY_AREA: Record<string, GuideArea> = { solar: "energy", water: "water", gardening: "food", rural_life: "food", preparedness: "food", homes: "housing", tools: "housing", comparisons: "housing", self_sufficiency: "housing" };
 

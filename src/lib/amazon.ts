@@ -51,6 +51,11 @@ export const AMAZON_SEARCHES: Record<string, AmazonSearch[]> = {
   "riego-por-goteo": [{ es: "Kits de riego por goteo", en: "Drip irrigation kits", q: { ES: "kit riego por goteo", US: "drip irrigation kit", UK: "drip irrigation kit", AU: "drip irrigation kit" } }],
   invernadero: [{ es: "Invernaderos", en: "Greenhouses", q: { ES: "invernadero de jardín", US: "greenhouse kit", UK: "greenhouse", AU: "greenhouse" } }],
   gallinero: [{ es: "Gallineros", en: "Chicken coops", q: { ES: "gallinero", US: "chicken coop", UK: "chicken coop", AU: "chicken coop" } }],
+  "equipo-de-apicultura": [
+    { es: "Colmenas", en: "Beehives", q: { ES: "colmena Langstroth", US: "Langstroth beehive", UK: "National beehive", AU: "Langstroth beehive" } },
+    { es: "Trajes de apicultor", en: "Beekeeping suits", q: { ES: "traje de apicultor", US: "beekeeping suit", UK: "beekeeping suit", AU: "beekeeping suit" } },
+    { es: "Ahumadores y palancas", en: "Smokers & hive tools", q: { ES: "ahumador apicultura", US: "bee smoker hive tool", UK: "bee smoker hive tool", AU: "bee smoker hive tool" } },
+  ],
   "equipos-de-conservacion": [
     { es: "Deshidratadores", en: "Food dehydrators", q: { ES: "deshidratador de alimentos", US: "food dehydrator", UK: "food dehydrator", AU: "food dehydrator" } },
     { es: "Envasadoras al vacío", en: "Vacuum sealers", q: { ES: "envasadora al vacío", US: "vacuum sealer", UK: "vacuum sealer", AU: "vacuum sealer" } },
@@ -61,6 +66,12 @@ export const AMAZON_SEARCHES: Record<string, AmazonSearch[]> = {
     { es: "Bombas de calor", en: "Heat pumps", q: { ES: "bomba de calor", US: "mini split heat pump", UK: "air source heat pump", AU: "reverse cycle air conditioner" } },
     { es: "Estufas de leña y pellets", en: "Wood & pellet stoves", q: { ES: "estufa de pellets", US: "pellet stove", UK: "wood burning stove", AU: "wood heater" } },
     { es: "Ventilación con recuperación de calor", en: "Heat recovery ventilation", q: { ES: "recuperador de calor ventilación", US: "heat recovery ventilator", UK: "heat recovery ventilation unit", AU: "heat recovery ventilation" } },
+  ],
+  "calefaccion-de-biomasa": [
+    { es: "Estufas de leña", en: "Wood stoves", q: { ES: "estufa de leña", US: "wood stove", UK: "wood burning stove", AU: "wood heater" } },
+    { es: "Estufas de pellets", en: "Pellet stoves", q: { ES: "estufa de pellets", US: "pellet stove", UK: "pellet stove", AU: "pellet heater" } },
+    { es: "Medidores de humedad de leña", en: "Firewood moisture meters", q: { ES: "medidor humedad leña", US: "firewood moisture meter", UK: "log moisture meter", AU: "firewood moisture meter" } },
+    { es: "Hachas y rajadores de leña", en: "Splitting axes & log splitters", q: { ES: "hacha para partir leña", US: "splitting axe", UK: "log splitting axe", AU: "splitting axe" } },
   ],
   "equipamiento-rural": [
     { es: "Motocultores", en: "Tillers", q: { ES: "motocultor", US: "garden tiller", UK: "garden tiller", AU: "garden tiller" } },
@@ -136,6 +147,10 @@ export const AMAZON_PICKS: Record<string, ModelPick[]> = {
     { name: { es: "Presto 16 qt (olla para conservas a presión)", en: "Presto 16-quart pressure canner" }, why: { es: "Elegida mejor olla para conservas a presión por varias guías.", en: "Named best overall pressure canner by several guides." }, source: { name: "Money: best pressure canners", url: "https://money.com/best-pressure-canner" }, q: { US: "Presto 16 quart pressure canner" } },
     { name: { es: "NESCO VS-12 (envasadora al vacío)", en: "NESCO VS-12 vacuum sealer" }, why: { es: "Envasadora favorita en las pruebas de Cook's Illustrated.", en: "Cook's Illustrated's favorite vacuum sealer." }, source: { name: "Cook's Illustrated: vacuum sealers", url: "https://cooksillustrated.com/equipment_reviews/1536-vacuum-sealers" }, q: { US: "NESCO VS-12 vacuum sealer" } },
   ],
+  "calefaccion-de-biomasa": [
+    { name: { es: "Fiskars X27 (hacha para partir leña)", en: "Fiskars X27 (splitting axe)" }, why: { es: "Mejor hacha en general en las pruebas de Bob Vila (19 hachas, 38 horas partiendo leña) y mejor relación calidad-precio en GearJunkie. Mango largo, pensado para personas altas.", en: "Best overall in Bob Vila's tests (19 axes, 38 hours splitting firewood) and best budget splitting axe at GearJunkie. Long handle, suits taller users." }, source: { name: "Bob Vila: best axes, tested", url: "https://www.bobvila.com/reviews/best-axe/" }, q: { ES: "Fiskars X27", US: "Fiskars X27 splitting axe", UK: "Fiskars X27 splitting axe", AU: "Fiskars X27 splitting axe" } },
+    { name: { es: "General Tools MMD4E (medidor de humedad)", en: "General Tools MMD4E (moisture meter)" }, why: { es: "Medidor de púas, el más citado para leña: aviso sonoro y lecturas cercanas a medidores profesionales mucho más caros.", en: "Pin-type meter, the most cited for firewood: audible alerts and readings close to far pricier professional meters." }, source: { name: "Woodsmith: wood moisture meter", url: "https://www.woodsmith.com/review/wood-moisture-meter/" }, q: { US: "General Tools MMD4E", UK: "General Tools MMD4E moisture meter", AU: "General Tools MMD4E moisture meter" } },
+  ],
   "equipamiento-rural": [
     { name: { es: "Husqvarna 440 (motosierra de gasolina)", en: "Husqvarna 440 (gas chainsaw)" }, why: { es: "Elegida como mejor motosierra de gasolina en las pruebas de Reviewed: tamaño adecuado para una casa con terreno, potente y fácil de arrancar.", en: "Reviewed's best gas chainsaw: homeowner-sized, powerful and easy to start." }, source: { name: "Reviewed: the best chainsaws", url: "https://www.reviewed.com/home-outdoors/best-right-now/the-best-chainsaws" }, q: all("Husqvarna 440 chainsaw") },
     { name: { es: "EGO Power+ (motosierra de batería)", en: "EGO Power+ CS1611 (cordless chainsaw)" }, why: { es: "Mejor motosierra de batería en las pruebas de Reviewed: sin gasolina ni mezcla, menos ruido y arranque inmediato. En Europa se vende con otra referencia (CS1610E).", en: "Reviewed's best battery chainsaw: no fuel mixing, quieter and starts instantly." }, source: { name: "Reviewed: the best chainsaws", url: "https://www.reviewed.com/home-outdoors/best-right-now/the-best-chainsaws" }, q: { ES: "EGO Power+ motosierra", US: "EGO Power+ CS1611", UK: "EGO Power+ chainsaw", AU: "EGO Power+ chainsaw" } },
@@ -158,6 +173,7 @@ for (const list of [...Object.values(AMAZON_SEARCHES), ...Object.values(AMAZON_P
 AMAZON_SEARCHES.invernadero[0].q.IE = "polytunnel";
 AMAZON_SEARCHES["aislamiento-termico"][0].q.IE = "attic insulation roll";
 AMAZON_SEARCHES["climatizacion-eficiente"][1].q.IE = "multi fuel stove";
+AMAZON_SEARCHES["calefaccion-de-biomasa"][0].q.IE = "multi fuel stove";
 
 /** Models that make particular sense in Ireland (Irish brands and the Irish climate). */
 const IRELAND_PICKS: Record<string, ModelPick[]> = {
@@ -185,6 +201,7 @@ AMAZON_SEARCHES["deposito-de-agua"][0].q.CA = "rain barrel";
 AMAZON_SEARCHES["aislamiento-termico"][0].q.CA = "mineral wool insulation batts";
 AMAZON_SEARCHES["climatizacion-eficiente"][0].q.CA = "cold climate mini split heat pump";
 AMAZON_SEARCHES["climatizacion-eficiente"][1].q.CA = "wood stove";
+AMAZON_SEARCHES["equipo-de-apicultura"][0].q.CA = "Langstroth beehive";
 
 /** Models that make particular sense in Canada (Canadian brands and very cold winters). */
 const CANADA_PICKS: Record<string, ModelPick[]> = {

@@ -98,6 +98,23 @@ const MIZZOU_WOOD = s("University of Missouri Extension — Wood fuel for heatin
 const PSU_WOOD = s("Penn State Extension — Heating with wood: an introduction", "https://extension.psu.edu/heating-with-wood-an-introduction");
 const GUIA_LENAS = s("Ayuntamiento de San Esteban del Valle — Guía de leñas para calefacción", "https://www.sanestebandelvalle.es/pdf/guia_lenas_calefaccion.pdf");
 
+// Biomasa
+const CORNELL_EQUIP = s("Cornell Cooperative Extension — Heating with wood: comparing combustion equipment", "https://albany.cce.cornell.edu/energy/heating-with-wood/comparing-combustion-equipment");
+const CAT_WOOD = s("Centre for Alternative Technology — Wood-fired heating", "https://cat.org.uk/info-resources/free-information-service/energy/wood-fired-heating/");
+const HB_BIOMASS = s("Homebuilding & Renovating — Biomass boilers: an expert guide", "https://www.homebuilding.co.uk/advice/biomass-boilers");
+const GBA_BIOMASS = s("Green Building Advisor — Biomass boilers: taking wood hauling out of the user's hands", "https://www.greenbuildingadvisor.com/article/biomass-boilers-part-2-taking-wood-hauling-out-of-the-users-hands");
+const BV_PELLET = s("Bob Vila — Pellet stove vs. wood stove", "https://bobvila.com/articles/pellet-stove-vs-wood-stove");
+const CONS_HANDBOOK = s("The Conservation Handbooks — Wood as a fuel (rendimiento del monte bajo)", "https://conservationhandbooks.com/?p=424");
+const OK_WOODLOT = s("Oklahoma Department of Agriculture, Forestry — Managing your woodlot for firewood", "https://ag.ok.gov/wp-content/uploads/2020/12/Forestry-landowner-assistance-Managing-Your-Woodlot-for-Firewood.pdf");
+const ISU_FIREWOOD = s("Iowa State University Extension — Wood for fuel", "https://naturalresources.extension.iastate.edu/tags/firewood");
+const NW_COPPICE = s("Northern Woodlands — Coppicing firewood", "https://northernwoodlands.org/articles/article/coppicing-firewood");
+const EPA_BURN = s("EPA Burn Wise — Best wood-burning practices", "https://www.epa.gov/burnwise/best-wood-burning-practices");
+const HEARTH_GASIFIER = s("Hearth.com (comunidad de usuarios) — Gasifier dilemma", "https://hearth.com/talk/threads/gasifier-dilemma.86533/page-2");
+const HEARTH_COPPICE = s("Hearth.com (comunidad de usuarios) — Does anyone coppice trees for firewood?", "https://www.hearth.com/talk/threads/does-anyone-coppice-trees-for-firewood-anymore.74239/");
+const PERMIES_WOODFUEL = s("Permies (comunidad de usuarios) — Sustainable planning of wood fuel consumption", "https://permies.com/t/69205/Sustainable-Planning-Wood-Fuel-Consumption");
+const EARTH911_BIOGAS = s("Earth911 — Home biogas digesters turn waste into green energy", "https://earth911.com/eco-tech/home-biogas-digesters-turn-waste-into-green-energy/");
+const SIMPLICITY_BIOGAS = s("Simplicity Collective — Home biogas review: independent assessment", "https://simplicitycollective.com/home-biogas-review-independent-assessment-from-australia");
+
 export const FUNDAMENTAL_ARTICLES: A[] = [
   // ───────────────────────────── HUERTO ─────────────────────────────
   {
@@ -659,7 +676,7 @@ Ducks are more vulnerable than chickens: they can't fly, they're slow on land an
     key: "beekeeping",
     category: "rural_life",
     featured: true,
-    related: ["herramientas-de-huerto", "equipos-de-conservacion", "semillas-de-huerto"],
+    related: ["equipo-de-apicultura", "herramientas-de-huerto", "equipos-de-conservacion"],
     sources: [UGA_BEES, ACES_COLONY, UF_NUCS, BEECULTURE_TWO, MAAREC_STOCK, NCSU_TYPES, MEN_HIVES, HONEYBEESUITE_HIVE, ALMANAC_HIVES, MSU_ALCOHOL, UF_VARROA, UMN_VARROA, MSU_SITE, HONEYBEESUITE_MISTAKES, PSU_ES, PSU_BEES_ES, ALLERGY_NETWORK],
     es: {
       slug: "apicultura-para-empezar-colmenas-en-casa",
@@ -1147,7 +1164,7 @@ It gives the most independence, and it's the only method with a serious risk if 
   {
     key: "home-heating",
     category: "homes",
-    related: ["aislamiento-termico", "climatizacion-eficiente", "equipamiento-rural", "kit-de-herramientas"],
+    related: ["calefaccion-de-biomasa", "aislamiento-termico", "climatizacion-eficiente", "equipamiento-rural"],
     sources: [ESTAR_SEAL, DOE_AIR, PNNL_ATTIC, EPA_MOISTURE, CTFC_LENA, GUIA_LENAS, WVU_FIREWOOD, MIZZOU_WOOD, PSU_WOOD],
     es: {
       slug: "calefaccion-autosuficiente-aislar-y-lena",
@@ -1196,6 +1213,7 @@ Anota lo que quemas el primer invierno y planifica el siguiente con tu dato real
 ## 6. Otras opciones
 
 - Si tienes placas solares, una **bomba de calor** eficiente puede cubrir la entretemporada; consulta cómo [dimensionar la instalación](/es/blog/como-dimensionar-instalacion-solar).
+- Si quieres comparar estufa y caldera, leña, pellet o astilla, o saber cuánto monte necesitas para producir tu propia leña, consulta la guía de [calefacción con biomasa](/es/blog/calefaccion-con-biomasa-lena-pellet-astilla).
 - En casa nueva, la orientación al sur y la inercia térmica reducen la necesidad de calefacción desde el principio.
 
 ## Errores más comunes
@@ -1252,6 +1270,7 @@ Record what you burn the first winter and plan the next one from your own figure
 ## 6. Other options
 
 - With solar panels, an efficient **heat pump** can cover spring and autumn; see how to [size your system](/en/blog/how-to-size-a-home-solar-system).
+- To compare stoves and boilers, firewood, pellets and chips, or to work out how much woodland you need to grow your own firewood, see the [biomass heating](/en/blog/biomass-heating-firewood-pellets-wood-chips) guide.
 - In a new build, south-facing glazing and thermal mass cut heating needs from day one.
 
 ## Most common mistakes
@@ -1260,6 +1279,204 @@ Record what you burn the first winter and plan the next one from your own figure
 - Burning this year's wood.
 - Trusting "it's seasoned" without measuring.
 - Covering the whole woodpile so it can't breathe.`,
+    },
+  },
+  {
+    key: "biomass-heating",
+    category: "homes",
+    related: ["calefaccion-de-biomasa", "climatizacion-eficiente", "aislamiento-termico", "equipamiento-rural"],
+    sources: [CORNELL_EQUIP, CAT_WOOD, HB_BIOMASS, GBA_BIOMASS, BV_PELLET, CONS_HANDBOOK, OK_WOODLOT, ISU_FIREWOOD, NW_COPPICE, EPA_BURN, HEARTH_GASIFIER, HEARTH_COPPICE, PERMIES_WOODFUEL, EARTH911_BIOGAS, SIMPLICITY_BIOGAS],
+    es: {
+      slug: "calefaccion-con-biomasa-lena-pellet-astilla",
+      title: "Calefacción con biomasa: leña, pellet o astilla, y cómo producir tu propio combustible",
+      seoTitle: "Calefacción con biomasa: leña, pellet o astilla | Selfree",
+      meta: "Estufa o caldera, leña, pellet o astilla: qué conviene a cada casa, cuánto monte hace falta para autoabastecerse de leña y cómo evitar los errores más comunes.",
+      excerpt: "La leña es la opción más independiente; el pellet, la más cómoda. Cómo elegir combustible y equipo, y cuánto monte necesitas para producir tu propia leña.",
+      content: `Con biomasa nos referimos a calentar la casa (y, a veces, el agua) quemando materia vegetal: **leña, pellets, astilla** o restos agrícolas como el hueso de aceituna o la cáscara de almendra. Es la forma de calefacción más autosuficiente que existe si tienes monte o acceso a él, pero cada combustible pide un aparato, un almacén y una rutina distintos. Esta guía te ayuda a elegir. Cómo secar y guardar la leña lo explicamos en la guía de [calefacción autosuficiente](/es/blog/calefaccion-autosuficiente-aislar-y-lena).
+
+Antes de nada: **aísla primero**. Cuanto menos calor pierda la casa, más pequeño (y barato) será el equipo y menos combustible tendrás que preparar.
+
+## 1. ¿Qué combustible te conviene?
+
+| | Leña | Pellet | Astilla |
+|---|---|---|---|
+| Autosuficiencia | Máxima si tienes monte | Depende de comprarlo | Alta si tienes monte y maquinaria |
+| Trabajo | Cortar, partir, secar y cargar a mano | Casi nulo: se compra en sacos o a granel | Astillar y secar; carga automática |
+| Humedad al quemar | Menos del 20 % (hay que secarla) | Menos del 10 % de fábrica | Debe secarse antes de usar |
+| Espacio de almacén | Mucho | Medio (seco y a cubierto) | Mucho |
+| Para quién | Quien está en casa y disfruta con la leña | Quien quiere comodidad | Fincas grandes o varias viviendas |
+
+Lo que repiten especialistas y propietarios: **la leña es la opción más independiente; el pellet, la más cómoda; la astilla, la más barata por kWh pero solo compensa a gran escala**, porque las calderas de astilla suelen empezar en unos 50 kW.
+
+## 2. ¿Estufa o caldera?
+
+- **Estufa**: calienta la estancia donde está y, con buena distribución, la casa entera si es pequeña y está bien aislada. Es la opción más sencilla y barata.
+- **Caldera**: calienta el agua de los radiadores o del suelo radiante y, a menudo, el agua caliente sanitaria. Cuesta bastante más y ocupa un cuarto técnico, pero reparte el calor por toda la casa.
+
+### La estufa de leña
+
+- **No necesita electricidad**: sigue calentando en un apagón. Los propietarios lo valoran mucho en casas aisladas.
+- Hay que cargarla cada pocas horas y el calor es menos regular que con pellet.
+- Elige un **modelo cerrado y moderno**: aprovecha mucho mejor la leña que una chimenea abierta.
+
+### La estufa de pellets
+
+- **Automática**: tiene tolva, termostato y, a menudo, programación. La cargas una vez al día o cada pocos días.
+- **Necesita electricidad** para el ventilador y el sinfín que lleva el pellet: **se apaga en un apagón**. Si dependes de placas solares, cuenta con su consumo (sobre todo en el encendido) o prevé una alternativa.
+- Necesita una **limpieza a fondo al menos una vez al año** además de vaciar la ceniza.
+
+### La caldera de leña de gasificación
+
+- Quema la leña en dos fases y alcanza rendimientos muy altos con leña seca.
+- Necesita un **depósito de inercia**: un gran tanque de agua que guarda el calor para que la caldera trabaje siempre a pleno rendimiento. La regla orientativa de los instaladores es de **unos 50 litros por kW** de caldera.
+- Los usuarios que la tienen coinciden: sin depósito de inercia, la caldera se ahoga, ensucia la chimenea y gasta más leña.
+
+### La caldera de pellets
+
+- La más cómoda: con un silo o almacén a granel se **llena una o dos veces al año** y la ceniza se vacía con una frecuencia parecida en los modelos modernos.
+- Es la opción más cara de comprar, y como la estufa de pellets, **necesita electricidad**.
+
+## 3. ¿Puedes producir tu propia leña?
+
+Es la pregunta clave para ser autosuficiente con biomasa. Las cifras orientativas de servicios forestales y manuales de gestión:
+
+- Un **monte bajo (tallar y dejar rebrotar)** bien gestionado produce unas **3 toneladas de leña seca por hectárea y año**.
+- Con esa cifra, una casa familiar que quiera cubrir toda su calefacción con leña necesitaría en torno a **3 hectáreas**; en una casa bien aislada, bastante menos.
+- Un **bosque sin gestionar** crece mucho más despacio: algunos servicios forestales calculan un tercio de esa cifra.
+- Por debajo de **una hectárea** el monte bajo rinde menos, porque los árboles de alrededor dan sombra a los rebrotes.
+
+**Antes de calcular, mide tu consumo real** un invierno: los propietarios con experiencia recomiendan anotar cada carga o cada saco. Con ese dato y el crecimiento de tu monte sabrás si puedes autoabastecerte o tendrás que comprar parte.
+
+Especies que rebrotan bien tras el corte: **encina, roble, castaño, fresno, avellano y sauce**. El sauce y el álamo crecen muy deprisa pero dan menos calor por volumen.
+
+## 4. El pellet: cómo comprarlo bien
+
+- Compra pellet con **certificado de calidad** (por ejemplo, la clase **A1** del sello **ENplus**): garantiza poca ceniza y humedad baja.
+- Un pellet malo deja **mucha ceniza y escoria**, obliga a limpiar más y puede atascar la estufa.
+- Guárdalo **en interior, seco y separado del suelo**. Un saco que coge humedad se deshace en serrín.
+- Comprar **todo el invierno de una vez en primavera o verano** suele salir más barato y evita quedarse sin suministro.
+
+## 5. Cenizas, chimenea y seguridad
+
+- **Detector de monóxido de carbono** junto a cada estufa o caldera, y otro en los dormitorios.
+- **Deshollina** la chimenea antes de cada temporada; más a menudo si quemas leña poco seca.
+- Las **cenizas pueden mantener brasas durante días**: guárdalas en un **cubo metálico con tapa**, en el exterior y lejos de la casa y la leña.
+- La ceniza de **leña limpia** es un buen aporte de potasio y calcio para el huerto, **en poca cantidad**: sube el pH del suelo. No la uses en plantas que prefieren suelo ácido ni si tu suelo ya es calizo. **Nunca uses ceniza de madera pintada, tratada o de aglomerado**.
+
+## 6. Otras biomasas: biogás casero
+
+Los **biodigestores domésticos** convierten restos de cocina y estiércol en gas para cocinar y en abono líquido. Lo que cuentan quienes los usan:
+
+- Funcionan bien en **climas cálidos**; con frío la producción cae mucho salvo que estén en un lugar templado.
+- Necesitan **alimentarse a diario** con restos orgánicos.
+- Dan gas para **unas horas de cocina al día**, no para calefacción.
+
+Son un buen complemento en una casa con huerto y animales, no un sustituto de la estufa.
+
+## Errores más comunes
+
+- Comprar la estufa o caldera **antes de aislar**, y quedarse con un equipo demasiado grande que trabaja ahogado.
+- Elegir **pellet en una casa sin electricidad fiable** y quedarse sin calefacción en un apagón.
+- Instalar una caldera de leña **sin depósito de inercia**.
+- **Quemar leña húmeda** o pellet de mala calidad.
+- Calcular el monte necesario **sin medir antes el consumo real**.
+- Tirar la ceniza **caliente** en un cubo de plástico o junto a la leñera.`,
+    },
+    en: {
+      slug: "biomass-heating-firewood-pellets-wood-chips",
+      title: "Biomass heating: firewood, pellets or wood chips, and how to grow your own fuel",
+      seoTitle: "Biomass heating: firewood, pellets or wood chips | Selfree",
+      meta: "Stove or boiler; firewood, pellets or chips: what suits each home, how much woodland you need to supply your own firewood and the most common mistakes.",
+      excerpt: "Firewood is the most independent option; pellets the most convenient. How to choose fuel and appliance, and how much woodland you need to grow your own firewood.",
+      content: `By biomass we mean heating the house (and sometimes the water) by burning plant material: **firewood, pellets, wood chips** or farm residues such as olive pits or nut shells. It's the most self-sufficient kind of heating there is if you have woodland or access to it, but each fuel calls for its own appliance, storage and routine. This guide helps you choose. How to season and store firewood is covered in the [self-sufficient heating](/en/blog/self-sufficient-heating-insulation-and-wood) guide.
+
+First things first: **insulate first**. The less heat the house loses, the smaller (and cheaper) the appliance and the less fuel you'll need to prepare.
+
+## 1. Which fuel suits you?
+
+| | Firewood | Pellets | Wood chips |
+|---|---|---|---|
+| Self-sufficiency | Highest if you have woodland | Depends on buying them | High with woodland and machinery |
+| Work | Cut, split, season and load by hand | Almost none: bought in bags or bulk | Chip and dry; automatic feed |
+| Moisture when burned | Below 20% (must be seasoned) | Below 10% from the factory | Must be dried before use |
+| Storage space | A lot | Medium (dry and covered) | A lot |
+| Best for | People at home who enjoy working with wood | People who want convenience | Large properties or several homes |
+
+What specialists and owners keep repeating: **firewood is the most independent option; pellets the most convenient; chips the cheapest per kWh but only worth it at scale**, because chip boilers usually start at around 50 kW.
+
+## 2. Stove or boiler?
+
+- **Stove**: heats the room it's in and, with good air movement, the whole house if it's small and well insulated. It's the simplest and cheapest option.
+- **Boiler**: heats the water for radiators or underfloor heating and often hot water too. It costs considerably more and needs a plant room, but spreads the heat through the whole house.
+
+### The wood stove
+
+- **Needs no electricity**: it keeps heating in a power cut. Owners of remote homes value this highly.
+- It needs loading every few hours, and the heat is less even than with pellets.
+- Choose a **modern closed stove**: it gets far more out of the wood than an open fireplace.
+
+### The pellet stove
+
+- **Automatic**: hopper, thermostat and often a timer. You fill it once a day or every few days.
+- **Needs electricity** for the fan and the auger that feeds the pellets: **it stops in a power cut**. If you rely on solar panels, allow for its consumption (especially at ignition) or plan a backup.
+- Needs a **thorough clean at least once a year** on top of emptying the ash.
+
+### The wood gasification boiler
+
+- Burns the wood in two stages and reaches very high efficiencies with dry wood.
+- Needs a **buffer tank**: a large water tank that stores the heat so the boiler always runs flat out. Installers' rule of thumb is **about 50 litres per kW** of boiler.
+- Users who own one agree: without a buffer tank the boiler smoulders, dirties the chimney and burns more wood.
+
+### The pellet boiler
+
+- The most convenient: with a bulk store it's **filled once or twice a year**, and modern units need the ash emptying about as often.
+- It's the most expensive option to buy and, like the pellet stove, **needs electricity**.
+
+## 3. Can you grow your own firewood?
+
+This is the key question for biomass self-sufficiency. Indicative figures from forestry services and management handbooks:
+
+- Well-managed **coppice (cut and let regrow)** produces about **3 tonnes of air-dried wood per hectare per year** (roughly a cord per acre).
+- At that rate, a family home heating entirely with wood would need around **3 hectares (7.5 acres)**; a well-insulated house, much less.
+- An **unmanaged woodland** grows much more slowly: some forestry services estimate a third of that figure.
+- Below **one hectare** coppice yields less, because the surrounding trees shade the regrowth.
+
+**Before you calculate, measure your real consumption** for one winter: experienced owners recommend logging every load or bag. With that figure and your woodland's growth you'll know whether you can supply yourself or will need to buy some.
+
+Species that regrow well after cutting: **oak, sweet chestnut, ash, hazel and willow**. Willow and poplar grow very fast but give less heat per volume.
+
+## 4. Pellets: buying them well
+
+- Buy pellets with a **quality certification** (for example class **A1** of the **ENplus** mark): it guarantees low ash and low moisture.
+- Poor pellets leave **lots of ash and clinker**, mean more cleaning and can jam the stove.
+- Store them **indoors, dry and off the floor**. A bag that takes on damp crumbles into sawdust.
+- Buying **the whole winter's supply in spring or summer** is usually cheaper and avoids running out.
+
+## 5. Ash, chimney and safety
+
+- A **carbon monoxide detector** next to every stove or boiler, and another in the bedrooms.
+- **Sweep the chimney** before each season; more often if you burn wood that isn't fully dry.
+- **Ash can hold live embers for days**: keep it in a **metal bucket with a lid**, outdoors and away from the house and the woodpile.
+- Ash from **clean wood** is a good source of potassium and calcium for the garden, **in small amounts**: it raises soil pH. Don't use it on acid-loving plants or on soil that's already alkaline. **Never use ash from painted or treated wood, or chipboard**.
+
+## 6. Other biomass: home biogas
+
+**Home biodigesters** turn kitchen scraps and manure into cooking gas and liquid fertiliser. What their users report:
+
+- They work well in **warm climates**; in the cold, output drops sharply unless they're kept somewhere mild.
+- They need **feeding every day** with organic scraps.
+- They provide gas for **a few hours of cooking a day**, not for heating.
+
+They're a good complement in a home with a garden and animals, not a replacement for the stove.
+
+## Most common mistakes
+
+- Buying the stove or boiler **before insulating**, and ending up with an oversized appliance that smoulders.
+- Choosing **pellets in a home without reliable electricity** and losing heat in a power cut.
+- Installing a wood boiler **without a buffer tank**.
+- **Burning wet wood** or poor-quality pellets.
+- Working out how much woodland you need **without measuring real consumption first**.
+- Tipping **hot** ash into a plastic bucket or next to the woodpile.`,
     },
   },
 ];

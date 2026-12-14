@@ -417,6 +417,8 @@ const es = {
       drip_irrigation: "Sistemas de riego",
       preservation: "Conservación",
       chicken_coop: "Gallineros",
+      beekeeping: "Apicultura",
+      biomass: "Biomasa",
       insulation: "Aislamiento",
       heating: "Climatización",
       rural_equipment: "Equipamiento rural",
