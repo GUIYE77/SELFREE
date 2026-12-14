@@ -27,28 +27,7 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
     <footer className="text-sand">
       <RidgeEdge className="-mb-px block h-10 w-full sm:h-14" fill="var(--color-forest-900)" />
       <div className="bg-forest-900">
-      {/* Cómo calculamos: cada cifra lleva su señal */}
-      <div className="border-b border-sand/15">
-        <div className="container-x flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <h2 className="font-display text-[1.5rem] font-bold !text-sand">{d.home.signsTitle}</h2>
-            <p className="mt-2 text-[15px] leading-6 text-sand/70">{d.home.signsText}</p>
-          </div>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <ul className="flex flex-wrap gap-2">
-              {SIGNS.map((s) => (
-                <li key={s} title={d.home.signs[s]}>
-                  <DataBadge status={s} label={d.dataStatus[s]} />
-                </li>
-              ))}
-            </ul>
-            <Link href={path(lang, "methodology")} className="btn-light shrink-0">
-              {d.home.methodLink}
-            </Link>
-          </div>
-        </div>
-      </div>
-      <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr_0.7fr_1.4fr]">
         <div>
           <div className="flex items-center gap-2.5">
             <Image src="/brand/selfree-wordmark-light.png" alt="Selfree" width={1861} height={532} className="h-10 w-auto" />
@@ -72,6 +51,21 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
           { href: path(lang, "cookies"), label: f.cookies },
           { href: path(lang, "legal-notice"), label: f.legalNotice },
         ])}
+        {/* Cómo calculamos: cada cifra lleva su señal */}
+        <div>
+          <h3 className="font-display text-[17px] font-semibold !text-sand">{d.home.signsTitle}</h3>
+          <p className="mt-4 text-[14px] leading-6 text-sand/70">{d.home.signsText}</p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {SIGNS.map((s) => (
+              <li key={s} title={d.home.signs[s]}>
+                <DataBadge status={s} label={d.dataStatus[s]} />
+              </li>
+            ))}
+          </ul>
+          <Link href={path(lang, "methodology")} className="btn-light mt-5 inline-flex">
+            {d.home.methodLink}
+          </Link>
+        </div>
       </div>
       <div className="border-t border-sand/15">
         <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-sand/60 md:flex-row md:items-center md:justify-between">
