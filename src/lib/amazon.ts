@@ -1,19 +1,20 @@
 /**
- * Amazon affiliate links by market (Spain, United States and United Kingdom).
+ * Amazon affiliate links by market (Spain, United States, United Kingdom and Australia).
  *
- * These are amazon.es / amazon.com / amazon.co.uk searches, not specific product pages: no ASIN,
+ * These are amazon.es / amazon.com / amazon.co.uk / amazon.com.au searches, not specific product pages: no ASIN,
  * price, rating or availability is invented. When you pick a specific model with its
  * link, add it from the admin panel (field «Enlace de afiliado»).
  *
- * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») and AMAZON_ASSOCIATE_TAG_UK («…-21»).
+ * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») AMAZON_ASSOCIATE_TAG_UK («…-21») and AMAZON_ASSOCIATE_TAG_AU («…-22»).
  */
 import type { Locale } from "./i18n/config";
 
-export type Market = "ES" | "US" | "UK";
+export type Market = "ES" | "US" | "UK" | "AU";
 export const MARKETS: Record<Market, { host: string; tagEnv: string }> = {
   ES: { host: "www.amazon.es", tagEnv: "AMAZON_ASSOCIATE_TAG_ES" },
   US: { host: "www.amazon.com", tagEnv: "AMAZON_ASSOCIATE_TAG_US" },
   UK: { host: "www.amazon.co.uk", tagEnv: "AMAZON_ASSOCIATE_TAG_UK" },
+  AU: { host: "www.amazon.com.au", tagEnv: "AMAZON_ASSOCIATE_TAG_AU" },
 };
 
 /** Default market per site language: Spanish → Amazon.es; English → Amazon.com. */
@@ -31,43 +32,43 @@ export type ModelPick = {
   q: Queries;
 };
 
-const all = (q: string): Queries => ({ ES: q, US: q, UK: q });
+const all = (q: string): Queries => ({ ES: q, US: q, UK: q, AU: q });
 
 export const AMAZON_SEARCHES: Record<string, AmazonSearch[]> = {
-  "paneles-solares-monocristalinos": [{ es: "Paneles solares monocristalinos", en: "Monocrystalline solar panels", q: { ES: "panel solar monocristalino", US: "monocrystalline solar panel", UK: "monocrystalline solar panel" } }],
-  "inversor-hibrido": [{ es: "Inversores híbridos", en: "Hybrid inverters", q: { ES: "inversor híbrido solar", US: "hybrid solar inverter", UK: "hybrid solar inverter" } }],
-  "baterias-litio-lfp": [{ es: "Baterías LiFePO4", en: "LiFePO4 batteries", q: { ES: "batería litio LiFePO4", US: "LiFePO4 battery", UK: "LiFePO4 leisure battery" } }],
-  "regulador-de-carga-mppt": [{ es: "Reguladores MPPT", en: "MPPT charge controllers", q: { ES: "regulador de carga MPPT", US: "MPPT charge controller", UK: "MPPT solar charge controller" } }],
-  "generador-auxiliar": [{ es: "Generadores inverter", en: "Inverter generators", q: { ES: "generador inverter", US: "inverter generator", UK: "petrol inverter generator" } }],
-  "kit-recogida-agua-lluvia": [{ es: "Recogida de agua de lluvia", en: "Rainwater collection", q: { ES: "kit recogida agua de lluvia", US: "rainwater collection kit", UK: "water butt diverter kit" } }],
-  "deposito-de-agua": [{ es: "Depósitos de agua", en: "Water storage tanks", q: { ES: "depósito de agua", US: "water storage tank", UK: "water butt" } }],
-  "bomba-de-agua": [{ es: "Bombas de agua", en: "Water pumps", q: { ES: "bomba de agua", US: "well water pump", UK: "submersible water pump" } }],
-  "sistema-filtracion-agua": [{ es: "Sistemas de filtración", en: "Water filtration", q: { ES: "sistema filtración agua", US: "water filtration system", UK: "gravity water filter" } }],
-  "semillas-de-huerto": [{ es: "Semillas de huerto", en: "Vegetable seeds", q: { ES: "semillas de huerto", US: "heirloom vegetable seeds", UK: "vegetable seeds" } }],
-  "herramientas-de-huerto": [{ es: "Herramientas de huerto", en: "Garden tools", q: { ES: "herramientas de huerto", US: "garden hand tools", UK: "garden hand tools" } }],
-  "riego-por-goteo": [{ es: "Kits de riego por goteo", en: "Drip irrigation kits", q: { ES: "kit riego por goteo", US: "drip irrigation kit", UK: "drip irrigation kit" } }],
-  invernadero: [{ es: "Invernaderos", en: "Greenhouses", q: { ES: "invernadero de jardín", US: "greenhouse kit", UK: "greenhouse" } }],
-  gallinero: [{ es: "Gallineros", en: "Chicken coops", q: { ES: "gallinero", US: "chicken coop", UK: "chicken coop" } }],
+  "paneles-solares-monocristalinos": [{ es: "Paneles solares monocristalinos", en: "Monocrystalline solar panels", q: { ES: "panel solar monocristalino", US: "monocrystalline solar panel", UK: "monocrystalline solar panel", AU: "monocrystalline solar panel" } }],
+  "inversor-hibrido": [{ es: "Inversores híbridos", en: "Hybrid inverters", q: { ES: "inversor híbrido solar", US: "hybrid solar inverter", UK: "hybrid solar inverter", AU: "hybrid solar inverter" } }],
+  "baterias-litio-lfp": [{ es: "Baterías LiFePO4", en: "LiFePO4 batteries", q: { ES: "batería litio LiFePO4", US: "LiFePO4 battery", UK: "LiFePO4 leisure battery", AU: "LiFePO4 battery" } }],
+  "regulador-de-carga-mppt": [{ es: "Reguladores MPPT", en: "MPPT charge controllers", q: { ES: "regulador de carga MPPT", US: "MPPT charge controller", UK: "MPPT solar charge controller", AU: "MPPT solar charge controller" } }],
+  "generador-auxiliar": [{ es: "Generadores inverter", en: "Inverter generators", q: { ES: "generador inverter", US: "inverter generator", UK: "petrol inverter generator", AU: "petrol inverter generator" } }],
+  "kit-recogida-agua-lluvia": [{ es: "Recogida de agua de lluvia", en: "Rainwater collection", q: { ES: "kit recogida agua de lluvia", US: "rainwater collection kit", UK: "water butt diverter kit", AU: "first flush diverter" } }],
+  "deposito-de-agua": [{ es: "Depósitos de agua", en: "Water storage tanks", q: { ES: "depósito de agua", US: "water storage tank", UK: "water butt", AU: "rainwater tank" } }],
+  "bomba-de-agua": [{ es: "Bombas de agua", en: "Water pumps", q: { ES: "bomba de agua", US: "well water pump", UK: "submersible water pump", AU: "submersible bore pump" } }],
+  "sistema-filtracion-agua": [{ es: "Sistemas de filtración", en: "Water filtration", q: { ES: "sistema filtración agua", US: "water filtration system", UK: "gravity water filter", AU: "gravity water filter" } }],
+  "semillas-de-huerto": [{ es: "Semillas de huerto", en: "Vegetable seeds", q: { ES: "semillas de huerto", US: "heirloom vegetable seeds", UK: "vegetable seeds", AU: "vegetable seeds" } }],
+  "herramientas-de-huerto": [{ es: "Herramientas de huerto", en: "Garden tools", q: { ES: "herramientas de huerto", US: "garden hand tools", UK: "garden hand tools", AU: "garden hand tools" } }],
+  "riego-por-goteo": [{ es: "Kits de riego por goteo", en: "Drip irrigation kits", q: { ES: "kit riego por goteo", US: "drip irrigation kit", UK: "drip irrigation kit", AU: "drip irrigation kit" } }],
+  invernadero: [{ es: "Invernaderos", en: "Greenhouses", q: { ES: "invernadero de jardín", US: "greenhouse kit", UK: "greenhouse", AU: "greenhouse" } }],
+  gallinero: [{ es: "Gallineros", en: "Chicken coops", q: { ES: "gallinero", US: "chicken coop", UK: "chicken coop", AU: "chicken coop" } }],
   "equipos-de-conservacion": [
-    { es: "Deshidratadores", en: "Food dehydrators", q: { ES: "deshidratador de alimentos", US: "food dehydrator", UK: "food dehydrator" } },
-    { es: "Envasadoras al vacío", en: "Vacuum sealers", q: { ES: "envasadora al vacío", US: "vacuum sealer", UK: "vacuum sealer" } },
-    { es: "Esterilizadores de conservas", en: "Canners", q: { ES: "esterilizador de conservas", US: "pressure canner", UK: "preserving pan" } },
+    { es: "Deshidratadores", en: "Food dehydrators", q: { ES: "deshidratador de alimentos", US: "food dehydrator", UK: "food dehydrator", AU: "food dehydrator" } },
+    { es: "Envasadoras al vacío", en: "Vacuum sealers", q: { ES: "envasadora al vacío", US: "vacuum sealer", UK: "vacuum sealer", AU: "vacuum sealer" } },
+    { es: "Esterilizadores de conservas", en: "Canners", q: { ES: "esterilizador de conservas", US: "pressure canner", UK: "preserving pan", AU: "preserving kit" } },
   ],
-  "aislamiento-termico": [{ es: "Aislamiento térmico", en: "Home insulation", q: { ES: "aislamiento térmico", US: "home insulation", UK: "loft insulation" } }],
+  "aislamiento-termico": [{ es: "Aislamiento térmico", en: "Home insulation", q: { ES: "aislamiento térmico", US: "home insulation", UK: "loft insulation", AU: "ceiling insulation batts" } }],
   "climatizacion-eficiente": [
-    { es: "Bombas de calor", en: "Heat pumps", q: { ES: "bomba de calor", US: "mini split heat pump", UK: "air source heat pump" } },
-    { es: "Estufas de biomasa", en: "Pellet stoves", q: { ES: "estufa de pellets", US: "pellet stove", UK: "wood burning stove" } },
-    { es: "Ventilación con recuperación de calor", en: "Heat recovery ventilation", q: { ES: "recuperador de calor ventilación", US: "heat recovery ventilator", UK: "heat recovery ventilation unit" } },
+    { es: "Bombas de calor", en: "Heat pumps", q: { ES: "bomba de calor", US: "mini split heat pump", UK: "air source heat pump", AU: "reverse cycle air conditioner" } },
+    { es: "Estufas de biomasa", en: "Pellet stoves", q: { ES: "estufa de pellets", US: "pellet stove", UK: "wood burning stove", AU: "wood heater" } },
+    { es: "Ventilación con recuperación de calor", en: "Heat recovery ventilation", q: { ES: "recuperador de calor ventilación", US: "heat recovery ventilator", UK: "heat recovery ventilation unit", AU: "heat recovery ventilation" } },
   ],
   "equipamiento-rural": [
-    { es: "Motocultores", en: "Tillers", q: { ES: "motocultor", US: "garden tiller", UK: "garden tiller" } },
-    { es: "Desbrozadoras", en: "String trimmers", q: { ES: "desbrozadora", US: "string trimmer", UK: "grass trimmer" } },
-    { es: "Motosierras", en: "Chainsaws", q: { ES: "motosierra", US: "chainsaw", UK: "chainsaw" } },
+    { es: "Motocultores", en: "Tillers", q: { ES: "motocultor", US: "garden tiller", UK: "garden tiller", AU: "garden tiller" } },
+    { es: "Desbrozadoras", en: "String trimmers", q: { ES: "desbrozadora", US: "string trimmer", UK: "grass trimmer", AU: "line trimmer" } },
+    { es: "Motosierras", en: "Chainsaws", q: { ES: "motosierra", US: "chainsaw", UK: "chainsaw", AU: "chainsaw" } },
   ],
   "kit-de-herramientas": [
-    { es: "Taladros", en: "Cordless drills", q: { ES: "taladro percutor", US: "cordless drill", UK: "cordless drill" } },
-    { es: "Multímetros", en: "Multimeters", q: { ES: "multímetro", US: "multimeter", UK: "digital multimeter" } },
-    { es: "Maletines de herramientas", en: "Tool kits", q: { ES: "maletín de herramientas", US: "home tool kit", UK: "household tool kit" } },
+    { es: "Taladros", en: "Cordless drills", q: { ES: "taladro percutor", US: "cordless drill", UK: "cordless drill", AU: "cordless drill" } },
+    { es: "Multímetros", en: "Multimeters", q: { ES: "multímetro", US: "multimeter", UK: "digital multimeter", AU: "digital multimeter" } },
+    { es: "Maletines de herramientas", en: "Tool kits", q: { ES: "maletín de herramientas", US: "home tool kit", UK: "household tool kit", AU: "tool kit" } },
   ],
 };
 
@@ -78,12 +79,12 @@ export const AMAZON_SEARCHES: Record<string, AmazonSearch[]> = {
  */
 export const AMAZON_PICKS: Record<string, ModelPick[]> = {
   "paneles-solares-monocristalinos": [
-    { name: { es: "LONGi (paneles monocristalinos)", en: "LONGi (monocrystalline panels)" }, why: { es: "Fabricante Tier 1 en 2026 con récord de eficiencia de módulo verificado por Fraunhofer ISE y garantías de producto largas.", en: "Tier 1 manufacturer in 2026 with a module efficiency record verified by Fraunhofer ISE and long product warranties." }, source: { name: "BayWa r.e.: Tier 1 2026", url: "https://solar-distribution.baywa-re.es/en/about-us/news/details/longi-jinko-trina-aiko-y-ja-solar-se-consolidan-como-fabricantes-de-modulos-tier-1-en-2026" }, q: { ES: "panel solar LONGi", US: "LONGi solar panel", UK: "LONGi solar panel" } },
-    { name: { es: "AIKO (paneles de alta eficiencia)", en: "AIKO (high-efficiency panels)" }, why: { es: "Fabricante Tier 1 que destaca por la eficiencia de sus células; garantía de producto de 25–30 años según comparativa.", en: "Tier 1 manufacturer known for cell efficiency; 25–30-year product warranty according to a comparison." }, source: { name: "iHeat: best solar panel brands", url: "https://iheat.co.uk/solar-help/best-solar-panel-brands" }, q: { ES: "panel solar AIKO", US: "AIKO solar panel", UK: "AIKO solar panel" } },
+    { name: { es: "LONGi (paneles monocristalinos)", en: "LONGi (monocrystalline panels)" }, why: { es: "Fabricante Tier 1 en 2026 con récord de eficiencia de módulo verificado por Fraunhofer ISE y garantías de producto largas.", en: "Tier 1 manufacturer in 2026 with a module efficiency record verified by Fraunhofer ISE and long product warranties." }, source: { name: "BayWa r.e.: Tier 1 2026", url: "https://solar-distribution.baywa-re.es/en/about-us/news/details/longi-jinko-trina-aiko-y-ja-solar-se-consolidan-como-fabricantes-de-modulos-tier-1-en-2026" }, q: { ES: "panel solar LONGi", US: "LONGi solar panel", UK: "LONGi solar panel", AU: "LONGi solar panel" } },
+    { name: { es: "AIKO (paneles de alta eficiencia)", en: "AIKO (high-efficiency panels)" }, why: { es: "Fabricante Tier 1 que destaca por la eficiencia de sus células; garantía de producto de 25–30 años según comparativa.", en: "Tier 1 manufacturer known for cell efficiency; 25–30-year product warranty according to a comparison." }, source: { name: "iHeat: best solar panel brands", url: "https://iheat.co.uk/solar-help/best-solar-panel-brands" }, q: { ES: "panel solar AIKO", US: "AIKO solar panel", UK: "AIKO solar panel", AU: "AIKO solar panel" } },
   ],
   "inversor-hibrido": [
-    { name: { es: "Deye SUN-5K (híbrido)", en: "Deye SUN-5K (hybrid)" }, why: { es: "Opción flexible y asequible para autoconsumo con batería: ecosistema abierto, compatible con la mayoría de baterías.", en: "Flexible, affordable choice for solar with batteries: open ecosystem, works with most batteries." }, source: { name: "FVComponentes: Deye vs Victron (2026)", url: "https://fvcomponentes.com/en/deye-vs-victron-technical-comparison/" }, q: { ES: "inversor híbrido Deye SUN-5K", UK: "Deye SUN-5K hybrid inverter" } },
-    { name: { es: "Victron MultiPlus-II", en: "Victron MultiPlus-II" }, why: { es: "Referencia para viviendas aisladas: integración más completa con baterías de litio y control muy fino; más caro.", en: "The reference for off-grid homes: deepest lithium battery integration and fine control; pricier." }, source: { name: "FVComponentes: Deye vs Victron (2026)", url: "https://fvcomponentes.com/en/deye-vs-victron-technical-comparison/" }, q: { ES: "Victron MultiPlus-II 48/5000", US: "Victron MultiPlus-II 120V", UK: "Victron MultiPlus-II 48/5000" } },
+    { name: { es: "Deye SUN-5K (híbrido)", en: "Deye SUN-5K (hybrid)" }, why: { es: "Opción flexible y asequible para autoconsumo con batería: ecosistema abierto, compatible con la mayoría de baterías.", en: "Flexible, affordable choice for solar with batteries: open ecosystem, works with most batteries." }, source: { name: "FVComponentes: Deye vs Victron (2026)", url: "https://fvcomponentes.com/en/deye-vs-victron-technical-comparison/" }, q: { ES: "inversor híbrido Deye SUN-5K", UK: "Deye SUN-5K hybrid inverter", AU: "Deye SUN-5K hybrid inverter" } },
+    { name: { es: "Victron MultiPlus-II", en: "Victron MultiPlus-II" }, why: { es: "Referencia para viviendas aisladas: integración más completa con baterías de litio y control muy fino; más caro.", en: "The reference for off-grid homes: deepest lithium battery integration and fine control; pricier." }, source: { name: "FVComponentes: Deye vs Victron (2026)", url: "https://fvcomponentes.com/en/deye-vs-victron-technical-comparison/" }, q: { ES: "Victron MultiPlus-II 48/5000", US: "Victron MultiPlus-II 120V", UK: "Victron MultiPlus-II 48/5000", AU: "Victron MultiPlus-II 48/5000" } },
   ],
   "baterias-litio-lfp": [
     { name: { es: "LiThink 280Ah LiFePO4", en: "LiThink 280Ah LiFePO4" }, why: { es: "En una prueba de 22 modelos entregó un 110 % de su capacidad declarada; elegida para alta capacidad en 12 V.", en: "Delivered 110% of its rated capacity in a 22-model test; picked for high-capacity 12 V setups." }, source: { name: "Charge-Test: 22 LiFePO4 batteries", url: "https://charge-test.com/best-lifepo4-batteries-2026-22-models-compared/" }, q: all("LiThink 280Ah LiFePO4") },
@@ -94,10 +95,10 @@ export const AMAZON_PICKS: Record<string, ModelPick[]> = {
     { name: { es: "EPEver Tracer 4210AN", en: "EPEver Tracer 4210AN" }, why: { es: "Alternativa económica: más amperios por euro, con 2 años de garantía.", en: "Budget alternative: more amps per dollar, 2-year warranty." }, source: { name: "SolarSpecHub: Victron 100/30 vs EPEver 4210AN", url: "https://solarspechub.pages.dev/compare/victron-smartsolar-mppt-100-30-vs-epever-tracer-4210an" }, q: all("EPEver Tracer 4210AN") },
   ],
   "generador-auxiliar": [
-    { name: { es: "Honda EU22i (generador inverter)", en: "Honda EU2200i (inverter generator)" }, why: { es: "Referencia en fiabilidad entre los inverter compactos: silencioso, unos 21 kg y motor de serie comercial.", en: "The reliability benchmark among compact inverters: quiet, about 47 lb, commercial-series engine." }, source: { name: "Bob Vila: best inverter generators", url: "https://www.bobvila.com/reviews/best-inverter-generators/" }, q: { ES: "Honda EU22i", US: "Honda EU2200i", UK: "Honda EU22i" } },
+    { name: { es: "Honda EU22i (generador inverter)", en: "Honda EU2200i (inverter generator)" }, why: { es: "Referencia en fiabilidad entre los inverter compactos: silencioso, unos 21 kg y motor de serie comercial.", en: "The reliability benchmark among compact inverters: quiet, about 47 lb, commercial-series engine." }, source: { name: "Bob Vila: best inverter generators", url: "https://www.bobvila.com/reviews/best-inverter-generators/" }, q: { ES: "Honda EU22i", US: "Honda EU2200i", UK: "Honda EU22i", AU: "Honda EU22i" } },
     { name: { es: "Anker SOLIX C1000 Gen 2 (estación portátil)", en: "Anker SOLIX C1000 Gen 2 (power station)" }, why: { es: "Alternativa sin combustible ni ruido para cortes y cargas pequeñas; mejor relación calidad-precio para la mayoría según pruebas.", en: "Fuel-free, silent option for outages and small loads; best value for most people in tests." }, source: { name: "OutdoorGearLab: best power stations", url: "https://www.outdoorgearlab.com/topics/camping-and-hiking/best-power-station" }, q: all("Anker SOLIX C1000 Gen 2") },
     { name: { es: "EcoFlow DELTA 3 Plus (estación portátil)", en: "EcoFlow DELTA 3 Plus (power station)" }, why: { es: "Otra de las más recomendadas en 2026; ampliable con baterías extra y carga solar.", en: "Another top 2026 pick; expandable with extra batteries and solar charging." }, source: { name: "Technobezz: best solar power stations 2026", url: "https://www.technobezz.com/best/best-solar-power-station-pa1" }, q: all("EcoFlow DELTA 3 Plus") },
-    { name: { es: "Bluetti Elite 200 V2 (estación portátil)", en: "Bluetti Elite 200 V2 (power station)" }, why: { es: "Mejor estación portátil en general en las pruebas de Popular Science.", en: "Best overall portable power station in Popular Science's tests." }, source: { name: "Popular Science: best power stations", url: "https://www.popsci.com/gear/best-portable-power-stations/" }, q: { US: "Bluetti Elite 200 V2", UK: "Bluetti Elite 200 V2" } },
+    { name: { es: "Bluetti Elite 200 V2 (estación portátil)", en: "Bluetti Elite 200 V2 (power station)" }, why: { es: "Mejor estación portátil en general en las pruebas de Popular Science.", en: "Best overall portable power station in Popular Science's tests." }, source: { name: "Popular Science: best power stations", url: "https://www.popsci.com/gear/best-portable-power-stations/" }, q: { US: "Bluetti Elite 200 V2", UK: "Bluetti Elite 200 V2", AU: "Bluetti Elite 200 V2" } },
   ],
   "kit-recogida-agua-lluvia": [
     { name: { es: "GRAF filtro de bajante", en: "GRAF downpipe filter" }, why: { es: "Conecta el bajante al depósito filtrando hojas y suciedad; de un fabricante especializado en recuperación de lluvia.", en: "Connects the downpipe to the tank while filtering leaves and dirt; from a rainwater specialist." }, source: { name: "GRAF: filtro de bajante", url: "https://graf.info/es/depositos-exteriores/como-recuperar-agua-de-lluvia/recuperar-lluvia-con-el-filtro-de-bajante.html" }, q: { ES: "GRAF filtro bajante" } },
@@ -117,19 +118,19 @@ export const AMAZON_PICKS: Record<string, ModelPick[]> = {
     { name: { es: "Semillas Batlle (ecológicas)", en: "Semillas Batlle (organic)" }, why: { es: "Productor español desde 1802 con líneas de semilla ecológica y kits de huerto.", en: "Spanish seed producer since 1802 with organic lines and garden kits." }, source: { name: "Interempresas: Semillas Batlle", url: "https://www.interempresas.net/Jardineria/43706-El-huerto-en-casa-con-Semillas-Batlle.html" }, q: { ES: "semillas Batlle ecológicas" } },
   ],
   "herramientas-de-huerto": [
-    { name: { es: "Fiskars Ergo (transplantador)", en: "Fiskars Ergo trowel" }, why: { es: "Mejor relación calidad-precio en las pruebas: fiable con raíces gruesas y suelo compactado.", en: "Best value in tests: reliable with thick roots and compacted soil." }, source: { name: "Bob Vila: best garden trowels", url: "https://www.bobvila.com/reviews/best-garden-trowels/" }, q: { ES: "Fiskars Ergo transplantador", US: "Fiskars Ergo trowel", UK: "Fiskars Ergo trowel" } },
-    { name: { es: "Felco F-2 (tijera de podar)", en: "Felco F-2 (pruning shears)" }, why: { es: "Elegida como mejor tijera de podar en general en las pruebas de Reviewed.", en: "Reviewed's best pruning shears overall." }, source: { name: "Reviewed: best pruning shears", url: "https://reviewed.com/home-outdoors/best-right-now/best-pruning-shears" }, q: { ES: "Felco 2 tijera de podar", US: "Felco F-2 pruning shears", UK: "Felco 2 secateurs" } },
+    { name: { es: "Fiskars Ergo (transplantador)", en: "Fiskars Ergo trowel" }, why: { es: "Mejor relación calidad-precio en las pruebas: fiable con raíces gruesas y suelo compactado.", en: "Best value in tests: reliable with thick roots and compacted soil." }, source: { name: "Bob Vila: best garden trowels", url: "https://www.bobvila.com/reviews/best-garden-trowels/" }, q: { ES: "Fiskars Ergo transplantador", US: "Fiskars Ergo trowel", UK: "Fiskars Ergo trowel", AU: "Fiskars Ergo trowel" } },
+    { name: { es: "Felco F-2 (tijera de podar)", en: "Felco F-2 (pruning shears)" }, why: { es: "Elegida como mejor tijera de podar en general en las pruebas de Reviewed.", en: "Reviewed's best pruning shears overall." }, source: { name: "Reviewed: best pruning shears", url: "https://reviewed.com/home-outdoors/best-right-now/best-pruning-shears" }, q: { ES: "Felco 2 tijera de podar", US: "Felco F-2 pruning shears", UK: "Felco 2 secateurs", AU: "Felco 2 secateurs" } },
   ],
   "riego-por-goteo": [
-    { name: { es: "Gardena Micro-Drip-System (set de inicio)", en: "Gardena Micro-Drip System (starter set)" }, why: { es: "Ampliable y compatible con programadores de riego de la misma marca; bien valorado en comparativas españolas.", en: "Expandable and works with the brand's water timers; well rated in Spanish comparisons." }, source: { name: "La Casa Sibarita: kits de riego por goteo", url: "https://lacasasibarita.es/jardin/kits-de-riego-por-goteo/gardena-micro-drip-system-m/" }, q: { ES: "Gardena Micro-Drip set inicio", UK: "Gardena Micro-Drip starter set" } },
+    { name: { es: "Gardena Micro-Drip-System (set de inicio)", en: "Gardena Micro-Drip System (starter set)" }, why: { es: "Ampliable y compatible con programadores de riego de la misma marca; bien valorado en comparativas españolas.", en: "Expandable and works with the brand's water timers; well rated in Spanish comparisons." }, source: { name: "La Casa Sibarita: kits de riego por goteo", url: "https://lacasasibarita.es/jardin/kits-de-riego-por-goteo/gardena-micro-drip-system-m/" }, q: { ES: "Gardena Micro-Drip set inicio", UK: "Gardena Micro-Drip starter set", AU: "Gardena Micro-Drip starter set" } },
   ],
   gallinero: [
     { name: { es: "Omlet Eglu Cube", en: "Omlet Eglu Cube" }, why: { es: "Valorado por su resistencia y lo fácil que es de limpiar en varias pruebas; caro y con extras aparte.", en: "Praised for durability and easy cleaning in several tests; expensive, extras sold separately." }, source: { name: "Bob Vila: best chicken coops", url: "https://www.bobvila.com/articles/best-chicken-coop/" }, q: all("Omlet Eglu Cube") },
   ],
   "equipos-de-conservacion": [
-    { name: { es: "Excalibur (deshidratador)", en: "Excalibur food dehydrator" }, why: { es: "Ganador claro en las pruebas de Cook's Illustrated; caro y sin ventana.", en: "Clear winner in Cook's Illustrated's tests; pricey, no window." }, source: { name: "Cook's Illustrated: food dehydrators", url: "https://cooksillustrated.com/equipment_reviews/1709-food-dehydrators" }, q: { ES: "deshidratador Excalibur", US: "Excalibur food dehydrator", UK: "Excalibur food dehydrator" } },
-    { name: { es: "Tarros Weck", en: "Weck jars" }, why: { es: "Certificados para conservas al baño maría y a presión; vidrio de alta calidad y reutilizable.", en: "Approved for water-bath and pressure canning; high-quality reusable glass." }, source: { name: "Healthy Canning: Weck jars", url: "https://www.healthycanning.com/weck-jars/" }, q: { ES: "tarros Weck", US: "Weck jars", UK: "Weck jars" } },
-    { name: { es: "Tarros Kilner (tapa de dos piezas)", en: "Kilner jars (two-piece lids)" }, why: { es: "Los tarros Kilner de tapa de dos piezas son aptos para todo tipo de conservas, incluida a presión; los de cierre de clip no se recomiendan para conservas de larga duración.", en: "Kilner's two-piece-lid jars are suitable for all canning, including pressure; the clip-top ones aren't recommended for shelf-stable preserves." }, source: { name: "Healthy Canning: Kilner jars", url: "https://www.healthycanning.com/kilner-jars" }, q: { UK: "Kilner preserve jars two piece lid" } },
+    { name: { es: "Excalibur (deshidratador)", en: "Excalibur food dehydrator" }, why: { es: "Ganador claro en las pruebas de Cook's Illustrated; caro y sin ventana.", en: "Clear winner in Cook's Illustrated's tests; pricey, no window." }, source: { name: "Cook's Illustrated: food dehydrators", url: "https://cooksillustrated.com/equipment_reviews/1709-food-dehydrators" }, q: { ES: "deshidratador Excalibur", US: "Excalibur food dehydrator", UK: "Excalibur food dehydrator", AU: "Excalibur food dehydrator" } },
+    { name: { es: "Tarros Weck", en: "Weck jars" }, why: { es: "Certificados para conservas al baño maría y a presión; vidrio de alta calidad y reutilizable.", en: "Approved for water-bath and pressure canning; high-quality reusable glass." }, source: { name: "Healthy Canning: Weck jars", url: "https://www.healthycanning.com/weck-jars/" }, q: { ES: "tarros Weck", US: "Weck jars", UK: "Weck jars", AU: "Weck jars" } },
+    { name: { es: "Tarros Kilner (tapa de dos piezas)", en: "Kilner jars (two-piece lids)" }, why: { es: "Los tarros Kilner de tapa de dos piezas son aptos para todo tipo de conservas, incluida a presión; los de cierre de clip no se recomiendan para conservas de larga duración.", en: "Kilner's two-piece-lid jars are suitable for all canning, including pressure; the clip-top ones aren't recommended for shelf-stable preserves." }, source: { name: "Healthy Canning: Kilner jars", url: "https://www.healthycanning.com/kilner-jars" }, q: { UK: "Kilner preserve jars two piece lid", AU: "Kilner preserving jars" } },
     { name: { es: "Presto 16 qt (olla para conservas a presión)", en: "Presto 16-quart pressure canner" }, why: { es: "Elegida mejor olla para conservas a presión por varias guías.", en: "Named best overall pressure canner by several guides." }, source: { name: "Money: best pressure canners", url: "https://money.com/best-pressure-canner" }, q: { US: "Presto 16 quart pressure canner" } },
     { name: { es: "NESCO VS-12 (envasadora al vacío)", en: "NESCO VS-12 vacuum sealer" }, why: { es: "Envasadora favorita en las pruebas de Cook's Illustrated.", en: "Cook's Illustrated's favorite vacuum sealer." }, source: { name: "Cook's Illustrated: vacuum sealers", url: "https://cooksillustrated.com/equipment_reviews/1536-vacuum-sealers" }, q: { US: "NESCO VS-12 vacuum sealer" } },
   ],
@@ -159,10 +160,10 @@ export function amazonUrl(market: Market, q: string) {
 
 /**
  * Store to send the shopper to. Order: country from geolocation header (if a CDN such as
- * Cloudflare provides it) → region in the browser language (es-ES, en-US, en-GB…) →
- * site language. Only ES, US and UK have a program; any other country uses the site language.
+ * Cloudflare provides it) → region in the browser language (es-ES, en-US, en-GB, en-AU…) →
+ * site language. Only ES, US, UK and AU have a program; any other country uses the site language.
  */
-const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", UK: "UK" };
+const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", UK: "UK", AU: "AU" };
 
 export function marketFor(headers: Headers, lang: Locale): Market {
   const geo = (headers.get("cf-ipcountry") ?? headers.get("x-vercel-ip-country") ?? "").toUpperCase();
