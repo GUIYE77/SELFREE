@@ -124,22 +124,19 @@ const es = {
     companiesEmptyCta: "¿Tienes una empresa del sector? Aparece en Selfree",
     biz: {
       badge: "Para empresas",
-      title: "Llega a quien ya está planificando su autosuficiencia",
-      text: "Instaladores solares, especialistas en agua, construcción sostenible o equipamiento rural: aparece donde la gente calcula su proyecto y pide presupuesto.",
-      points: [
-        { t: "Ficha en el directorio", d: "Tus servicios, zonas y contacto, filtrables por país, región y categoría." },
-        { t: "Solicitudes de presupuesto", d: "Solo de personas que te eligen a ti y aceptan compartir sus datos." },
-        { t: "Clientes con el proyecto claro", d: "Llegan con su vivienda, su consumo y la instalación que buscan." },
-        { t: "Patrocinio transparente", d: "Destaca en tu categoría con la etiqueta de patrocinador siempre visible." },
+      title: "Pon tu empresa delante de quien ya está construyendo su autosuficiencia",
+      text: "Instaladores solares, especialistas en agua, construcción sostenible o equipamiento rural: preséntate ante personas que están calculando su proyecto, leyendo guías y comparando soluciones.",
+      reachTitle: "Dónde te verán",
+      reach: [
+        { t: "Directorio de empresas", d: "Filtrable por país, región y categoría." },
+        { t: "Áreas de la web", d: "Energía, Agua, Alimentación y Vivienda muestran empresas de su sector." },
+        { t: "Resultados de la calculadora", d: "Junto al informe de quien acaba de calcular su proyecto." },
       ],
-      cta: "Quiero aparecer en Selfree",
+      plans: [
+        { id: "listing", name: "Ficha en el directorio", tag: "", d: "Tu presencia en Selfree.", items: ["Servicios, zonas, web y contacto", "Visible en el directorio y en el área de tu sector", "Los usuarios pueden escribirte desde tu ficha"], cta: "Solicitar mi ficha" },
+        { id: "featured", name: "Patrocinador destacado", tag: "Más visibilidad", d: "Para ser la primera opción de tu sector.", items: ["Todo lo de la ficha", "Primero en el directorio y en el área de tu sector", "En la sección «Empresas destacadas»", "Etiqueta de patrocinador siempre visible"], cta: "Quiero destacar" },
+      ],
       secondary: "Ver el directorio",
-      flowTitle: "Así te llega un cliente",
-      flow: [
-        { t: "Calcula su autosuficiencia", d: "Descubre qué necesita y cuánto le costaría." },
-        { t: "Elige tu empresa", d: "Compara fichas y te selecciona para su proyecto." },
-        { t: "Recibes su solicitud", d: "Con sus datos y su consentimiento explícito para contactarle." },
-      ],
       listed: "{n} empresas ya están en el directorio.",
     },
     newsletterTitle: "Recibe guías y novedades",

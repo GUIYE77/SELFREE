@@ -2,6 +2,7 @@
 export const GUIDE_ORDER = [
   "start-self-sufficiency",
   "home-garden",
+  "greenhouse",
   "backyard-chickens",
   "backyard-ducks",
   "beekeeping",
@@ -16,6 +17,7 @@ export const GUIDE_ORDER = [
 export const GUIDE_ART: Record<string, string> = {
   "start-self-sufficiency": "",
   "home-garden": "seeds",
+  greenhouse: "greenhouse",
   "backyard-chickens": "chicken_coop",
   "backyard-ducks": "duck",
   beekeeping: "beehive",
@@ -39,6 +41,7 @@ export type GuideArea = (typeof GUIDE_AREAS_LIST)[number];
 const GUIDE_AREAS: Record<string, GuideArea[]> = {
   "start-self-sufficiency": ["energy", "water", "food", "housing"],
   "home-garden": ["food"],
+  greenhouse: ["food"],
   "backyard-chickens": ["food"],
   "backyard-ducks": ["food"],
   beekeeping: ["food"],

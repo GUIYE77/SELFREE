@@ -12,8 +12,9 @@ import { SEED_ARTICLES as BASE_ARTICLES, PREVIOUS_SEED_HASHES } from "./seed-dat
 import { FUNDAMENTAL_ARTICLES } from "./seed-data/articles-fundamentals";
 import { DE_ARTICLES } from "./seed-data/articles-de";
 import { FR_ARTICLES } from "./seed-data/articles-fr";
+import { GREENHOUSE_ARTICLE, GREENHOUSE_DE, GREENHOUSE_FR } from "./seed-data/articles-greenhouse";
 import type { Body } from "./seed-data/articles";
-const SEED_ARTICLES = [...BASE_ARTICLES, ...FUNDAMENTAL_ARTICLES];
+const SEED_ARTICLES = [...BASE_ARTICLES, ...FUNDAMENTAL_ARTICLES, GREENHOUSE_ARTICLE];
 import { createHash } from "node:crypto";
 
 const slugify = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -34,7 +35,7 @@ for (const s of SEED_PRODUCTS) {
   }).onConflictDoNothing().run();
   p += r.changes;
 }
-const EXTRA: Record<"de" | "fr", Record<string, Body>> = { de: DE_ARTICLES, fr: FR_ARTICLES };
+const EXTRA: Record<"de" | "fr", Record<string, Body>> = { de: { ...DE_ARTICLES, greenhouse: GREENHOUSE_DE }, fr: { ...FR_ARTICLES, greenhouse: GREENHOUSE_FR } };
 for (const art of SEED_ARTICLES) {
   for (const lang of ["es", "en", "de", "fr"] as const) {
     const b = lang === "es" || lang === "en" ? art[lang] : EXTRA[lang][art.key];

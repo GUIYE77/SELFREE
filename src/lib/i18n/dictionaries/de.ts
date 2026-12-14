@@ -125,22 +125,19 @@ const de: Dictionary = {
     companiesEmpty: "Wir nehmen gerade die ersten geprüften Unternehmen auf.",
     biz: {
       badge: "Für Unternehmen",
-      title: "Erreiche Menschen, die ihre Selbstversorgung bereits planen",
-      text: "Solarinstallateure, Wasserfachleute, nachhaltige Baubetriebe oder Anbieter von Landtechnik: Sei dort sichtbar, wo Menschen ihr Projekt durchrechnen und Angebote anfragen.",
-      points: [
-        { t: "Eintrag im Verzeichnis", d: "Deine Leistungen, Einsatzgebiete und Kontaktdaten, filterbar nach Land, Region und Kategorie." },
-        { t: "Angebotsanfragen", d: "Nur von Menschen, die dich auswählen und der Weitergabe ihrer Daten zustimmen." },
-        { t: "Kunden, die wissen, was sie brauchen", d: "Sie kommen mit ihrem Zuhause, ihrem Verbrauch und der gewünschten Anlage." },
-        { t: "Transparentes Sponsoring", d: "Hebe dich in deiner Kategorie hervor, immer als Sponsor gekennzeichnet." },
+      title: "Zeig dein Unternehmen Menschen, die ihre Selbstversorgung schon aufbauen",
+      text: "Solarinstallateure, Wasserspezialisten, nachhaltiger Bau oder ländliche Ausrüstung: Präsentiere dich Menschen, die ihr Projekt berechnen, Leitfäden lesen und Lösungen vergleichen.",
+      reachTitle: "Wo man dich sieht",
+      reach: [
+        { t: "Unternehmensverzeichnis", d: "Filterbar nach Land, Region und Kategorie." },
+        { t: "Bereiche der Website", d: "Energie, Wasser, Ernährung und Wohnen zeigen Unternehmen ihrer Branche." },
+        { t: "Ergebnisse des Rechners", d: "Neben dem Bericht von jemandem, der gerade sein Projekt berechnet hat." },
       ],
-      cta: "Bei Selfree eintragen",
-      secondary: "Verzeichnis ansehen",
-      flowTitle: "So erreicht dich ein Kunde",
-      flow: [
-        { t: "Er nutzt den Rechner", d: "Er erfährt, was er braucht und was es kosten würde." },
-        { t: "Er wählt dein Unternehmen", d: "Er vergleicht Einträge und wählt dich für sein Projekt." },
-        { t: "Du erhältst seine Anfrage", d: "Mit seinen Daten und ausdrücklicher Zustimmung zur Kontaktaufnahme." },
+      plans: [
+        { id: "listing", name: "Eintrag im Verzeichnis", tag: "", d: "Deine Präsenz auf Selfree.", items: ["Leistungen, Gebiete, Website und Kontakt", "Sichtbar im Verzeichnis und im Bereich deiner Branche", "Nutzer können dir über deinen Eintrag schreiben"], cta: "Eintrag anfragen" },
+        { id: "featured", name: "Hervorgehobener Sponsor", tag: "Mehr Sichtbarkeit", d: "Um die erste Wahl deiner Branche zu sein.", items: ["Alles aus dem Eintrag", "Ganz oben im Verzeichnis und im Bereich deiner Branche", "Im Abschnitt „Hervorgehobene Unternehmen“", "Sponsor-Kennzeichnung immer sichtbar"], cta: "Ich will hervorstechen" },
       ],
+      secondary: "Zum Verzeichnis",
       listed: "{n} Unternehmen sind bereits im Verzeichnis.",
     },
     companiesEmptyCta: "Hast du ein Unternehmen in diesem Bereich? Trag dich bei Selfree ein",

@@ -16,8 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return pageMeta({ lang, route: "for-companies", title: d.forCompanies.title, description: d.forCompanies.subtitle });
 }
 
-export default async function ForCompanies({ params }: { params: Promise<{ lang: string }> }) {
+export default async function ForCompanies({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ plan?: string }> }) {
   const { lang } = await params;
+  const { plan } = await searchParams;
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
   const f = d.forCompanies;
@@ -28,7 +29,7 @@ export default async function ForCompanies({ params }: { params: Promise<{ lang:
       <div className="container-x py-14">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl font-bold">{f.formTitle}</h2>
-          <CompanyApplicationForm lang={lang} countries={countries} categories={COMPANY_CATEGORIES.map((c) => ({ id: c, label: d.companies.categories[c] }))} />
+          <CompanyApplicationForm lang={lang} plan={plan === "featured" ? "featured" : "listing"} countries={countries} categories={COMPANY_CATEGORIES.map((c) => ({ id: c, label: d.companies.categories[c] }))} />
         </div>
       </div>
     </>

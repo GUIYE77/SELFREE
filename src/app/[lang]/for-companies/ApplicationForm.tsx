@@ -5,7 +5,7 @@ import { FormMessage, SpamGuard } from "@/components/forms";
 import { LOCALE_META, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 
-export default function CompanyApplicationForm({ lang, countries, categories }: { lang: Locale; countries: { code: string; name: string }[]; categories: { id: string; label: string }[] }) {
+export default function CompanyApplicationForm({ lang, plan = "listing", countries, categories }: { lang: Locale; plan?: string; countries: { code: string; name: string }[]; categories: { id: string; label: string }[] }) {
   const d = getDict(lang);
   const f = d.forCompanies;
   const [state, action, pending] = useActionState(submitCompanyApplication, null);
@@ -30,7 +30,7 @@ export default function CompanyApplicationForm({ lang, countries, categories }: 
       <fieldset className="sm:col-span-2"><legend className="label">{f.interest}</legend>
         <div className="grid gap-3 sm:grid-cols-2">{f.plans.map((p, i) => (
           <label key={p.id} className="lift group relative flex cursor-pointer items-start gap-3 rounded-xl border-2 border-sand-300 bg-white p-4 transition-colors hover:border-leaf has-[:checked]:border-forest has-[:checked]:bg-leaf-100 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest">
-            <input type="radio" name="interest" value={p.id} defaultChecked={i === 0} className="peer sr-only" />
+            <input type="radio" name="interest" value={p.id} defaultChecked={p.id === plan} className="peer sr-only" />
             <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-sand-300 bg-white transition-colors peer-checked:border-forest peer-checked:bg-forest">
               <svg viewBox="0 0 12 12" className="size-3 text-white opacity-0 transition-opacity group-has-[:checked]:opacity-100"><path d="M2.5 6.2l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </span>

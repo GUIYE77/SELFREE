@@ -135,7 +135,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* PARA EMPRESAS */}
       <section className="section relative overflow-hidden bg-sand" aria-labelledby="biz-title">
-        <Reveal className="container-x grid gap-14 lg:grid-cols-[1.05fr_1fr] lg:items-center">
+        <Reveal className="container-x grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
           <div>
             <p className="rise inline-flex items-center gap-2 rounded-full bg-forest px-3.5 py-1.5 font-display text-[14px] font-semibold text-sand">
               <AreaIcon area="housing" className="h-4 w-4" /> {h.biz.badge}
@@ -144,49 +144,61 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               {h.biz.title}
             </h2>
             <p className="rise section-sub" style={{ "--d": "0.16s" } as React.CSSProperties}>{h.biz.text}</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {h.biz.points.map((pt, i) => (
-                <li key={pt.t} className="rise lift flex gap-3.5 rounded-xl border border-sand-300 bg-white p-4" style={{ "--d": `${0.22 + i * 0.08}s` } as React.CSSProperties}>
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-leaf-100 text-forest">
-                    <BizIcon i={i} />
+
+            <p className="rise mt-9 font-display text-[15px] font-semibold tracking-wide text-leaf uppercase" style={{ "--d": "0.22s" } as React.CSSProperties}>{h.biz.reachTitle}</p>
+            <ul className="mt-4 space-y-3">
+              {h.biz.reach.map((r, i) => (
+                <li key={r.t} className="rise flex items-start gap-3.5" style={{ "--d": `${0.28 + i * 0.08}s` } as React.CSSProperties}>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-forest shadow-sm ring-1 ring-sand-300">
+                    <ReachIcon i={i} />
                   </span>
                   <span>
-                    <span className="block font-display text-[17px] font-semibold text-forest">{pt.t}</span>
-                    <span className="mt-0.5 block text-[14px] leading-5 text-ink-muted">{pt.d}</span>
+                    <span className="block font-display text-[17px] font-semibold text-forest">{r.t}</span>
+                    <span className="block text-[14px] leading-5 text-ink-muted">{r.d}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <div className="rise mt-9 flex flex-wrap gap-3" style={{ "--d": "0.55s" } as React.CSSProperties}>
-              <Link href={path(lang, "for-companies")} className="btn-primary !px-7 !text-[18px]">
-                {h.biz.cta}
-              </Link>
-              <Link href={path(lang, "companies")} className="btn-secondary">
-                {h.biz.secondary}
-              </Link>
+            <div className="rise mt-9 flex flex-wrap items-center gap-x-5 gap-y-3" style={{ "--d": "0.5s" } as React.CSSProperties}>
+              <Link href={path(lang, "companies")} className="btn-secondary">{h.biz.secondary}</Link>
+              {companies.length > 0 && <span className="text-[14px] text-ink-muted">{t(h.biz.listed, { n: companies.length })}</span>}
             </div>
           </div>
 
-          {/* Ruta del cliente hasta la empresa */}
-          <div className="sign-board relative rounded-[var(--radius-sign)] p-7 sm:p-10">
-            <p className="font-display text-[1.35rem] font-bold text-sand">{h.biz.flowTitle}</p>
-            <ol className="relative mt-8 space-y-7">
-              <span className="trail-grow absolute top-4 bottom-4 left-[17px] border-l-[3px] border-dashed border-sand/40" aria-hidden />
-              {h.biz.flow.map((st, i) => (
-                <li key={st.t} className="rise relative flex gap-4" style={{ "--d": `${0.35 + i * 0.18}s` } as React.CSSProperties}>
-                  <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-[15px] font-bold ring-4 ring-forest ${i === h.biz.flow.length - 1 ? "bg-leaf-300 text-forest-900" : "bg-sand text-forest"}`}>
-                    {i + 1}
+          {/* Dos formas de aparecer */}
+          <div className="grid gap-5 sm:grid-cols-2 sm:items-stretch">
+            {h.biz.plans.map((pl, i) => {
+              const top = i === h.biz.plans.length - 1;
+              return (
+                <div
+                  key={pl.id}
+                  className={`rise lift relative flex flex-col rounded-2xl p-6 sm:p-7 ${top ? "sign-board text-sand sm:-my-4" : "border border-sand-300 bg-white"}`}
+                  style={{ "--d": `${0.3 + i * 0.15}s` } as React.CSSProperties}
+                >
+                  {pl.tag && (
+                    <span className="absolute -top-3 right-5 inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 font-display text-[13px] font-bold text-forest-900 shadow-sm">
+                      <BizIcon i={2} small /> {pl.tag}
+                    </span>
+                  )}
+                  <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${top ? "bg-sand/15 text-sand" : "bg-leaf-100 text-forest"}`}>
+                    <BizIcon i={top ? 3 : 0} />
                   </span>
-                  <span>
-                    <span className="block font-display text-[18px] font-semibold text-sand">{st.t}</span>
-                    <span className="mt-1 block text-[14px] leading-5 text-sand/70">{st.d}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            {companies.length > 0 && (
-              <p className="mt-8 border-t border-sand/15 pt-5 text-[14px] text-sand/70">{t(h.biz.listed, { n: companies.length })}</p>
-            )}
+                  <p className={`mt-5 font-display text-[1.4rem] leading-tight font-bold ${top ? "text-sand" : "text-forest"}`}>{pl.name}</p>
+                  <p className={`mt-1.5 text-[14px] ${top ? "text-sand/75" : "text-ink-muted"}`}>{pl.d}</p>
+                  <ul className={`mt-5 flex-1 space-y-2.5 border-t pt-5 text-[14.5px] leading-5 ${top ? "border-sand/15" : "border-sand-300"}`}>
+                    {pl.items.map((it) => (
+                      <li key={it} className="flex gap-2.5">
+                        <svg viewBox="0 0 20 20" className={`mt-0.5 h-4 w-4 shrink-0 ${top ? "text-leaf-300" : "text-leaf"}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 10.5l4 4 8-9" /></svg>
+                        <span>{it}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={`${path(lang, "for-companies")}?plan=${pl.id}`} className={`mt-7 justify-center ${top ? "btn-light" : "btn-primary"}`}>
+                    {pl.cta}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </Reveal>
       </section>
@@ -208,7 +220,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 }
 
 /** Iconos de las ventajas para empresas (trazo, a juego con los iconos de área). */
-function BizIcon({ i }: { i: number }) {
+function ReachIcon({ i }: { i: number }) {
+  const paths = [
+    "M4 5h16v14H4zM4 9h16M8 13h5M8 16h3", // directorio
+    "M12 3v18M12 5h7l-1.5 2.5L19 10h-7M12 13H5l1.5 2.5L5 18h7", // áreas (poste)
+    "M6 3h12v18H6zM9 7h6M9 11h2M13 11h2M9 15h2M13 15h2", // calculadora
+  ];
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={paths[i % paths.length]} />
+    </svg>
+  );
+}
+
+function BizIcon({ i, small }: { i: number; small?: boolean }) {
   const paths = [
     "M4 5h16v14H4zM4 9h16M8 13h5M8 16h3", // ficha en el directorio
     "M4 6h16v12H4zM4 7l8 6 8-6", // solicitudes
@@ -216,7 +241,7 @@ function BizIcon({ i }: { i: number }) {
     "M5 21V4M5 4h11l-2 4 2 4H5", // patrocinio
   ];
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 24 24" className={small ? "h-3.5 w-3.5" : "h-5 w-5"} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={paths[i % paths.length]} />
     </svg>
   );
