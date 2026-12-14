@@ -3,6 +3,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { listArticles } from "@/lib/data";
+import { sortGuides } from "@/lib/guides";
 import { ArticleCard, PageHero } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
-  const items = listArticles({ lang });
+  const items = sortGuides(listArticles({ lang }));
   return (
     <>
       <PageHero eyebrow={d.nav.blog} title={d.blog.title} sub={d.blog.subtitle} />

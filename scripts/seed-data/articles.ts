@@ -3,8 +3,8 @@
  * y en fuentes técnicas). Los ejemplos numéricos son ilustrativos y se indican como tales; las cifras
  * citadas de usuarios son experiencias de usuarios, no datos verificados.
  */
-type A = { key: string; category: string; featured?: boolean; related: string[]; sources: { title: string; url?: string }[]; es: Body; en: Body };
-type Body = { slug: string; title: string; seoTitle: string; meta: string; excerpt: string; content: string };
+export type A = { key: string; category: string; featured?: boolean; related: string[]; sources: { title: string; url?: string }[]; es: Body; en: Body };
+export type Body = { slug: string; title: string; seoTitle: string; meta: string; excerpt: string; content: string };
 
 /**
  * Huella (sha256, 16 caracteres) del contenido de versiones anteriores de cada artículo inicial.
@@ -12,8 +12,8 @@ type Body = { slug: string; title: string; seoTitle: string; meta: string; excer
  * es decir, si nadie lo ha editado desde el panel.
  */
 export const PREVIOUS_SEED_HASHES: Record<string, string[]> = {
-  "start-self-sufficiency:es": ["0ffb008fb7803ef4", "389d5a375f14885a"],
-  "start-self-sufficiency:en": ["a35f89d1d202fdff", "593b10153217b93f"],
+  "start-self-sufficiency:es": ["0d0f3365d02f0343", "0ffb008fb7803ef4", "389d5a375f14885a"],
+  "start-self-sufficiency:en": ["99dc88b43eddbdad", "a35f89d1d202fdff", "593b10153217b93f"],
   "size-solar:es": ["292b7436027fcf06", "8dd3e0964f864e8d"],
   "size-solar:en": ["348d97d69d02eb5b", "1a75f474ded1796a"],
   "rainwater:es": ["1e76812147081141", "2677d5a2fcb8f50f"],
@@ -95,7 +95,9 @@ La regla que más repiten es empezar por lo que ves cada día: un huerto pequeñ
 
 - Sin agua asegurada no hay huerto en verano. Monta primero la [recogida de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar) y el riego.
 - Los usuarios con más experiencia coinciden: **haz las vallas al principio**. Los animales que se escapan y los depredadores que entran son la causa más común de disgustos.
-- Empieza con **gallinas**: son el animal más indulgente para aprender. No te llenes de animales el primer año; es uno de los errores más repetidos.
+- Empieza con **gallinas**: son el animal más indulgente para aprender. No te llenes de animales el primer año; es uno de los errores más repetidos. Te lo contamos en [Gallinas en casa](/es/blog/gallinas-en-casa-guia-para-empezar).
+- Si tienes pozo, [analiza el agua](/es/blog/agua-de-pozo-potable-analisis-y-tratamiento) antes de beberla.
+- Para el huerto, mira [cuánto plantar](/es/blog/huerto-de-autoconsumo-cuanto-plantar) y, cuando sobre cosecha, cómo [conservarla de forma segura](/es/blog/conservar-alimentos-en-casa-de-forma-segura).
 
 ## 6. Ten paciencia con la tierra
 
@@ -166,7 +168,9 @@ The most repeated rule is to start with what you see every day: a small garden b
 
 - Without reliable water there's no summer garden. Set up [rain catchment](/en/blog/rainwater-harvesting-how-much-can-you-collect) and irrigation first.
 - Experienced homesteaders agree: **fence first**. Escaping animals and predators getting in cause the most heartbreak.
-- Start with **chickens**: they're the most forgiving animal to learn with. Don't overstock in year one; it's one of the most repeated mistakes.
+- Start with **chickens**: they're the most forgiving animal to learn with. Don't overstock in year one; it's one of the most repeated mistakes. See [Backyard chickens](/en/blog/backyard-chickens-beginners-guide).
+- If you have a well, [test the water](/en/blog/private-well-water-testing-and-treatment) before drinking it.
+- For the garden, see [how much to plant](/en/blog/home-vegetable-garden-how-much-to-plant) and, once there's surplus, how to [preserve it safely](/en/blog/home-food-preservation-safely).
 
 ## 6. Be patient with the soil
 

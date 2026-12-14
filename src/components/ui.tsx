@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GUIDE_ART } from "@/lib/guides";
 import { path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { activeTier, listCompanies, type Article, type Company, type LocalizedProduct } from "@/lib/data";
@@ -119,11 +120,11 @@ export function CompanyCard({ c, lang }: { c: Company; lang: Locale }) {
 
 export function ArticleCard({ a, lang }: { a: Article; lang: Locale }) {
   const d = getDict(lang);
-  const area = { solar: "energy", water: "water", gardening: "food", homes: "housing" }[a.category] ?? "housing";
+  const area = { solar: "energy", water: "water", gardening: "food", homes: "housing", rural_life: "food", preparedness: "food" }[a.category] ?? "housing";
   return (
     <article className="group relative flex flex-col">
       <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-sand-300 bg-sand transition-[transform,box-shadow] duration-350 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5 group-hover:shadow-[0_22px_40px_-18px_rgb(24_61_50/0.45)] group-has-[:focus-visible]:-translate-y-1.5">
-        <ProductVisual area={area} imageUrl={a.coverImage} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+        <ProductVisual area={area} kind={GUIDE_ART[a.translationKey] || undefined} imageUrl={a.coverImage} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col pt-5">
         <p className="eyebrow">{d.blog.categories[a.category] ?? a.category}</p>

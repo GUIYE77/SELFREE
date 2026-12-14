@@ -1,0 +1,786 @@
+/**
+ * Guías fundamentales (huerto, gallinas, agua de pozo, conservación y calefacción).
+ * Basadas en servicios de extensión agraria, organismos públicos y experiencias de usuarios.
+ * Las cifras son orientativas y se atribuyen a su fuente; las experiencias de usuarios se indican como tales.
+ */
+import type { A } from "./articles";
+
+const s = (title: string, url: string) => ({ title, url });
+
+// Huerto
+const ALMANAC_FAMILY = s("The Old Farmer's Almanac — Growing enough food to feed a family", "https://gardenplanner.almanac.com/guides/growing-enough-food-to-feed-a-family/");
+const ALMANAC_PLAN = s("The Old Farmer's Almanac — Vegetable garden plan for a family of four", "https://www.almanac.com/vegetable-garden-plan-family-four");
+const MEN_SIZE = s("Mother Earth News — What size garden to feed a family?", "https://www.motherearthnews.com/organic-gardening/vegetables/what-size-garden-feed-family-zm0z26fmzols/");
+const PERMIES_MISTAKE = s("Permies (comunidad de usuarios) — Biggest mistake as a gardener", "https://permies.com/t/377233/biggest-mistake-gardener");
+const PERMIES_LESSONS = s("Permies (comunidad de usuarios) — Lessons learned this year", "https://permies.com/t/231923/Lessons-learned-year");
+const INFOJARDIN_16 = s("Infojardín (comunidad de usuarios) — Planificación de mi nuevo huerto de 16-20 m²", "https://archivo.infojardin.com/posts/1998482");
+const MADRID_HUERTO = s("Ayuntamiento de Madrid — Manual del huerto urbano ecológico", "https://madrid.es/UnidadesDescentralizadas/Educacion_Ambiental/ContenidosBasicos/Descriptivos/Huertos%20urbanos%20comunitarios/Manual_huerto_urbano_ecol%C3%B3gico/manual_huerto_urbano_ecologico.pdf");
+
+// Gallinas
+const VT_SPACE = s("Virginia Tech Extension — Space requirements for small-scale poultry", "https://pubs.ext.vt.edu/2902/2902-1092.html");
+const OSU_COOP = s("Oregon State University Extension — Backyard chicken coop design (EC 1644)", "https://extension.oregonstate.edu/catalog/pub/ec-1644-backyard-chicken-coop-design");
+const OSU_LAYING = s("Oregon State University Extension — Why did my chickens stop laying? (PNW 565)", "https://extension.oregonstate.edu/catalog/pnw-565-why-did-my-chickens-stop-laying");
+const ARIZONA_LAYING = s("University of Arizona Extension — Nine common reasons your hens aren't laying", "https://extension.arizona.edu/publication/nine-common-reasons-your-hens-arent-laying");
+const DUMMIES_FLOCK = s("Dummies — How to determine your flock size and space requirements", "https://www.dummies.com/article/home-auto-hobbies/hobby-farming/chickens/how-to-determine-your-flock-size-and-space-requirements-163005/");
+const HALTON_MISTAKES = s("Town of Halton Hills — Urban hens: 10 common mistakes", "https://www.haltonhills.ca/en/residents/resources/Documents/Urban%20Hens/Urban%20Hens%20Infographics%2010%20mistakes.pdf");
+const NEWTRAL_REGA = s("Newtral — Multas por tener gallinas sin registrar (REGA)", "https://www.newtral.es/multas-gallinas-sin-registrar/20250321/");
+const RD637 = s("BOE — Real Decreto 637/2021, normas básicas de ordenación de las granjas avícolas", "https://boe.es/boe/dias/2021/07/28/pdfs/BOE-A-2021-12609.pdf");
+const ENGORMIX_FEED = s("Engormix — Nutrición de gallinas ponedoras", "https://www.engormix.com/avicultura/nutricion-ponedoras/");
+
+// Agua de pozo
+const CDC_WELL = s("CDC — Guidelines for testing well water", "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html");
+const EPA_WELL = s("EPA — Protect your home's water (private wells)", "https://www.epa.gov/privatewells/protect-your-homes-water");
+const HC_TREAT = s("Health Canada — Well water and health: treat your well water", "https://www.canada.ca/en/health-canada/services/environment/drinking-water/well/treat.html");
+const CSU_BACTERIA = s("Colorado State University Extension — Bacteria in water wells", "https://extension.colostate.edu/resource/bacteria-in-water-wells/");
+const MAINE_ECOLI = s("Maine CDC — What are coliform bacteria?", "https://www.maine.gov/dhhs/ecoli");
+const VT_COLIFORM = s("Vermont Department of Health — Coliform bacteria in drinking water", "https://healthvermont.gov/water/coliform-bacteria");
+const UGA_DISINFECT = s("University of Georgia Extension — Water disinfection methods and devices", "https://fieldreport.caes.uga.edu/?p=62371");
+const CHJ_7000 = s("Confederación Hidrográfica del Júcar — Hoja informativa: aguas subterráneas hasta 7.000 m³/año", "https://www.chj.es/es-es/ciudadano/tramitesysolicitudes/Documents/Usos%20privativos%20del%20agua/Hoja%20Informativa%20subterraneas%20hasta%207000%20art%2054%202%20TRLA%20CHJ%20v1_2024.pdf");
+const RD3 = s("BOE — Real Decreto 3/2023, criterios técnico-sanitarios del agua de consumo", "https://www.boe.es/buscar/act.php?id=BOE-A-2023-628");
+const WHO = s("WHO — Guidelines for drinking-water quality", "https://www.who.int/publications/i/item/9789240045064");
+
+// Conservación
+const USDA_GUIDE = s("USDA / NCHFP — Complete Guide to Home Canning (2015)", "https://nchfp.uga.edu/papers/guide/INTRO_HomeCanrev0715.pdf");
+const NCHFP_PUBS = s("National Center for Home Food Preservation — USDA publications", "https://nchfp.uga.edu/publications/usda-publications");
+const CDC_CANNING = s("CDC — Home-canned foods and botulism", "https://cdc.gov/botulism/prevention/home-canned-foods.html");
+const PSU_CANNING = s("Penn State Extension — Basics of home canning", "https://extension.psu.edu/basics-of-home-canning");
+const MSU_PRESSURE = s("Michigan State University Extension — Pressure canning basics", "https://canr.msu.edu/resources/pressure_canning_basics");
+const UMN_FERMENT = s("University of Minnesota Extension — Fermentation", "https://extension.umn.edu/preserve-your-own-food/fermentation");
+const ILLINOIS_FERMENT = s("University of Illinois Extension — Fermentation: fill your pantry", "https://extension.illinois.edu/sites/default/files/fermentation_fill_your_pantry_final_2021.08.20_ls.pdf");
+const ILLINOIS_PRESERVE = s("University of Illinois Extension — Food preservation", "https://extension.illinois.edu/food-preservation/food-preservation");
+
+// Calefacción
+const ESTAR_SEAL = s("ENERGY STAR — Seal and insulate", "https://www.energystar.gov/saveathome/seal_insulate");
+const DOE_AIR = s("U.S. Department of Energy — Air sealing your home", "https://www.energy.gov/sites/default/files/2021-08/ES-Air%20Sealing_080421.pdf");
+const PNNL_ATTIC = s("Building America Solution Center (PNNL) — Attic air sealing and insulation", "https://basc.pnnl.gov/home-improvement-expert/checklists/attic-air-sealing-and-insulation");
+const EPA_MOISTURE = s("EPA Burn Wise — Medidor de humedad para leña", "https://www.epa.gov/system/files/documents/2021-10/spanishmoisturemeter_flyerjulyfinal.pdf");
+const CTFC_LENA = s("Centre de Ciència i Tecnologia Forestal de Catalunya — Producción de leñas", "https://eforown.ctfc.cat/pdf/44b_2_Biomasa%20forestal%20-%20Produccion%20de%20lenas.pdf");
+const WVU_FIREWOOD = s("West Virginia University Extension — Firewood", "https://extension.wvu.edu/community-business-safety/home-safety/firewood");
+const MIZZOU_WOOD = s("University of Missouri Extension — Wood fuel for heating (G5450)", "https://extension.missouri.edu/publications/g5450");
+const PSU_WOOD = s("Penn State Extension — Heating with wood: an introduction", "https://extension.psu.edu/heating-with-wood-an-introduction");
+const GUIA_LENAS = s("Ayuntamiento de San Esteban del Valle — Guía de leñas para calefacción", "https://www.sanestebandelvalle.es/pdf/guia_lenas_calefaccion.pdf");
+
+export const FUNDAMENTAL_ARTICLES: A[] = [
+  // ───────────────────────────── HUERTO ─────────────────────────────
+  {
+    key: "home-garden",
+    category: "gardening",
+    featured: true,
+    related: ["semillas-de-huerto", "herramientas-de-huerto", "riego-por-goteo", "invernadero"],
+    sources: [ALMANAC_FAMILY, ALMANAC_PLAN, MEN_SIZE, PERMIES_MISTAKE, PERMIES_LESSONS, INFOJARDIN_16, MADRID_HUERTO],
+    es: {
+      slug: "huerto-de-autoconsumo-cuanto-plantar",
+      title: "Huerto de autoconsumo: cuánto plantar y cómo empezar sin frustrarte",
+      seoTitle: "Huerto de autoconsumo: cuántos m² por persona y cómo empezar | Selfree",
+      meta: "Cuánto huerto necesitas por persona, dónde ponerlo, qué plantar el primer año y los errores que más repiten los principiantes.",
+      excerpt: "Entre 15 y 20 m² por persona dan verdura casi todo el año. Te contamos cómo dimensionarlo, qué plantar primero y los errores que más se repiten.",
+      content: `El huerto es, junto con el agua, la base de casi cualquier proyecto autosuficiente. También es donde más gente abandona el primer año, casi siempre por empezar demasiado grande. Esta guía resume lo que recomiendan los manuales de horticultura y lo que cuentan los usuarios con varias temporadas a sus espaldas.
+
+## 1. Cuánto huerto necesitas
+
+Las cifras más citadas en las guías de horticultura familiar son:
+
+| Objetivo | Superficie orientativa |
+|---|---|
+| Verdura fresca en primavera y verano para 4 personas | 28–46 m² (300–500 pies²) |
+| Verdura casi todo el año | 14–19 m² por persona (150–200 pies²) |
+| Toda la dieta de una persona vegetariana, incluidos cereales y legumbres | ~370 m² (4.000 pies²) |
+
+Son referencias, no promesas: el rendimiento depende del clima, del suelo y de tu experiencia. Lo importante es la diferencia de escala: **la verdura es asequible en poco espacio; los alimentos básicos (patata, cereal, legumbre) multiplican la superficie y el trabajo**.
+
+## 2. Empieza pequeño de verdad
+
+El error que más se repite en las comunidades de horticultores es empezar con un huerto enorme que en julio se come la maleza. Un usuario lo resume así: con unas pocas plantas de cada cosa ya hay comida de sobra para una familia, y al año siguiente amplías.
+
+- **Primer año: 10–20 m²**, en 2–4 bancales que puedas regar y desherbar en poco tiempo.
+- Amplía cuando lo que tienes funcione sin esclavizarte.
+- Lleva un **cuaderno**: qué sembraste, cuándo, cuánto cosechaste y qué falló. Es la herramienta más útil del segundo año.
+
+## 3. Dónde ponerlo
+
+- **Sol**: al menos 6–8 horas de sol directo en temporada. La falta de luz es una de las causas más comunes de fracaso.
+- **Cerca de casa y del agua**: lo que está lejos se descuida. Si vas a regar con [agua de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar), coloca el depósito cerca.
+- **Protección**: valla si hay conejos, corzos o tus propias gallinas.
+
+## 4. El suelo se construye con paciencia
+
+Quien empieza en un terreno pobre coincide en lo mismo: hay que hacer bancales y enmendar, enmendar y enmendar. Los primeros años rinden menos de lo que esperas.
+
+- Aporta **compost** cada temporada y cubre el suelo con **acolchado** (paja, hojas, restos de siega) para conservar humedad y frenar la maleza.
+- Evita el exceso de abono: puede quemar las raíces.
+- **Rota los cultivos** por familias (solanáceas, cucurbitáceas, leguminosas, hojas y raíces) para no agotar el suelo ni acumular plagas.
+
+## 5. Qué plantar el primer año
+
+Empieza por lo que **más comes** y lo que es **caro o perecedero** en la tienda, con cultivos agradecidos:
+
+- **Hojas y aromáticas**: lechuga, acelga, espinaca, perejil, albahaca.
+- **Verano**: tomate, calabacín, judía verde, pimiento.
+- **Fáciles de guardar**: cebolla, ajo, calabaza.
+
+Deja para más adelante los cultivos lentos o exigentes (espárrago, coliflor, melón en zonas frescas).
+
+## 6. Respeta el calendario
+
+Otro error muy repetido: plantar demasiado pronto porque llegan unos días cálidos en primavera, y perderlo todo con una helada tardía.
+
+- Averigua la **fecha media de la última helada** de tu zona y siembra los cultivos de verano después.
+- Usa un calendario de siembra local; el de tu cooperativa o de tu comunidad autónoma suele ser mejor que uno genérico.
+- Para alargar la temporada, un **túnel o un invernadero** pequeño adelanta la primavera y retrasa el otoño.
+
+## 7. Riego: ni mucho ni poco
+
+Junto con la falta de luz, regar de más o de menos es la causa más frecuente de pérdidas. Un **riego por goteo** con programador y un buen acolchado reducen el trabajo y el consumo de agua, y mantienen la humedad constante.
+
+## Errores más comunes
+
+- Empezar con demasiada superficie.
+- Plantar antes de la última helada.
+- No llevar registro de lo que funciona.
+- Regar a ojo y de forma irregular.
+- Querer eliminar todas las «plagas»: un huerto equilibrado convive con algunos insectos, y muchos son aliados.
+
+Cuando el huerto produzca más de lo que comes, el siguiente paso es [conservar la cosecha de forma segura](/es/blog/conservar-alimentos-en-casa-de-forma-segura).`,
+    },
+    en: {
+      slug: "home-vegetable-garden-how-much-to-plant",
+      title: "Home vegetable garden: how much to plant and how to start without burning out",
+      seoTitle: "Home vegetable garden: how much space per person and how to start | Selfree",
+      meta: "How much garden you need per person, where to put it, what to grow in year one, and the mistakes beginners repeat most.",
+      excerpt: "Around 150–200 sq ft per person gives vegetables most of the year. How to size it, what to grow first and the most common mistakes.",
+      content: `Along with water, the vegetable garden is the backbone of almost any self-sufficiency plan. It's also where most people give up in year one, nearly always because they start too big. This guide sums up what gardening references recommend and what growers with several seasons behind them say.
+
+## 1. How much garden you need
+
+The figures most often quoted in family gardening guides:
+
+| Goal | Approximate area |
+|---|---|
+| Fresh summer vegetables for a family of four | 300–500 sq ft (28–46 m²) |
+| Vegetables most of the year | 150–200 sq ft (14–19 m²) per person |
+| A vegetarian's entire diet, including grains and pulses | ~4,000 sq ft (~370 m²) |
+
+These are references, not promises: yield depends on climate, soil and experience. What matters is the difference in scale: **vegetables fit in a small space; staples (potatoes, grain, beans) multiply the area and the work**.
+
+## 2. Really start small
+
+The mistake gardeners repeat most is starting with a huge plot that the weeds swallow by July. As one grower put it: just a few plants of each crop already feed a family, and you expand the year after.
+
+- **Year one: 100–200 sq ft**, in 2–4 beds you can water and weed quickly.
+- Expand only when what you have runs without enslaving you.
+- Keep a **notebook**: what you sowed, when, how much you harvested and what failed. It's the most useful tool in year two.
+
+## 3. Where to put it
+
+- **Sun**: at least 6–8 hours of direct sun in season. Too little light is one of the most common reasons crops fail.
+- **Close to the house and to water**: what's far away gets neglected. If you'll water with [harvested rain](/en/blog/rainwater-harvesting-how-much-can-you-collect), put the tank nearby.
+- **Protection**: fence if there are rabbits, deer or your own chickens.
+
+## 4. Soil is built with patience
+
+People starting on poor ground say the same thing: build beds and amend, amend, amend. The first years yield less than you'd hope.
+
+- Add **compost** every season and cover the soil with **mulch** (straw, leaves, grass clippings) to hold moisture and suppress weeds.
+- Don't overdo fertiliser: it can burn roots.
+- **Rotate crops** by family (nightshades, squash family, legumes, leaves and roots) so you don't exhaust the soil or build up pests.
+
+## 5. What to grow in year one
+
+Start with what you **eat most** and what's **expensive or perishable** to buy, using forgiving crops:
+
+- **Leaves and herbs**: lettuce, chard, spinach, parsley, basil.
+- **Summer**: tomatoes, zucchini/courgettes, bush beans, peppers.
+- **Easy to store**: onions, garlic, winter squash.
+
+Leave slow or demanding crops (asparagus, cauliflower, melons in cool areas) for later.
+
+## 6. Respect the calendar
+
+Another common mistake: planting too early because of a few warm spring days, then losing everything to a late frost.
+
+- Find your area's **average last frost date** and plant summer crops after it.
+- Use a local planting calendar; your extension office's is usually better than a generic one.
+- To extend the season, row covers, a cold frame or a small **greenhouse** start spring earlier and push autumn later.
+
+## 7. Watering: not too much, not too little
+
+Along with poor light, over- and under-watering are the most frequent causes of losses. **Drip irrigation** on a timer plus good mulch cuts work and water use and keeps moisture steady.
+
+## Most common mistakes
+
+- Starting with too much ground.
+- Planting before the last frost.
+- Not recording what works.
+- Watering by eye and irregularly.
+- Trying to kill every "pest": a balanced garden lives with some insects, and many are allies.
+
+When the garden produces more than you eat, the next step is [preserving the harvest safely](/en/blog/home-food-preservation-safely).`,
+    },
+  },
+
+  // ───────────────────────────── GALLINAS ─────────────────────────────
+  {
+    key: "backyard-chickens",
+    category: "rural_life",
+    featured: true,
+    related: ["gallinero", "equipamiento-rural", "herramientas-de-huerto"],
+    sources: [NEWTRAL_REGA, RD637, VT_SPACE, OSU_COOP, OSU_LAYING, ARIZONA_LAYING, ENGORMIX_FEED, DUMMIES_FLOCK, HALTON_MISTAKES],
+    es: {
+      slug: "gallinas-en-casa-guia-para-empezar",
+      title: "Gallinas en casa: cuántas tener, cuánto espacio necesitan y cómo empezar",
+      seoTitle: "Gallinas ponedoras en casa: guía para empezar | Selfree",
+      meta: "Registro obligatorio en España, cuántas gallinas por persona, espacio de gallinero, alimentación, puesta y depredadores: lo esencial antes de empezar.",
+      excerpt: "Las gallinas son el mejor primer animal para quien busca autosuficiencia. Antes de comprarlas: papeles, espacio, valla y alimentación.",
+      content: `Quienes ya viven de forma autosuficiente coinciden: las gallinas son el animal más agradecido para aprender. Dan huevos, aprovechan restos de cocina, producen estiércol para el compost y necesitan poco espacio. Pero también son el animal con el que más errores se cometen el primer año. Esta guía resume lo que recomiendan los servicios de extensión agraria y lo que cuentan los usuarios.
+
+## 1. Antes de nada: los papeles
+
+**En España**, desde el 1 de enero de 2024 todas las explotaciones avícolas, **incluidas las de autoconsumo**, deben inscribirse en el **Registro General de Explotaciones Ganaderas (REGA)**, conforme al Real Decreto 637/2021.
+
+- No se multa por tener gallinas, sino por **no registrarlas**; según la prensa, las sanciones van de 600 a 3.000 €.
+- El trámite se hace en la **oficina comarcal agraria** o en la sede electrónica de tu comunidad autónoma, **antes** de traer las aves.
+- Algunas comunidades aplican condiciones propias, y tu **ordenanza municipal** puede limitar el número de aves o prohibir gallos en suelo urbano.
+
+**En otros países**, consulta las ordenanzas locales: muchas ciudades limitan el número de gallinas o prohíben los gallos.
+
+## 2. Cuántas gallinas
+
+- Regla práctica muy extendida: **2 gallinas por cada persona que come huevos**.
+- Para empezar, **entre 3 y 6**. Nunca una sola: son animales sociales.
+- **No hace falta gallo** para tener huevos. Hace ruido y puede ser agresivo; si quieres criar, la proporción habitual es 1 gallo por cada 10 gallinas.
+- No te pases el primer año: el hacinamiento causa estrés, picaje, enfermedades y menos huevos.
+
+## 3. Cuántos huevos esperar
+
+- En su mejor momento, una buena ponedora pone **casi un huevo al día** (aproximadamente uno cada 26 horas).
+- La puesta **baja mucho en invierno**: las gallinas necesitan unas **14 horas de luz** para mantenerla y paran cuando el día baja de 12 horas.
+- **Muda**: una vez al año, normalmente en otoño, cambian la pluma y dejan de poner durante semanas.
+- **Edad**: a partir de los 2–3 años la producción cae de forma notable.
+
+Planifica con menos huevos de los que pondrían en primavera, y piensa qué harás con las gallinas mayores.
+
+## 4. Espacio
+
+Los servicios de extensión dan rangos, porque hay poca investigación sobre gallineros pequeños. Como referencia para gallinas de tamaño normal:
+
+| Zona | Espacio por gallina |
+|---|---|
+| Dentro del gallinero | 0,3–0,4 m² (3–4 pies²) |
+| Parque exterior | ~1 m² (10 pies²) o más |
+| Aseladero (percha) | 20–25 cm por ave |
+| Nidales | 1 por cada 4–5 gallinas |
+
+Más espacio siempre es mejor, y deja margen para ampliar.
+
+## 5. La valla y los depredadores, primero
+
+Es el error más repetido: subestimar a zorros, garduñas, ratas, perros y aves rapaces, que también abundan cerca de los pueblos.
+
+- Usa **malla electrosoldada** fuerte, no malla de gallinero fina.
+- **Entierra la malla** o pon un faldón horizontal para que no excaven por debajo.
+- **Cierra el gallinero cada noche**; una puerta automática con temporizador ayuda mucho.
+- Revisa huecos: por un agujero pequeño entra una garduña.
+
+## 6. Alimentación y agua
+
+- **Pienso de ponedoras** (16–18 % de proteína) a libre disposición. Una gallina adulta come unos **100–120 g al día**, algo menos con calor.
+- **Concha de ostra o calcio** aparte, para cáscaras firmes.
+- No les des pienso de pollitos o de recría.
+- **Agua limpia** siempre; en verano consumen mucha más.
+- Los restos de huerto y cocina son un complemento, no la base.
+
+## 7. Limpieza y salud
+
+- Cama seca (viruta o paja) y limpieza regular. El estiércol, compostado, es un abono excelente para el [huerto](/es/blog/huerto-de-autoconsumo-cuanto-plantar).
+- **Separa las aves nuevas** unas semanas antes de juntarlas con las demás.
+- Ten el gallinero **lejos del pozo** y de las zonas donde captas agua.
+
+## Errores más comunes
+
+- No registrarlas o no mirar la ordenanza municipal.
+- Comprar demasiadas el primer año.
+- Una valla débil o sin enterrar.
+- Esperar la misma puesta en invierno que en primavera.
+- Darles solo restos de cocina.
+
+Cuando las gallinas funcionen sin problemas, puedes plantearte otros animales. Antes, ten agua, valla y pasto suficientes para ellos.`,
+    },
+    en: {
+      slug: "backyard-chickens-beginners-guide",
+      title: "Backyard chickens: how many to keep, how much space they need and how to start",
+      seoTitle: "Backyard laying hens: a beginner's guide | Selfree",
+      meta: "Local rules, how many hens per person, coop and run space, feed, laying and predators: the essentials before you start.",
+      excerpt: "Chickens are the best first animal for anyone pursuing self-sufficiency. Before you buy: rules, space, fencing and feed.",
+      content: `People who already live self-sufficiently agree: chickens are the most forgiving animal to learn with. They lay eggs, eat kitchen scraps, make manure for compost and need little space. They're also the animal people make the most mistakes with in year one. This guide sums up what agricultural extension services recommend and what keepers report.
+
+## 1. First: the rules
+
+- **Check local ordinances.** Many towns and suburbs limit the number of hens and ban roosters.
+- **In Spain**, since 1 January 2024 every poultry holding, **including those kept for household use**, must be registered in the national livestock register (REGA) under Royal Decree 637/2021. Fines are for not registering, not for keeping hens.
+- Ask before you buy birds, not after.
+
+## 2. How many chickens
+
+- A widely used rule of thumb: **2 hens per person who eats eggs**.
+- Start with **3 to 6**. Never just one: they're social animals.
+- **You don't need a rooster** for eggs. Roosters are noisy and can be aggressive; if you want to breed, the usual ratio is 1 rooster to about 10 hens.
+- Don't overstock in year one: crowding causes stress, feather pecking, disease and fewer eggs.
+
+## 3. How many eggs to expect
+
+- At their peak, good layers produce **close to one egg a day** (roughly one every 26 hours).
+- Laying **drops sharply in winter**: hens need about **14 hours of light** to keep laying and slow down when days fall below 12 hours.
+- **Molt**: once a year, usually in autumn, they replace their feathers and stop laying for weeks.
+- **Age**: after 2–3 years production falls noticeably.
+
+Plan for fewer eggs than spring suggests, and decide what you'll do with older hens.
+
+## 4. Space
+
+Extension services give ranges because there's little research on small coops. As a guide for standard-size hens:
+
+| Area | Space per hen |
+|---|---|
+| Inside the coop | 3–4 sq ft (0.3–0.4 m²) |
+| Outdoor run | ~10 sq ft (~1 m²) or more |
+| Roost (perch) | 8–10 in (20–25 cm) per bird |
+| Nest boxes | 1 per 4–5 hens |
+
+More space is always better, and leave room to expand.
+
+## 5. Fencing and predators come first
+
+This is the most repeated mistake: underestimating foxes, raccoons, weasels, rats, dogs and hawks, which are just as common near towns as in the country.
+
+- Use strong **hardware cloth**, not thin chicken wire.
+- **Bury the mesh** or add a horizontal apron so predators can't dig under.
+- **Lock the coop every night**; an automatic door on a timer helps a lot.
+- Check for gaps: a weasel fits through a small hole.
+
+## 6. Feed and water
+
+- **Layer feed** (16–18% protein) available at all times. An adult hen eats about **100–120 g (roughly a quarter pound) a day**, a little less in hot weather.
+- **Oyster shell or calcium** in a separate feeder for strong shells.
+- Don't feed starter or grower rations to laying hens.
+- **Clean water** always; they drink much more in summer.
+- Garden and kitchen scraps are a supplement, not the base diet.
+
+## 7. Cleaning and health
+
+- Dry bedding (shavings or straw) and regular cleaning. Composted manure is excellent for the [vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant).
+- **Keep new birds apart** for a few weeks before mixing them with the flock.
+- Keep the coop **away from your well** and water catchment.
+
+## Most common mistakes
+
+- Ignoring local rules.
+- Buying too many in year one.
+- Weak or unburied fencing.
+- Expecting spring laying in winter.
+- Feeding only kitchen scraps.
+
+Once chickens run smoothly, you can consider other animals. Before that, make sure you have enough water, fencing and pasture for them.`,
+    },
+  },
+
+  // ───────────────────────────── AGUA DE POZO ─────────────────────────────
+  {
+    key: "well-water",
+    category: "water",
+    related: ["sistema-filtracion-agua", "bomba-de-agua", "deposito-de-agua"],
+    sources: [CHJ_7000, RD3, CDC_WELL, EPA_WELL, HC_TREAT, CSU_BACTERIA, MAINE_ECOLI, VT_COLIFORM, UGA_DISINFECT, WHO],
+    es: {
+      slug: "agua-de-pozo-potable-analisis-y-tratamiento",
+      title: "Agua de pozo potable: papeles, análisis y tratamiento",
+      seoTitle: "Agua de pozo para beber: legalización, análisis y tratamiento | Selfree",
+      meta: "Cómo legalizar un pozo para uso doméstico en España, qué analizar cada año y qué hacer si aparecen bacterias: cloración, filtros y UV.",
+      excerpt: "Tener pozo no significa tener agua potable. Qué trámites hacen falta, qué hay que analizar cada año y en qué orden se instala el tratamiento.",
+      content: `Un pozo es una de las piezas más valiosas de una casa autosuficiente, pero tener agua no significa que sea **potable**. Las guías de salud pública de varios países coinciden en lo esencial: analiza con regularidad, protege el pozo y trata solo lo que el análisis indique.
+
+## 1. Los papeles (España)
+
+En España el agua subterránea es de dominio público. Para un pozo doméstico pequeño:
+
+- Si extraes **menos de 7.000 m³ al año** y usas el agua en la **misma finca** donde está el pozo, el trámite es una **comunicación o reconocimiento de derecho por disposición legal** ante la **Confederación Hidrográfica** de tu cuenca. Se inscribe en la sección B del Registro de Aguas.
+- Si el agua es para **beber**, suelen pedir un **certificado de potabilidad**.
+- Cada cuenca tiene condiciones propias (distancias a cauces, zonas protegidas, prohibiciones en suelo urbano). Consulta la tuya **antes de perforar**.
+- Por encima de 7.000 m³/año hace falta una concesión, un trámite mucho más largo.
+
+## 2. Qué analizar y cuándo
+
+Las autoridades sanitarias de EE. UU. (CDC y EPA) recomiendan, como mínimo, **un análisis al año** de:
+
+- **Bacterias coliformes totales y E. coli**: indican contaminación.
+- **Nitratos**: llegan de abonos, estiércol y fosas sépticas. El límite europeo para agua de consumo es de **50 mg/l**; por encima, el agua no debe usarse para biberones.
+- **pH** y **sólidos disueltos totales**.
+
+Y además, analiza:
+
+- Después de **inundaciones**, obras o reparaciones en el pozo.
+- Si cambian el **sabor, el color o el olor**.
+- Con más frecuencia si en casa hay **embarazadas o bebés**.
+- Una vez, un análisis más amplio (arsénico, hierro, manganeso, metales) para conocer tu punto de partida. Tu laboratorio o el centro de salud de la zona te dirá qué es habitual en tu comarca.
+
+## 3. Protege el pozo
+
+Casi todos los problemas de bacterias vienen de fuera:
+
+- **Tapa sellada** y brocal por encima del suelo, con el terreno en pendiente hacia fuera.
+- Lejos de **fosas sépticas, estercoleros y gallineros**.
+- Nada de productos químicos almacenados cerca.
+
+## 4. Si el análisis da bacterias
+
+Las guías sanitarias siguen este orden:
+
+1. **Coliformes totales sin E. coli**: no es una urgencia, pero hay que investigar.
+2. **E. coli**: ha llegado materia fecal al agua. **No la bebas ni cocines con ella** hasta resolverlo.
+3. **Busca y arregla el origen**: tapa en mal estado, grietas, fosa séptica, animales cerca.
+4. **Cloración de choque**: una dosis fuerte de cloro en el pozo y en las tuberías, una sola vez, siguiendo un procedimiento oficial. Desconecta antes filtros y descalcificadores.
+5. **Vuelve a analizar** 2–3 días después de que desaparezca el olor a cloro. Hacen falta **dos resultados limpios seguidos**.
+
+Si las bacterias vuelven, instala una **desinfección continua**.
+
+## 5. Tratamiento continuo: en este orden
+
+1. **Filtro de sedimentos** (habitualmente de 5 micras o menos): las partículas protegen a las bacterias de la luz ultravioleta.
+2. **Carbón activo**, si hay sabores u olores.
+3. **Lámpara ultravioleta (UV)**, al final, justo antes del consumo. Cambia la lámpara cuando indique el fabricante.
+
+La UV **no elimina nitratos, arsénico ni plomo**. Para eso hacen falta tratamientos específicos, como la ósmosis inversa en el grifo de beber, elegidos a partir del análisis.
+
+## Errores más comunes
+
+- Suponer que el agua es buena porque «siempre se ha bebido».
+- Instalar equipos sin un análisis previo.
+- Clorar sin arreglar el origen del problema.
+- Olvidar el mantenimiento: filtros y lámparas sin cambiar.
+
+Si también recoges lluvia, consulta la guía de [recogida de agua de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar).`,
+    },
+    en: {
+      slug: "private-well-water-testing-and-treatment",
+      title: "Drinking water from a private well: permits, testing and treatment",
+      seoTitle: "Private well water: testing schedule and treatment order | Selfree",
+      meta: "What to test in your well every year, what to do if bacteria show up, and the right order for sediment filters, carbon and UV.",
+      excerpt: "Having a well doesn't mean having safe water. What to test each year, how to respond to bacteria and in what order to install treatment.",
+      content: `A well is one of the most valuable parts of a self-sufficient home, but having water doesn't mean it's **safe to drink**. Public health guidance from several countries agrees on the essentials: test regularly, protect the well, and treat only what testing shows.
+
+## 1. Permits
+
+- In most places groundwater is regulated. Check with your county or state health department, or your water authority, **before drilling**.
+- **In Spain**, small domestic wells (under 7,000 m³ a year, used on the same property) are registered with the river basin authority (Confederación Hidrográfica); drinking use usually requires a potability certificate.
+- Rules on distances to septic systems, streams and property lines vary locally.
+
+## 2. What to test and when
+
+The CDC and EPA recommend testing **at least once a year** for:
+
+- **Total coliform bacteria and E. coli**: signs of contamination.
+- **Nitrate**: from fertiliser, manure and septic systems. Above the limit (10 mg/L as nitrogen in the US; 50 mg/L as nitrate in the EU), don't use the water for infant formula.
+- **pH** and **total dissolved solids**.
+
+Also test:
+
+- After **flooding**, well work or repairs.
+- If the **taste, colour or smell** changes.
+- More often if someone in the home is **pregnant or there's an infant**.
+- Once, a broader panel (arsenic, iron, manganese, metals) to know your baseline. Your health department can tell you what's common locally.
+
+## 3. Protect the well
+
+Most bacteria problems come from outside:
+
+- A **sealed cap** with the casing above ground and the soil sloping away.
+- Well away from **septic systems, manure piles and chicken coops**.
+- No chemicals stored nearby.
+
+## 4. If a test shows bacteria
+
+Health guidance follows this order:
+
+1. **Total coliform without E. coli**: not an emergency, but investigate.
+2. **E. coli**: faecal material has reached the water. **Don't drink or cook with it** until it's fixed.
+3. **Find and fix the source**: faulty cap or seal, cracks, septic system, animals nearby.
+4. **Shock chlorination**: a strong one-time chlorine dose through the well and plumbing, following an official procedure. Bypass filters and softeners first.
+5. **Retest** 2–3 days after the chlorine smell is gone. You need **two clean results in a row**.
+
+If bacteria come back, install **continuous disinfection**.
+
+## 5. Continuous treatment, in this order
+
+1. **Sediment filter** (typically 5 microns or finer): particles shield bacteria from ultraviolet light.
+2. **Activated carbon**, if there are tastes or odours.
+3. **Ultraviolet (UV) lamp**, last, right before use. Replace the lamp as the manufacturer specifies.
+
+UV **does not remove nitrate, arsenic or lead**. Those need specific treatment, such as reverse osmosis at the drinking tap, chosen from your test results.
+
+## Most common mistakes
+
+- Assuming the water is fine because "we've always drunk it".
+- Buying equipment without testing first.
+- Shock chlorinating without fixing the source.
+- Forgetting maintenance: filters and lamps left unchanged.
+
+If you also collect rain, see the guide to [rainwater harvesting](/en/blog/rainwater-harvesting-how-much-can-you-collect).`,
+    },
+  },
+
+  // ───────────────────────────── CONSERVACIÓN ─────────────────────────────
+  {
+    key: "food-preservation",
+    category: "preparedness",
+    related: ["equipos-de-conservacion", "semillas-de-huerto"],
+    sources: [USDA_GUIDE, NCHFP_PUBS, CDC_CANNING, PSU_CANNING, MSU_PRESSURE, UMN_FERMENT, ILLINOIS_FERMENT, ILLINOIS_PRESERVE],
+    es: {
+      slug: "conservar-alimentos-en-casa-de-forma-segura",
+      title: "Conservar alimentos en casa de forma segura: congelar, secar, fermentar y embotar",
+      seoTitle: "Conservar alimentos en casa sin riesgos: guía práctica | Selfree",
+      meta: "Qué método usar para cada alimento, cuándo hace falta olla a presión, cómo evitar el botulismo y por qué solo hay que usar recetas probadas.",
+      excerpt: "Conservar la cosecha es lo que convierte un buen huerto en autosuficiencia. Qué método elegir y la única regla que no se puede saltar: el botulismo.",
+      content: `Un huerto productivo da mucho en pocas semanas. Conservar esa abundancia es lo que convierte un buen huerto en autosuficiencia real. Esta guía ordena los métodos de menos a más exigentes, según los servicios de extensión de varias universidades y las guías de salud pública.
+
+## 1. Empieza por lo más sencillo: congelar
+
+Las guías de conservación lo describen como el método **más fácil y rápido**.
+
+- Casi todas las **verduras** deben **escaldarse** (hervir unos minutos y enfriar en agua con hielo) antes de congelarlas, para que conserven color, textura y sabor.
+- Envasa sin aire y **etiqueta con fecha**.
+- Inconveniente: depende de la electricidad. Si tu casa es aislada, ten en cuenta el consumo del congelador al [dimensionar la instalación solar](/es/blog/como-dimensionar-instalacion-solar).
+
+## 2. Secar
+
+También es sencillo y necesita poco equipo: un **deshidratador** o, en climas secos y soleados, el aire libre.
+
+- Muchas verduras también se escaldan antes de secarlas.
+- Guarda lo seco en tarros herméticos, en un lugar fresco y oscuro.
+- Es ideal para aromáticas, tomate, fruta, setas y legumbres.
+
+## 3. Fermentar
+
+Chucrut, encurtidos y kimchi: seguro, barato y sin electricidad, aunque requiere algo más de atención.
+
+- La sal es clave. Las universidades dan proporciones según el producto: por ejemplo, alrededor de un **3 % para verduras ralladas** como el repollo y hasta un **5 % para piezas grandes** como pepinos o zanahorias. Con demasiada sal no fermenta; con muy poca, se estropea.
+- Usa **sal sin yodo ni antiaglomerantes** (sal de conservas).
+- Las verduras deben quedar **siempre bajo la salmuera**.
+- La fermentación está lista cuando el **pH baja a 4,6 o menos** y deja de burbujear. Unas tiras de pH son baratas.
+- Sigue **recetas probadas** y no cambies las proporciones.
+
+## 4. Embotar (conservas en tarro): la regla que no se puede saltar
+
+Es el método que más autonomía da, y el único con un riesgo grave si se hace mal: el **botulismo**. La toxina no siempre se ve, ni se huele, ni se nota al probar.
+
+**La acidez decide el método:**
+
+| Tipo de alimento | Ejemplos | Método seguro |
+|---|---|---|
+| **Ácido** (pH ≤ 4,6) | Fruta, mermeladas, encurtidos con vinagre, tomate **acidificado** | Baño María en agua hirviendo |
+| **Poco ácido** (pH > 4,6) | Todas las verduras frescas, legumbres, carne, pescado | **Solo olla a presión para conservas** |
+
+- El baño María **no destruye las esporas** del botulismo en alimentos poco ácidos. Hace falta llegar a unos **116 °C**, que solo alcanza una olla a presión para conservas (unas 10 libras de presión a nivel del mar, más en altitud).
+- Una olla exprés de cocina **no sirve**: no tiene manómetro ni tamaño para tarros.
+- Usa **solo recetas probadas**, como las de la guía del USDA (revisión de 2015) o las de servicios de extensión. Las recetas «de toda la vida» no se han comprobado en laboratorio.
+- No hay métodos caseros recomendados para embotar **lácteos**.
+- Si un tarro está hinchado, rezuma, salpica al abrir o huele mal, **tíralo sin probarlo**.
+
+## 5. Organiza la despensa
+
+- **Etiqueta** todo con contenido y fecha.
+- Guarda en un lugar **fresco, seco y oscuro**.
+- Rota: lo primero que entra es lo primero que se consume.
+- Planifica según lo que comes de verdad, no según lo que sobra.
+
+## Por dónde empezar
+
+1. Congela y seca el primer año.
+2. Prueba a fermentar una receta probada.
+3. Empieza las conservas con alimentos ácidos al baño María.
+4. Solo después, con olla a presión y recetas probadas, pasa a verduras y legumbres.`,
+    },
+    en: {
+      slug: "home-food-preservation-safely",
+      title: "Preserving food at home safely: freezing, drying, fermenting and canning",
+      seoTitle: "Safe home food preservation: a practical guide | Selfree",
+      meta: "Which method suits each food, when you need a pressure canner, how to avoid botulism and why only tested recipes will do.",
+      excerpt: "Preserving the harvest is what turns a good garden into self-sufficiency. Which method to choose and the one rule you can't break: botulism.",
+      content: `A productive garden gives a lot in a few weeks. Preserving that abundance is what turns a good garden into real self-sufficiency. This guide orders the methods from easiest to most demanding, following university extension services and public health guidance.
+
+## 1. Start with the simplest: freezing
+
+Preservation guides describe it as the **easiest and quickest** method.
+
+- Most **vegetables** should be **blanched** (boiled briefly, then cooled in ice water) before freezing to keep colour, texture and flavour.
+- Pack without air and **label with the date**.
+- Downside: it depends on electricity. If you're off-grid, count the freezer when you [size your solar system](/en/blog/how-to-size-a-home-solar-system).
+
+## 2. Drying
+
+Also simple, with little equipment: a **dehydrator** or, in dry sunny climates, open air.
+
+- Many vegetables are blanched before drying too.
+- Store dried food in airtight jars somewhere cool and dark.
+- Ideal for herbs, tomatoes, fruit, mushrooms and beans.
+
+## 3. Fermenting
+
+Sauerkraut, pickles and kimchi: safe, cheap and no electricity, though it takes a bit more attention.
+
+- Salt is key. Universities give ratios by product: for example, around **3% for shredded vegetables** such as cabbage and up to **5% for large pieces** such as cucumbers or carrots. Too much salt and it won't ferment; too little and it spoils.
+- Use **non-iodised salt without anti-caking agents** (canning or pickling salt).
+- Vegetables must stay **under the brine** at all times.
+- Fermentation is done when the **pH is 4.6 or lower** and bubbling stops. pH strips are cheap.
+- Follow **tested recipes** and don't change the proportions.
+
+## 4. Canning: the rule you can't break
+
+It gives the most independence, and it's the only method with a serious risk if done wrong: **botulism**. The toxin can't always be seen, smelled or tasted.
+
+**Acidity decides the method:**
+
+| Food type | Examples | Safe method |
+|---|---|---|
+| **Acid** (pH ≤ 4.6) | Fruit, jams, vinegar pickles, **acidified** tomatoes | Boiling water bath |
+| **Low-acid** (pH > 4.6) | All fresh vegetables, beans, meat, fish | **Pressure canner only** |
+
+- A water bath **doesn't destroy botulism spores** in low-acid foods. You need about **240 °F (116 °C)**, which only a pressure canner reaches (about 10 psi at sea level, more at altitude).
+- A kitchen pressure cooker **isn't a canner**: no gauge and not sized for jars.
+- Use **only tested recipes**, such as the USDA Complete Guide (2015 revision) or extension services. Family recipes haven't been lab-tested.
+- There are no recommended home methods for canning **dairy**.
+- If a jar is bulging, leaking, spurts when opened or smells off, **throw it out without tasting**.
+
+## 5. Organise the pantry
+
+- **Label** everything with contents and date.
+- Store somewhere **cool, dry and dark**.
+- Rotate: first in, first out.
+- Plan around what you actually eat, not what's left over.
+
+## Where to start
+
+1. Freeze and dry in year one.
+2. Try one tested fermentation recipe.
+3. Start canning with acid foods in a water bath.
+4. Only then, with a pressure canner and tested recipes, move on to vegetables and beans.`,
+    },
+  },
+
+  // ───────────────────────────── CALEFACCIÓN ─────────────────────────────
+  {
+    key: "home-heating",
+    category: "homes",
+    related: ["aislamiento-termico", "climatizacion-eficiente", "equipamiento-rural", "kit-de-herramientas"],
+    sources: [ESTAR_SEAL, DOE_AIR, PNNL_ATTIC, EPA_MOISTURE, CTFC_LENA, GUIA_LENAS, WVU_FIREWOOD, MIZZOU_WOOD, PSU_WOOD],
+    es: {
+      slug: "calefaccion-autosuficiente-aislar-y-lena",
+      title: "Calefacción autosuficiente: primero aislar, después leña bien seca",
+      seoTitle: "Calefacción autosuficiente: aislamiento y leña seca | Selfree",
+      meta: "Por qué el aislamiento y el sellado van antes que la estufa, cuánta humedad debe tener la leña, cuánto tarda en secarse y cuánta hace falta.",
+      excerpt: "La calefacción más barata es la que no necesitas. Primero sellar y aislar; después, leña por debajo del 20 % de humedad.",
+      content: `En climas fríos, la calefacción es la mayor necesidad de energía de una casa, y la más difícil de cubrir solo con placas solares en invierno. Las guías de eficiencia energética coinciden en el orden: **primero reducir lo que necesitas y después producir calor**.
+
+## 1. Sellar antes de aislar, y empezar por arriba
+
+- **Sella las fugas de aire antes de añadir aislamiento**. Es la recomendación más repetida en las guías de ENERGY STAR.
+- Las fugas que más importan están **arriba y abajo** de la casa: desván, bajo cubierta, sótano y cámaras.
+- Revisa la **ventilación** antes de sellar. Cerrar una cubierta sin ventilación puede atrapar humedad y provocar moho o pudrición.
+- Una **auditoría energética** con prueba de estanqueidad (*blower door*) mide las fugas antes y después.
+- Después, **aísla la cubierta**, que es donde más calor se escapa, y luego muros, suelos y ventanas.
+
+## 2. Leña: la humedad lo es todo
+
+La leña es la fuente de calor más autosuficiente si tienes monte o acceso a ella. Pero quemar leña húmeda desperdicia buena parte del calor en evaporar agua, ensucia la chimenea y contamina.
+
+- **Quema leña por debajo del 20 % de humedad**; idealmente entre el 15 y el 20 %.
+- Recién cortada, la **encina o el roble** rondan el **40 %**, y el **pino** el **50 %**.
+- Tras una temporada bien apilada baja a alrededor del 20 %. Las maderas duras y densas, como el roble o la encina, pueden necesitar **dos años**.
+- La humedad **no se ve por fuera**: una guía municipal advierte que la encina con seis meses de secado aún puede tener un 40 %.
+- Usa un **medidor de humedad**, que es barato. Parte un tronco y mide en la cara recién abierta.
+
+## 3. Cómo secarla y guardarla
+
+- **Corta y parte** la leña cuanto antes: secan las caras abiertas, no la corteza.
+- Apila **separada del suelo**, con la parte de arriba cubierta y los lados abiertos al viento.
+- **Compra o corta en primavera** para quemar el invierno siguiente, o el otro si es encina.
+
+## 4. Cuánta leña hace falta
+
+Depende mucho del clima, del aislamiento y de la estufa. Como referencia, una universidad estadounidense calcula unas **4 cuerdas** (unos 14,5 m³ apilados) en una temporada media para una casa de unos 140 m² en un clima frío continental. Tras aislar, las cifras bajan mucho.
+
+Anota lo que quemas el primer invierno y planifica el siguiente con tu dato real.
+
+## 5. Elegir y usar la estufa
+
+- Una **estufa de leña moderna y cerrada** aprovecha mucho mejor el calor que una chimenea abierta.
+- Dimensiónala para la casa ya aislada, no para la de antes.
+- **Revisa y limpia la chimenea** antes de cada temporada y pon un **detector de monóxido de carbono**.
+
+## 6. Otras opciones
+
+- Si tienes placas solares, una **bomba de calor** eficiente puede cubrir la entretemporada; consulta cómo [dimensionar la instalación](/es/blog/como-dimensionar-instalacion-solar).
+- En casa nueva, la orientación al sur y la inercia térmica reducen la necesidad de calefacción desde el principio.
+
+## Errores más comunes
+
+- Comprar una estufa grande antes de aislar.
+- Quemar leña del año.
+- Fiarse del «está seca» del vendedor sin medir.
+- Apilar la leña tapada por completo, sin ventilación.`,
+    },
+    en: {
+      slug: "self-sufficient-heating-insulation-and-wood",
+      title: "Self-sufficient heating: insulate first, then burn properly dry wood",
+      seoTitle: "Self-sufficient home heating: air sealing, insulation and dry firewood | Selfree",
+      meta: "Why air sealing and insulation come before the stove, how dry firewood must be, how long it takes to season and how much you need.",
+      excerpt: "The cheapest heat is the heat you don't need. Seal and insulate first; then burn wood below 20% moisture.",
+      content: `In cold climates, heating is a home's biggest energy need, and the hardest to cover with solar panels alone in winter. Energy-efficiency guidance agrees on the order: **first cut what you need, then produce heat**.
+
+## 1. Seal before you insulate, and start at the top
+
+- **Air-seal before adding insulation**. It's ENERGY STAR's most repeated advice.
+- The leaks that matter most are at the **top and bottom** of the house: attic, basement and crawlspace.
+- Check **ventilation** before sealing. Sealing an attic without it can trap moisture and cause mould, rot or ice dams.
+- A professional **energy assessment** with a blower door test measures leaks before and after.
+- Then **insulate the attic**, where most heat escapes, and after that walls, floors and windows.
+
+## 2. Firewood: moisture is everything
+
+Wood is the most self-sufficient heat source if you have woodland or access to it. But burning wet wood wastes much of the heat boiling off water, dirties the chimney and pollutes.
+
+- **Burn wood below 20% moisture**; ideally 15–20%.
+- Freshly cut **oak** is around **40%**, and **pine** around **50%**.
+- After a season properly stacked it drops to about 20%. Dense hardwoods such as oak can take **two years**.
+- Moisture **isn't visible from outside**: "seasoned" wood sold commercially is often around 30%.
+- Use a **moisture meter**; they're cheap. Split a log and measure the fresh face.
+
+## 3. How to season and store it
+
+- **Cut and split** early: wood dries through split faces, not bark.
+- Stack it **off the ground**, top covered and sides open to the wind.
+- **Buy or cut in spring** to burn next winter, or the one after for oak.
+
+## 4. How much you'll need
+
+It depends heavily on climate, insulation and stove. As a reference, West Virginia University Extension estimates about **4 cords** in an average season for a 1,500 sq ft home. After insulating, that number falls a lot.
+
+Record what you burn the first winter and plan the next one from your own figure.
+
+## 5. Choosing and using the stove
+
+- A **modern closed wood stove** uses heat far better than an open fireplace.
+- Size it for the insulated house, not the old one.
+- **Inspect and sweep the chimney** before each season and fit a **carbon monoxide detector**.
+
+## 6. Other options
+
+- With solar panels, an efficient **heat pump** can cover spring and autumn; see how to [size your system](/en/blog/how-to-size-a-home-solar-system).
+- In a new build, south-facing glazing and thermal mass cut heating needs from day one.
+
+## Most common mistakes
+
+- Buying a big stove before insulating.
+- Burning this year's wood.
+- Trusting "it's seasoned" without measuring.
+- Covering the whole woodpile so it can't breathe.`,
+    },
+  },
+];

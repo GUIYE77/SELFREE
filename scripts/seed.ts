@@ -8,7 +8,9 @@ import { db, schema } from "../src/lib/db";
 import { DEFAULT_METHOD_PARAMS } from "../src/lib/calc/params";
 import { SEED_COUNTRIES } from "./seed-data/countries";
 import { SEED_PRODUCTS } from "./seed-data/products";
-import { SEED_ARTICLES, PREVIOUS_SEED_HASHES } from "./seed-data/articles";
+import { SEED_ARTICLES as BASE_ARTICLES, PREVIOUS_SEED_HASHES } from "./seed-data/articles";
+import { FUNDAMENTAL_ARTICLES } from "./seed-data/articles-fundamentals";
+const SEED_ARTICLES = [...BASE_ARTICLES, ...FUNDAMENTAL_ARTICLES];
 import { createHash } from "node:crypto";
 
 const slugify = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

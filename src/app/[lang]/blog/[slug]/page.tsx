@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GUIDE_ART } from "@/lib/guides";
 import { notFound } from "next/navigation";
 import { isLocale, path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, getDict, t } from "@/lib/i18n";
@@ -28,7 +29,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
   const d = getDict(lang);
   const { html, minutes } = renderMarkdown(a.content);
   const related = a.relatedProductSlugs.length ? listProducts().filter((p) => a.relatedProductSlugs.includes(p.slug)).map((p) => localizeProduct(p, lang)) : [];
-  const area = { solar: "energy", water: "water", gardening: "food", homes: "housing" }[a.category] ?? "housing";
+  const area = { solar: "energy", water: "water", gardening: "food", homes: "housing", rural_life: "food", preparedness: "food" }[a.category] ?? "housing";
   const url = SITE_URL + path(lang, "blog", a.slug);
   const ld = {
     "@context": "https://schema.org",
@@ -54,7 +55,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
       </header>
       <div className="container-x">
         <div className="-mt-0 overflow-hidden rounded-b-3xl">
-          <div className="aspect-[21/7] max-h-[380px] w-full overflow-hidden rounded-xl"><ProductVisual area={area} imageUrl={a.coverImage} alt={a.title} /></div>
+          <div className="aspect-[21/7] max-h-[380px] w-full overflow-hidden rounded-xl"><ProductVisual area={area} kind={GUIDE_ART[a.translationKey] || undefined} imageUrl={a.coverImage} alt={a.title} /></div>
         </div>
         <div className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="max-w-3xl">
