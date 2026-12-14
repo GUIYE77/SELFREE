@@ -30,7 +30,7 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
             <span className="rounded-md bg-sand px-1.5 py-1">
               <Image src="/brand/selfora-emblem.webp" alt="" width={60} height={30} className="h-7 w-auto" />
             </span>
-            <span className="font-display text-[22px] font-bold tracking-[0.04em]">SELFORA</span>
+            <Image src="/brand/selfora-wordmark-light.png" alt="Selfora" width={1330} height={206} className="h-[22px] w-auto" />
           </div>
           <p className="mt-4 max-w-sm text-[15px] leading-6 text-sand/70">{f.about}</p>
           <p className="mt-4 font-display text-[17px] font-semibold text-leaf-300">{d.meta.tagline}</p>
