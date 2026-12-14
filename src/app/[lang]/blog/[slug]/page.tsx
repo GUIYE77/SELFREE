@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
                 <p className="font-display text-[17px] font-semibold text-forest">{d.blog.toc}</p>
                 <ol className="mt-3 space-y-2 border-l border-sand-300 text-sm">
                   {toc.map((h) => (
-                    <li key={h.id} className={h.level === 3 ? "pl-7" : "pl-4"}><a href={`#${h.id}`} className="text-ink-muted hover:text-forest">{h.text}</a></li>
+                    <li key={h.id} className={h.level === 3 ? "pl-7" : "pl-4"}><a href={`#${h.id}`} className="lift-sm inline-block text-ink-muted hover:text-forest">{h.text}</a></li>
                   ))}
                 </ol>
               </nav>

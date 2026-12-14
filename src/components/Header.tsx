@@ -33,7 +33,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={nav.menu}>
           <div className="group relative">
-            <button className="flex items-center gap-1.5 rounded-md px-3.5 py-2 font-display text-[16px] font-semibold text-sand/90 hover:bg-sand/10 hover:text-sand" aria-haspopup="true">
+            <button className="lift-sm flex items-center gap-1.5 rounded-md px-3.5 py-2 font-display text-[16px] font-semibold text-sand/90 hover:bg-sand/10 hover:text-sand" aria-haspopup="true">
               {nav.areas}
               <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                 <path d="M2.5 4.5 6 8l3.5-3.5" />
@@ -41,7 +41,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
             </button>
             <div className="invisible absolute left-0 top-full w-60 translate-y-1 rounded-[var(--radius-card)] border border-sand-300 bg-white p-1.5 text-ink opacity-0 shadow-lift transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
               {areaLinks.map((l) => (
-                <Link key={l.href} href={l.href} className="flex items-center gap-3 rounded-md px-3 py-2.5 font-display text-[16px] font-semibold text-forest hover:bg-sand">
+                <Link key={l.href} href={l.href} className="lift-sm flex items-center gap-3 rounded-md px-3 py-2.5 font-display text-[16px] font-semibold text-forest hover:bg-sand">
                   <AreaIcon area={l.area} className="h-5 w-5 text-leaf" />
                   {l.label}
                 </Link>
@@ -53,7 +53,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
               key={l.href}
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className={`rounded-md px-3.5 py-2 font-display text-[16px] font-semibold transition ${isActive(l.href) ? "bg-sand/15 text-sand underline decoration-leaf decoration-2 underline-offset-[6px]" : "text-sand/90 hover:bg-sand/10 hover:text-sand"}`}
+              className={`lift-sm rounded-md px-3.5 py-2 font-display text-[16px] font-semibold ${isActive(l.href) ? "bg-sand/15 text-sand underline decoration-leaf decoration-2 underline-offset-[6px]" : "text-sand/90 hover:bg-sand/10 hover:text-sand"}`}
             >
               {l.label}
             </Link>
@@ -67,7 +67,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
           </Link>
         </div>
 
-        <button className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-sand/10 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={nav.menu}>
+        <button className="lift-sm flex h-11 w-11 items-center justify-center rounded-md hover:bg-sand/10 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={nav.menu}>
           <svg className="h-6 w-6 text-sand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
@@ -78,7 +78,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
         <div className="border-t border-sand/15 bg-forest lg:hidden">
           <nav className="container-x flex flex-col gap-1 py-4" onClick={() => setOpen(false)} aria-label={nav.menu}>
             {[...links, ...areaLinks, { href: path(lang, "for-companies"), label: nav.forCompanies }].map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-md px-3 py-3 font-display text-[18px] font-semibold text-sand hover:bg-sand/10">
+              <Link key={l.href} href={l.href} className="lift-sm rounded-md px-3 py-3 font-display text-[18px] font-semibold text-sand hover:bg-sand/10">
                 {l.label}
               </Link>
             ))}
@@ -106,7 +106,7 @@ function LangSwitch({ lang, pathname, label }: { lang: Locale; pathname: string;
           lang={l}
           title={LOCALE_META[l].label}
           aria-current={l === lang ? "true" : undefined}
-          className={`flex min-h-10 min-w-10 items-center justify-center px-2.5 font-display text-[14px] font-semibold uppercase transition first:rounded-l-md last:rounded-r-md ${l === lang ? "bg-sand text-forest" : "text-sand/80 hover:text-sand"}`}
+          className={`lift-sm flex min-h-10 min-w-10 items-center justify-center px-2.5 font-display text-[14px] font-semibold uppercase first:rounded-l-md last:rounded-r-md ${l === lang ? "bg-sand text-forest" : "text-sand/80 hover:text-sand"}`}
         >
           {l}
         </a>

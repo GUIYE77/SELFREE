@@ -105,14 +105,14 @@ export default function Results({
           <ul className="mt-3 flex flex-wrap gap-2">
             {output.missingInputs.map((k) => (
               <li key={k}>
-                <button className="chip bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(STEP_FOR_INPUT[k] ?? 0)}>
+                <button className="chip lift-sm bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(STEP_FOR_INPUT[k] ?? 0)}>
                   {R.missingInputs[k as keyof typeof R.missingInputs] ?? k}
                 </button>
               </li>
             ))}
             {[...allMissing].map((k) => (
               <li key={k}>
-                <button className="chip bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(stepForKey(k))}>
+                <button className="chip lift-sm bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(stepForKey(k))}>
                   {keyMeta[k]?.[lang] ?? k}
                 </button>
               </li>
@@ -129,7 +129,7 @@ export default function Results({
             role="tab"
             aria-selected={sid === id}
             onClick={() => setSid(id)}
-            className={`rounded-xl p-5 text-left transition ${sid === id ? "bg-forest text-white shadow-lift" : "bg-white border border-sand-300 hover:ring-forest/20"}`}
+            className={`lift rounded-xl p-5 text-left ${sid === id ? "bg-forest text-white shadow-lift" : "border border-sand-300 bg-white hover:border-forest"}`}
           >
             <p className={`font-display text-lg font-bold ${sid === id ? "text-white" : "text-forest"}`}>{R.scenarios[id]}</p>
             <p className={`mt-1 text-xs leading-5 ${sid === id ? "text-white/75" : "text-ink-muted"}`}>{R.scenarioDesc[id]}</p>
@@ -324,7 +324,7 @@ export default function Results({
               <h4 className="font-display text-[1.3rem] font-bold text-forest">{d.areas[area].short}</h4>
               <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {items.map(({ r, p }) => (
-                  <Link key={p.id + r.kind} href={path(lang, "products", p.slug)} className="card group p-5 transition hover:border-forest">
+                  <Link key={p.id + r.kind} href={path(lang, "products", p.slug)} className="card lift group p-5 hover:border-forest">
                     <p className="font-display text-[14px] font-semibold text-leaf">{d.products.kinds[p.kind] ?? p.kind}</p>
                     <p className="mt-1 font-display font-bold text-forest group-hover:text-leaf">{p.name}</p>
                     <p className="mt-1 text-xs font-semibold text-leaf">{reasonText(r.reason)}</p>

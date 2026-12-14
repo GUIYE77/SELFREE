@@ -131,7 +131,7 @@ export default function Calculator({
               <button
                 onClick={() => setStep(i)}
                 aria-current={i === step ? "step" : undefined}
-                className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-display text-[16px] font-semibold transition hover:bg-sand ${i === step ? "text-forest" : i < step ? "text-forest/85" : "text-ink-muted"}`}
+                className={`lift-sm flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-display text-[16px] font-semibold hover:bg-sand ${i === step ? "text-forest" : i < step ? "text-forest/85" : "text-ink-muted"}`}
               >
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-bold ring-4 ring-white ${i === step ? "bg-forest text-sand" : i < step ? "bg-leaf text-white" : "bg-sand-200 text-ink-muted"}`}
@@ -492,11 +492,11 @@ function Stepper({ label, value, min, onChange }: { label: string; value: number
     <div className="rounded-xl border border-sand-300 p-4">
       <p className="text-sm font-semibold text-forest">{label}</p>
       <div className="mt-3 flex items-center justify-between">
-        <button className="h-11 w-11 rounded-lg bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`${label} −1`}>
+        <button className="lift-sm h-11 w-11 rounded-lg bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`${label} −1`}>
           −
         </button>
         <span className="font-display text-3xl font-bold text-forest" aria-live="polite">{value}</span>
-        <button className="h-11 w-11 rounded-lg bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.min(20, value + 1))} aria-label={`${label} +1`}>
+        <button className="lift-sm h-11 w-11 rounded-lg bg-sand text-xl font-bold text-forest hover:bg-sand-200" onClick={() => onChange(Math.min(20, value + 1))} aria-label={`${label} +1`}>
           +
         </button>
       </div>

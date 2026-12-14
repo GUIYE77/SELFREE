@@ -73,7 +73,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </button>
             <Link
               href={path(lang, "products")}
-              className="mt-4 block text-center font-display text-[16px] font-semibold text-forest underline decoration-leaf decoration-2 hover:decoration-forest"
+              className="lift-sm mx-auto mt-4 block w-fit text-center font-display text-[16px] font-semibold text-forest underline decoration-leaf decoration-2 hover:decoration-forest"
             >
               {h.ctaProducts}
             </Link>

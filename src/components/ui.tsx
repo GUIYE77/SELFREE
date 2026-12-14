@@ -42,7 +42,7 @@ export function ProductVisual({ area, imageUrl, alt, className = "" }: { area: s
 export function ProductCard({ p, lang, reason }: { p: LocalizedProduct; lang: Locale; reason?: string }) {
   const d = getDict(lang);
   return (
-    <article className="card group relative flex flex-col overflow-hidden transition hover:border-forest">
+    <article className="card lift group relative flex flex-col overflow-hidden hover:border-forest">
       <Link href={path(lang, "products", p.slug)} className="relative block aspect-[16/10] overflow-hidden border-b border-sand-300 bg-sand" tabIndex={-1} aria-hidden>
         <ProductVisual area={p.area} imageUrl={p.imageUrl} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
         <span className="absolute left-3 top-3 chip bg-forest font-display !text-[13px] text-sand">
@@ -76,7 +76,7 @@ export function CompanyCard({ c, lang }: { c: Company; lang: Locale }) {
   const d = getDict(lang);
   const tier = activeTier(c);
   return (
-    <article className={`card flex flex-col p-6 ${tier !== "none" ? "!border-2 !border-sun" : ""}`}>
+    <article className={`card lift flex flex-col p-6 hover:border-forest ${tier !== "none" ? "!border-2 !border-sun" : ""}`}>
       <div className="flex items-start gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-forest font-display text-lg font-bold text-sand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -122,7 +122,7 @@ export function ArticleCard({ a, lang }: { a: Article; lang: Locale }) {
   const area = { solar: "energy", water: "water", gardening: "food", homes: "housing" }[a.category] ?? "housing";
   return (
     <article className="group relative flex flex-col">
-      <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-sand-300 bg-sand">
+      <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-sand-300 bg-sand transition-[transform,box-shadow] duration-350 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5 group-hover:shadow-[0_22px_40px_-18px_rgb(24_61_50/0.45)] group-has-[:focus-visible]:-translate-y-1.5">
         <ProductVisual area={area} imageUrl={a.coverImage} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
       </div>
       <div className="flex flex-1 flex-col pt-5">
@@ -149,14 +149,14 @@ export function SponsorSlot({ lang, category, country }: { lang: Locale; categor
   const pick =
     (category && sponsors.find((c) => activeTier(c) === "category" && c.sponsorCategory === category)) || sponsors.find((c) => activeTier(c) === "main");
   return (
-    <aside className="rounded-[var(--radius-card)] border-2 border-dashed border-sand-300 bg-sand/50 p-5 text-[15px]" aria-label={d.common.adLabel}>
+    <aside className="lift rounded-[var(--radius-card)] border-2 border-dashed border-sand-300 bg-sand/50 p-5 text-[15px]" aria-label={d.common.adLabel}>
       <p className="mb-2 font-display text-[13px] font-semibold text-ink-muted">{pick ? d.common.sponsor : d.common.adLabel}</p>
       {pick ? (
-        <Link href={path(lang, "companies", pick.slug)} className="flex items-center gap-3 font-semibold text-forest hover:text-leaf">
+        <Link href={path(lang, "companies", pick.slug)} className="lift-sm flex items-center gap-3 font-semibold text-forest hover:text-leaf">
           {pick.name} <span className="font-normal text-ink-muted">{(lang === "es" ? pick.descEs : pick.descEn).slice(0, 90)}…</span>
         </Link>
       ) : (
-        <Link href={path(lang, "for-companies")} className="font-semibold text-forest hover:text-leaf">
+        <Link href={path(lang, "for-companies")} className="lift-sm inline-block font-semibold text-forest hover:text-leaf">
           {d.home.companiesEmptyCta}
         </Link>
       )}

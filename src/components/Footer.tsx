@@ -12,7 +12,7 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
       <ul className="mt-4 space-y-2.5">
         {items.map((i) => (
           <li key={i.href}>
-            <Link href={i.href} className="text-[15px] text-sand/70 transition hover:text-sand hover:underline hover:decoration-leaf">
+            <Link href={i.href} className="lift-sm inline-block text-[15px] text-sand/70 hover:text-sand hover:underline hover:decoration-leaf">
               {i.label}
             </Link>
           </li>
