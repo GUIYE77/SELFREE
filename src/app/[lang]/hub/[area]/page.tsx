@@ -41,7 +41,6 @@ export default async function Hub({ params }: { params: Promise<{ lang: string; 
             <p className="mt-4 max-w-xl text-lg leading-8 text-sand/80">{d.areas[area].desc}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={path(lang, "calculator")} className="btn-light">{d.nav.cta}</Link>
-              <Link href={`${path(lang, "quote")}?area=${area}`} className="btn-ghost">{d.companies.requestQuote}</Link>
             </div>
           </div>
           <div className="overflow-hidden rounded-[var(--radius-sign)] ring-2 ring-sand/30">
