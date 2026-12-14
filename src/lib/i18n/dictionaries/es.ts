@@ -503,9 +503,7 @@ const es = {
     subtitle: "Selfree conecta a usuarios que ya han calculado su proyecto con empresas especializadas de su zona.",
     plans: [
       { id: "listing", name: "Ficha en el directorio", desc: "Perfil con servicios, zonas y contacto. Recibe solicitudes de presupuesto." },
-      { id: "featured", name: "Empresa destacada", desc: "Posición destacada y distintivo de patrocinador en tu zona." },
-      { id: "category", name: "Patrocinador de categoría", desc: "Visibilidad en guías y resultados de una categoría." },
-      { id: "main", name: "Patrocinador principal", desc: "Máxima visibilidad en toda la plataforma." },
+      { id: "featured", name: "Patrocinador destacado", desc: "Posición destacada y distintivo de patrocinador en tu zona." },
     ],
     plansNote: "Condiciones y precios bajo solicitud. Todo contenido patrocinado se identifica claramente.",
     formTitle: "Solicita información",

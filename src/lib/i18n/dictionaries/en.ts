@@ -505,9 +505,7 @@ const en: Dictionary = {
     subtitle: "Selfree connects people who have already sized their project with specialist companies in their area.",
     plans: [
       { id: "listing", name: "Directory listing", desc: "Profile with services, areas and contact details. Receive quote requests." },
-      { id: "featured", name: "Featured company", desc: "Prominent placement and sponsor badge in your area." },
-      { id: "category", name: "Category sponsor", desc: "Visibility across guides and results in one category." },
-      { id: "main", name: "Main sponsor", desc: "Maximum visibility across the platform." },
+      { id: "featured", name: "Featured sponsor", desc: "Prominent placement and sponsor badge in your area." },
     ],
     plansNote: "Terms and pricing on request. All sponsored content is clearly labelled.",
     formTitle: "Request information",

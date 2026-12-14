@@ -27,9 +27,20 @@ export default function CompanyApplicationForm({ lang, countries, categories }: 
           <label key={c.id} className="option !p-3"><input type="checkbox" name="categories" value={c.id} className="mt-0.5 accent-forest" /><span className="text-sm">{c.label}</span></label>
         ))}</div>
       </fieldset>
-      <label className="sm:col-span-2"><span className="label">{f.interest}</span>
-        <select name="interest" className="input">{f.plans.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-      </label>
+      <fieldset className="sm:col-span-2"><legend className="label">{f.interest}</legend>
+        <div className="grid gap-3 sm:grid-cols-2">{f.plans.map((p, i) => (
+          <label key={p.id} className="lift group relative flex cursor-pointer items-start gap-3 rounded-xl border-2 border-sand-300 bg-white p-4 transition-colors hover:border-leaf has-[:checked]:border-forest has-[:checked]:bg-leaf-100 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest">
+            <input type="radio" name="interest" value={p.id} defaultChecked={i === 0} className="peer sr-only" />
+            <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 border-sand-300 bg-white transition-colors peer-checked:border-forest peer-checked:bg-forest">
+              <svg viewBox="0 0 12 12" className="size-3 text-white opacity-0 transition-opacity group-has-[:checked]:opacity-100"><path d="M2.5 6.2l2.3 2.3 4.7-4.9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+            <span>
+              <span className="block font-display text-[17px] font-semibold text-forest">{p.name}</span>
+              <span className="mt-1 block text-sm leading-5 text-ink-muted">{p.desc}</span>
+            </span>
+          </label>
+        ))}</div>
+      </fieldset>
       <label className="sm:col-span-2"><span className="label">{f.message}</span><textarea name="message" rows={4} className="input" maxLength={3000} /></label>
       <label className="flex items-start gap-3 text-sm sm:col-span-2"><input type="checkbox" name="consent" required className="mt-1 accent-forest" />{f.consent}</label>
       <div className="sm:col-span-2"><FormMessage state={state} /></div>

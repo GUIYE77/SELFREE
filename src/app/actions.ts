@@ -156,7 +156,7 @@ const appSchema = z.object({
   website: z.string().trim().url().max(300).optional(),
   country: z.string().length(2),
   categories: z.array(z.string().max(40)).max(10),
-  interest: z.enum(["listing", "featured", "category", "main"]),
+  interest: z.enum(["listing", "featured"]),
   message: z.string().trim().max(3000).optional(),
 });
 
