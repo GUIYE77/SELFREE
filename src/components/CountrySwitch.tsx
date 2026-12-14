@@ -1,12 +1,14 @@
 "use client";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Market } from "@/lib/amazon";
-import type { Locale } from "@/lib/i18n/config";
+import { translatePath, type Locale } from "@/lib/i18n/config";
 
 /** Same cookie and detection order as marketFor() in src/lib/amazon.ts (minus the geolocation header). */
 const COOKIE = "selfree_market";
 const REGION_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", AU: "AU", IE: "IE" };
+/** Language each store switches the site to. The US keeps the visitor's current language (many US visitors read Spanish). */
+const MARKET_LANG: Partial<Record<Market, Locale>> = { ES: "es", UK: "en", IE: "en", AU: "en" };
 
 function initialMarket(markets: Market[], lang: Locale): Market {
   const chosen = /(?:^|;\s*)selfree_market=([A-Z]{2})/.exec(document.cookie)?.[1] as Market | undefined;
@@ -20,6 +22,7 @@ function initialMarket(markets: Market[], lang: Locale): Market {
 
 export default function CountrySwitch({ lang, markets, label, hint, names }: { lang: Locale; markets: Market[]; label: string; hint: string; names: Record<Market, string> }) {
   const router = useRouter();
+  const pathname = usePathname() ?? `/${lang}`;
   const [market, setMarket] = useState<Market | null>(null);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -44,6 +47,12 @@ export default function CountrySwitch({ lang, markets, label, hint, names }: { l
     document.cookie = `${COOKIE}=${m}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
     setMarket(m);
     setOpen(false);
+    const target = MARKET_LANG[m];
+    if (target && target !== lang) {
+      document.cookie = `selfora_lang=${target}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+      window.location.assign(translatePath(pathname, target) + window.location.search);
+      return;
+    }
     router.refresh();
   };
 
@@ -64,7 +73,7 @@ export default function CountrySwitch({ lang, markets, label, hint, names }: { l
         </svg>
       </button>
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-64 rounded-lg bg-white p-2 text-ink shadow-[0_18px_40px_-16px_rgb(10_30_23/0.45)] ring-1 ring-sand-300 max-lg:bottom-full max-lg:left-0 max-lg:right-auto max-lg:mt-0 max-lg:mb-2">
+        <div className="absolute right-0 z-50 mt-2 w-64 rounded-lg bg-white p-2 text-ink shadow-[0_18px_40px_-16px_rgb(10_30_23/0.45)] ring-1 ring-sand-300 max-w-[calc(100vw-2rem)]">
           <p className="px-3 pt-1 pb-2 text-[12px] leading-4 text-ink-muted">{hint}</p>
           <ul role="listbox" aria-label={label}>
             {markets.map((m) => (

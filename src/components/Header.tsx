@@ -25,12 +25,12 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
 
   return (
     <header className="sticky top-0 z-50 border-b border-sand/15 bg-forest text-sand">
-      <div className="container-x flex h-[68px] items-center justify-between gap-6">
-        <Link href={`/${lang}`} className="flex items-center gap-3 sm:gap-3.5" aria-label="Selfree">
+      <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6">
+        <Link href={`/${lang}`} className="flex min-w-0 items-center gap-2.5 sm:gap-3.5" aria-label="Selfree">
           <span className="rounded-md bg-sand px-1.5 py-1">
             <Image src="/brand/selfora-emblem.webp" alt="" width={62} height={30} priority className="h-7 w-auto" />
           </span>
-          <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-9 w-auto sm:h-10" />
+          <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-8 w-auto min-[400px]:h-9 sm:h-10" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={nav.menu}>
@@ -70,11 +70,14 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
           </Link>
         </div>
 
-        <button className="lift-sm flex h-11 w-11 items-center justify-center rounded-md hover:bg-sand/10 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={nav.menu}>
-          <svg className="h-6 w-6 text-sand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
+        <div className="flex items-center gap-1.5 lg:hidden">
+          <CountrySwitch lang={lang} markets={markets} label={nav.country} hint={nav.countryHint} names={nav.countries} />
+          <button className="lift-sm flex h-11 w-11 items-center justify-center rounded-md hover:bg-sand/10" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={nav.menu}>
+            <svg className="h-6 w-6 text-sand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -86,8 +89,7 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
               </Link>
             ))}
             <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
-                <CountrySwitch lang={lang} markets={markets} label={nav.country} hint={nav.countryHint} names={nav.countries} />
+              <div onClick={(e) => e.stopPropagation()}>
                 <LangSwitch lang={lang} pathname={pathname} label={nav.language} />
               </div>
               <Link href={path(lang, "calculator")} className="btn-light">
