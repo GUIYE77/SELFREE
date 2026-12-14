@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LOCALES, LOCALE_META, path, translatePath, type Locale } from "@/lib/i18n/config";
+import { LOCALE_META, path, translatePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
 import { AreaIcon } from "./illustrations";
 import CountrySwitch from "./CountrySwitch";
@@ -130,10 +130,13 @@ function SearchLink({ lang, label, active }: { lang: Locale; label: string; acti
   );
 }
 
+const SWITCH_LOCALES: Locale[] = ["es", "en"];
+
 function LangSwitch({ lang, pathname, label }: { lang: Locale; pathname: string; label: string }) {
   return (
     <div className="flex items-center rounded-md ring-1 ring-sand/30" role="group" aria-label={label}>
-      {LOCALES.map((l) => (
+      {/* Only Spanish and English here: German and French are reached by choosing the German or French flag. */}
+      {SWITCH_LOCALES.map((l) => (
         <a
           key={l}
           href={translatePath(pathname, l)}
