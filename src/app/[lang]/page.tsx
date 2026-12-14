@@ -78,14 +78,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
 
         {/* Pie del tablero: paisaje */}
-        <div className="relative mt-2 h-[150px] sm:h-[190px] md:h-[220px]">
+        <div className="relative mt-2 h-[115px] sm:h-[145px] md:h-[165px]">
           <TrailLandscape className="absolute inset-0 h-full w-full" />
         </div>
       </section>
 
       {/* POSTE INDICADOR DE ÁREAS */}
       <section className="relative overflow-hidden bg-forest text-sand" aria-labelledby="post-title">
-        <div className="container-x relative grid gap-12 pt-20 pb-32 sm:pt-24 sm:pb-36 lg:grid-cols-[1fr_1.35fr] lg:items-center">
+        <div className="container-x relative grid gap-12 pt-12 pb-32 sm:pt-16 sm:pb-36 lg:grid-cols-[1fr_1.35fr] lg:items-start">
           <div>
             <h2 id="post-title" className="section-title !text-sand">
               {h.postTitle}
