@@ -77,12 +77,17 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
             )}
             <div className="prose-selfora" dangerouslySetInnerHTML={{ __html: html }} />
             {a.sources.length > 0 && (
-              <section className="mt-12 rounded-xl border border-sand-300 p-6">
-                <h2 className="text-lg font-bold">{d.blog.sources}</h2>
-                <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm">
+              <details className="group mt-12 rounded-xl border border-sand-300">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-6 py-4 transition-colors hover:bg-sand [&::-webkit-details-marker]:hidden">
+                  <span className="font-display text-lg font-bold text-forest">
+                    {d.blog.sources} <span className="ml-1 font-sans text-sm font-normal text-ink-muted">({a.sources.length})</span>
+                  </span>
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-forest transition-transform duration-200 group-open:rotate-180"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </summary>
+                <ol className="list-decimal space-y-1.5 px-6 pb-6 pl-11 text-sm">
                   {a.sources.map((s) => <li key={s.title}>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-forest underline">{s.title}</a> : s.title}</li>)}
                 </ol>
-              </section>
+              </details>
             )}
           </div>
           <aside className="space-y-6">
