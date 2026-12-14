@@ -1,4 +1,4 @@
-# Arquitectura de SELFORA
+# Arquitectura de SELFREE
 
 ## Stack
 

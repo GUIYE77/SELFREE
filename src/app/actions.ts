@@ -120,7 +120,7 @@ export async function submitQuote(_: FormState, form: FormData): Promise<FormSta
 
   for (const c of selected) {
     const body = [
-      `Nueva solicitud de presupuesto vía Selfora (${publicId})`,
+      `Nueva solicitud de presupuesto vía Selfree (${publicId})`,
       ``,
       `Área: ${q.area}`,
       `País / región: ${q.country}${q.region ? " / " + q.region : ""}`,
@@ -136,7 +136,7 @@ export async function submitQuote(_: FormState, form: FormData): Promise<FormSta
     ]
       .filter((l) => l !== "")
       .join("\n");
-    const sent = await sendEmail(c.email!, `Selfora · Solicitud de presupuesto ${publicId}`, body, q.email);
+    const sent = await sendEmail(c.email!, `Selfree · Solicitud de presupuesto ${publicId}`, body, q.email);
     db.insert(schema.quoteRecipients)
       .values({ quoteId: quote.id, companyId: c.id, status: sent ? "sent" : "pending", sentAt: sent ? new Date() : null })
       .run();

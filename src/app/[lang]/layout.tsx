@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const d = getDict(lang);
-  return { metadataBase: new URL(SITE_URL), title: { default: d.meta.defaultTitle, template: "%s · Selfora" }, ...pageMeta({ lang }) };
+  return { metadataBase: new URL(SITE_URL), title: { default: d.meta.defaultTitle, template: "%s · Selfree" }, ...pageMeta({ lang }) };
 }
 
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
@@ -33,7 +33,7 @@ export default async function LangLayout({ children, params }: { children: React
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Selfora",
+    name: "Selfree",
     url: SITE_URL,
     logo: `${SITE_URL}/brand/selfora-logo.webp`,
     slogan: d.meta.tagline,

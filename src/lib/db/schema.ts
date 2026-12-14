@@ -2,7 +2,7 @@ import { sqliteTable, text, integer, real, index, uniqueIndex } from "drizzle-or
 import { sql } from "drizzle-orm";
 
 /**
- * Esquema de datos de SELFORA.
+ * Esquema de datos de SELFREE.
  * SQLite en desarrollo / despliegues pequeños; el esquema es portable a PostgreSQL
  * (drizzle-orm/pg-core) sin cambios de modelo: ver docs/ARCHITECTURE.md.
  */

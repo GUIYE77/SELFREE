@@ -24,7 +24,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
   return (
     <header className="sticky top-0 z-50 border-b border-sand/15 bg-forest text-sand">
       <div className="container-x flex h-[68px] items-center justify-between gap-6">
-        <Link href={`/${lang}`} className="flex items-center gap-3 sm:gap-3.5" aria-label="Selfora">
+        <Link href={`/${lang}`} className="flex items-center gap-3 sm:gap-3.5" aria-label="Selfree">
           <span className="rounded-md bg-sand px-1.5 py-1">
             <Image src="/brand/selfora-emblem.webp" alt="" width={62} height={30} priority className="h-7 w-auto" />
           </span>

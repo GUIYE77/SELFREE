@@ -40,7 +40,7 @@ export default async function QuoteDetail({ params }: { params: Promise<{ id: st
           <Box title="Seguimiento">
             <Sel label="Estado de la solicitud" name="status" defaultValue={q.status} options={[["new", "Nueva"], ["forwarded", "Enviada"], ["closed", "Cerrada"], ["spam", "Spam"]]} />
             <h3 className="mt-6 text-sm font-bold">Empresas destinatarias</h3>
-            {recips.length === 0 && <p className="mt-2 text-sm text-ink-muted">El usuario no seleccionó empresas (sin empresas disponibles). Consentimiento: solo contacto de Selfora.</p>}
+            {recips.length === 0 && <p className="mt-2 text-sm text-ink-muted">El usuario no seleccionó empresas (sin empresas disponibles). Consentimiento: solo contacto de Selfree.</p>}
             <div className="mt-3 space-y-4">
               {recips.map(({ r, c }) => (
                 <div key={r.id} className="rounded-xl border border-sand-300 p-3">

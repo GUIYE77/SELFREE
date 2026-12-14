@@ -1,5 +1,5 @@
 /**
- * Motor de cálculo de autosuficiencia de SELFORA.
+ * Motor de cálculo de autosuficiencia de SELFREE.
  *
  * Función pura: no accede a la base de datos ni inventa valores. Recibe
  *  - las respuestas del usuario (CalcInput),

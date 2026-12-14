@@ -16,7 +16,7 @@ export const SEED_ARTICLES: A[] = [
     es: {
       slug: "como-empezar-a-ser-autosuficiente",
       title: "Cómo empezar a ser autosuficiente: guía práctica en 7 pasos",
-      seoTitle: "Cómo ser autosuficiente: guía práctica en 7 pasos | Selfora",
+      seoTitle: "Cómo ser autosuficiente: guía práctica en 7 pasos | Selfree",
       meta: "Aprende por dónde empezar a ser autosuficiente en energía, agua y alimentos: diagnóstico, prioridades, inversión y errores comunes.",
       excerpt: "La autosuficiencia no es todo o nada. Te explicamos cómo medir tu punto de partida, priorizar y avanzar por etapas sin malgastar dinero.",
       content: `La autosuficiencia no es un interruptor que se enciende: es un camino en el que cada paso reduce tu dependencia de servicios externos. La buena noticia es que no hace falta mudarse al campo ni invertir una fortuna para empezar.
@@ -67,7 +67,7 @@ Empieza por lo que más ahorra con menos inversión, mide los resultados y reinv
     en: {
       slug: "how-to-start-being-self-sufficient",
       title: "How to start becoming self-sufficient: a practical 7-step guide",
-      seoTitle: "How to become self-sufficient: a practical 7-step guide | Selfora",
+      seoTitle: "How to become self-sufficient: a practical 7-step guide | Selfree",
       meta: "Where to start with energy, water and food self-sufficiency: assess, prioritise, invest wisely and avoid common mistakes.",
       excerpt: "Self-sufficiency isn't all or nothing. Here's how to measure your starting point, prioritise and progress in stages without wasting money.",
       content: `Self-sufficiency isn't a switch you flip — it's a path where each step reduces your reliance on outside services. The good news: you don't need to move to the countryside or spend a fortune to begin.
@@ -125,7 +125,7 @@ Start with what saves the most for the least investment, measure the results and
     es: {
       slug: "como-dimensionar-instalacion-solar",
       title: "Cómo dimensionar una instalación solar para tu casa",
-      seoTitle: "Cómo calcular cuántos paneles solares necesitas | Selfora",
+      seoTitle: "Cómo calcular cuántos paneles solares necesitas | Selfree",
       meta: "Calcula la potencia solar y la batería que necesitas a partir de tu consumo y de la producción solar de tu ubicación, paso a paso.",
       excerpt: "La fórmula para saber cuántos kWp necesitas, cuándo merece la pena una batería y cómo obtener la producción real de tu ubicación.",
       content: `Dimensionar bien una instalación solar evita dos errores caros: quedarse corto y seguir dependiendo de la red, o sobredimensionar y pagar energía que no vas a aprovechar.
@@ -165,7 +165,7 @@ Puedes obtener una estimación completa para tu caso con la [calculadora de auto
     en: {
       slug: "how-to-size-a-home-solar-system",
       title: "How to size a solar system for your home",
-      seoTitle: "How many solar panels do you need? Sizing guide | Selfora",
+      seoTitle: "How many solar panels do you need? Sizing guide | Selfree",
       meta: "Work out the solar capacity and battery you need from your consumption and the solar yield of your location, step by step.",
       excerpt: "The formula to find how many kWp you need, when a battery is worth it and how to get the real yield for your location.",
       content: `Sizing a solar system properly avoids two costly mistakes: going too small and staying grid-dependent, or oversizing and paying for energy you can't use.
@@ -212,7 +212,7 @@ Get a full estimate for your situation with the [self-sufficiency calculator](/e
     es: {
       slug: "recogida-agua-de-lluvia-cuanta-puedes-captar",
       title: "Recogida de agua de lluvia: cuánta puedes captar y cómo usarla",
-      seoTitle: "Recogida de agua de lluvia: cálculo y usos | Selfora",
+      seoTitle: "Recogida de agua de lluvia: cálculo y usos | Selfree",
       meta: "Calcula cuánta agua de lluvia puedes recoger en tu tejado, qué tamaño de depósito necesitas y qué tratamiento requiere según su uso.",
       excerpt: "Un milímetro de lluvia sobre un metro cuadrado son un litro de agua. Con ese dato puedes calcular lo que tu tejado puede aportar.",
       content: `La recogida de agua de lluvia es una de las formas más sencillas de reducir la dependencia del suministro municipal, sobre todo para riego.
@@ -248,7 +248,7 @@ Calcula cuánta agua podrías aportar en tu caso con la [calculadora de autosufi
     en: {
       slug: "rainwater-harvesting-how-much-can-you-collect",
       title: "Rainwater harvesting: how much can you collect and how to use it",
-      seoTitle: "Rainwater harvesting: calculation and uses | Selfora",
+      seoTitle: "Rainwater harvesting: calculation and uses | Selfree",
       meta: "Work out how much rainwater your roof can collect, what tank size you need and what treatment it requires for each use.",
       excerpt: "One millimetre of rain on one square metre is one litre of water. With that fact you can work out what your roof can provide.",
       content: `Rainwater harvesting is one of the simplest ways to rely less on mains water — especially for irrigation.

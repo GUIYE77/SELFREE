@@ -1,4 +1,4 @@
-# SELFORA — Plataforma internacional de autosuficiencia
+# SELFREE — Plataforma internacional de autosuficiencia
 
 > *Live freely. Be self-sufficient.* · Energía · Agua · Alimentación · Independencia
 

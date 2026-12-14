@@ -1,5 +1,5 @@
 ---
-name: Selfora
+name: Selfree
 description: Trailhead signage for a self-sufficiency planner. Forest-green boards, posted waymarks, every figure with its condition plate.
 colors:
   forest: "#183D32"
@@ -88,11 +88,11 @@ components:
     rounded: "{rounded.sign}"
 ---
 
-# Design System: Selfora
+# Design System: Selfree
 
 ## Overview
 
-Selfora is a trailhead. Self-sufficiency is presented as a route walked in posted stages, and the site uses the language of rural trail waymarking to say so: forest-green sign boards with an inset beige keyline, round waymark discs joined by a dashed trail line, fingerpost arms pointing toward the four areas, and distance-board rows (label, dotted leader, figure). Every number carries a condition plate saying whether it is verified, an estimate, the visitor's own, or missing.
+Selfree is a trailhead. Self-sufficiency is presented as a route walked in posted stages, and the site uses the language of rural trail waymarking to say so: forest-green sign boards with an inset beige keyline, round waymark discs joined by a dashed trail line, fingerpost arms pointing toward the four areas, and distance-board rows (label, dotted leader, figure). Every number carries a condition plate saying whether it is verified, an estimate, the visitor's own, or missing.
 
 Key characteristics:
 - Forest green is committed at page scale: header, page heads, the fingerpost band, report boards and footer.

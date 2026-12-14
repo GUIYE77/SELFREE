@@ -27,7 +27,7 @@ export async function sendEmail(to: string, subject: string, text: string, reply
     return false;
   }
   try {
-    await tr.sendMail({ from: process.env.EMAIL_FROM ?? "Selfora <no-reply@localhost>", to, subject, text, replyTo });
+    await tr.sendMail({ from: process.env.EMAIL_FROM ?? "Selfree <no-reply@localhost>", to, subject, text, replyTo });
     return true;
   } catch (e) {
     console.error("[email:error]", e);

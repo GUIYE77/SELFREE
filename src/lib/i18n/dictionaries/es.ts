@@ -1,7 +1,7 @@
 const es = {
   meta: {
-    siteName: "Selfora",
-    defaultTitle: "Selfora — Calcula y construye tu autosuficiencia",
+    siteName: "Selfree",
+    defaultTitle: "Selfree — Calcula y construye tu autosuficiencia",
     defaultDescription:
       "Calcula cuánto cuesta vivir de forma autosuficiente en tu país, qué energía, agua y alimentos puedes producir y qué necesitas para empezar.",
     tagline: "Vive libre. Sé autosuficiente.",
@@ -117,7 +117,7 @@ const es = {
     companiesTitle: "Empresas especializadas",
     companiesSubtitle: "Instaladores y proveedores identificados. Los patrocinadores se señalan siempre.",
     companiesEmpty: "Estamos incorporando las primeras empresas verificadas.",
-    companiesEmptyCta: "¿Tienes una empresa del sector? Aparece en Selfora",
+    companiesEmptyCta: "¿Tienes una empresa del sector? Aparece en Selfree",
     newsletterTitle: "Recibe guías y novedades",
     newsletterText: "Un correo al mes con guías prácticas. Sin spam; puedes darte de baja cuando quieras.",
   },
@@ -396,8 +396,8 @@ const es = {
     companiesHelp: "Se muestran las empresas que aceptan solicitudes en tu país y categoría.",
     noCompanies: "Todavía no hay empresas que acepten solicitudes para este país y área. Guardaremos tu solicitud y te avisaremos cuando haya una disponible.",
     consent:
-      "Doy mi consentimiento explícito para que Selfora comparta mis datos de contacto y la descripción de mi proyecto únicamente con las empresas seleccionadas: {companies}, con la finalidad de recibir un presupuesto.",
-    consentNoCompanies: "Doy mi consentimiento para que Selfora guarde mi solicitud y me contacte cuando haya empresas disponibles en mi zona.",
+      "Doy mi consentimiento explícito para que Selfree comparta mis datos de contacto y la descripción de mi proyecto únicamente con las empresas seleccionadas: {companies}, con la finalidad de recibir un presupuesto.",
+    consentNoCompanies: "Doy mi consentimiento para que Selfree guarde mi solicitud y me contacte cuando haya empresas disponibles en mi zona.",
     privacy: "Más información en la política de privacidad.",
     submit: "Enviar solicitud",
     success: "¡Solicitud enviada! Referencia: {id}. Las empresas seleccionadas se pondrán en contacto contigo.",
@@ -433,7 +433,7 @@ const es = {
   },
   forCompanies: {
     title: "Llega a personas que quieren ser autosuficientes",
-    subtitle: "Selfora conecta a usuarios que ya han calculado su proyecto con empresas especializadas de su zona.",
+    subtitle: "Selfree conecta a usuarios que ya han calculado su proyecto con empresas especializadas de su zona.",
     plans: [
       { id: "listing", name: "Ficha en el directorio", desc: "Perfil con servicios, zonas y contacto. Recibe solicitudes de presupuesto." },
       { id: "featured", name: "Empresa destacada", desc: "Posición destacada y distintivo de patrocinador en tu zona." },
@@ -447,7 +447,7 @@ const es = {
     interest: "Interés",
     categories: "Categorías",
     message: "Cuéntanos sobre tu empresa",
-    consent: "Acepto que Selfora trate estos datos para responder a mi solicitud comercial.",
+    consent: "Acepto que Selfree trate estos datos para responder a mi solicitud comercial.",
     submit: "Enviar solicitud",
     success: "Gracias. Revisaremos tu solicitud y te contactaremos.",
   },
@@ -461,7 +461,7 @@ const es = {
     ],
     waitlist: "Avísame cuando esté disponible",
   },
-  newsletter: { email: "Tu email", consent: "Acepto recibir el boletín de Selfora y la política de privacidad.", submit: "Suscribirme", success: "¡Gracias! Te hemos registrado." },
+  newsletter: { email: "Tu email", consent: "Acepto recibir el boletín de Selfree y la política de privacidad.", submit: "Suscribirme", success: "¡Gracias! Te hemos registrado." },
   cookies: {
     text: "Usamos cookies técnicas necesarias. Con tu permiso, también cookies de analítica y publicidad para mejorar la plataforma.",
     accept: "Aceptar todas",
@@ -469,7 +469,7 @@ const es = {
     more: "Más información",
   },
   footer: {
-    about: "Selfora ayuda a personas de todo el mundo a calcular, planificar y equipar una vida más autosuficiente.",
+    about: "Selfree ayuda a personas de todo el mundo a calcular, planificar y equipar una vida más autosuficiente.",
     platform: "Plataforma",
     resources: "Recursos",
     legal: "Legal",

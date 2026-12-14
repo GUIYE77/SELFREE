@@ -59,7 +59,7 @@ export default async function EditCompany({ params }: { params: Promise<{ id: st
           </div>
           <div className="mt-5 flex flex-wrap gap-6">
             <Check label="Publicada" name="active" defaultChecked={c?.active ?? false} />
-            <Check label="Verificada por Selfora" name="verified" defaultChecked={c?.verified} />
+            <Check label="Verificada por Selfree" name="verified" defaultChecked={c?.verified} />
             <Check label="Acepta solicitudes de presupuesto" name="acceptsQuotes" defaultChecked={c?.acceptsQuotes ?? true} />
           </div>
           <p className="mt-3 text-xs text-ink-muted">Las empresas con patrocinio vigente se muestran con la etiqueta «Patrocinado» en todo el sitio.</p>

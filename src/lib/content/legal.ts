@@ -11,7 +11,7 @@ export const LEGAL: Record<"methodology" | "privacy" | "cookies" | "legal-notice
   methodology: {
     es: {
       title: "Metodología y fuentes",
-      description: "Cómo calcula Selfora la inversión, el ahorro y el porcentaje de autosuficiencia, y de dónde proceden los datos.",
+      description: "Cómo calcula Selfree la inversión, el ahorro y el porcentaje de autosuficiencia, y de dónde proceden los datos.",
       body: `## Principios
 
 - **No inventamos datos.** Cada cifra del informe indica si es un *dato verificado*, una *estimación de referencia*, *tu dato* o un *supuesto* del método.
@@ -58,7 +58,7 @@ Los resultados son orientativos y no sustituyen un presupuesto profesional ni un
     },
     en: {
       title: "Methodology & sources",
-      description: "How Selfora calculates investment, savings and self-sufficiency, and where the data comes from.",
+      description: "How Selfree calculates investment, savings and self-sufficiency, and where the data comes from.",
       body: `## Principles
 
 - **We don't make up numbers.** Every figure in the report says whether it is *verified data*, a *reference estimate*, *your data* or a method *assumption*.
@@ -107,7 +107,7 @@ Results are indicative and don't replace a professional quote or technical study
   privacy: {
     es: {
       title: "Política de privacidad",
-      description: "Cómo trata Selfora tus datos personales conforme al RGPD.",
+      description: "Cómo trata Selfree tus datos personales conforme al RGPD.",
       body: `> Plantilla base: completa los datos entre corchetes y revísala con tu asesor legal antes de publicar.
 
 ## Responsable del tratamiento
@@ -135,7 +135,7 @@ Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, l
     },
     en: {
       title: "Privacy policy",
-      description: "How Selfora processes your personal data under the GDPR.",
+      description: "How Selfree processes your personal data under the GDPR.",
       body: `> Base template: complete the bracketed details and review with legal counsel before publishing.
 
 ## Controller
@@ -165,7 +165,7 @@ You can exercise your rights of access, rectification, erasure, objection, restr
   cookies: {
     es: {
       title: "Política de cookies",
-      description: "Qué cookies utiliza Selfora y cómo gestionarlas.",
+      description: "Qué cookies utiliza Selfree y cómo gestionarlas.",
       body: `## Cookies técnicas (siempre activas)
 
 | Cookie | Finalidad | Duración |
@@ -185,7 +185,7 @@ Puedes cambiar tu elección en cualquier momento borrando las cookies del navega
     },
     en: {
       title: "Cookie policy",
-      description: "Which cookies Selfora uses and how to manage them.",
+      description: "Which cookies Selfree uses and how to manage them.",
       body: `## Necessary cookies (always on)
 
 | Cookie | Purpose | Duration |
@@ -207,7 +207,7 @@ You can change your choice at any time by clearing your browser cookies or from 
   "legal-notice": {
     es: {
       title: "Aviso legal",
-      description: "Información legal sobre el titular de Selfora y condiciones de uso.",
+      description: "Información legal sobre el titular de Selfree y condiciones de uso.",
       body: `> Plantilla base: completa los datos entre corchetes antes de publicar.
 
 ## Titular
@@ -216,7 +216,7 @@ You can change your choice at any time by clearing your browser cookies or from 
 
 ## Condiciones de uso
 
-La información y los cálculos de Selfora son orientativos y no constituyen asesoramiento técnico, financiero ni legal. Antes de realizar cualquier inversión, solicita presupuestos y asesoramiento profesional.
+La información y los cálculos de Selfree son orientativos y no constituyen asesoramiento técnico, financiero ni legal. Antes de realizar cualquier inversión, solicita presupuestos y asesoramiento profesional.
 
 ## Afiliación y patrocinio
 
@@ -224,11 +224,11 @@ Algunos enlaces son de afiliado: si compras a través de ellos podemos recibir u
 
 ## Propiedad intelectual
 
-Los contenidos, el diseño y la marca Selfora pertenecen a su titular o se usan con licencia.`,
+Los contenidos, el diseño y la marca Selfree pertenecen a su titular o se usan con licencia.`,
     },
     en: {
       title: "Legal notice",
-      description: "Legal information about the owner of Selfora and terms of use.",
+      description: "Legal information about the owner of Selfree and terms of use.",
       body: `> Base template: complete the bracketed details before publishing.
 
 ## Owner
@@ -237,7 +237,7 @@ Los contenidos, el diseño y la marca Selfora pertenecen a su titular o se usan 
 
 ## Terms of use
 
-Selfora's information and calculations are indicative and do not constitute technical, financial or legal advice. Get quotes and professional advice before making any investment.
+Selfree's information and calculations are indicative and do not constitute technical, financial or legal advice. Get quotes and professional advice before making any investment.
 
 ## Affiliates and sponsorship
 
@@ -245,7 +245,7 @@ Some links are affiliate links: if you buy through them we may earn a commission
 
 ## Intellectual property
 
-The content, design and Selfora brand belong to their owner or are used under licence.`,
+The content, design and Selfree brand belong to their owner or are used under licence.`,
     },
   },
 };

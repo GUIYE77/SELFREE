@@ -56,7 +56,7 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
       <div className="border-t border-sand/15">
         <div className="container-x flex flex-col gap-3 py-6 text-[13px] text-sand/60 md:flex-row md:items-center md:justify-between">
           <p className="max-w-3xl">{f.affiliate}</p>
-          <p>© {new Date().getFullYear()} Selfora. {f.rights}</p>
+          <p>© {new Date().getFullYear()} Selfree. {f.rights}</p>
         </div>
       </div>
       </div>

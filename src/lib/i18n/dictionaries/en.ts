@@ -2,8 +2,8 @@ import type { Dictionary } from "./es";
 
 const en: Dictionary = {
   meta: {
-    siteName: "Selfora",
-    defaultTitle: "Selfora — Plan and build your self-sufficient life",
+    siteName: "Selfree",
+    defaultTitle: "Selfree — Plan and build your self-sufficient life",
     defaultDescription:
       "Find out what it costs to live self-sufficiently where you are, how much energy, water and food you could produce, and what you need to get started.",
     tagline: "Live freely. Be self-sufficient.",
@@ -119,7 +119,7 @@ const en: Dictionary = {
     companiesTitle: "Specialist companies",
     companiesSubtitle: "Identified installers and suppliers. Sponsors are always labelled.",
     companiesEmpty: "We're onboarding our first verified companies.",
-    companiesEmptyCta: "Run a business in this space? Get listed on Selfora",
+    companiesEmptyCta: "Run a business in this space? Get listed on Selfree",
     newsletterTitle: "Get guides and updates",
     newsletterText: "One email a month with practical guides. No spam; unsubscribe anytime.",
   },
@@ -398,8 +398,8 @@ const en: Dictionary = {
     companiesHelp: "Showing companies that accept requests in your country and category.",
     noCompanies: "No companies accept requests for this country and area yet. We'll save your request and let you know when one is available.",
     consent:
-      "I explicitly consent to Selfora sharing my contact details and project description only with the selected companies: {companies}, for the purpose of receiving a quote.",
-    consentNoCompanies: "I consent to Selfora storing my request and contacting me when companies become available in my area.",
+      "I explicitly consent to Selfree sharing my contact details and project description only with the selected companies: {companies}, for the purpose of receiving a quote.",
+    consentNoCompanies: "I consent to Selfree storing my request and contacting me when companies become available in my area.",
     privacy: "More information in our privacy policy.",
     submit: "Send request",
     success: "Request sent! Reference: {id}. The selected companies will contact you.",
@@ -435,7 +435,7 @@ const en: Dictionary = {
   },
   forCompanies: {
     title: "Reach people who want to be self-sufficient",
-    subtitle: "Selfora connects people who have already sized their project with specialist companies in their area.",
+    subtitle: "Selfree connects people who have already sized their project with specialist companies in their area.",
     plans: [
       { id: "listing", name: "Directory listing", desc: "Profile with services, areas and contact details. Receive quote requests." },
       { id: "featured", name: "Featured company", desc: "Prominent placement and sponsor badge in your area." },
@@ -449,7 +449,7 @@ const en: Dictionary = {
     interest: "Interest",
     categories: "Categories",
     message: "Tell us about your company",
-    consent: "I agree to Selfora processing this data to respond to my business enquiry.",
+    consent: "I agree to Selfree processing this data to respond to my business enquiry.",
     submit: "Send request",
     success: "Thank you. We'll review your request and get in touch.",
   },
@@ -463,7 +463,7 @@ const en: Dictionary = {
     ],
     waitlist: "Notify me when it's available",
   },
-  newsletter: { email: "Your email", consent: "I agree to receive the Selfora newsletter and accept the privacy policy.", submit: "Subscribe", success: "Thanks! You're subscribed." },
+  newsletter: { email: "Your email", consent: "I agree to receive the Selfree newsletter and accept the privacy policy.", submit: "Subscribe", success: "Thanks! You're subscribed." },
   cookies: {
     text: "We use necessary technical cookies. With your permission we also use analytics and advertising cookies to improve the platform.",
     accept: "Accept all",
@@ -471,7 +471,7 @@ const en: Dictionary = {
     more: "Learn more",
   },
   footer: {
-    about: "Selfora helps people around the world calculate, plan and equip a more self-sufficient life.",
+    about: "Selfree helps people around the world calculate, plan and equip a more self-sufficient life.",
     platform: "Platform",
     resources: "Resources",
     legal: "Legal",

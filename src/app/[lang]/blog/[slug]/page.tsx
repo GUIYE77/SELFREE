@@ -39,14 +39,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
     dateModified: a.updatedAt.toISOString(),
     inLanguage: lang,
     mainEntityOfPage: url,
-    publisher: { "@type": "Organization", name: "Selfora", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/selfora-logo.webp` } },
+    publisher: { "@type": "Organization", name: "Selfree", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/selfora-logo.webp` } },
   };
 
   return (
     <article>
       <header className="bg-sand">
         <div className="container-x py-12">
-          <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfora" }, { href: path(lang, "blog"), label: d.nav.blog }, { href: `${path(lang, "blog")}?cat=${a.category}`, label: d.blog.categories[a.category] ?? a.category }]} />
+          <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfree" }, { href: path(lang, "blog"), label: d.nav.blog }, { href: `${path(lang, "blog")}?cat=${a.category}`, label: d.blog.categories[a.category] ?? a.category }]} />
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl">{a.title}</h1>
           <p className="mt-4 max-w-3xl text-lg text-ink-muted">{a.excerpt}</p>
           <p className="mt-6 text-sm text-ink-muted">{d.blog.updated}: {fmtDate(a.updatedAt, lang)} · {t(d.blog.readingTime, { min: minutes })}</p>

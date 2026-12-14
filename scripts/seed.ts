@@ -3,6 +3,7 @@
  * producto, artículos iniciales y parámetros de método por defecto.
  * NO crea empresas: el directorio solo contiene empresas reales dadas de alta desde el panel.
  */
+import { sql } from "drizzle-orm";
 import { db, schema } from "../src/lib/db";
 import { DEFAULT_METHOD_PARAMS } from "../src/lib/calc/params";
 import { SEED_COUNTRIES } from "./seed-data/countries";
@@ -38,5 +39,7 @@ for (const art of SEED_ARTICLES) {
     a += r.changes;
   }
 }
+// Cambio de marca: actualiza los títulos SEO de los artículos iniciales ya cargados.
+db.update(schema.articles).set({ seoTitle: sql`replace(${schema.articles.seoTitle}, '| Selfora', '| Selfree')` }).where(sql`${schema.articles.seoTitle} like '%| Selfora'`).run();
 db.insert(schema.settings).values({ key: "methodParams", value: DEFAULT_METHOD_PARAMS }).onConflictDoNothing().run();
 console.log(`Seed OK · países +${c} · productos +${p} · artículos +${a}`);

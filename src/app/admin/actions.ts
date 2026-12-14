@@ -268,7 +268,7 @@ export async function resendPending(form: FormData) {
     const c = comps.find((x) => x.id === r.companyId);
     if (!c?.email) continue;
     const body = `Solicitud ${q.publicId} (${q.area}) · ${q.country}${q.region ? " / " + q.region : ""}\n${q.installation ?? ""}\nContacto: ${q.name} <${q.email}> ${q.phone ?? ""}\n${q.message ?? ""}\n\nConsentimiento registrado: ${q.consentText}`;
-    const ok = await sendEmail(c.email, `Selfora · Solicitud de presupuesto ${q.publicId}`, body, q.email);
+    const ok = await sendEmail(c.email, `Selfree · Solicitud de presupuesto ${q.publicId}`, body, q.email);
     db.update(schema.quoteRecipients).set({ status: ok ? "sent" : "failed", sentAt: ok ? new Date() : null, updatedAt: new Date() }).where(eq(schema.quoteRecipients.id, r.id)).run();
   }
   audit(s, "resend", "quote", id);

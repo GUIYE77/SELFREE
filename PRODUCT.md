@@ -36,7 +36,7 @@ Visitors use it on phones and desktops while planning at home, comparing against
 
 ## Brand Commitments
 
-- Name: SELFORA (provisional). Logo at `public/brand/selfora-logo.webp`: emblem with sun, house with solar panels, water, crops; tagline "Live Freely. Be Self-Sufficient." and "ENERGY • WATER • FOOD • INDEPENDENCE".
+- Name: SELFREE (provisional). Logo at `public/brand/selfora-logo.webp`: emblem with sun, house with solar panels, water, crops; tagline "Live Freely. Be Self-Sufficient." and "ENERGY • WATER • FOOD • INDEPENDENCE".
 - Pinned palette from the brief: forest green #183D32, natural green #5B8C65, light beige #F4F1E8, white #FFFFFF, dark gray #292E2B.
 - Pinned hero copy (ES): title «Construye una vida más libre, independiente y autosuficiente», subtitle «Descubre cuánto cuesta conseguirlo, qué necesitas y cómo empezar a depender menos de terceros», actions «Calcular mi autosuficiencia» and «Descubrir productos».
 - Four areas: energy, water and resources, food and agriculture, housing and self-sufficient living.

@@ -26,7 +26,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-forest-900 p-5 text-white md:flex">
         <Link href="/admin" className="flex items-center gap-2">
           <span className="rounded-lg bg-white p-1"><Image src="/brand/selfora-emblem.webp" alt="" width={48} height={24} className="h-6 w-auto" /></span>
-          <span className="font-display text-lg font-extrabold">SELFORA</span>
+          <span className="font-display text-lg font-extrabold">SELFREE</span>
         </Link>
         <nav className="mt-8 flex-1 space-y-1">
           {NAV.filter((n) => can(s.role, n.perm)).map((n) => (
@@ -44,7 +44,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       </aside>
       <div className="flex-1">
         <div className="flex items-center justify-between border-b border-sand-300 bg-white px-5 py-3 md:hidden">
-          <span className="font-display font-extrabold text-forest">SELFORA Admin</span>
+          <span className="font-display font-extrabold text-forest">SELFREE Admin</span>
           <details className="relative"><summary className="cursor-pointer text-sm">Menú</summary>
             <div className="absolute right-0 z-10 mt-2 w-56 rounded-xl bg-white p-2 shadow-lift">
               {NAV.filter((n) => can(s.role, n.perm)).map((n) => <Link key={n.href} href={n.href} className="block rounded px-3 py-2 text-sm hover:bg-sand">{n.label}</Link>)}

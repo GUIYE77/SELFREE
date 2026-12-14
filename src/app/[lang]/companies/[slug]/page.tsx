@@ -37,7 +37,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
   };
   return (
     <div className="container-x py-10">
-      <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfora" }, { href: path(lang, "companies"), label: d.nav.companies }, { label: c.name }]} />
+      <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfree" }, { href: path(lang, "companies"), label: d.nav.companies }, { label: c.name }]} />
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_340px]">
         <div>
           <div className="flex items-center gap-5">
