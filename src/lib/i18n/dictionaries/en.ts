@@ -436,7 +436,6 @@ const en: Dictionary = {
       homes: "Self-sufficient homes",
       comparisons: "Product comparisons",
     },
-    toc: "Contents",
     sources: "Sources & references",
     related: "Related products",
     updated: "Updated",

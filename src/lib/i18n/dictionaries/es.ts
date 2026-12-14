@@ -434,7 +434,6 @@ const es = {
       homes: "Viviendas autosuficientes",
       comparisons: "Comparativas de productos",
     } as Record<string, string>,
-    toc: "Índice",
     sources: "Fuentes y referencias",
     related: "Productos relacionados",
     updated: "Actualizado",

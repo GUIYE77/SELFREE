@@ -2,7 +2,7 @@ import { Marked } from "marked";
 
 const slug = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-/** Renderiza Markdown (contenido de editores autenticados) con ids en H2/H3 e índice de contenidos. */
+/** Renderiza Markdown (contenido de editores autenticados) con ids en H2/H3 (anclas enlazables). */
 export function renderMarkdown(md: string) {
   const toc: { id: string; text: string; level: number }[] = [];
   const used = new Set<string>();

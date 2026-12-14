@@ -26,7 +26,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
   const a = getArticle(lang, slug);
   if (!a) notFound();
   const d = getDict(lang);
-  const { html, toc, minutes } = renderMarkdown(a.content);
+  const { html, minutes } = renderMarkdown(a.content);
   const related = a.relatedProductSlugs.length ? listProducts().filter((p) => a.relatedProductSlugs.includes(p.slug)).map((p) => localizeProduct(p, lang)) : [];
   const area = { solar: "energy", water: "water", gardening: "food", homes: "housing" }[a.category] ?? "housing";
   const url = SITE_URL + path(lang, "blog", a.slug);
@@ -56,25 +56,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
         <div className="-mt-0 overflow-hidden rounded-b-3xl">
           <div className="aspect-[21/7] max-h-[380px] w-full overflow-hidden rounded-xl"><ProductVisual area={area} imageUrl={a.coverImage} alt={a.title} /></div>
         </div>
-        <div className="grid gap-12 py-12 lg:grid-cols-[240px_minmax(0,1fr)_280px]">
-          <aside className="hidden lg:block">
-            {toc.length > 0 && (
-              <nav className="sticky top-24" aria-label={d.blog.toc}>
-                <p className="font-display text-[17px] font-semibold text-forest">{d.blog.toc}</p>
-                <ol className="mt-3 space-y-2 border-l border-sand-300 text-sm">
-                  {toc.map((h) => (
-                    <li key={h.id} className={h.level === 3 ? "pl-7" : "pl-4"}><a href={`#${h.id}`} className="lift-sm inline-block text-ink-muted hover:text-forest">{h.text}</a></li>
-                  ))}
-                </ol>
-              </nav>
-            )}
-          </aside>
-          <div>
-            {toc.length > 0 && (
-              <details className="mb-8 rounded-xl bg-sand p-5 lg:hidden"><summary className="cursor-pointer font-bold text-forest">{d.blog.toc}</summary>
-                <ol className="mt-3 space-y-1.5 text-sm">{toc.map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
-              </details>
-            )}
+        <div className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="max-w-3xl">
             <div className="prose-selfora" dangerouslySetInnerHTML={{ __html: html }} />
             {a.sources.length > 0 && (
               <details className="group mt-12 rounded-xl border border-sand-300">
