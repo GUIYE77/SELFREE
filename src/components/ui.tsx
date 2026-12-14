@@ -134,7 +134,6 @@ export function ArticleCard({ a, lang }: { a: Article; lang: Locale }) {
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-[15px] leading-6 text-ink-muted">{a.excerpt}</p>
-        <p className="mt-auto pt-3 text-[13px] text-ink-muted">{fmtDate(a.publishedAt, lang)}</p>
       </div>
     </article>
   );
