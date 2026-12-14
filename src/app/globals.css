@@ -157,6 +157,40 @@
   }
   .post-arm[data-dir="right"]:hover, .post-arm[data-dir="right"]:focus-visible { transform: translate(0.9rem, -3px); }
   .post-arm[data-dir="left"]:hover, .post-arm[data-dir="left"]:focus-visible { transform: translate(-0.9rem, -3px); }
+
+  /* Animaciones al entrar en pantalla (componente Reveal). */
+  [data-reveal="pending"] .arm-swing, [data-reveal="pending"] .rise, [data-reveal="pending"] .trail-grow { opacity: 0; }
+  [data-reveal="in"] .arm-swing { animation: arm-swing 0.9s var(--ease-out-expo) both; animation-delay: var(--d, 0s); }
+  .arm-swing { transform-origin: left center; }
+  @media (min-width: 640px) { .arm-swing[data-dir="left"] { transform-origin: right center; } }
+  @keyframes arm-swing {
+    0% { opacity: 0; transform: rotate(-16deg) scaleX(0.55); }
+    60% { opacity: 1; transform: rotate(3deg) scaleX(1.02); }
+    100% { opacity: 1; transform: rotate(0) scaleX(1); }
+  }
+  @media (min-width: 640px) {
+    @keyframes arm-swing-left {
+      0% { opacity: 0; transform: rotate(16deg) scaleX(0.55); }
+      60% { opacity: 1; transform: rotate(-3deg) scaleX(1.02); }
+      100% { opacity: 1; transform: rotate(0) scaleX(1); }
+    }
+    [data-reveal="in"] .arm-swing[data-dir="left"] { animation-name: arm-swing-left; }
+  }
+  /* Icono del área: pequeño latido tras aparecer y giro al pasar el ratón. */
+  .arm-icon { transition: transform 0.45s var(--ease-out-expo); }
+  [data-reveal="in"] .arm-icon { animation: icon-pop 0.6s var(--ease-out-expo) both; animation-delay: calc(var(--d, 0s) + 0.55s); }
+  .post-arm:hover .arm-icon, .post-arm:focus-visible .arm-icon { transform: rotate(-12deg) scale(1.18); }
+  @keyframes icon-pop { 0% { transform: scale(0.4); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  /* El mástil crece de abajo arriba. */
+  [data-reveal="in"] .mast-grow { animation: mast-grow 0.8s var(--ease-out-expo) both; transform-origin: bottom; }
+  @keyframes mast-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  /* Bloques que suben al aparecer. */
+  [data-reveal="in"] .rise { animation: rise 0.7s var(--ease-out-expo) both; animation-delay: var(--d, 0s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  [data-reveal="in"] .trail-grow { animation: trail-draw 1.4s var(--ease-out-expo) 0.3s both; }
+  @media (prefers-reduced-motion: reduce) {
+    .arm-swing, .arm-icon, .mast-grow, .rise, .trail-grow { animation: none !important; opacity: 1 !important; }
+  }
 }
 
 @media print {

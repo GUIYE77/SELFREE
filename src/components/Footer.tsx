@@ -3,6 +3,9 @@ import Image from "next/image";
 import { path, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
 import { RidgeEdge } from "./illustrations";
+import { DataBadge } from "./badges";
+
+const SIGNS = ["verified", "estimate", "user", "missing"] as const;
 
 export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
   const f = d.footer;
@@ -24,6 +27,27 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
     <footer className="text-sand">
       <RidgeEdge className="-mb-px block h-10 w-full sm:h-14" fill="var(--color-forest-900)" />
       <div className="bg-forest-900">
+      {/* Cómo calculamos: cada cifra lleva su señal */}
+      <div className="border-b border-sand/15">
+        <div className="container-x flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-xl">
+            <h2 className="font-display text-[1.5rem] font-bold !text-sand">{d.home.signsTitle}</h2>
+            <p className="mt-2 text-[15px] leading-6 text-sand/70">{d.home.signsText}</p>
+          </div>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <ul className="flex flex-wrap gap-2">
+              {SIGNS.map((s) => (
+                <li key={s} title={d.home.signs[s]}>
+                  <DataBadge status={s} label={d.dataStatus[s]} />
+                </li>
+              ))}
+            </ul>
+            <Link href={path(lang, "methodology")} className="btn-light shrink-0">
+              {d.home.methodLink}
+            </Link>
+          </div>
+        </div>
+      </div>
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">

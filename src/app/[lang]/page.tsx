@@ -2,15 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, path } from "@/lib/i18n/config";
 import { getDict, t } from "@/lib/i18n";
-import { getCountries, listArticles, listCompanies, listProducts, localizeProduct } from "@/lib/data";
+import { getCountries, listCompanies } from "@/lib/data";
 import { getMedia } from "@/lib/media";
 import { AreaIcon, TrailLandscape } from "@/components/illustrations";
-import { ArticleCard, CompanyCard, DataBadge, ProductCard, SectionHeader } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms";
+import Reveal from "@/components/Reveal";
 
 export const dynamic = "force-dynamic";
 const AREAS = ["energy", "water", "food", "housing"] as const;
-const SIGNS = ["verified", "estimate", "user", "missing"] as const;
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -18,9 +17,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const d = getDict(lang);
   const h = d.home;
   const media = getMedia();
-  const articles = listArticles({ lang, limit: 3 });
-  const products = listProducts({ featured: true, limit: 4 }).map((p) => localizeProduct(p, lang));
-  const companies = listCompanies().slice(0, 3);
+  const companies = listCompanies();
   const countries = getCountries()
     .map((c) => ({ code: c.code, name: lang === "es" ? c.nameEs : c.nameEn }))
     .sort((a, b) => a.name.localeCompare(b.name, lang));
@@ -105,30 +102,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      {/* SEÑALES DE DATOS */}
-      <section className="section bg-sand">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-start">
-          <div>
-            <h2 className="section-title">{h.signsTitle}</h2>
-            <p className="section-sub">{h.signsText}</p>
-            <p className="mt-6 text-[15px] text-ink-muted">{t(h.countriesLine, { n: countries.length })}</p>
-            <Link href={path(lang, "methodology")} className="btn-secondary mt-6">
-              {h.methodLink}
-            </Link>
-          </div>
-          <ul className="rounded-[var(--radius-sign)] border-2 border-forest bg-white">
-            {SIGNS.map((s, i) => (
-              <li key={s} className={`grid gap-2 px-5 py-5 sm:grid-cols-[190px_1fr] sm:items-baseline sm:gap-5 sm:px-7 ${i > 0 ? "border-t border-sand-300" : ""}`}>
-                <span>
-                  <DataBadge status={s} label={d.dataStatus[s]} />
-                </span>
-                <span className="text-[16px] leading-7">{h.signs[s]}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* POSTE INDICADOR DE ÁREAS */}
       <section className="relative overflow-hidden bg-forest text-sand" aria-labelledby="post-title">
         <div className="container-x relative grid gap-12 pt-20 pb-32 sm:pt-24 sm:pb-36 lg:grid-cols-[1fr_1.35fr] lg:items-center">
@@ -143,22 +116,29 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             )}
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl py-4">
+          <Reveal className="relative mx-auto w-full max-w-xl py-4">
             {/* Mástil */}
-            <span className="absolute top-0 -bottom-40 left-3 w-3 rounded-sm bg-sand-300 sm:left-1/2 sm:-translate-x-1/2" aria-hidden />
+            <span className="absolute top-0 -bottom-40 left-3 w-3 sm:left-1/2 sm:-translate-x-1/2" aria-hidden>
+              <span className="mast-grow block h-full w-full rounded-sm bg-sand-300" />
+            </span>
             <span className="absolute left-1.5 top-0 h-4 w-6 rounded-sm bg-sand sm:left-1/2 sm:-translate-x-1/2" aria-hidden />
             <ul className="relative space-y-7">
               {AREAS.map((a, i) => {
                 const right = i % 2 === 0;
                 return (
-                  <li key={a} className={`flex justify-start pl-5 ${right ? "sm:pl-[calc(50%-0.4rem)]" : "sm:justify-end sm:pl-0 sm:pr-[calc(50%-0.4rem)]"}`}>
+                  <li
+                    key={a}
+                    data-dir={right ? "right" : "left"}
+                    style={{ "--d": `${0.35 + i * 0.16}s` } as React.CSSProperties}
+                    className={`arm-swing flex justify-start pl-5 ${right ? "sm:pl-[calc(50%-0.4rem)]" : "sm:justify-end sm:pl-0 sm:pr-[calc(50%-0.4rem)]"}`}
+                  >
                     <Link
                       href={path(lang, `hub/${a}`)}
                       data-dir={right ? "right" : "left"}
                       className={`post-arm group block w-[min(100%,20rem)] py-3.5 pl-5 pr-5 ${right ? "bg-sand text-forest hover:bg-white" : "bg-leaf-300 text-forest-900 hover:bg-leaf-100"}`}
                     >
                       <span className={`flex items-center gap-3 ${right ? "" : "sm:flex-row-reverse sm:text-right"}`}>
-                        <AreaIcon area={a} className="h-6 w-6 shrink-0" />
+                        <AreaIcon area={a} className="arm-icon h-6 w-6 shrink-0" />
                         <span className="font-display text-[1.6rem] leading-none font-bold">{d.areas[a].short}</span>
                       </span>
                       <span className={`mt-1.5 block text-[14px] leading-5 ${right ? "text-forest/75" : "text-forest-900/80 sm:text-right"}`}>{d.areas[a].title}</span>
@@ -167,89 +147,67 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 );
               })}
             </ul>
-          </div>
+          </Reveal>
         </div>
         <TrailLandscape className="pointer-events-none absolute inset-x-0 bottom-0 h-[110px] w-full [&_g]:hidden" />
       </section>
 
-      {/* QUÉ DA EL INFORME */}
-      <section className="section">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+      {/* PARA EMPRESAS */}
+      <section className="section relative overflow-hidden bg-sand" aria-labelledby="biz-title">
+        <Reveal className="container-x grid gap-14 lg:grid-cols-[1.05fr_1fr] lg:items-center">
           <div>
-            <h2 className="section-title">{h.calcTitle}</h2>
-            <p className="section-sub">{h.calcSubtitle}</p>
-            <Link href={path(lang, "calculator")} className="btn-primary mt-8 !px-7 !text-[18px]">
-              {h.ctaCalc}
-            </Link>
-          </div>
-          <div className="sign-board rounded-[var(--radius-sign)] p-7 sm:p-9">
-            <h3 className="text-[1.35rem] font-bold !text-sand">{h.reportTitle}</h3>
-            <dl className="mt-5 space-y-3.5">
-              {h.report.map((r) => (
-                <div key={r.k} className="leader-row text-sand">
-                  <dt className="font-display text-[18px] font-semibold">{r.k}</dt>
-                  <span className="leader" aria-hidden />
-                  <dd className="text-[15px] text-sand/75">{r.v}</dd>
-                </div>
+            <p className="rise inline-flex items-center gap-2 rounded-full bg-forest px-3.5 py-1.5 font-display text-[14px] font-semibold text-sand">
+              <AreaIcon area="housing" className="h-4 w-4" /> {h.biz.badge}
+            </p>
+            <h2 id="biz-title" className="rise section-title mt-5" style={{ "--d": "0.08s" } as React.CSSProperties}>
+              {h.biz.title}
+            </h2>
+            <p className="rise section-sub" style={{ "--d": "0.16s" } as React.CSSProperties}>{h.biz.text}</p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {h.biz.points.map((pt, i) => (
+                <li key={pt.t} className="rise lift flex gap-3.5 rounded-xl border border-sand-300 bg-white p-4" style={{ "--d": `${0.22 + i * 0.08}s` } as React.CSSProperties}>
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-leaf-100 text-forest">
+                    <BizIcon i={i} />
+                  </span>
+                  <span>
+                    <span className="block font-display text-[17px] font-semibold text-forest">{pt.t}</span>
+                    <span className="mt-0.5 block text-[14px] leading-5 text-ink-muted">{pt.d}</span>
+                  </span>
+                </li>
               ))}
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      {/* PRODUCTOS */}
-      {products.length > 0 && (
-        <section className="section border-t border-sand-300 bg-sand/50">
-          <div className="container-x">
-            <SectionHeader
-              title={h.productsTitle}
-              sub={h.productsSubtitle}
-              action={<Link href={path(lang, "products")} className="btn-secondary">{d.common.viewAll}</Link>}
-            />
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {products.map((p) => <ProductCard key={p.id} p={p} lang={lang} />)}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ARTÍCULOS */}
-      {articles.length > 0 && (
-        <section className="section">
-          <div className="container-x">
-            <SectionHeader
-              title={h.articlesTitle}
-              sub={h.articlesSubtitle}
-              action={<Link href={path(lang, "blog")} className="btn-secondary">{d.common.viewAll}</Link>}
-            />
-            <div className="mt-12 grid gap-8 md:grid-cols-3">
-              {articles.map((a) => <ArticleCard key={a.id} a={a} lang={lang} />)}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* EMPRESAS */}
-      <section className="section border-t border-sand-300 bg-sand/50">
-        <div className="container-x">
-          <SectionHeader
-            title={h.companiesTitle}
-            sub={h.companiesSubtitle}
-            action={<Link href={path(lang, "companies")} className="btn-secondary">{d.common.viewAll}</Link>}
-          />
-          {companies.length ? (
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {companies.map((c) => <CompanyCard key={c.id} c={c} lang={lang} />)}
-            </div>
-          ) : (
-            <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-[var(--radius-sign)] border-2 border-dashed border-leaf bg-white p-7 sm:flex-row sm:items-center">
-              <p className="font-display text-[1.3rem] font-semibold text-forest">{h.companiesEmpty}</p>
-              <Link href={path(lang, "for-companies")} className="btn-primary">
-                {h.companiesEmptyCta}
+            </ul>
+            <div className="rise mt-9 flex flex-wrap gap-3" style={{ "--d": "0.55s" } as React.CSSProperties}>
+              <Link href={path(lang, "for-companies")} className="btn-primary !px-7 !text-[18px]">
+                {h.biz.cta}
+              </Link>
+              <Link href={path(lang, "companies")} className="btn-secondary">
+                {h.biz.secondary}
               </Link>
             </div>
-          )}
-        </div>
+          </div>
+
+          {/* Ruta del cliente hasta la empresa */}
+          <div className="sign-board relative rounded-[var(--radius-sign)] p-7 sm:p-10">
+            <p className="font-display text-[1.35rem] font-bold text-sand">{h.biz.flowTitle}</p>
+            <ol className="relative mt-8 space-y-7">
+              <span className="trail-grow absolute top-4 bottom-4 left-[17px] border-l-[3px] border-dashed border-sand/40" aria-hidden />
+              {h.biz.flow.map((st, i) => (
+                <li key={st.t} className="rise relative flex gap-4" style={{ "--d": `${0.35 + i * 0.18}s` } as React.CSSProperties}>
+                  <span className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-[15px] font-bold ring-4 ring-forest ${i === h.biz.flow.length - 1 ? "bg-leaf-300 text-forest-900" : "bg-sand text-forest"}`}>
+                    {i + 1}
+                  </span>
+                  <span>
+                    <span className="block font-display text-[18px] font-semibold text-sand">{st.t}</span>
+                    <span className="mt-1 block text-[14px] leading-5 text-sand/70">{st.d}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {companies.length > 0 && (
+              <p className="mt-8 border-t border-sand/15 pt-5 text-[14px] text-sand/70">{t(h.biz.listed, { n: companies.length })}</p>
+            )}
+          </div>
+        </Reveal>
       </section>
 
       {/* BOLETÍN */}
@@ -265,5 +223,20 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
     </>
+  );
+}
+
+/** Iconos de las ventajas para empresas (trazo, a juego con los iconos de área). */
+function BizIcon({ i }: { i: number }) {
+  const paths = [
+    "M4 5h16v14H4zM4 9h16M8 13h5M8 16h3", // ficha en el directorio
+    "M4 6h16v12H4zM4 7l8 6 8-6", // solicitudes
+    "M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z", // clientes cualificados
+    "M5 21V4M5 4h11l-2 4 2 4H5", // patrocinio
+  ];
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={paths[i % paths.length]} />
+    </svg>
   );
 }
