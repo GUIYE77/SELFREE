@@ -4,7 +4,7 @@ import { isLocale, path } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { getProduct, listProducts, localizeProduct } from "@/lib/data";
-import { amazonEsSearchesFor } from "@/lib/amazon-es";
+import { amazonEsPicksFor, amazonEsSearchesFor } from "@/lib/amazon-es";
 import { Breadcrumbs, ProductCard, ProductVisual, SponsorSlot } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +29,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
   const hasOffer = !!p.affiliateUrl;
   // Amazon España: solo en la versión española (mercado ES).
   const amazon = lang === "es" ? amazonEsSearchesFor(p.slug) : [];
+  const picks = lang === "es" ? amazonEsPicksFor(p.slug) : [];
 
   const ld: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -88,6 +89,30 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
           )}
         </div>
       </div>
+
+      {picks.length > 0 && (
+        <section className="mt-14" aria-labelledby="picks-title">
+          <h2 id="picks-title" className="text-[1.9rem] font-bold">{d.products.picksTitle}</h2>
+          <p className="mt-2 max-w-3xl text-ink-muted">{d.products.picksIntro}</p>
+          <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {picks.map((m, i) => (
+              <li key={m.q} className="card lift flex flex-col p-6">
+                <h3 className="text-xl font-bold">{m.name}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-6 text-ink-muted">{m.why}</p>
+                <p className="mt-3 text-[12px] text-ink-muted">
+                  {d.products.picksSource}:{" "}
+                  <a href={m.source.url} target="_blank" rel="noopener nofollow" className="underline decoration-leaf underline-offset-2 hover:text-forest">{m.source.name}</a>
+                </p>
+                <a href={`/go/amazon?p=${encodeURIComponent(p.slug)}&m=1&i=${i}&lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-primary mt-4 self-start">
+                  {d.products.picksCta}
+                  <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M4 2h6v6M10 2 3 9" /></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[11px] text-ink-muted">{d.products.amazonNote}</p>
+        </section>
+      )}
 
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {(

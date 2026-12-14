@@ -2,16 +2,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { hashIp } from "@/lib/security";
-import { amazonEsSearchesFor, amazonEsUrl } from "@/lib/amazon-es";
+import { amazonEsPicksFor, amazonEsSearchesFor, amazonEsUrl } from "@/lib/amazon-es";
 
 /**
  * Redirección a una búsqueda de Amazon España con registro del clic.
- * Solo acepta búsquedas definidas en src/lib/amazon-es.ts (?p=slug&i=índice): no es una redirección abierta.
+ * Solo acepta búsquedas definidas en src/lib/amazon-es.ts (?p=slug&i=índice, y &m=1 para modelos recomendados): no es una redirección abierta.
  */
 export async function GET(req: NextRequest) {
   const slug = req.nextUrl.searchParams.get("p") ?? "";
   const i = Number(req.nextUrl.searchParams.get("i") ?? 0);
-  const search = amazonEsSearchesFor(slug)[i];
+  const search = (req.nextUrl.searchParams.get("m") === "1" ? amazonEsPicksFor(slug) : amazonEsSearchesFor(slug))[i];
   if (!search) return NextResponse.redirect(new URL("/", req.url));
   const product = db.select({ id: schema.products.id }).from(schema.products).where(eq(schema.products.slug, slug)).get();
   const url = amazonEsUrl(search.q);

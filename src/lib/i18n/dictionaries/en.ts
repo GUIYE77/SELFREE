@@ -335,6 +335,10 @@ const en: Dictionary = {
     affiliateNote: "Affiliate link: if you buy, we may earn a commission at no extra cost to you.",
     genericNote: "Guide to this type of product. Compare specific models before buying.",
     amazonTitle: "Search on Amazon Spain",
+    picksTitle: "Recommended models",
+    picksIntro: "Chosen from published tests and comparisons. Check that the model suits your setup before buying.",
+    picksSource: "Source",
+    picksCta: "View on Amazon Spain",
     amazonNote: "Links to searches on Amazon.es: compare each model's price, reviews and warranty there. As an Amazon Associate, Selfree earns from qualifying purchases.",
     related: "Related products",
     kinds: {

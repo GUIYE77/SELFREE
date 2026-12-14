@@ -45,3 +45,24 @@ GET|POST /api/affiliate/postback?token=…&network=awin&subid=sf123&amount=99.90
 4. Confirmación del boletín por email (doble opt-in: el token ya se guarda en `subscribers`).
 5. Exportación/borrado de datos personales desde el panel (derechos RGPD) y purga automática por retención.
 6. Limitador distribuido (Redis) si se despliegan varias instancias.
+
+## Programas de afiliación identificados para España (diciembre 2026)
+
+Hay que darse de alta en cada uno; una vez aprobado, los enlaces se pegan en el panel
+(Productos → Enlace de afiliado) y `/go/[id]` añade el identificador de clic. Comisiones
+orientativas según fuentes públicas: confírmalas en la red antes de decidir.
+
+| Programa | Red | Productos útiles | Comisión orientativa |
+|---|---|---|---|
+| Amazon Afiliados España | Amazon | Casi todo el catálogo | Variable por categoría |
+| Leroy Merlin | Awin | Depósitos, bombas, riego, aislamiento, herramientas | 6 % (marca propia) |
+| ManoMano | Awin (ID 17963) | Bricolaje, jardín, riego, bombas | Hasta 7 % (dato de Italia) |
+| Brico Dépôt | Awin (ID 69488) | Bricolaje y construcción | Sin confirmar |
+| EcoFlow | Awin / CJ | Estaciones portátiles, paneles plegables, baterías | ~5 % |
+| Bluetti | Awin | Estaciones portátiles y baterías | Sin confirmar |
+| Jackery | Impact | Estaciones portátiles y paneles | Desde 5 % |
+| Anker SOLIX | Programa propio (UE) | Estaciones portátiles, balcón solar | Sin confirmar |
+| ALLPOWERS | Awin | Estaciones portátiles | 6 %+ |
+| Renogy | Programa propio | Paneles, reguladores, baterías | Sin confirmar |
+
+Los modelos recomendados de cada ficha están en `src/lib/amazon-es.ts`, cada uno con su fuente.
