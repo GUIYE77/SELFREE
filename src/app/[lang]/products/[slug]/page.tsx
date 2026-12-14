@@ -57,27 +57,28 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
           {p.brand && <p className="mt-1 text-sm text-ink-muted">{p.brand}</p>}
           <p className="mt-4 text-lg leading-8 text-ink-muted">{p.desc}</p>
 
-          <div className="mt-6 rounded-xl bg-sand/70 p-5">
-            {p.price !== null && p.currency ? (
-              <>
-                <p className="font-display text-3xl font-bold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</p>
-                <p className="mt-1 text-xs text-ink-muted">{t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}</p>
-              </>
-            ) : (
-              <p className="text-sm text-ink-muted">{d.products.noPrice}</p>
-            )}
-            <div className="mt-4 flex flex-wrap gap-2">
-              {hasOffer && (
-                <a href={`/go/${p.id}?lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-primary">{d.products.buy} ↗</a>
+          {/* Price / offer box: only when the admin has added a real price or a specific offer. */}
+          {(hasOffer || (p.price !== null && p.currency)) && (
+            <div className="mt-6 rounded-xl bg-sand/70 p-5">
+              {p.price !== null && p.currency && (
+                <>
+                  <p className="font-display text-3xl font-bold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</p>
+                  <p className="mt-1 text-xs text-ink-muted">{t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}</p>
+                </>
               )}
-              <Link href={`${path(lang, "quote")}?area=${p.area}`} className={hasOffer ? "btn-secondary" : "btn-primary"}>{d.products.ask}</Link>
+              {hasOffer && (
+                <>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <a href={`/go/${p.id}?lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-primary">{d.products.buy} ↗</a>
+                  </div>
+                  <p className="mt-3 text-[11px] text-ink-muted">{d.products.affiliateNote}</p>
+                </>
+              )}
             </div>
-            {hasOffer && <p className="mt-3 text-[11px] text-ink-muted">{d.products.affiliateNote}</p>}
-            {p.isGeneric && <p className="mt-3 text-[11px] text-ink-muted">{d.products.genericNote}</p>}
-          </div>
+          )}
 
           {amazon.length > 0 && (
-            <div className="mt-4 rounded-xl border-2 border-sand-300 p-5">
+            <div className="mt-6 rounded-xl border-2 border-sand-300 p-5">
               <h2 className="text-xl font-bold">{t(d.products.amazonTitle, { store })}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {amazon.map((s) => (

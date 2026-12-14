@@ -59,16 +59,14 @@ export function ProductCard({ p, lang, reason }: { p: LocalizedProduct; lang: Lo
         </h3>
         {reason && <p className="mt-1 font-display text-[14px] font-semibold text-leaf">{reason}</p>}
         <p className="mt-2 line-clamp-3 text-[15px] leading-6 text-ink-muted">{p.desc}</p>
-        <div className="mt-auto pt-4 text-sm">
-          {p.price !== null && p.currency ? (
+        {p.price !== null && p.currency && (
+          <div className="mt-auto pt-4 text-sm">
             <p>
               <span className="font-display text-xl font-bold text-forest">{fmtMoney(p.price, p.currency, lang, 2)}</span>
               <span className="block text-[11px] text-ink-muted">{t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}</span>
             </p>
-          ) : (
-            <p className="text-[13px] text-ink-muted">{d.products.noPrice}</p>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </article>
   );

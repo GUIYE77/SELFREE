@@ -328,9 +328,9 @@ export default function Results({
                     <p className="font-display text-[14px] font-semibold text-leaf">{d.products.kinds[p.kind] ?? p.kind}</p>
                     <p className="mt-1 font-display font-bold text-forest group-hover:text-leaf">{p.name}</p>
                     <p className="mt-1 text-xs font-semibold text-leaf">{reasonText(r.reason)}</p>
-                    <p className="mt-3 text-xs text-ink-muted">
-                      {p.price !== null && p.currency ? `${fmtMoney(p.price, p.currency, lang, 2)} · ${t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}` : d.products.noPrice}
-                    </p>
+                    {p.price !== null && p.currency && (
+                      <p className="mt-3 text-xs text-ink-muted">{`${fmtMoney(p.price, p.currency, lang, 2)} · ${t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}`}</p>
+                    )}
                   </Link>
                 ))}
               </div>
