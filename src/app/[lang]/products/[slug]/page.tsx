@@ -4,7 +4,8 @@ import { isLocale, path } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { getProduct, listProducts, localizeProduct } from "@/lib/data";
-import { amazonEsPicksFor, amazonEsSearchesFor } from "@/lib/amazon-es";
+import { headers } from "next/headers";
+import { marketFor, picksFor, searchesFor } from "@/lib/amazon";
 import { Breadcrumbs, ProductCard, ProductVisual, SponsorSlot } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -27,9 +28,11 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
   const p = localizeProduct(raw, lang);
   const related = listProducts({ area: p.area }).filter((x) => x.id !== p.id).slice(0, 3).map((x) => localizeProduct(x, lang));
   const hasOffer = !!p.affiliateUrl;
-  // Amazon España: solo en la versión española (mercado ES).
-  const amazon = lang === "es" ? amazonEsSearchesFor(p.slug) : [];
-  const picks = lang === "es" ? amazonEsPicksFor(p.slug) : [];
+  // Amazon: tienda según el país del visitante (España o EE. UU.); ver marketFor.
+  const market = marketFor(await headers(), lang);
+  const store = d.products.stores[market];
+  const amazon = searchesFor(p.slug, market);
+  const picks = picksFor(p.slug, market);
 
   const ld: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -75,16 +78,16 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
 
           {amazon.length > 0 && (
             <div className="mt-4 rounded-xl border-2 border-sand-300 p-5">
-              <h2 className="text-xl font-bold">{d.products.amazonTitle}</h2>
+              <h2 className="text-xl font-bold">{t(d.products.amazonTitle, { store })}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
-                {amazon.map((s, i) => (
-                  <a key={s.q} href={`/go/amazon?p=${encodeURIComponent(p.slug)}&i=${i}&lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-secondary">
-                    {s.label}
+                {amazon.map((s) => (
+                  <a key={s.i} href={`/go/amazon?p=${encodeURIComponent(p.slug)}&i=${s.i}&lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-secondary">
+                    {s[lang]}
                     <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M4 2h6v6M10 2 3 9" /></svg>
                   </a>
                 ))}
               </div>
-              <p className="mt-3 text-[11px] leading-4 text-ink-muted">{d.products.amazonNote}</p>
+              <p className="mt-3 text-[11px] leading-4 text-ink-muted">{t(d.products.amazonNote, { store })}</p>
             </div>
           )}
         </div>
@@ -95,22 +98,22 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
           <h2 id="picks-title" className="text-[1.9rem] font-bold">{d.products.picksTitle}</h2>
           <p className="mt-2 max-w-3xl text-ink-muted">{d.products.picksIntro}</p>
           <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {picks.map((m, i) => (
-              <li key={m.q} className="card lift flex flex-col p-6">
-                <h3 className="text-xl font-bold">{m.name}</h3>
-                <p className="mt-2 flex-1 text-[15px] leading-6 text-ink-muted">{m.why}</p>
+            {picks.map((m) => (
+              <li key={m.i} className="card lift flex flex-col p-6">
+                <h3 className="text-xl font-bold">{m.name[lang]}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-6 text-ink-muted">{m.why[lang]}</p>
                 <p className="mt-3 text-[12px] text-ink-muted">
                   {d.products.picksSource}:{" "}
                   <a href={m.source.url} target="_blank" rel="noopener nofollow" className="underline decoration-leaf underline-offset-2 hover:text-forest">{m.source.name}</a>
                 </p>
-                <a href={`/go/amazon?p=${encodeURIComponent(p.slug)}&m=1&i=${i}&lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-primary mt-4 self-start">
-                  {d.products.picksCta}
+                <a href={`/go/amazon?p=${encodeURIComponent(p.slug)}&m=1&i=${m.i}&lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-primary mt-4 self-start">
+                  {t(d.products.picksCta, { store })}
                   <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M4 2h6v6M10 2 3 9" /></svg>
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[11px] text-ink-muted">{d.products.amazonNote}</p>
+          <p className="mt-4 text-[11px] text-ink-muted">{t(d.products.amazonNote, { store })}</p>
         </section>
       )}
 
