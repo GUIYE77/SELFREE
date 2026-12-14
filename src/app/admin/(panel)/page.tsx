@@ -113,7 +113,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const checks: { label: string; ok: boolean; detail: string; href?: string }[] = [
     { label: "Dirección pública (SITE_URL)", ok: !!siteUrl && !siteUrl.includes("localhost"), detail: siteUrl || "Sin configurar: Google y los enlaces canónicos la necesitan", href: "/admin/settings" },
     { label: "Afiliación de Amazon", ok: tags.every((t) => t.ok), detail: tags.map((t) => `${MARKET_NAMES[t.m]} ${t.ok ? "✓" : "✗"}`).join(" · "), href: "/admin/settings" },
-    { label: "Correo saliente (SMTP)", ok: emailConfigured(), detail: emailConfigured() ? "Configurado: las solicitudes se envían a las empresas" : "Sin configurar: las solicitudes quedan pendientes de envío", href: "/admin/settings" },
+    { label: "Correo saliente", ok: emailConfigured(), detail: emailConfigured() ? "Configurado: las solicitudes se envían a las empresas" : "Sin configurar: las solicitudes quedan pendientes de envío", href: "/admin/settings" },
     { label: "Textos legales completos", ok: legalPending === 0, detail: legalPending ? `${legalPending} datos del titular entre [corchetes] sin rellenar` : "Sin datos pendientes" },
     { label: "Datos de referencia por país", ok: countriesWithData > 0, detail: `${countriesWithData} de ${allCountries.length} países con datos; el resto pide los valores al usuario`, href: "/admin/countries" },
     { label: "Fotografías de producto", ok: productsWithImage === products.length, detail: `${productsWithImage} de ${products.length} productos con foto propia`, href: "/admin/products" },

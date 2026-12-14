@@ -6,7 +6,7 @@ import { saveMedia } from "../../actions";
 const INTEGRATIONS: [string, string[], string][] = [
   ["Sesiones de administración", ["AUTH_SECRET"], "Obligatorio en producción (≥ 32 caracteres)."],
   ["URL pública (SEO, canónicas, sitemap)", ["SITE_URL"], "p. ej. https://selfora.com"],
-  ["Email SMTP (envío de solicitudes)", ["SMTP_HOST", "SMTP_USER", "SMTP_PASS", "EMAIL_FROM", "NOTIFY_EMAIL"], "Sin SMTP las solicitudes quedan «pending» y se reenvían desde el panel."],
+  ["Email (Brevo, Resend o SMTP)", ["BREVO_API_KEY", "EMAIL_FROM", "NOTIFY_EMAIL"], "Basta con una forma de envío: BREVO_API_KEY (recomendado en Railway), RESEND_API_KEY o SMTP_HOST/SMTP_USER/SMTP_PASS. Railway bloquea el SMTP en el plan Hobby. Sin envío, las solicitudes quedan «pending» y se reenvían desde el panel."],
   ["Amazon Associates (etiquetas)", ["AMAZON_ASSOCIATE_TAG_ES", "AMAZON_ASSOCIATE_TAG_US", "AMAZON_ASSOCIATE_TAG_CA", "AMAZON_ASSOCIATE_TAG_UK", "AMAZON_ASSOCIATE_TAG_AU", "AMAZON_ASSOCIATE_TAG_IE"], "Se añaden automáticamente a enlaces de Amazon."],
   ["Amazon PA-API (precios)", ["AMAZON_PAAPI_ACCESS_KEY", "AMAZON_PAAPI_SECRET_KEY"], "Para sincronizar precios y disponibilidad (ver docs/INTEGRATIONS.md)."],
   ["Postback de conversiones", ["AFFILIATE_POSTBACK_TOKEN"], "Token para /api/affiliate/postback."],

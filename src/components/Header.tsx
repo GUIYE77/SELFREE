@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LOCALES, LOCALE_META, path, translatePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
 import { AreaIcon } from "./illustrations";
@@ -14,6 +14,17 @@ const AREAS = ["energy", "water", "food", "housing"] as const;
 export default function Header({ lang, nav, areas, markets }: { lang: Locale; nav: Dictionary["nav"]; areas: Dictionary["areas"]; markets: Market[] }) {
   const pathname = usePathname() ?? `/${lang}`;
   const [open, setOpen] = useState(false);
+  // Al cambiar de página, el menú móvil se cierra.
+  useEffect(() => setOpen(false), [pathname]);
+  const home = `/${lang}`;
+  const goHome = (e: React.MouseEvent) => {
+    setOpen(false);
+    // Ya en el inicio: el logo sube al principio de la página.
+    if (pathname.replace(/\/$/, "") === home) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  };
   const links = [
     { href: path(lang, "calculator"), label: nav.calculator },
     { href: path(lang, "products"), label: nav.products },
@@ -26,7 +37,7 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
   return (
     <header className="sticky top-0 z-50 border-b border-sand/15 bg-forest text-sand">
       <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6">
-        <Link href={`/${lang}`} className="flex min-w-0 items-center gap-2.5 sm:gap-3.5" aria-label="Selfree">
+        <Link href={home} onClick={goHome} className="flex min-w-0 items-center gap-2.5 sm:gap-3.5" aria-label="Selfree">
           <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-9 w-auto min-[400px]:h-10 sm:h-11" />
         </Link>
 

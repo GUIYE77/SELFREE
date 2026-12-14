@@ -61,7 +61,7 @@ export default async function QuoteDetail({ params }: { params: Promise<{ id: st
         <form action={resendPending} className="mt-6">
           <input type="hidden" name="id" value={q.id} />
           <button className="btn-secondary" disabled={!emailConfigured()}>Reenviar a empresas pendientes</button>
-          {!emailConfigured() && <span className="ml-3 text-xs text-amber-800">Configura SMTP_HOST para enviar emails.</span>}
+          {!emailConfigured() && <span className="ml-3 text-xs text-amber-800">Configura BREVO_API_KEY (o SMTP) para enviar emails.</span>}
         </form>
       )}
     </AdminPage>

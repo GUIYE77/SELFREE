@@ -18,7 +18,7 @@ export default function CompanyApplicationForm({ lang, countries, categories }: 
       <label><span className="label">{f.contactName} *</span><input name="contactName" required className="input" maxLength={120} /></label>
       <label><span className="label">{d.quote.email} *</span><input name="email" type="email" required className="input" /></label>
       <label><span className="label">{d.quote.phone}</span><input name="phone" className="input" maxLength={40} /></label>
-      <label><span className="label">{d.companies.website}</span><input name="site" type="url" placeholder="https://" className="input" /></label>
+      <label><span className="label">{d.companies.website}</span><input name="site" type="text" inputMode="url" autoComplete="url" placeholder="www.tuempresa.com" className="input" maxLength={300} /></label>
       <label><span className="label">{d.common.country} *</span>
         <select name="country" className="input" defaultValue={lang === "es" ? "ES" : "US"}>{countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select>
       </label>

@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { inArray } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
+import { after } from "next/server";
 import { db, schema } from "@/lib/db";
 import { calculate, type CalcInput, type CalcOutput } from "@/lib/calc/engine";
 import { calcInputSchema } from "@/lib/calc/schema";
@@ -138,13 +139,18 @@ export async function submitQuote(_: FormState, form: FormData): Promise<FormSta
     companies: selected.map((c) => c.name),
     calcResultId: q.calcResultId,
   };
-  for (const c of selected) {
-    const sent = await sendQuoteToCompany(c.email!, c.name, summary);
-    db.insert(schema.quoteRecipients)
-      .values({ quoteId: quote.id, companyId: c.id, status: sent ? "sent" : "pending", sentAt: sent ? new Date() : null })
-      .run();
-  }
-  await notifyQuote(summary);
+  const recipients = selected.map((c) => ({
+    company: c,
+    row: db.insert(schema.quoteRecipients).values({ quoteId: quote.id, companyId: c.id, status: "pending" }).returning().get(),
+  }));
+  // Los correos salen después de responder al usuario: el formulario no espera al servidor de correo.
+  after(async () => {
+    for (const { company, row } of recipients) {
+      const sent = await sendQuoteToCompany(company.email!, company.name, summary);
+      if (sent) db.update(schema.quoteRecipients).set({ status: "sent", sentAt: new Date() }).where(eq(schema.quoteRecipients.id, row.id)).run();
+    }
+    await notifyQuote(summary);
+  });
   if (selected.length) db.update(schema.quoteRequests).set({ status: "forwarded" }).where(inArray(schema.quoteRequests.id, [quote.id])).run();
 
   trackEvent("quote_submit", { lang, country: q.country, meta: { area: q.area, recipients: selected.length } });
@@ -152,6 +158,12 @@ export async function submitQuote(_: FormState, form: FormData): Promise<FormSta
 }
 
 // ── Solicitud de empresas ────────────────────────────────────────────
+/** «www.empresa.com» → «https://www.empresa.com». */
+const normalizeUrl = (v: unknown) => {
+  if (typeof v !== "string" || !v.trim()) return undefined;
+  const s = v.trim();
+  return /^https?:\/\//i.test(s) ? s : `https://${s}`;
+};
 const appSchema = z.object({
   companyName: z.string().trim().min(2).max(160),
   contactName: z.string().trim().min(2).max(120),
@@ -175,7 +187,7 @@ export async function submitCompanyApplication(_: FormState, form: FormData): Pr
     contactName: form.get("contactName"),
     email: form.get("email"),
     phone: emptyToUndef(form.get("phone")),
-    website: emptyToUndef(form.get("site")),
+    website: normalizeUrl(emptyToUndef(form.get("site"))),
     country: form.get("country"),
     categories: form.getAll("categories"),
     interest: form.get("interest"),
@@ -183,7 +195,8 @@ export async function submitCompanyApplication(_: FormState, form: FormData): Pr
   });
   if (!parsed.success) return { ok: false, message: d.quote.errors.generic };
   db.insert(schema.companyApplications).values({ ...parsed.data, consentAt: new Date() }).run();
-  await notifyCompanyApplication({ ...parsed.data, lang, countryName: getCountry(parsed.data.country)?.nameEs });
+  const summary = { ...parsed.data, lang, countryName: getCountry(parsed.data.country)?.nameEs };
+  after(() => notifyCompanyApplication(summary));
   trackEvent("company_application", { lang, country: parsed.data.country, meta: { interest: parsed.data.interest } });
   return { ok: true, message: d.forCompanies.success };
 }

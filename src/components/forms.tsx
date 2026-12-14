@@ -12,7 +12,7 @@ export function SpamGuard() {
       <input type="hidden" name="_ts" value={ts} />
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          Website <input type="text" name="website_hp" tabIndex={-1} autoComplete="off" />
+          No rellenar <input type="text" name="hp_trap" tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" />
         </label>
       </div>
       {site && (

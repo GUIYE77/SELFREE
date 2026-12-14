@@ -27,7 +27,7 @@ export function rateLimit(key: string, max: number, windowMs: number) {
 
 /** Comprobaciones antispam comunes: campo trampa + tiempo mínimo de rellenado + Turnstile opcional. */
 export async function spamCheck(form: FormData): Promise<boolean> {
-  if ((form.get("website_hp") as string)?.length) return false;
+  if ((form.get("hp_trap") as string)?.length) return false;
   const started = Number(form.get("_ts"));
   if (!Number.isFinite(started) || Date.now() - started < 2500) return false;
   const secret = process.env.TURNSTILE_SECRET_KEY;
