@@ -28,7 +28,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
           <span className="rounded-md bg-sand px-1.5 py-1">
             <Image src="/brand/selfora-emblem.webp" alt="" width={62} height={30} priority className="h-7 w-auto" />
           </span>
-          <Image src="/brand/selfora-wordmark-light.png" alt="" width={1330} height={206} priority className="h-[21px] w-auto sm:h-6" />
+          <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-9 w-auto sm:h-10" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={nav.menu}>
