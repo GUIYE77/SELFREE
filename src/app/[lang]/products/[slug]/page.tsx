@@ -4,6 +4,7 @@ import { isLocale, path } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { getProduct, listProducts, localizeProduct } from "@/lib/data";
+import { amazonEsSearchesFor } from "@/lib/amazon-es";
 import { Breadcrumbs, ProductCard, ProductVisual, SponsorSlot } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,8 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
   const p = localizeProduct(raw, lang);
   const related = listProducts({ area: p.area }).filter((x) => x.id !== p.id).slice(0, 3).map((x) => localizeProduct(x, lang));
   const hasOffer = !!p.affiliateUrl;
+  // Amazon España: solo en la versión española (mercado ES).
+  const amazon = lang === "es" ? amazonEsSearchesFor(p.slug) : [];
 
   const ld: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -68,6 +71,21 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
             {hasOffer && <p className="mt-3 text-[11px] text-ink-muted">{d.products.affiliateNote}</p>}
             {p.isGeneric && <p className="mt-3 text-[11px] text-ink-muted">{d.products.genericNote}</p>}
           </div>
+
+          {amazon.length > 0 && (
+            <div className="mt-4 rounded-xl border-2 border-sand-300 p-5">
+              <h2 className="text-xl font-bold">{d.products.amazonTitle}</h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {amazon.map((s, i) => (
+                  <a key={s.q} href={`/go/amazon?p=${encodeURIComponent(p.slug)}&i=${i}&lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-secondary">
+                    {s.label}
+                    <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M4 2h6v6M10 2 3 9" /></svg>
+                  </a>
+                ))}
+              </div>
+              <p className="mt-3 text-[11px] leading-4 text-ink-muted">{d.products.amazonNote}</p>
+            </div>
+          )}
         </div>
       </div>
 

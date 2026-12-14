@@ -332,6 +332,8 @@ const es = {
     ask: "Pedir presupuesto",
     affiliateNote: "Enlace de afiliado: si compras, podemos recibir una comisión sin coste para ti.",
     genericNote: "Ficha orientativa del tipo de producto. Compara modelos concretos antes de comprar.",
+    amazonTitle: "Buscar en Amazon España",
+    amazonNote: "Enlaces a búsquedas en Amazon.es: compara precio, valoraciones y garantía de cada modelo allí. En calidad de Afiliado de Amazon, Selfree obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables.",
     related: "Productos relacionados",
     kinds: {
       solar_panel: "Paneles solares",

@@ -220,7 +220,7 @@ La información y los cálculos de Selfree son orientativos y no constituyen ase
 
 ## Afiliación y patrocinio
 
-Algunos enlaces son de afiliado: si compras a través de ellos podemos recibir una comisión sin coste adicional para ti. Las empresas patrocinadoras se identifican siempre con la etiqueta «Patrocinado». El patrocinio no altera los cálculos de la calculadora.
+Algunos enlaces son de afiliado: si compras a través de ellos podemos recibir una comisión sin coste adicional para ti. En calidad de Afiliado de Amazon, Selfree obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Las empresas patrocinadoras se identifican siempre con la etiqueta «Patrocinado». El patrocinio no altera los cálculos de la calculadora.
 
 ## Propiedad intelectual
 
@@ -241,7 +241,7 @@ Selfree's information and calculations are indicative and do not constitute tech
 
 ## Affiliates and sponsorship
 
-Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. Sponsored companies are always labelled "Sponsored". Sponsorship does not affect the calculator's results.
+Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. As an Amazon Associate, Selfree earns from qualifying purchases. Sponsored companies are always labelled "Sponsored". Sponsorship does not affect the calculator's results.
 
 ## Intellectual property
 
