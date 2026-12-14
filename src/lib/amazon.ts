@@ -153,6 +153,23 @@ for (const list of [...Object.values(AMAZON_SEARCHES), ...Object.values(AMAZON_P
   for (const entry of list) if (entry.q.UK && !entry.q.IE) entry.q.IE = entry.q.UK;
 }
 
+/** Irish wording where it differs from British English (attic, multi-fuel stove, polytunnel). */
+AMAZON_SEARCHES.invernadero[0].q.IE = "polytunnel";
+AMAZON_SEARCHES["aislamiento-termico"][0].q.IE = "attic insulation roll";
+AMAZON_SEARCHES["climatizacion-eficiente"][1].q.IE = "multi fuel stove";
+
+/** Models that make particular sense in Ireland (Irish brands and the Irish climate). */
+const IRELAND_PICKS: Record<string, ModelPick[]> = {
+  "climatizacion-eficiente": [
+    { name: { es: "Waterford Stanley (estufa multicombustible)", en: "Waterford Stanley (multi-fuel stove)" }, why: { es: "Estufas fabricadas en Irlanda; muchos modelos cumplen Ecodesign 2022. Pide que un instalador revise chimenea y ventilación antes de comprar.", en: "Stoves made in Ireland; many models are Ecodesign 2022 compliant. Have an installer check the chimney and ventilation before buying." }, source: { name: "Passive House Plus: Waterford Stanley", url: "https://passivehouseplus.ie/waterford-stanley" }, q: { IE: "Waterford Stanley stove" } },
+    { name: { es: "Dimplex (calefacción eléctrica)", en: "Dimplex (electric heating)" }, why: { es: "Marca del grupo irlandés Glen Dimplex, con una gama de bombas de calor diseñada para la normativa irlandesa; en Amazon encontrarás sobre todo sus radiadores eléctricos.", en: "Brand of the Irish Glen Dimplex group, with a heat pump range designed for Irish building regulations; on Amazon you'll mostly find its electric heaters." }, source: { name: "Engineers Ireland: Dimplex A-Class", url: "https://www.engineersireland.ie/Engineers-Journal/More/Energy/the-innovative-air-source-heat-pump" }, q: { IE: "Dimplex heater" } },
+  ],
+  invernadero: [
+    { name: { es: "Túnel de cultivo (polytunnel) de estructura galvanizada", en: "Galvanised-frame polytunnel" }, why: { es: "Con el viento y la lluvia irlandeses se recomienda un túnel de estructura galvanizada resistente, bien anclado y ventilado.", en: "With Irish wind and rain, a sturdy galvanised frame that is well anchored and ventilated is recommended." }, source: { name: "Irish Times: is a polytunnel too much work?", url: "https://www.irishtimes.com/life-style/gardening/2023/08/19/your-gardening-questions-answered-is-a-polytunnel-too-much-work/" }, q: { IE: "polytunnel galvanised frame heavy duty" } },
+  ],
+};
+for (const [slug, picks] of Object.entries(IRELAND_PICKS)) (AMAZON_PICKS[slug] ??= []).push(...picks);
+
 export const searchesFor = (slug: string, market: Market) =>
   (AMAZON_SEARCHES[slug] ?? []).map((s, i) => ({ ...s, i })).filter((s) => s.q[market]);
 export const picksFor = (slug: string, market: Market) =>
