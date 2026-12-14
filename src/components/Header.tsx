@@ -27,7 +27,7 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
     <header className="sticky top-0 z-50 border-b border-sand/15 bg-forest text-sand">
       <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6">
         <Link href={`/${lang}`} className="flex min-w-0 items-center gap-2.5 sm:gap-3.5" aria-label="Selfree">
-          <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-10 w-auto sm:h-11" />
+          <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-9 w-auto min-[400px]:h-10 sm:h-11" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={nav.menu}>
@@ -60,6 +60,7 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <SearchLink lang={lang} label={nav.search} active={isActive(path(lang, "search"))} />
           <CountrySwitch lang={lang} markets={markets} label={nav.country} hint={nav.countryHint} names={nav.countries} />
           <LangSwitch lang={lang} pathname={pathname} label={nav.language} />
           <Link href={path(lang, "calculator")} className="btn-light !min-h-10 !py-2">
@@ -67,7 +68,8 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
           </Link>
         </div>
 
-        <div className="flex items-center gap-1.5 lg:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
+          <SearchLink lang={lang} label={nav.search} active={isActive(path(lang, "search"))} />
           <CountrySwitch lang={lang} markets={markets} label={nav.country} hint={nav.countryHint} names={nav.countries} />
           <button className="lift-sm flex h-11 w-11 items-center justify-center rounded-md hover:bg-sand/10" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={nav.menu}>
             <svg className="h-6 w-6 text-sand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -97,6 +99,23 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
         </div>
       )}
     </header>
+  );
+}
+
+function SearchLink({ lang, label, active }: { lang: Locale; label: string; active: boolean }) {
+  return (
+    <Link
+      href={path(lang, "search")}
+      aria-label={label}
+      title={label}
+      aria-current={active ? "page" : undefined}
+      className={`lift-sm flex h-10 w-10 items-center justify-center rounded-md hover:bg-sand/10 ${active ? "bg-sand/15" : ""}`}
+    >
+      <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] text-sand" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden>
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m20 20-4-4" />
+      </svg>
+    </Link>
   );
 }
 

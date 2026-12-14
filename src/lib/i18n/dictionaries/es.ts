@@ -18,6 +18,7 @@ const es = {
     language: "Idioma",
     country: "País de compra",
     countryHint: "Te mostramos productos y tiendas de este país",
+    search: "Buscar",
     countries: { ES: "España", US: "Estados Unidos", CA: "Canadá", UK: "Reino Unido", IE: "Irlanda", AU: "Australia" },
   },
   areas: {
@@ -490,6 +491,26 @@ const es = {
     premium: "Premium",
     affiliate: "Algunos enlaces son de afiliado: si compras, podemos recibir una comisión sin coste adicional para ti. El contenido patrocinado se identifica siempre.",
     rights: "Todos los derechos reservados.",
+  },
+  search: {
+    title: "Buscar en Selfree",
+    placeholder: "Busca productos, guías o empresas…",
+    submit: "Buscar",
+    results: "{n} resultados para «{q}»",
+    one: "1 resultado para «{q}»",
+    none: "No hemos encontrado nada para «{q}». Prueba con otra palabra, por ejemplo «batería», «agua» o «huerto».",
+    empty: "Escribe lo que buscas: un producto, un tema o una empresa.",
+    suggestions: "Búsquedas frecuentes",
+    terms: ["Placas solares", "Baterías", "Agua de lluvia", "Huerto", "Gallinero", "Calefacción"],
+    types: { product: "Producto", article: "Guía", company: "Empresa", area: "Área", page: "Página" },
+    groups: { product: "Productos", other: "Guías, áreas y empresas" },
+    pages: {
+      calculator: "Calcula cuánto cuesta tu autosuficiencia: energía, agua, alimentación, vivienda, presupuesto, ingresos y ahorro.",
+      companies: "Directorio de empresas: instaladores solares, fontaneros, agua, construcción, presupuestos.",
+      forCompanies: "Aparece en el directorio de Selfree: empresas, patrocinio, publicidad, contacto.",
+      methodologyTitle: "Metodología y fuentes",
+      methodology: "Cómo calculamos: datos, fuentes, supuestos y limitaciones.",
+    },
   },
 };
 

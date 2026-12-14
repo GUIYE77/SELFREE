@@ -15,6 +15,7 @@ export const ROUTES = {
   blog: { es: "blog", en: "blog" },
   "for-companies": { es: "para-empresas", en: "for-companies" },
   premium: { es: "premium", en: "premium" },
+  search: { es: "buscar", en: "search" },
   methodology: { es: "metodologia", en: "methodology" },
   privacy: { es: "privacidad", en: "privacy" },
   cookies: { es: "cookies", en: "cookies" },

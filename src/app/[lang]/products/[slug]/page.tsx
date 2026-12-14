@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
       <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfree" }, { href: path(lang, "products"), label: d.nav.products }, { label: p.name }]} />
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="overflow-hidden rounded-xl bg-sand shadow-soft">
-          <div className="aspect-[4/3]"><ProductVisual area={p.area} imageUrl={p.imageUrl} alt={p.name} /></div>
+          <div className="aspect-[4/3]"><ProductVisual area={p.area} kind={p.kind} imageUrl={p.imageUrl} alt={p.name} /></div>
         </div>
         <div>
           <p className="flex flex-wrap gap-2"><span className="chip bg-forest font-display !text-[13px] text-sand">{d.products.kinds[p.kind] ?? p.kind}</span><span className="chip bg-sand font-display !text-[13px] text-forest ring-1 ring-inset ring-sand-300">{d.areas[p.area].short}</span></p>

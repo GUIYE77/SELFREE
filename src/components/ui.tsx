@@ -3,6 +3,7 @@ import { path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { activeTier, listCompanies, type Article, type Company, type LocalizedProduct } from "@/lib/data";
 import { AREA_ART, AreaIcon, TrailLandscape } from "./illustrations";
+import { ProductArt, hasProductArt } from "./product-art";
 
 /** Cabecera de sección. `eyebrow` se acepta por compatibilidad pero no se pinta: el titular basta. */
 export function SectionHeader({ title, sub, action }: { eyebrow?: string; title: string; sub?: string; action?: React.ReactNode }) {
@@ -31,10 +32,11 @@ export function SponsorBadge({ label }: { label: string }) {
   );
 }
 
-export function ProductVisual({ area, imageUrl, alt, className = "" }: { area: string; imageUrl?: string | null; alt: string; className?: string }) {
+export function ProductVisual({ area, kind, imageUrl, alt, className = "" }: { area: string; kind?: string; imageUrl?: string | null; alt: string; className?: string }) {
   if (imageUrl)
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={imageUrl} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
+  if (kind && hasProductArt(kind)) return <ProductArt kind={kind} className={`h-full w-full ${className}`} title={alt} />;
   const Art = AREA_ART[area as keyof typeof AREA_ART] ?? AREA_ART.energy;
   return <Art className={`h-full w-full ${className}`} title={alt} />;
 }
@@ -44,7 +46,7 @@ export function ProductCard({ p, lang, reason }: { p: LocalizedProduct; lang: Lo
   return (
     <article className="card lift group relative flex flex-col overflow-hidden hover:border-forest">
       <Link href={path(lang, "products", p.slug)} className="relative block aspect-[16/10] overflow-hidden border-b border-sand-300 bg-sand" tabIndex={-1} aria-hidden>
-        <ProductVisual area={p.area} imageUrl={p.imageUrl} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
+        <ProductVisual area={p.area} kind={p.kind} imageUrl={p.imageUrl} alt="" className="transition duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]" />
         <span className="absolute left-3 top-3 chip bg-forest font-display !text-[13px] text-sand">
           <AreaIcon area={p.area} className="h-3.5 w-3.5" /> {d.products.kinds[p.kind] ?? p.kind}
         </span>
