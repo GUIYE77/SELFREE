@@ -17,21 +17,21 @@ colors:
   sponsor-amber: "#D99A2B"
 typography:
   display:
-    fontFamily: "Barlow Semi Condensed, Barlow, system-ui, sans-serif"
-    fontSize: "4.9rem"
-    fontWeight: 700
-    lineHeight: 0.98
-    letterSpacing: "-0.01em"
+    fontFamily: "Young Serif, Georgia, serif"
+    fontSize: "4.3rem"
+    fontWeight: 400
+    lineHeight: 1.04
+    letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Barlow Semi Condensed, Barlow, system-ui, sans-serif"
+    fontFamily: "Young Serif, Georgia, serif"
     fontSize: "2.75rem"
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.05
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.015em"
   title:
-    fontFamily: "Barlow Semi Condensed, Barlow, system-ui, sans-serif"
+    fontFamily: "Young Serif, Georgia, serif"
     fontSize: "1.3rem"
-    fontWeight: 700
+    fontWeight: 400
     lineHeight: 1.15
   sign-label:
     fontFamily: "Barlow Semi Condensed, Barlow, system-ui, sans-serif"
@@ -96,7 +96,8 @@ Selfora is a trailhead. Self-sufficiency is presented as a route walked in poste
 
 Key characteristics:
 - Forest green is committed at page scale: header, page heads, the fingerpost band, report boards and footer.
-- One type family in two widths: semi-condensed sign lettering for headings, labels and buttons; regular Barlow for reading.
+- Young Serif for every heading (warm, carved-sign character); Barlow Semi Condensed as sign lettering for labels, nav and buttons; Barlow for reading.
+- A layered landscape (far ridge, mid hill, meadow, a low sun) closes the home board, the page heads and the signpost band; a ridge line tops the footer.
 - Flat painted surfaces, the way enamel and routed signs are flat. No gradients, glass or faked depth.
 
 ## Colors
@@ -115,7 +116,7 @@ Ink (#292E2B) for body text, ink-muted (#565D58) for secondary text on white and
 ## Typography
 
 ### Hierarchy
-Display at 4.9rem desktop, 2.9rem mobile, only for the home trailhead title. Headline (2.75rem) for section titles; title (1.3rem) for card and panel titles; sign-label (16px semibold semi-condensed) for buttons, nav, form labels and plates. Body at 17px with tabular numerals everywhere, so figures align on distance boards. No all-caps labels, no kickers above headings.
+Young Serif has one weight (400) and synthetic bold is switched off, so hierarchy comes from size. Display at 4.3rem desktop, 2.6rem mobile, only for the home trailhead title. Headline (2.75rem) for section titles; title (1.3rem) for card and panel titles; sign-label (16px semibold semi-condensed) for buttons, nav, form labels and plates. Body at 17px with tabular numerals everywhere, so figures align on distance boards. No all-caps labels, no kickers above headings.
 
 ## Layout
 

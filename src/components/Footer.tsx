@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { path, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
+import { RidgeEdge } from "./illustrations";
 
 export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
   const f = d.footer;
@@ -20,7 +21,9 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
     </div>
   );
   return (
-    <footer className="bg-forest-900 text-sand">
+    <footer className="text-sand">
+      <RidgeEdge className="-mb-px block h-10 w-full sm:h-14" fill="var(--color-forest-900)" />
+      <div className="bg-forest-900">
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
@@ -55,6 +58,7 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
           <p className="max-w-3xl">{f.affiliate}</p>
           <p>© {new Date().getFullYear()} Selfora. {f.rights}</p>
         </div>
+      </div>
       </div>
     </footer>
   );

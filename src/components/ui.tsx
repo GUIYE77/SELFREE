@@ -2,7 +2,7 @@ import Link from "next/link";
 import { path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { activeTier, listCompanies, type Article, type Company, type LocalizedProduct } from "@/lib/data";
-import { AREA_ART, AreaIcon } from "./illustrations";
+import { AREA_ART, AreaIcon, TrailLandscape } from "./illustrations";
 
 /** Cabecera de sección. `eyebrow` se acepta por compatibilidad pero no se pinta: el titular basta. */
 export function SectionHeader({ title, sub, action }: { eyebrow?: string; title: string; sub?: string; action?: React.ReactNode }) {
@@ -188,8 +188,9 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
 /** Tablero de cabecera de página: mismo tablero verde que la portada, en formato corto. */
 export function PageHero({ title, sub, children }: { eyebrow?: string; title: string; sub?: string; children?: React.ReactNode }) {
   return (
-    <section className="sign-board">
-      <div className="container-x py-12 sm:py-16">
+    <section className="relative overflow-hidden bg-forest text-sand">
+      <TrailLandscape className="pointer-events-none absolute inset-x-0 bottom-0 h-[84px] w-full sm:h-[100px] [&_g]:hidden" />
+      <div className="container-x relative pt-12 pb-28 sm:pt-16 sm:pb-32">
         {children && <div className="mb-4 [&_a:hover]:text-sand [&_nav]:text-sand/70 [&_span]:text-sand">{children}</div>}
         <h1 className="max-w-3xl text-[2.5rem] leading-[1.02] font-bold !text-sand sm:text-[3.4rem]">{title}</h1>
         {sub && <p className="mt-4 max-w-2xl text-lg leading-8 text-sand/80">{sub}</p>}

@@ -4,7 +4,7 @@ import { isLocale, path } from "@/lib/i18n/config";
 import { getDict, t } from "@/lib/i18n";
 import { getCountries, listArticles, listCompanies, listProducts, localizeProduct } from "@/lib/data";
 import { getMedia } from "@/lib/media";
-import { AreaIcon } from "@/components/illustrations";
+import { AreaIcon, TrailLandscape } from "@/components/illustrations";
 import { ArticleCard, CompanyCard, DataBadge, ProductCard, SectionHeader } from "@/components/ui";
 import { NewsletterForm } from "@/components/forms";
 
@@ -29,10 +29,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       {/* TABLERO DE INICIO DE RUTA */}
-      <section className="sign-board relative overflow-hidden" aria-labelledby="hero-title">
-        <div className="container-x relative grid gap-10 pt-14 pb-10 sm:pt-20 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-16 lg:pt-24">
+      <section className="relative overflow-hidden bg-forest text-sand" aria-labelledby="hero-title">
+        <div className="container-x relative grid gap-10 pt-14 pb-4 sm:pt-20 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-16 lg:pt-24">
           <div className="pb-2">
-            <h1 id="hero-title" className="max-w-[14ch] text-[2.9rem] leading-[0.98] font-bold !text-sand sm:text-[4.1rem] lg:text-[4.9rem]">
+            <h1 id="hero-title" className="max-w-[15ch] text-[2.6rem] leading-[1.04] !text-sand sm:text-[3.7rem] lg:text-[4.3rem]">
               {h.heroTitle}
             </h1>
             <p className="mt-7 max-w-xl text-[1.2rem] leading-8 text-sand/80">{h.heroSubtitle}</p>
@@ -80,24 +80,27 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </form>
         </div>
 
-        {/* Pie del tablero: la ruta de 7 etapas */}
-        <div className="container-x relative pb-12 sm:pb-14">
-          <h2 className="sr-only">{h.routeTitle}</h2>
-          <div className="relative">
-            <span className="trail-draw absolute inset-x-[7%] top-[17px] hidden border-t-[3px] border-dashed border-sand/40 md:block" aria-hidden />
-            <ol className="relative grid grid-cols-4 gap-x-3 gap-y-6 md:grid-cols-7">
-              {d.calc.steps.map((s, i) => (
-                <li key={s} className="flex flex-col items-start md:items-center">
-                  <span
-                    className="waymark flex h-9 w-9 items-center justify-center rounded-full bg-leaf font-display text-[15px] font-bold text-white ring-4 ring-forest"
-                    style={{ animationDelay: `${0.25 + i * 0.12}s` }}
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="mt-2 font-display text-[15px] font-semibold text-sand/90">{s}</span>
-                </li>
-              ))}
-            </ol>
+        {/* Pie del tablero: la ruta de 7 etapas sobre el paisaje */}
+        <div className="relative mt-2 h-[370px] md:h-[260px]">
+          <TrailLandscape className="absolute inset-0 h-full w-full" />
+          <div className="container-x relative pt-[150px] md:pt-[136px]">
+            <h2 className="sr-only">{h.routeTitle}</h2>
+            <div className="relative">
+              <span className="trail-draw absolute inset-x-[7%] top-[17px] hidden border-t-[3px] border-dashed border-sand/50 md:block" aria-hidden />
+              <ol className="relative grid grid-cols-4 gap-x-3 gap-y-5 md:grid-cols-7">
+                {d.calc.steps.map((s, i) => (
+                  <li key={s} className="flex flex-col items-start md:items-center">
+                    <span
+                      className="waymark flex h-9 w-9 items-center justify-center rounded-full bg-sand font-display text-[15px] font-bold text-forest ring-4 ring-[#2C5F4B]"
+                      style={{ animationDelay: `${0.25 + i * 0.12}s` }}
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="mt-2 font-display text-[15px] font-semibold text-sand">{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -127,8 +130,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </section>
 
       {/* POSTE INDICADOR DE ÁREAS */}
-      <section className="bg-forest text-sand" aria-labelledby="post-title">
-        <div className="container-x grid gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.35fr] lg:items-center">
+      <section className="relative overflow-hidden bg-forest text-sand" aria-labelledby="post-title">
+        <div className="container-x relative grid gap-12 pt-20 pb-32 sm:pt-24 sm:pb-36 lg:grid-cols-[1fr_1.35fr] lg:items-center">
           <div>
             <h2 id="post-title" className="section-title !text-sand">
               {h.postTitle}
@@ -142,7 +145,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
           <div className="relative mx-auto w-full max-w-xl py-4">
             {/* Mástil */}
-            <span className="absolute inset-y-0 left-3 w-3 rounded-sm bg-sand-300 sm:left-1/2 sm:-translate-x-1/2" aria-hidden />
+            <span className="absolute top-0 -bottom-40 left-3 w-3 rounded-sm bg-sand-300 sm:left-1/2 sm:-translate-x-1/2" aria-hidden />
             <span className="absolute left-1.5 top-0 h-4 w-6 rounded-sm bg-sand sm:left-1/2 sm:-translate-x-1/2" aria-hidden />
             <ul className="relative space-y-7">
               {AREAS.map((a, i) => {
@@ -166,6 +169,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </ul>
           </div>
         </div>
+        <TrailLandscape className="pointer-events-none absolute inset-x-0 bottom-0 h-[110px] w-full [&_g]:hidden" />
       </section>
 
       {/* QUÉ DA EL INFORME */}

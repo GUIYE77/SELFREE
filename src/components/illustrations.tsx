@@ -200,3 +200,37 @@ export function AreaIcon({ area, className = "h-6 w-6" }: { area: keyof typeof A
     </svg>
   );
 }
+
+/**
+ * Paisaje de pie de tablero: cordillera lejana, loma media y prado cercano.
+ * Formas geométricas planas en los verdes de la marca; se estira en horizontal.
+ */
+export function TrailLandscape({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden>
+      <g className="hidden md:inline">
+        <circle cx="1090" cy="78" r="64" fill="#d99a2b" opacity="0.28" />
+        <circle cx="1090" cy="78" r="38" fill="#d99a2b" opacity="0.5" />
+      </g>
+      <path
+        fill="#22503F"
+        d="M0 118 L110 82 L210 104 L345 46 L455 92 L585 58 L705 98 L850 36 L985 88 L1115 52 L1245 94 L1360 62 L1440 84 V260 H0Z"
+      />
+      <path fill="#2C5F4B" d="M0 150 C240 112 470 148 720 128 S1180 102 1440 138 V260 H0Z" />
+      <g fill="#183D32" className="hidden md:inline">
+        <path d="M46 146 l13 -38 l13 38Z M78 142 l10 -30 l10 30Z M58 150 l9 -24 l9 24Z" />
+        <path d="M1318 132 l14 -42 l14 42Z M1352 136 l10 -30 l10 30Z M1300 138 l9 -24 l9 24Z M1384 138 l8 -22 l8 22Z" />
+      </g>
+      <path fill="#5B8C65" d="M0 238 C300 222 600 248 900 232 S1300 226 1440 238 V260 H0Z" />
+    </svg>
+  );
+}
+
+/** Línea de cresta para el borde superior de una sección oscura. */
+export function RidgeEdge({ className = "", fill = "currentColor" }: { className?: string; fill?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden>
+      <path fill={fill} d="M0 56 V38 L120 22 L230 34 L380 8 L520 30 L660 16 L800 36 L960 12 L1100 32 L1240 18 L1360 34 L1440 26 V56Z" />
+    </svg>
+  );
+}
