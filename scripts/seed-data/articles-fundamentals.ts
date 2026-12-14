@@ -36,6 +36,13 @@ const HOBBY_DUCKS = s("Hobby Farms — Chickens vs. ducks: are ducks the new chi
 const PERMIES_DUCKS = s("Permies (comunidad de usuarios) — Chickens or ducks", "https://permies.com/t/158075/Chickens-Ducks");
 const PERMIES_DUCKS2 = s("Permies (comunidad de usuarios) — Ducks or chickens for starting", "https://permies.com/t/53251/Ducks-Chickens-Starting");
 const BYC_DUCKS = s("BackYard Chickens (comunidad de usuarios) — Ducks or chickens? Pros and cons", "https://www.backyardchickens.com/threads/ducks-or-chickens-pros-cons.605398/page-13");
+const EXT_SPACE = s("Extension Foundation — Space allowances in housing for small and backyard poultry flocks", "https://poultry.extension.org/articles/getting-started-with-small-and-backyard-poultry/housing-for-small-and-backyard-poultry-flocks/space-allowances-in-housing-for-small-and-backyard-poultry-flocks/");
+const CORNELL_DUCKS = s("Cornell Duck Research Laboratory — Duck housing and management", "https://www.vet.cornell.edu/index%2Ephp/animal-health-diagnostic-center/programs/duck-research-laboratory/duck-housing-and-management");
+const RSPCA_DUCKS = s("RSPCA Australia — How should I care for my pet ducks?", "https://kb.rspca.org.au/knowledge-base/how-should-i-care-for-my-pet-ducks/");
+const RVC_DUCKS = s("Royal Veterinary College — Duck care sheet", "https://rvc.ac.uk/Media/Default/Beaumont%20Sainsbury%20Animal%20Hospital/EXOTICS/Animal%20Care%20Factsheets/Duck%20caresheet%20Dec%202024%20vb.pdf");
+const OPENSANCT_DUCKS = s("The Open Sanctuary Project — Ducks and other species", "https://opensanctuary.org/ducks-and-other-species/");
+const METZER_SPACE = s("Metzer Farms — How much space should I have for my ducks?", "https://www.metzerfarms.com/blogs/How_Much_Space_Should_I_Have_For_My_Ducks.cfm?article=17");
+const MEYER_NIACIN = s("Meyer Hatchery — Nutritional needs of ducks", "https://meyerhatchery.zendesk.com/hc/en-us/articles/4755865177997-Nutritional-Needs-of-Ducks");
 const ENGORMIX_FEED = s("Engormix — Nutrición de gallinas ponedoras", "https://www.engormix.com/avicultura/nutricion-ponedoras/");
 
 // Apicultura
@@ -255,13 +262,13 @@ When the garden produces more than you eat, the next step is [preserving the har
     category: "rural_life",
     featured: true,
     related: ["gallinero", "equipamiento-rural", "herramientas-de-huerto"],
-    sources: [PSU_PULLETS, TAMU_FLOCK, USU_CHICKS, VT_SPACE, OSU_COOP, OSU_LAYING, ARIZONA_LAYING, ENGORMIX_FEED, DUMMIES_FLOCK, HALTON_MISTAKES, MSU_BREEDS, ALMANAC_BREEDS, UKY_DUCKS, EXT_DUCK_BREEDS, MEN_DUCK_BREEDS, CHELSEA_DUCKS, HOBBY_DUCKS, PERMIES_DUCKS, PERMIES_DUCKS2, BYC_DUCKS],
+    sources: [PSU_PULLETS, TAMU_FLOCK, USU_CHICKS, VT_SPACE, OSU_COOP, OSU_LAYING, ARIZONA_LAYING, ENGORMIX_FEED, DUMMIES_FLOCK, HALTON_MISTAKES, MSU_BREEDS, ALMANAC_BREEDS],
     es: {
       slug: "gallinas-en-casa-guia-para-empezar",
-      title: "Gallinas y patos en casa: cuántos tener, mejores razas y cómo empezar",
-      seoTitle: "Gallinas y patos en casa: comparativa, mejores razas y guía para empezar | Selfree",
-      meta: "Cuántas gallinas por persona, espacio, alimentación y depredadores, mejores razas ponedoras y gallinas o patos: ventajas y desventajas de cada uno.",
-      excerpt: "Las gallinas son el mejor primer animal para quien busca autosuficiencia. Cuántas, qué edad, espacio, valla, mejores razas y cuándo compensan los patos.",
+      title: "Gallinas en casa: cuántas tener, mejores razas y cómo empezar",
+      seoTitle: "Gallinas ponedoras en casa: mejores razas y guía para empezar | Selfree",
+      meta: "Cuántas gallinas por persona, pollitas o pollitos, espacio, alimentación, depredadores y las mejores razas ponedoras: lo esencial antes de empezar.",
+      excerpt: "Las gallinas son el mejor primer animal para quien busca autosuficiencia. Cuántas, qué edad, espacio, valla, alimentación y mejores razas.",
       content: `Quienes ya viven de forma autosuficiente coinciden: las gallinas son el animal más agradecido para aprender. Dan huevos, aprovechan restos de cocina, producen estiércol para el compost y necesitan poco espacio. Pero también son el animal con el que más errores se cometen el primer año. Esta guía resume lo que recomiendan los servicios de extensión agraria y lo que cuentan los usuarios.
 
 ## 1. Pollitas a punto de poner o pollitos
@@ -343,40 +350,6 @@ Las cifras de puesta varían mucho según la estirpe, la alimentación y el clim
 
 Si vives en un clima muy frío, elige razas pesadas de cresta pequeña; en climas calurosos, razas ligeras y con sombra abundante en el parque.
 
-## 9. ¿Y los patos? Ventajas y desventajas
-
-Cada vez más personas combinan gallinas y patos, o eligen patos directamente. Lo que cuentan quienes tienen ambos:
-
-| | Patos | Gallinas |
-|---|---|---|
-| **Huevos** | Más grandes y, en razas ponedoras, tantos o más que las gallinas; siguen poniendo bien más años | Muy buena puesta los 2–3 primeros años |
-| **Recogida** | Suelen poner por la mañana | Ponen a lo largo del día, en nidales |
-| **Clima** | Aguantan mejor el frío y la lluvia | Sufren más con humedad constante |
-| **Huerto** | Comen babosas, caracoles e insectos y escarban poco | Escarban, destrozan plantones y remueven el compost |
-| **Ruido** | Suelen ser más silenciosos, según la raza | Las gallinas cacarean al poner; los gallos cantan |
-| **Agua** | Necesitan **mucha**: un recipiente donde metan toda la cabeza para limpiarse ojos y fosas nasales | Solo un bebedero |
-| **Suciedad** | Encharcan y embarran el suelo; el parque huele más | Parque más seco y fácil de limpiar |
-| **Depredadores** | Más vulnerables: no vuelan ni se defienden | Pueden escapar subiendo a un aseladero |
-| **Alojamiento** | Duermen en el suelo sobre cama seca; no usan perchas | Aseladero y nidales |
-| **Contención** | Las razas domésticas apenas vuelan: basta una valla baja | Algunas razas saltan vallas |
-
-**Conclusión de los usuarios:**
-- Elige **gallinas** si tienes poco espacio, poco agua o buscas el sistema más limpio y sencillo.
-- Elige **patos** si vives en un clima húmedo, tienes plaga de babosas o un huerto grande o un bosque comestible que mantener.
-- Si tienes ambos, muchos usan las gallinas para preparar terreno nuevo y los patos para mantener zonas ya plantadas. Cierra los dos cada noche.
-- Bastantes personas prueban los patos y vuelven solo a las gallinas por el agua y el barro: empieza con pocos.
-
-## 10. Las mejores razas de patos
-
-| Raza | Huevos al año (aprox.) | Carácter y uso |
-|---|---|---|
-| **Khaki Campbell** | 250–340 | La más ponedora; puede poner casi un huevo al día durante 10 meses |
-| **Welsh Harlequin** | 150–330, grandes y blancos | Muy buena ponedora, tranquila; algo menos común |
-| **Corredor indio** (Indian Runner) | 150–300 | Gran ponedora y excelente buscadora de babosas e insectos; muy activa |
-| **Pato criollo** (Muscovy) | Pocos huevos | Para carne; muy silencioso y excelente madre: incuba incluso huevos de otras aves |
-
-Para huevos, los criadores recomiendan sobre todo Khaki Campbell y Corredor indio; para carne y para tener una incubadora natural, el pato criollo.
-
 ## Errores más comunes
 
 - Comprar demasiadas el primer año.
@@ -384,16 +357,14 @@ Para huevos, los criadores recomiendan sobre todo Khaki Campbell y Corredor indi
 - Esperar la misma puesta en invierno que en primavera.
 - Darles solo restos de cocina.
 
-- Comprar patos sin tener agua suficiente y un suelo que drene bien.
-
-Cuando las gallinas (o los patos) funcionen sin problemas, puedes plantearte otros animales. Antes, ten agua, valla y pasto suficientes para ellos.`,
+Cuando las gallinas funcionen sin problemas, puedes plantearte otros animales, como [patos](/es/blog/patos-en-casa-guia-para-empezar) o [abejas](/es/blog/apicultura-para-empezar-colmenas-en-casa). Antes, ten agua, valla y pasto suficientes para ellos.`,
     },
     en: {
       slug: "backyard-chickens-beginners-guide",
-      title: "Backyard chickens and ducks: how many to keep, the best breeds and how to start",
-      seoTitle: "Backyard chickens vs ducks: pros, cons, best breeds and a beginner's guide | Selfree",
-      meta: "How many hens per person, space, feed and predators, the best laying breeds, and chickens or ducks: the pros and cons of each.",
-      excerpt: "Chickens are the best first animal for anyone pursuing self-sufficiency. How many, what age, space, fencing, the best breeds and when ducks make more sense.",
+      title: "Backyard chickens: how many to keep, the best breeds and how to start",
+      seoTitle: "Backyard laying hens: best breeds and a beginner's guide | Selfree",
+      meta: "How many hens per person, pullets or chicks, space, feed, predators and the best laying breeds: the essentials before you start.",
+      excerpt: "Chickens are the best first animal for anyone pursuing self-sufficiency. How many, what age, space, fencing, feed and the best breeds.",
       content: `People who already live self-sufficiently agree: chickens are the most forgiving animal to learn with. They lay eggs, eat kitchen scraps, make manure for compost and need little space. They're also the animal people make the most mistakes with in year one. This guide sums up what agricultural extension services recommend and what keepers report.
 
 ## 1. Point-of-lay pullets or chicks
@@ -475,9 +446,129 @@ Laying figures vary a lot with strain, feed and climate; treat them as a guide. 
 
 In very cold climates choose heavy breeds with small combs; in hot climates, lighter breeds and plenty of shade in the run.
 
-## 9. What about ducks? Pros and cons
+## Most common mistakes
 
-More and more people keep ducks alongside chickens, or instead of them. Here's what keepers of both report:
+- Buying too many in year one.
+- Weak or unburied fencing.
+- Expecting spring laying in winter.
+- Feeding only kitchen scraps.
+
+Once your chickens run smoothly, you can consider other animals, such as [ducks](/en/blog/backyard-ducks-beginners-guide) or [bees](/en/blog/beekeeping-for-beginners-backyard-hives). Before that, make sure you have enough water, fencing and pasture for them.`,
+    },
+  },
+
+  // ───────────────────────────── PATOS ─────────────────────────────
+  {
+    key: "backyard-ducks",
+    category: "rural_life",
+    featured: true,
+    related: ["gallinero", "deposito-de-agua", "herramientas-de-huerto"],
+    sources: [CHELSEA_DUCKS, HOBBY_DUCKS, PERMIES_DUCKS, PERMIES_DUCKS2, BYC_DUCKS, UKY_DUCKS, EXT_DUCK_BREEDS, MEN_DUCK_BREEDS, EXT_SPACE, CORNELL_DUCKS, RSPCA_DUCKS, RVC_DUCKS, OPENSANCT_DUCKS, METZER_SPACE, MEYER_NIACIN],
+    es: {
+      slug: "patos-en-casa-guia-para-empezar",
+      title: "Patos en casa: ventajas frente a las gallinas, mejores razas y cómo empezar",
+      seoTitle: "Patos ponedores en casa: patos o gallinas, mejores razas y guía | Selfree",
+      meta: "Patos o gallinas: ventajas y desventajas, cuántos patos tener, mejores razas ponedoras, agua, espacio, alimentación de los patitos y depredadores.",
+      excerpt: "Los patos ponen huevos grandes, aguantan la lluvia y acaban con las babosas del huerto. Pero necesitan mucha agua. Cuándo compensan y cómo empezar.",
+      content: `Cada vez más personas que buscan autosuficiencia combinan gallinas y patos, o eligen patos directamente. Ponen huevos grandes durante más años, aguantan el frío y la lluvia y son grandes cazadores de babosas. A cambio, necesitan mucha agua y ensucian más. Esta guía reúne lo que recomiendan servicios de extensión y veterinarios, y lo que cuentan quienes crían patos desde hace años.
+
+## 1. ¿Patos o gallinas?
+
+Lo que cuentan quienes tienen ambos:
+
+| | Patos | Gallinas |
+|---|---|---|
+| **Huevos** | Más grandes y, en razas ponedoras, tantos o más que las gallinas; siguen poniendo bien más años | Muy buena puesta los 2–3 primeros años |
+| **Recogida** | Suelen poner por la mañana | Ponen a lo largo del día, en nidales |
+| **Clima** | Aguantan mejor el frío y la lluvia | Sufren más con humedad constante |
+| **Huerto** | Comen babosas, caracoles e insectos y escarban poco | Escarban, destrozan plantones y remueven el compost |
+| **Ruido** | Suelen ser más silenciosos, según la raza | Las gallinas cacarean al poner; los gallos cantan |
+| **Agua** | Necesitan **mucha**: un recipiente donde metan toda la cabeza | Solo un bebedero |
+| **Suciedad** | Encharcan y embarran el suelo; el parque huele más | Parque más seco y fácil de limpiar |
+| **Depredadores** | Más vulnerables: no vuelan ni se defienden | Pueden escapar subiendo a un aseladero |
+| **Alojamiento** | Duermen en el suelo sobre cama seca; no usan perchas | Aseladero y nidales |
+| **Contención** | Las razas domésticas apenas vuelan: basta una valla baja | Algunas razas saltan vallas |
+
+**Conclusión de los usuarios:**
+- Elige **gallinas** si tienes poco espacio, poca agua o buscas el sistema más limpio y sencillo. Tienes su guía en [Gallinas en casa](/es/blog/gallinas-en-casa-guia-para-empezar).
+- Elige **patos** si vives en un clima húmedo, tienes plaga de babosas o un huerto grande o un bosque comestible que mantener.
+- Con ambos, muchos usan las gallinas para preparar terreno nuevo y los patos para mantener zonas ya plantadas.
+- Bastantes personas prueban los patos y vuelven solo a las gallinas por el agua y el barro: empieza con pocos.
+
+## 2. Cuántos patos
+
+- **Nunca uno solo**: son muy sociales y se estresan aislados. Empieza con **al menos 3**.
+- **No hace falta macho** para tener huevos.
+- Si tienes macho, que haya **entre 4 y 6 hembras por cada uno**. Con más machos se pelean y dañan a las hembras.
+- Un grupo pequeño de hembras, o de 4–6 hembras con un macho, es lo más habitual en casa.
+
+## 3. Las mejores razas de patos
+
+| Raza | Huevos al año (aprox.) | Carácter y uso |
+|---|---|---|
+| **Khaki Campbell** | 250–340 | La más ponedora; puede poner casi un huevo al día durante 10 meses |
+| **Welsh Harlequin** | 150–330, grandes y blancos | Muy buena ponedora, tranquila; algo menos común |
+| **Corredor indio** (Indian Runner) | 150–300 | Gran ponedora y excelente buscadora de babosas e insectos; muy activa |
+| **Pato criollo** (Muscovy) | Pocos huevos | Para carne; muy silencioso y excelente madre: incuba incluso huevos de otras aves |
+
+Las cifras son orientativas: varían mucho según la estirpe, la alimentación y el clima. Para huevos, los criadores recomiendan sobre todo Khaki Campbell y Corredor indio; para carne y para tener una incubadora natural, el pato criollo.
+
+## 4. Espacio y alojamiento
+
+| Zona | Espacio por pato adulto |
+|---|---|
+| Caseta | 0,4–0,5 m² (4–5 pies²) |
+| Parque exterior | Al menos 1 m² (10 pies²); cuanto más, mejor |
+
+- **Sin perchas ni nidales altos**: duermen y ponen en el suelo. Pon una **cama gruesa y seca** de paja o viruta y cámbiala a menudo: se moja enseguida.
+- **Entrada baja o rampa suave**, porque no saltan.
+- **Buena ventilación**: los patos desprenden mucha humedad.
+
+## 5. Agua: lo que más trabajo da
+
+- Beben aproximadamente **1 litro al día** cada uno, más con calor.
+- **No necesitan estanque**, pero sí un recipiente donde puedan **meter toda la cabeza** para limpiarse los ojos y las fosas nasales.
+- Pon el agua sobre **grava o un suelo que drene** y cámbiala de sitio con frecuencia para que no se forme un barrizal.
+- El agua sucia de los patos es un buen abono para el [huerto](/es/blog/huerto-de-autoconsumo-cuanto-plantar).
+
+## 6. Alimentación
+
+- **Adultos**: pienso para ponedoras o para aves acuáticas, siempre con agua al lado: tragan mejor mojando el alimento.
+- **Patitos**: necesitan **más niacina** (vitamina B3) que los pollitos. Sin ella pueden tener patas débiles o torcidas. Usa pienso de arranque para patos o, si no lo encuentras, pienso de pollitos **sin medicar** con levadura de cerveza.
+- **Nunca pienso medicado** para patitos: comen más que los pollitos y pueden pasarse de dosis.
+- Las babosas, caracoles e insectos que buscan en el huerto son un complemento, no la base.
+
+## 7. Depredadores
+
+Los patos son más vulnerables que las gallinas: no vuelan, son lentos en tierra y no saben defenderse.
+
+- **Enciérralos cada noche** en una caseta firme, con malla electrosoldada y la malla enterrada.
+- Un parque cubierto protege de rapaces si las hay en tu zona.
+
+## 8. Patos en el huerto
+
+- Déjalos entrar en zonas con plantas ya **crecidas**, donde se comerán babosas e insectos sin hacer daño.
+- Mantenlos fuera de los semilleros y plantones recién puestos: los pisotean.
+
+## Errores más comunes
+
+- Comprar patos sin tener agua suficiente ni un suelo que drene bien.
+- Tener un solo pato o demasiados machos.
+- Darles a los patitos pienso medicado o sin niacina suficiente.
+- Dejarlos fuera por la noche.
+- No cambiar la cama: se moja y huele enseguida.`,
+    },
+    en: {
+      slug: "backyard-ducks-beginners-guide",
+      title: "Backyard ducks: how they compare to chickens, the best breeds and how to start",
+      seoTitle: "Backyard laying ducks: ducks vs chickens, best breeds and a guide | Selfree",
+      meta: "Ducks or chickens: pros and cons, how many ducks to keep, the best laying breeds, water, space, feeding ducklings and predators.",
+      excerpt: "Ducks lay big eggs, shrug off the rain and clear the garden of slugs. But they need a lot of water. When they make sense and how to start.",
+      content: `More and more people pursuing self-sufficiency keep ducks alongside chickens, or instead of them. Ducks lay big eggs for more years, handle cold and rain, and are great slug hunters. In exchange, they need a lot of water and make more mess. This guide brings together what extension services and vets recommend and what long-time duck keepers report.
+
+## 1. Ducks or chickens?
+
+Here's what keepers of both report:
 
 | | Ducks | Chickens |
 |---|---|---|
@@ -486,19 +577,26 @@ More and more people keep ducks alongside chickens, or instead of them. Here's w
 | **Climate** | Handle cold and rain better | Suffer more with constant damp |
 | **Garden** | Eat slugs, snails and insects and scratch very little | Scratch, wreck seedlings and spread compost |
 | **Noise** | Usually quieter, depending on breed | Hens cackle when laying; roosters crow |
-| **Water** | Need **a lot**: a container deep enough to dunk their whole head and clean eyes and nostrils | Just a drinker |
+| **Water** | Need **a lot**: a container deep enough to dunk their whole head | Just a drinker |
 | **Mess** | Turn the ground to mud; the run smells more | Drier run, easier to clean |
 | **Predators** | More vulnerable: they can't fly or fight back | Can escape by flying up to a roost |
 | **Housing** | Sleep on the floor on dry bedding; don't use perches | Roost and nest boxes |
 | **Containment** | Domestic breeds barely fly: a low fence is enough | Some breeds jump fences |
 
 **What keepers conclude:**
-- Choose **chickens** if you have little space or water, or want the cleanest, simplest setup.
+- Choose **chickens** if you have little space or water, or want the cleanest, simplest setup. See the [backyard chickens](/en/blog/backyard-chickens-beginners-guide) guide.
 - Choose **ducks** if you live in a wet climate, have a slug problem or a large garden or food forest to maintain.
-- With both, many use chickens to prepare new ground and ducks to maintain planted areas. Lock both up every night.
+- With both, many use chickens to prepare new ground and ducks to maintain planted areas.
 - Quite a few people try ducks and go back to chickens only because of the water and mud: start with a few.
 
-## 10. The best duck breeds
+## 2. How many ducks
+
+- **Never just one**: they're very social and get stressed alone. Start with **at least 3**.
+- **You don't need a drake** for eggs.
+- If you keep a drake, have **4 to 6 females per male**. With more drakes they fight and injure the females.
+- A small group of females, or 4–6 females with one drake, is the most common backyard setup.
+
+## 3. The best duck breeds
 
 | Breed | Eggs per year (approx.) | Temperament and use |
 |---|---|---|
@@ -507,18 +605,52 @@ More and more people keep ducks alongside chickens, or instead of them. Here's w
 | **Indian Runner** | 150–300 | Great layer and excellent slug and insect forager; very active |
 | **Muscovy** | Few eggs | For meat; very quiet and an excellent mother that will even hatch other birds' eggs |
 
-For eggs, breeders mostly recommend Khaki Campbell and Indian Runner; for meat and a natural incubator, the Muscovy.
+Figures are approximate: they vary a lot with strain, feed and climate. For eggs, breeders mostly recommend Khaki Campbell and Indian Runner; for meat and a natural incubator, the Muscovy.
+
+## 4. Space and housing
+
+| Area | Space per adult duck |
+|---|---|
+| House | 4–5 sq ft (0.4–0.5 m²) |
+| Outdoor run | At least 10 sq ft (1 m²); the more the better |
+
+- **No perches or raised nest boxes**: they sleep and lay on the floor. Use **deep, dry bedding** of straw or shavings and change it often: it gets wet fast.
+- **Low entrance or gentle ramp**, because they don't jump.
+- **Good ventilation**: ducks give off a lot of moisture.
+
+## 5. Water: the most work
+
+- Each duck drinks about **1 litre (1 quart) a day**, more in hot weather.
+- **They don't need a pond**, but they do need a container deep enough to **dunk their whole head** to clean their eyes and nostrils.
+- Put the water on **gravel or free-draining ground** and move it often so it doesn't become a mud pit.
+- Dirty duck water is good fertiliser for the [vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant).
+
+## 6. Feeding
+
+- **Adults**: layer or waterfowl feed, always with water next to it: they swallow better by wetting their food.
+- **Ducklings**: need **more niacin** (vitamin B3) than chicks. Without it they can develop weak or bowed legs. Use a duckling starter or, if you can't find one, **unmedicated** chick starter with brewer's yeast added.
+- **Never medicated feed** for ducklings: they eat more than chicks and can overdose.
+- The slugs, snails and insects they forage are a supplement, not the base diet.
+
+## 7. Predators
+
+Ducks are more vulnerable than chickens: they can't fly, they're slow on land and they can't defend themselves.
+
+- **Lock them up every night** in a solid house with hardware cloth and buried mesh.
+- A covered run protects against hawks where there are any.
+
+## 8. Ducks in the garden
+
+- Let them into areas with **established** plants, where they'll eat slugs and insects without causing damage.
+- Keep them out of seedbeds and fresh transplants: they trample them.
 
 ## Most common mistakes
 
-- Buying too many in year one.
-- Weak or unburied fencing.
-- Expecting spring laying in winter.
-- Feeding only kitchen scraps.
-
 - Getting ducks without enough water and well-draining ground.
-
-Once your chickens (or ducks) run smoothly, you can consider other animals. Before that, make sure you have enough water, fencing and pasture for them.`,
+- Keeping a single duck or too many drakes.
+- Feeding ducklings medicated feed or feed without enough niacin.
+- Leaving them out at night.
+- Not changing the bedding: it gets wet and smells fast.`,
     },
   },
 

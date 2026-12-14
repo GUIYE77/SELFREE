@@ -331,6 +331,36 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
+  duck: {
+    area: "food",
+    body: (
+      <>
+        {sun(68, 56, 24)}
+        {ground(C.leaf, 200)}
+        <ellipse cx="250" cy="214" rx="120" ry="26" fill={C.water} opacity="0.85" />
+        <ellipse cx="236" cy="208" rx="70" ry="10" fill="#7fc0e3" opacity="0.6" />
+        <path d="M120 200 C112 176 130 168 136 186 C140 164 160 170 154 196Z" fill={C.leafLight} />
+        <g transform="translate(250 196) scale(1 1)">
+          <ellipse cx="0" cy="0" rx="34" ry="20" fill={C.white} />
+          <path d="M-30 -6 C-44 -16 -44 -2 -34 4Z" fill={C.white} />
+          <path d="M-14 -4 C0 -14 18 -10 20 2 C8 4 -6 4 -14 -4Z" fill="#e9e1cf" />
+          <path d="M18 -8 C16 -26 22 -38 34 -38 C46 -38 48 -24 38 -18 C32 -14 28 -10 26 -4Z" fill={C.white} />
+          <circle cx="37" cy="-30" r="2.6" fill={C.ink} />
+          <path d="M44 -30 C56 -30 60 -26 58 -23 C52 -22 46 -24 44 -25Z" fill={C.sun} />
+          <path d="M-6 18 V28 M8 18 V28" stroke={C.sun} strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+        <g transform="translate(110 178) scale(-1 1)">
+          <ellipse cx="0" cy="0" rx="34" ry="20" fill={C.white} />
+          <path d="M-30 -6 C-44 -16 -44 -2 -34 4Z" fill={C.white} />
+          <path d="M-14 -4 C0 -14 18 -10 20 2 C8 4 -6 4 -14 -4Z" fill="#e9e1cf" />
+          <path d="M18 -8 C16 -26 22 -38 34 -38 C46 -38 48 -24 38 -18 C32 -14 28 -10 26 -4Z" fill={C.white} />
+          <circle cx="37" cy="-30" r="2.6" fill={C.ink} />
+          <path d="M44 -30 C56 -30 60 -26 58 -23 C52 -22 46 -24 44 -25Z" fill={C.sun} />
+          <path d="M-6 18 V28 M8 18 V28" stroke={C.sun} strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      </>
+    ),
+  },
   beehive: {
     area: "food",
     body: (
