@@ -8,6 +8,7 @@ import type { Product } from "./data";
 const AMAZON_TAGS: Record<string, string | undefined> = {
   "amazon.es": process.env.AMAZON_ASSOCIATE_TAG_ES,
   "amazon.com": process.env.AMAZON_ASSOCIATE_TAG_US,
+  "amazon.ca": process.env.AMAZON_ASSOCIATE_TAG_CA,
   "amazon.co.uk": process.env.AMAZON_ASSOCIATE_TAG_UK,
   "amazon.com.au": process.env.AMAZON_ASSOCIATE_TAG_AU,
   "amazon.ie": process.env.AMAZON_ASSOCIATE_TAG_IE,

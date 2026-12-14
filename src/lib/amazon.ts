@@ -1,18 +1,19 @@
 /**
- * Amazon affiliate links by market (Spain, United States, United Kingdom and Australia).
+ * Amazon affiliate links by market (Spain, United States, Canada, United Kingdom, Ireland and Australia).
  *
- * These are amazon.es / amazon.com / amazon.co.uk / amazon.com.au searches, not specific product pages: no ASIN,
+ * These are amazon.es / amazon.com / amazon.ca / amazon.co.uk / amazon.ie / amazon.com.au searches, not specific product pages: no ASIN,
  * price, rating or availability is invented. When you pick a specific model with its
  * link, add it from the admin panel (field «Enlace de afiliado»).
  *
- * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») AMAZON_ASSOCIATE_TAG_UK («…-21»), AMAZON_ASSOCIATE_TAG_AU («…-22») and AMAZON_ASSOCIATE_TAG_IE.
+ * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») AMAZON_ASSOCIATE_TAG_UK («…-21»), AMAZON_ASSOCIATE_TAG_AU («…-22»), AMAZON_ASSOCIATE_TAG_IE and AMAZON_ASSOCIATE_TAG_CA («…-20»).
  */
 import type { Locale } from "./i18n/config";
 
-export type Market = "ES" | "US" | "UK" | "AU" | "IE";
+export type Market = "ES" | "US" | "CA" | "UK" | "AU" | "IE";
 export const MARKETS: Record<Market, { host: string; tagEnv: string }> = {
   ES: { host: "www.amazon.es", tagEnv: "AMAZON_ASSOCIATE_TAG_ES" },
   US: { host: "www.amazon.com", tagEnv: "AMAZON_ASSOCIATE_TAG_US" },
+  CA: { host: "www.amazon.ca", tagEnv: "AMAZON_ASSOCIATE_TAG_CA" },
   UK: { host: "www.amazon.co.uk", tagEnv: "AMAZON_ASSOCIATE_TAG_UK" },
   AU: { host: "www.amazon.com.au", tagEnv: "AMAZON_ASSOCIATE_TAG_AU" },
   IE: { host: "www.amazon.ie", tagEnv: "AMAZON_ASSOCIATE_TAG_IE" },
@@ -58,7 +59,7 @@ export const AMAZON_SEARCHES: Record<string, AmazonSearch[]> = {
   "aislamiento-termico": [{ es: "Aislamiento térmico", en: "Home insulation", q: { ES: "aislamiento térmico", US: "home insulation", UK: "loft insulation", AU: "ceiling insulation batts" } }],
   "climatizacion-eficiente": [
     { es: "Bombas de calor", en: "Heat pumps", q: { ES: "bomba de calor", US: "mini split heat pump", UK: "air source heat pump", AU: "reverse cycle air conditioner" } },
-    { es: "Estufas de biomasa", en: "Pellet stoves", q: { ES: "estufa de pellets", US: "pellet stove", UK: "wood burning stove", AU: "wood heater" } },
+    { es: "Estufas de leña y pellets", en: "Wood & pellet stoves", q: { ES: "estufa de pellets", US: "pellet stove", UK: "wood burning stove", AU: "wood heater" } },
     { es: "Ventilación con recuperación de calor", en: "Heat recovery ventilation", q: { ES: "recuperador de calor ventilación", US: "heat recovery ventilator", UK: "heat recovery ventilation unit", AU: "heat recovery ventilation" } },
   ],
   "equipamiento-rural": [
@@ -170,6 +171,30 @@ const IRELAND_PICKS: Record<string, ModelPick[]> = {
 };
 for (const [slug, picks] of Object.entries(IRELAND_PICKS)) (AMAZON_PICKS[slug] ??= []).push(...picks);
 
+/**
+ * Canada: same 120 V plugs and North American products as the US, so it uses the US search terms
+ * and the US selection of models (amazon.ca's catalogue differs: the search shows what's there).
+ */
+for (const list of [...Object.values(AMAZON_SEARCHES), ...Object.values(AMAZON_PICKS)]) {
+  for (const entry of list) if (entry.q.US && !entry.q.CA) entry.q.CA = entry.q.US;
+}
+
+/** Canadian wording and climate: rain barrels, mineral wool batts, wood stoves for long winters. */
+AMAZON_SEARCHES["kit-recogida-agua-lluvia"][0].q.CA = "rain barrel diverter kit";
+AMAZON_SEARCHES["deposito-de-agua"][0].q.CA = "rain barrel";
+AMAZON_SEARCHES["aislamiento-termico"][0].q.CA = "mineral wool insulation batts";
+AMAZON_SEARCHES["climatizacion-eficiente"][0].q.CA = "cold climate mini split heat pump";
+AMAZON_SEARCHES["climatizacion-eficiente"][1].q.CA = "wood stove";
+
+/** Models that make particular sense in Canada (Canadian brands and very cold winters). */
+const CANADA_PICKS: Record<string, ModelPick[]> = {
+  "climatizacion-eficiente": [
+    { name: { es: "Drolet (estufa de leña)", en: "Drolet (wood stove)" }, why: { es: "Estufas de leña fabricadas en Quebec por SBI, el mayor fabricante de estufas de Canadá, con modelos certificados por la EPA pensados para inviernos fríos. Elige el tamaño según la superficie y el aislamiento de tu casa.", en: "Wood stoves made in Quebec by SBI, Canada's largest stove maker, with EPA-certified models built for cold winters. Size it to your home's floor area and insulation." }, source: { name: "HVACDirect: Drolet buying guide", url: "https://hvacdirect.com/info/drolet-wood-stoves--inserts-a-brand-buying-guide.html" }, q: { CA: "Drolet wood stove" } },
+    { name: { es: "MRCOOL DIY Hyper Heat (bomba de calor para clima frío)", en: "MRCOOL DIY Hyper Heat (cold-climate heat pump)" }, why: { es: "La única gama de instalación propia (DIY) de MRCOOL con certificación ENERGY STAR para clima frío, anunciada para calentar hasta unos −30 °C. Por debajo de −25 °C conviene una calefacción de apoyo.", en: "The only MRCOOL DIY line that is ENERGY STAR Cold Climate certified, rated to heat down to about −22 °F (−30 °C). Keep a backup heat source for the coldest snaps." }, source: { name: "AC Direct: MRCOOL DIY cold-weather performance", url: "https://acdirect.com/blogs/learn/mrcool-diy-cold-weather-performance" }, q: { CA: "MRCOOL DIY Hyper Heat" } },
+  ],
+};
+for (const [slug, picks] of Object.entries(CANADA_PICKS)) (AMAZON_PICKS[slug] ??= []).push(...picks);
+
 export const searchesFor = (slug: string, market: Market) =>
   (AMAZON_SEARCHES[slug] ?? []).map((s, i) => ({ ...s, i })).filter((s) => s.q[market]);
 export const picksFor = (slug: string, market: Market) =>
@@ -186,7 +211,7 @@ export function amazonUrl(market: Market, q: string) {
 
 /** Cookie where the visitor's chosen shopping country is kept (country selector in the header). */
 export const MARKET_COOKIE = "selfree_market";
-export const MARKET_LIST: Market[] = ["ES", "US", "UK", "IE", "AU"];
+export const MARKET_LIST: Market[] = ["ES", "US", "CA", "UK", "IE", "AU"];
 export const isMarket = (x: unknown): x is Market => typeof x === "string" && (MARKET_LIST as string[]).includes(x);
 
 /** Markets with an Associates tag configured: the ones you're an affiliate of. */
@@ -195,10 +220,10 @@ export const enabledMarkets = (): Market[] => MARKET_LIST.filter((m) => !!proces
 /**
  * Store to send the shopper to. Order: country chosen in the selector (cookie) → country from
  * geolocation header (if a CDN such as Cloudflare provides it) → region in the browser language
- * (es-ES, en-US, en-GB, en-AU, en-IE…) → site language. Only markets with a tag configured are used;
+ * (es-ES, en-US, en-CA, fr-CA, en-GB, en-AU, en-IE…) → site language. Only markets with a tag configured are used;
  * with no tag configured at all (local development) every market is allowed.
  */
-const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", UK: "UK", AU: "AU", IE: "IE" };
+const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", CA: "CA", GB: "UK", UK: "UK", AU: "AU", IE: "IE" };
 
 export function marketFor(headers: Headers, lang: Locale): Market {
   const enabled = enabledMarkets();

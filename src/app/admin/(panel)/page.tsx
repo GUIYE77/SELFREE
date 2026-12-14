@@ -11,7 +11,7 @@ import { LEGAL } from "@/lib/content/legal";
 export const dynamic = "force-dynamic";
 
 const DAY = 86400_000;
-const MARKET_NAMES: Record<string, string> = { ES: "España", US: "EE. UU.", UK: "Reino Unido", IE: "Irlanda", AU: "Australia" };
+const MARKET_NAMES: Record<string, string> = { ES: "España", US: "EE. UU.", CA: "Canadá", UK: "Reino Unido", IE: "Irlanda", AU: "Australia" };
 const GOALS: Record<string, string> = { reduce: "Reducir gastos", "25": "25 % de autosuficiencia", "50": "50 % de autosuficiencia", "75": "75 % de autosuficiencia", "100": "100 % de autosuficiencia" };
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string; days?: string }> }) {

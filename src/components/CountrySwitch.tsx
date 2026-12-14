@@ -6,9 +6,9 @@ import { translatePath, type Locale } from "@/lib/i18n/config";
 
 /** Same cookie and detection order as marketFor() in src/lib/amazon.ts (minus the geolocation header). */
 const COOKIE = "selfree_market";
-const REGION_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", AU: "AU", IE: "IE" };
-/** Language each store switches the site to. The US keeps the visitor's current language (many US visitors read Spanish). */
-const MARKET_LANG: Partial<Record<Market, Locale>> = { ES: "es", UK: "en", IE: "en", AU: "en" };
+const REGION_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", CA: "CA", GB: "UK", AU: "AU", IE: "IE" };
+/** Language each store switches the site to when chosen; the visitor can still switch it back with ES/EN. */
+const MARKET_LANG: Record<Market, Locale> = { ES: "es", US: "en", CA: "en", UK: "en", IE: "en", AU: "en" };
 
 function initialMarket(markets: Market[], lang: Locale): Market {
   const chosen = /(?:^|;\s*)selfree_market=([A-Z]{2})/.exec(document.cookie)?.[1] as Market | undefined;
@@ -132,6 +132,15 @@ export function Flag({ market }: { market: Market }) {
       <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6" />
     </g>
   );
+  if (market === "CA")
+    return (
+      <svg viewBox="0 0 40 20" preserveAspectRatio="none" className={cls} aria-hidden>
+        <rect width="40" height="20" fill="#fff" />
+        <rect width="10" height="20" fill="#D52B1E" />
+        <rect x="30" width="10" height="20" fill="#D52B1E" />
+        <path d="M20 3.2 21.3 5.6 22.8 4.9 22.3 8.4 24.3 6.6 24.9 7.9 26.9 7.5 26.2 9.6 27.2 10.1 23.7 12.9 24.2 14.4 20.4 13.9 20.5 17.2h-1L19.6 13.9 15.8 14.4 16.3 12.9 12.8 10.1 13.8 9.6 13.1 7.5 15.1 7.9 15.7 6.6 17.7 8.4 17.2 4.9 18.7 5.6Z" fill="#D52B1E" />
+      </svg>
+    );
   if (market === "IE")
     return (
       <svg viewBox="0 0 30 15" preserveAspectRatio="none" className={cls} aria-hidden>
