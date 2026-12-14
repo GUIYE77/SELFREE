@@ -20,14 +20,14 @@ function getTransport() {
 
 export const emailConfigured = () => !!process.env.SMTP_HOST;
 
-export async function sendEmail(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
+export async function sendEmail(to: string, subject: string, text: string, replyTo?: string, html?: string): Promise<boolean> {
   const tr = getTransport();
   if (!tr) {
     console.info(`[email:not-configured] to=${to} subject="${subject}"`);
     return false;
   }
   try {
-    await tr.sendMail({ from: process.env.EMAIL_FROM ?? "Selfree <no-reply@localhost>", to, subject, text, replyTo });
+    await tr.sendMail({ from: process.env.EMAIL_FROM ?? "Selfree <no-reply@localhost>", to, subject, text, html, replyTo });
     return true;
   } catch (e) {
     console.error("[email:error]", e);

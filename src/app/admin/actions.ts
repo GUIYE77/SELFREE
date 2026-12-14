@@ -12,7 +12,7 @@ import { createSessionToken, SESSION_COOKIE, SESSION_TTL_SECONDS } from "@/lib/a
 import { clientIp, rateLimit } from "@/lib/security";
 import { setSetting } from "@/lib/data";
 import { COUNTRY_DATA_KEYS, DEFAULT_METHOD_PARAMS, type MethodParams } from "@/lib/calc/params";
-import { sendEmail } from "@/lib/email";
+import { sendQuoteToCompany } from "@/lib/notifications";
 import type { CountryData, DataPoint } from "@/lib/db/schema";
 
 const str = (f: FormData, k: string) => {
@@ -267,8 +267,23 @@ export async function resendPending(form: FormData) {
   for (const r of recips) {
     const c = comps.find((x) => x.id === r.companyId);
     if (!c?.email) continue;
-    const body = `Solicitud ${q.publicId} (${q.area}) · ${q.country}${q.region ? " / " + q.region : ""}\n${q.installation ?? ""}\nContacto: ${q.name} <${q.email}> ${q.phone ?? ""}\n${q.message ?? ""}\n\nConsentimiento registrado: ${q.consentText}`;
-    const ok = await sendEmail(c.email, `Selfree · Solicitud de presupuesto ${q.publicId}`, body, q.email);
+    const ok = await sendQuoteToCompany(c.email, c.name, {
+      publicId: q.publicId,
+      lang: q.lang,
+      country: q.country,
+      region: q.region,
+      area: q.area,
+      housingType: q.housingType,
+      energyKwhMonth: q.energyKwhMonth,
+      installation: q.installation,
+      budget: q.budget,
+      currency: q.currency,
+      name: q.name,
+      email: q.email,
+      phone: q.phone,
+      message: q.message,
+      companies: [c.name],
+    });
     db.update(schema.quoteRecipients).set({ status: ok ? "sent" : "failed", sentAt: ok ? new Date() : null, updatedAt: new Date() }).where(eq(schema.quoteRecipients.id, r.id)).run();
   }
   audit(s, "resend", "quote", id);

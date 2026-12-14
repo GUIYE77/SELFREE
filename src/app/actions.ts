@@ -7,7 +7,7 @@ import { calculate, type CalcInput, type CalcOutput } from "@/lib/calc/engine";
 import { calcInputSchema } from "@/lib/calc/schema";
 import { getCountry, getMethodParams, trackEvent } from "@/lib/data";
 import { clientIp, hashIp, newId, rateLimit, spamCheck } from "@/lib/security";
-import { sendEmail } from "@/lib/email";
+import { notifyCompanyApplication, notifyQuote, sendQuoteToCompany, type QuoteSummary } from "@/lib/notifications";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDict, t } from "@/lib/i18n";
 
@@ -118,29 +118,33 @@ export async function submitQuote(_: FormState, form: FormData): Promise<FormSta
     .returning()
     .get();
 
+  const summary: QuoteSummary = {
+    publicId,
+    adminId: quote.id,
+    lang,
+    country: q.country,
+    countryName: country?.nameEs,
+    region: country?.regions.find((r) => r.code === q.region)?.name ?? q.region,
+    area: q.area,
+    housingType: q.housingType,
+    energyKwhMonth: q.energyKwhMonth,
+    installation: q.installation,
+    budget: q.budget,
+    currency: country?.currency,
+    name: q.name,
+    email: q.email,
+    phone: q.phone,
+    message: q.message,
+    companies: selected.map((c) => c.name),
+    calcResultId: q.calcResultId,
+  };
   for (const c of selected) {
-    const body = [
-      `Nueva solicitud de presupuesto vía Selfree (${publicId})`,
-      ``,
-      `Área: ${q.area}`,
-      `País / región: ${q.country}${q.region ? " / " + q.region : ""}`,
-      q.housingType ? `Vivienda: ${q.housingType}` : "",
-      q.energyKwhMonth ? `Consumo: ${q.energyKwhMonth} kWh/mes` : "",
-      q.installation ? `Instalación deseada: ${q.installation}` : "",
-      q.budget ? `Presupuesto aproximado: ${q.budget} ${country?.currency ?? ""}` : "",
-      ``,
-      `Contacto: ${q.name} <${q.email}>${q.phone ? " · " + q.phone : ""}`,
-      q.message ? `\nMensaje:\n${q.message}` : "",
-      ``,
-      `El usuario ha dado su consentimiento explícito para compartir estos datos con ${c.name}.`,
-    ]
-      .filter((l) => l !== "")
-      .join("\n");
-    const sent = await sendEmail(c.email!, `Selfree · Solicitud de presupuesto ${publicId}`, body, q.email);
+    const sent = await sendQuoteToCompany(c.email!, c.name, summary);
     db.insert(schema.quoteRecipients)
       .values({ quoteId: quote.id, companyId: c.id, status: sent ? "sent" : "pending", sentAt: sent ? new Date() : null })
       .run();
   }
+  await notifyQuote(summary);
   if (selected.length) db.update(schema.quoteRequests).set({ status: "forwarded" }).where(inArray(schema.quoteRequests.id, [quote.id])).run();
 
   trackEvent("quote_submit", { lang, country: q.country, meta: { area: q.area, recipients: selected.length } });
@@ -179,6 +183,7 @@ export async function submitCompanyApplication(_: FormState, form: FormData): Pr
   });
   if (!parsed.success) return { ok: false, message: d.quote.errors.generic };
   db.insert(schema.companyApplications).values({ ...parsed.data, consentAt: new Date() }).run();
+  await notifyCompanyApplication({ ...parsed.data, lang, countryName: getCountry(parsed.data.country)?.nameEs });
   trackEvent("company_application", { lang, country: parsed.data.country, meta: { interest: parsed.data.interest } });
   return { ok: true, message: d.forCompanies.success };
 }
