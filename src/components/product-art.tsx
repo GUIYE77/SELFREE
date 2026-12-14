@@ -331,6 +331,35 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
+  beehive: {
+    area: "food",
+    body: (
+      <>
+        {sun(330, 58, 26)}
+        {ground(C.leaf, 212)}
+        <path d="M40 212 C40 190 60 182 70 196 C76 176 100 180 98 204Z" fill={C.leafLight} />
+        <rect x="128" y="196" width="10" height="18" fill={C.wood} />
+        <rect x="236" y="196" width="10" height="18" fill={C.wood} />
+        <rect x="112" y="186" width="150" height="12" rx="2" fill={C.wood} />
+        <rect x="120" y="138" width="134" height="48" rx="3" fill={C.sun} stroke={C.wood} strokeWidth="3" />
+        <rect x="120" y="94" width="134" height="44" rx="3" fill="#f0c25c" stroke={C.wood} strokeWidth="3" />
+        <path d="M110 94 L264 94 L256 76 L118 76Z" fill={C.forest} />
+        <rect x="168" y="174" width="38" height="7" rx="3" fill={C.ink} />
+        <rect x="150" y="112" width="74" height="8" rx="4" fill={C.wood} opacity="0.35" />
+        <rect x="150" y="156" width="74" height="8" rx="4" fill={C.wood} opacity="0.35" />
+        {[[300, 130, 0], [330, 160, 25], [80, 120, -15]].map(([x, y, r], i) => (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}>
+            <ellipse cx="-6" cy="-9" rx="7" ry="5" fill={C.white} opacity="0.85" />
+            <ellipse cx="6" cy="-9" rx="7" ry="5" fill={C.white} opacity="0.85" />
+            <ellipse cx="0" cy="0" rx="11" ry="7.5" fill={C.sun} />
+            <path d="M-3 -7 V7 M3 -7 V7" stroke={C.ink} strokeWidth="2.5" />
+            <circle cx="11" cy="0" r="3.5" fill={C.ink} />
+          </g>
+        ))}
+        <path d="M262 150 C280 140 286 156 300 138" stroke={C.ink} strokeWidth="2" strokeDasharray="3 5" fill="none" />
+      </>
+    ),
+  },
   preservation: {
     area: "food",
     body: (

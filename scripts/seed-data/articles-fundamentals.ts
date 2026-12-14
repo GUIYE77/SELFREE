@@ -38,6 +38,25 @@ const PERMIES_DUCKS2 = s("Permies (comunidad de usuarios) — Ducks or chickens 
 const BYC_DUCKS = s("BackYard Chickens (comunidad de usuarios) — Ducks or chickens? Pros and cons", "https://www.backyardchickens.com/threads/ducks-or-chickens-pros-cons.605398/page-13");
 const ENGORMIX_FEED = s("Engormix — Nutrición de gallinas ponedoras", "https://www.engormix.com/avicultura/nutricion-ponedoras/");
 
+// Apicultura
+const UGA_BEES = s("University of Georgia Extension — Beginner's guide to beekeeping", "https://fieldreport.caes.uga.edu/beginners-guide-to-beekeeping/");
+const ACES_COLONY = s("Alabama Cooperative Extension — Establishing a honey bee colony", "https://www.aces.edu/blog/topics/bees-pollinators/establishing-a-honey-bee-colony/");
+const UF_NUCS = s("UF/IFAS Extension — Starting new honey bee colonies: packages vs. nucs", "https://blogs.ifas.ufl.edu/osceolaco/2024/11/26/starting-new-honey-bee-colonies-packages-vs-nucs/");
+const BEECULTURE_TWO = s("Bee Culture — 2 hives: why two?", "https://beeculture.com/?p=54816");
+const MAAREC_STOCK = s("MAAREC (University of Delaware) — Selecting the right type of bee", "https://canr.udel.edu/maarec/selecting-the-right-type-of-bee/");
+const NCSU_TYPES = s("NC State Extension — The different types of honey bees", "https://content.ces.ncsu.edu/the-different-types-of-honey-bees");
+const MEN_HIVES = s("Mother Earth News — Top bar vs. Warré vs. Langstroth hives", "https://www.motherearthnews.com/homesteading-and-livestock/the-difference-between-top-bar-vs-warre-vs-langstroth-hives-zbcz1608/");
+const HONEYBEESUITE_HIVE = s("Honey Bee Suite — The beginner hive: Langstroth or top bar?", "https://www.honeybeesuite.com/the-beginner-hive-langstroth-or-top-bar/");
+const ALMANAC_HIVES = s("The Old Farmer's Almanac — Beekeeping 101: types of beehives", "https://www.almanac.com/news/beekeeping/beekeeping-101-types-of-beehives");
+const MSU_ALCOHOL = s("Mississippi State University Extension — Sampling for varroa mites using alcohol wash", "https://extension.msstate.edu/publications/sampling-for-varroa-mites-using-alcohol-wash");
+const UF_VARROA = s("UF/IFAS Extension — Varroa mite monitoring (IN1257)", "https://ask.ifas.ufl.edu/publication/IN1257");
+const UMN_VARROA = s("University of Minnesota Bee Lab — Varroa mite testing and management", "https://beelab.umn.edu/node/786");
+const MSU_SITE = s("Mississippi State University Extension — Beekeeping in Mississippi (P2937)", "https://www.accessibility.extension.msstate.edu/sites/default/files/publications/P2937_web.pdf");
+const HONEYBEESUITE_MISTAKES = s("Honey Bee Suite — 17 costly beekeeping mistakes and how to avoid them", "https://www.honeybeesuite.com/17-costly-beekeeping-mistakes-and-how-to-avoid-them/");
+const PSU_ES = s("Penn State Extension — Apicultura, ¿cómo empezar?", "https://extension.psu.edu/apicultura-como-empezar");
+const PSU_BEES_ES = s("Penn State Extension — Manteniendo abejas melíferas", "https://extension.psu.edu/manteniendo-abejas-meliferas");
+const ALLERGY_NETWORK = s("Allergy & Asthma Network — Beekeeping with a honeybee allergy", "https://allergyasthmanetwork.org/news/beekeeping-with-honeybee-allergy/");
+
 // Agua de pozo
 const CDC_WELL = s("CDC — Guidelines for testing well water", "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html");
 const EPA_WELL = s("EPA — Protect your home's water (private wells)", "https://www.epa.gov/privatewells/protect-your-homes-water");
@@ -500,6 +519,227 @@ For eggs, breeders mostly recommend Khaki Campbell and Indian Runner; for meat a
 - Getting ducks without enough water and well-draining ground.
 
 Once your chickens (or ducks) run smoothly, you can consider other animals. Before that, make sure you have enough water, fencing and pasture for them.`,
+    },
+  },
+
+  // ───────────────────────────── APICULTURA ─────────────────────────────
+  {
+    key: "beekeeping",
+    category: "rural_life",
+    featured: true,
+    related: ["herramientas-de-huerto", "equipos-de-conservacion", "semillas-de-huerto"],
+    sources: [UGA_BEES, ACES_COLONY, UF_NUCS, BEECULTURE_TWO, MAAREC_STOCK, NCSU_TYPES, MEN_HIVES, HONEYBEESUITE_HIVE, ALMANAC_HIVES, MSU_ALCOHOL, UF_VARROA, UMN_VARROA, MSU_SITE, HONEYBEESUITE_MISTAKES, PSU_ES, PSU_BEES_ES, ALLERGY_NETWORK],
+    es: {
+      slug: "apicultura-para-empezar-colmenas-en-casa",
+      title: "Apicultura para empezar: colmenas, abejas y el primer año sin errores",
+      seoTitle: "Apicultura para principiantes: colmenas, razas de abejas y varroa | Selfree",
+      meta: "Cuántas colmenas tener, núcleo o paquete, qué tipo de colmena y qué abeja elegir, dónde ponerlas y cómo controlar la varroa, la primera causa de pérdidas.",
+      excerpt: "Las abejas polinizan el huerto y dan miel, cera y propóleo. Cómo empezar con dos colmenas, qué abeja elegir y por qué la varroa decide si llegan a la primavera.",
+      content: `Las abejas son el complemento perfecto del huerto y del frutal: polinizan, y además dan miel, cera y propóleo. También son el animal con el que más se fracasa el primer año, casi siempre por la misma causa: no vigilar el ácaro varroa. Esta guía reúne lo que recomiendan los servicios de extensión apícola de varias universidades y lo que cuentan apicultores con años de experiencia.
+
+## 1. ¿Es para ti?
+
+- **Picaduras**: vas a recibir alguna. Si tú o alguien de casa ha tenido reacciones fuertes a picaduras, **consulta antes con un alergólogo**.
+- **Tiempo**: en primavera y verano hay que revisar las colmenas con regularidad; en invierno, casi no se abren.
+- **Busca un mentor**: casi todas las guías coinciden en que lo más útil para empezar es unirse a una **asociación de apicultores** de tu zona. Muchas organizan cursos y te asignan un apicultor experimentado.
+
+## 2. Empieza con dos colmenas
+
+Los servicios de extensión recomiendan empezar con **una o dos colmenas, no más**, y preferiblemente dos:
+
+- Comparar las dos te ayuda a detectar pronto que algo va mal en una.
+- Si una se queda sin reina o se debilita, puedes pasarle un cuadro de cría de la otra.
+
+## 3. Núcleo o paquete
+
+| | Núcleo | Paquete |
+|---|---|---|
+| **Qué es** | Unos 5 cuadros con panal construido, reina que ya pone, cría y reservas | Abejas sueltas con una reina enjaulada, sin panal |
+| **Riesgo** | Menor: la colonia ya funciona | Mayor: gasta energía en construir panal y puede morir de hambre el primer año |
+| **Precio** | Más caro | Suele costar entre la mitad y dos tercios que un núcleo |
+| **Para quién** | La mejor opción para empezar | Si tu colmena no admite cuadros estándar o el presupuesto es ajustado |
+
+Compra siempre a un **apicultor de confianza** con colonias sanas, y evita el material usado de procedencia desconocida: puede transmitir enfermedades.
+
+## 4. Qué colmena elegir
+
+| Tipo | Ventajas | Inconvenientes |
+|---|---|---|
+| **Langstroth** (vertical, con alzas) | La más extendida; material y ayuda fáciles de encontrar; más miel | Las alzas llenas pesan mucho |
+| **Layens** (horizontal, cuadros altos) | No hay que levantar alzas; buena para climas extremos | Menos material y menos apicultores que la conozcan |
+| **Top bar o kenyana** (horizontal, solo barras) | Barata y ligera: se levanta un panal cada vez | Menos miel; el panal se rompe al cosechar; poca ayuda de mentores |
+
+Para empezar, lo más práctico es la colmena **que use la mayoría de apicultores de tu zona**: tu mentor sabrá manejarla y podrás intercambiar cuadros.
+
+## 5. Qué abeja elegir
+
+| Abeja | Carácter | A tener en cuenta |
+|---|---|---|
+| **Italiana** | Mansa y muy productiva | Tiende a enjambrar; consume mucho en invierno |
+| **Carniola** | Muy mansa y tranquila | Ajusta su población a la floración; también enjambra |
+| **Buckfast** | Poco enjambradora y tolerante a algunos ácaros | El carácter varía según la línea |
+| **Rusa** | Resistente al invierno y a la varroa | Más defensiva y algo menos productiva |
+| **Abeja local de tu zona** | Adaptada a tu clima y a tu floración | El carácter depende del criador |
+
+Las guías coinciden en que, para empezar, lo mejor son **abejas mansas** (italiana o carniola) o la **abeja local** de un criador que seleccione por mansedumbre. Ten en cuenta que muchas abejas que se venden son híbridos: importa más el criador que la etiqueta.
+
+## 6. Dónde poner las colmenas
+
+- **Sol de mañana**: la piquera orientada hacia donde sale el sol, para que salgan a trabajar antes. En climas calurosos, **sombra por la tarde**.
+- **Protegidas del viento**: un seto, un muro o una hilera de árboles detrás.
+- **Agua cerca**: un recipiente poco profundo con piedras o ramas para que se posen y no se ahoguen. Si no les pones agua, irán a buscarla a la piscina o al bebedero de los vecinos.
+- **Lejos del paso**: la piquera mirando hacia fuera de caminos, puertas y zonas de juego. Un seto de unos 2 m delante las obliga a subir y volar por encima de la gente.
+- **Terreno seco** y con buen acceso para ti: las alzas llenas pesan.
+
+## 7. La varroa: lo que decide si sobreviven
+
+El ácaro varroa es, con diferencia, la **primera causa de pérdida de colmenas** de los principiantes. No basta con mirar: hay que **contarlo**.
+
+**Cómo medirlo (lavado con alcohol):**
+1. Toma unas **300 abejas** (media taza) de un cuadro de cría, asegurándote de que la reina no está entre ellas.
+2. Agítalas en un tarro con alcohol: los ácaros se desprenden.
+3. Cuenta los ácaros y **divide entre 3**: es el número de ácaros por cada 100 abejas.
+
+**Cuándo actuar**, según los servicios de extensión:
+
+| Época | Umbral orientativo |
+|---|---|
+| Principio de temporada | 1 ácaro por cada 100 abejas |
+| Resto de la temporada | 2–3 ácaros por cada 100 abejas |
+
+Algunas universidades recomiendan ser más estrictos y mantenerse **por debajo de 1 por cada 100 todo el año**. Mide al menos una vez al mes en temporada y, si superas el umbral, trata con un método eficaz y apto para colmenas, alternando productos para evitar resistencias.
+
+## 8. El primer año
+
+- **No esperes miel**: la colonia necesita sus reservas para pasar el primer invierno. Céntrate en que llegue fuerte a la primavera.
+- **Aliméntalas si hace falta**: las colonias nuevas a menudo llegan al otoño sin reservas suficientes.
+- **Comprueba la reina**: muchas abejas no significan que haya reina. Busca huevos y cría joven.
+- **No abras con frío**: revisa solo en días templados, por encima de unos 13 °C, y sin viento.
+- **Lleva un cuaderno**: fecha, estado de la reina, cría, reservas, varroa y tratamientos. Es la herramienta que más errores evita.
+
+## 9. Equipo básico
+
+- **Velo**: lo más importante. Para empezar, mejor chaqueta o traje completo y guantes; ya te quitarás protección cuando ganes confianza.
+- **Ahumador**: el humo calma a las abejas.
+- **Palanca o espátula**: para separar alzas y cuadros pegados con propóleo.
+- **Cepillo** para apartar abejas, y un **tarro para el lavado con alcohol**.
+
+## Errores más comunes
+
+- No medir la varroa o hacerlo tarde.
+- Cosechar miel el primer año.
+- Empezar solo, sin mentor ni asociación.
+- No llevar registro de las revisiones.
+- Poner las colmenas en un sitio sombrío, húmedo o en mitad del paso.
+- Comprar abejas o material usado sin saber de dónde vienen.
+
+Unas colmenas cerca del [huerto](/es/blog/huerto-de-autoconsumo-cuanto-plantar) y los frutales mejoran la polinización. Y la miel, bien guardada, es uno de los alimentos que mejor se conservan; consulta la guía de [conservación de alimentos](/es/blog/conservar-alimentos-en-casa-de-forma-segura).`,
+    },
+    en: {
+      slug: "beekeeping-for-beginners-backyard-hives",
+      title: "Beekeeping for beginners: hives, bees and a first year without mistakes",
+      seoTitle: "Beekeeping for beginners: hive types, bee breeds and varroa | Selfree",
+      meta: "How many hives to keep, nuc or package, which hive and which bee to choose, where to put them and how to control varroa, the leading cause of losses.",
+      excerpt: "Bees pollinate your garden and give honey, wax and propolis. How to start with two hives, which bee to choose and why varroa decides whether they make it to spring.",
+      content: `Bees are the perfect partner for a vegetable garden and orchard: they pollinate, and they give honey, wax and propolis too. They're also the animal people most often lose in year one, nearly always for the same reason: not watching the varroa mite. This guide brings together what university beekeeping extension services recommend and what beekeepers with years of experience report.
+
+## 1. Is it for you?
+
+- **Stings**: you'll get some. If you or anyone at home has had strong reactions to stings, **talk to an allergist first**.
+- **Time**: in spring and summer hives need regular inspections; in winter they're barely opened.
+- **Find a mentor**: almost every guide agrees that the most useful first step is joining a **local beekeepers' association**. Many run courses and pair you with an experienced beekeeper.
+
+## 2. Start with two hives
+
+Extension services recommend starting with **one or two hives, no more**, and preferably two:
+
+- Comparing them helps you spot early when something is wrong with one.
+- If one loses its queen or weakens, you can give it a frame of brood from the other.
+
+## 3. Nuc or package
+
+| | Nuc | Package |
+|---|---|---|
+| **What it is** | About 5 frames with drawn comb, a laying queen, brood and stores | Loose bees with a caged queen, no comb |
+| **Risk** | Lower: the colony is already working | Higher: it spends energy building comb and can starve in year one |
+| **Price** | More expensive | Usually half to two-thirds the price of a nuc |
+| **Best for** | The best way to start | Hives that don't take standard frames, or a tight budget |
+
+Always buy from a **reputable beekeeper** with healthy colonies, and avoid used equipment of unknown origin: it can spread disease.
+
+## 4. Which hive to choose
+
+| Type | Pros | Cons |
+|---|---|---|
+| **Langstroth** (vertical, with supers) | The most common; equipment and help easy to find; more honey | Full supers are very heavy |
+| **Layens** (horizontal, tall frames) | No supers to lift; good in extreme climates | Less equipment and fewer beekeepers who know it |
+| **Top bar** (horizontal, bars only) | Cheap and light: you lift one comb at a time | Less honey; comb is destroyed at harvest; few mentors |
+
+To start, the most practical choice is the hive **most beekeepers in your area use**: your mentor will know it and you can swap frames.
+
+## 5. Which bee to choose
+
+| Bee | Temperament | Keep in mind |
+|---|---|---|
+| **Italian** | Gentle and very productive | Prone to swarming; eats a lot in winter |
+| **Carniolan** | Very gentle and calm | Builds up with the nectar flow; also swarms |
+| **Buckfast** | Low swarming and tolerant of some mites | Temperament varies by line |
+| **Russian** | Hardy in winter and resistant to varroa | More defensive and somewhat less productive |
+| **Local bees from your area** | Adapted to your climate and forage | Temperament depends on the breeder |
+
+Guides agree that the best start is **gentle bees** (Italian or Carniolan) or **local bees** from a breeder who selects for gentleness. Many bees sold are hybrids: the breeder matters more than the label.
+
+## 6. Where to put the hives
+
+- **Morning sun**: entrance facing sunrise so they start foraging early. In hot climates, **afternoon shade**.
+- **Out of the wind**: a hedge, wall or tree line behind them.
+- **Water nearby**: a shallow container with stones or sticks to land on so they don't drown. Without it, they'll use the neighbours' pool or pet bowl.
+- **Away from foot traffic**: entrance facing away from paths, doors and play areas. A hedge about 2 m (6 ft) high in front makes them fly up and over people.
+- **Dry ground** with good access for you: full supers are heavy.
+
+## 7. Varroa: what decides whether they survive
+
+The varroa mite is by far the **leading cause of colony loss** for beginners. Looking isn't enough: you have to **count**.
+
+**How to measure it (alcohol wash):**
+1. Take about **300 bees** (half a cup) from a brood frame, making sure the queen isn't among them.
+2. Shake them in a jar of alcohol: the mites fall off.
+3. Count the mites and **divide by 3**: that's mites per 100 bees.
+
+**When to act**, according to extension services:
+
+| Time of year | Guide threshold |
+|---|---|
+| Early season | 1 mite per 100 bees |
+| Rest of the season | 2–3 mites per 100 bees |
+
+Some universities advise being stricter and staying **below 1 per 100 all year**. Measure at least once a month in season and, if you pass the threshold, treat with an effective method approved for hives, rotating products to avoid resistance.
+
+## 8. Year one
+
+- **Don't expect honey**: the colony needs its stores to get through the first winter. Focus on bringing it into spring strong.
+- **Feed if needed**: new colonies often reach autumn without enough stores.
+- **Check the queen**: lots of bees doesn't mean there's a queen. Look for eggs and young brood.
+- **Don't open in the cold**: inspect only on mild days, above about 13 °C (55 °F), with no wind.
+- **Keep a notebook**: date, queen status, brood, stores, varroa and treatments. It's the tool that prevents the most mistakes.
+
+## 9. Basic equipment
+
+- **Veil**: the most important piece. To start, a jacket or full suit and gloves; you can take protection off as your confidence grows.
+- **Smoker**: smoke calms the bees.
+- **Hive tool**: to separate boxes and frames stuck with propolis.
+- **Bee brush**, and a **jar for the alcohol wash**.
+
+## Most common mistakes
+
+- Not measuring varroa, or doing it too late.
+- Harvesting honey in year one.
+- Going it alone, with no mentor or association.
+- Not recording inspections.
+- Siting hives somewhere shady, damp or in the middle of foot traffic.
+- Buying bees or used equipment without knowing where they come from.
+
+A few hives near the [vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) and fruit trees improve pollination. And honey, stored well, is one of the foods that keeps best; see the guide to [preserving food](/en/blog/home-food-preservation-safely).`,
     },
   },
 
