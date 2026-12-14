@@ -335,7 +335,7 @@ const en: Dictionary = {
     affiliateNote: "Affiliate link: if you buy, we may earn a commission at no extra cost to you.",
     genericNote: "Guide to this type of product. Compare specific models before buying.",
     amazonTitle: "Search on {store}",
-    stores: { ES: "Amazon Spain", US: "Amazon US" },
+    stores: { ES: "Amazon Spain", US: "Amazon US", UK: "Amazon UK" },
     picksTitle: "Recommended models",
     picksIntro: "Chosen from published tests and comparisons. Check that the model suits your setup before buying.",
     picksSource: "Source",

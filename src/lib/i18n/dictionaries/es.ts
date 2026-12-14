@@ -333,7 +333,7 @@ const es = {
     affiliateNote: "Enlace de afiliado: si compras, podemos recibir una comisión sin coste para ti.",
     genericNote: "Ficha orientativa del tipo de producto. Compara modelos concretos antes de comprar.",
     amazonTitle: "Buscar en {store}",
-    stores: { ES: "Amazon España", US: "Amazon EE. UU." },
+    stores: { ES: "Amazon España", US: "Amazon EE. UU.", UK: "Amazon Reino Unido" },
     picksTitle: "Modelos recomendados",
     picksIntro: "Elegidos a partir de pruebas y comparativas publicadas. Comprueba que el modelo encaja con tu instalación antes de comprar.",
     picksSource: "Fuente",
