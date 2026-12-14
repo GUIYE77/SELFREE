@@ -27,9 +27,6 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
       <div className="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="rounded-md bg-sand px-1.5 py-1">
-              <Image src="/brand/selfora-emblem.webp" alt="" width={60} height={30} className="h-7 w-auto" />
-            </span>
             <Image src="/brand/selfree-wordmark-light.png" alt="Selfree" width={1861} height={532} className="h-10 w-auto" />
           </div>
           <p className="mt-4 max-w-sm text-[15px] leading-6 text-sand/70">{f.about}</p>

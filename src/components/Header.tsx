@@ -27,10 +27,7 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
     <header className="sticky top-0 z-50 border-b border-sand/15 bg-forest text-sand">
       <div className="container-x flex h-[68px] items-center justify-between gap-3 sm:gap-6">
         <Link href={`/${lang}`} className="flex min-w-0 items-center gap-2.5 sm:gap-3.5" aria-label="Selfree">
-          <span className="rounded-md bg-sand px-1.5 py-1">
-            <Image src="/brand/selfora-emblem.webp" alt="" width={62} height={30} priority className="h-7 w-auto" />
-          </span>
-          <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-8 w-auto min-[400px]:h-9 sm:h-10" />
+          <Image src="/brand/selfree-wordmark-light.png" alt="" width={1861} height={532} priority className="h-10 w-auto sm:h-11" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={nav.menu}>
