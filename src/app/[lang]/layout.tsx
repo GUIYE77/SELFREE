@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import { LOCALES, isLocale, path } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
+import { enabledMarkets } from "@/lib/amazon";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 
 const barlow = Barlow({ subsets: ["latin"], variable: "--font-barlow", weight: ["400", "500", "600", "700"], display: "swap" });
@@ -44,7 +45,7 @@ export default async function LangLayout({ children, params }: { children: React
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">
           Skip to content
         </a>
-        <Header lang={lang} nav={d.nav} areas={d.areas} />
+        <Header lang={lang} nav={d.nav} areas={d.areas} markets={enabledMarkets()} />
         <main id="main" className="flex-1">
           {children}
         </main>

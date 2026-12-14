@@ -16,6 +16,9 @@ const es = {
     cta: "Calcular mi autosuficiencia",
     menu: "Menú",
     language: "Idioma",
+    country: "País de compra",
+    countryHint: "Te mostramos productos y tiendas de este país",
+    countries: { ES: "España", US: "Estados Unidos", UK: "Reino Unido", AU: "Australia" },
   },
   areas: {
     energy: { title: "Energía independiente", short: "Energía", desc: "Paneles solares, baterías, inversores y generadores para producir tu propia electricidad." },

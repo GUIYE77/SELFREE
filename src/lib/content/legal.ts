@@ -171,6 +171,7 @@ You can exercise your rights of access, rectification, erasure, objection, restr
 | Cookie | Finalidad | Duración |
 |---|---|---|
 | selfora_lang | Recordar tu idioma | 1 año |
+| selfree_market | Recordar el país de compra que eliges (tiendas y productos) | 1 año |
 | selfora_consent | Recordar tu elección de cookies | 6 meses |
 | selfora_admin | Sesión del panel de administración (solo personal autorizado) | 8 horas |
 
@@ -191,6 +192,7 @@ Puedes cambiar tu elección en cualquier momento borrando las cookies del navega
 | Cookie | Purpose | Duration |
 |---|---|---|
 | selfora_lang | Remember your language | 1 year |
+| selfree_market | Remember the shopping country you choose (stores and products) | 1 year |
 | selfora_consent | Remember your cookie choice | 6 months |
 | selfora_admin | Admin panel session (authorised staff only) | 8 hours |
 

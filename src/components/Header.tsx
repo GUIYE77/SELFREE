@@ -6,10 +6,12 @@ import { useState } from "react";
 import { LOCALES, LOCALE_META, path, translatePath, type Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n";
 import { AreaIcon } from "./illustrations";
+import CountrySwitch from "./CountrySwitch";
+import type { Market } from "@/lib/amazon";
 
 const AREAS = ["energy", "water", "food", "housing"] as const;
 
-export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictionary["nav"]; areas: Dictionary["areas"] }) {
+export default function Header({ lang, nav, areas, markets }: { lang: Locale; nav: Dictionary["nav"]; areas: Dictionary["areas"]; markets: Market[] }) {
   const pathname = usePathname() ?? `/${lang}`;
   const [open, setOpen] = useState(false);
   const links = [
@@ -61,6 +63,7 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <CountrySwitch lang={lang} markets={markets} label={nav.country} hint={nav.countryHint} names={nav.countries} />
           <LangSwitch lang={lang} pathname={pathname} label={nav.language} />
           <Link href={path(lang, "calculator")} className="btn-light !min-h-10 !py-2">
             {nav.cta}
@@ -82,8 +85,11 @@ export default function Header({ lang, nav, areas }: { lang: Locale; nav: Dictio
                 {l.label}
               </Link>
             ))}
-            <div className="mt-3 flex items-center justify-between">
-              <LangSwitch lang={lang} pathname={pathname} label={nav.language} />
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3" onClick={(e) => e.stopPropagation()}>
+                <CountrySwitch lang={lang} markets={markets} label={nav.country} hint={nav.countryHint} names={nav.countries} />
+                <LangSwitch lang={lang} pathname={pathname} label={nav.language} />
+              </div>
               <Link href={path(lang, "calculator")} className="btn-light">
                 {nav.cta}
               </Link>

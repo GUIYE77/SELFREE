@@ -158,20 +158,34 @@ export function amazonUrl(market: Market, q: string) {
   return url.toString();
 }
 
+/** Cookie where the visitor's chosen shopping country is kept (country selector in the header). */
+export const MARKET_COOKIE = "selfree_market";
+export const MARKET_LIST: Market[] = ["ES", "US", "UK", "AU"];
+export const isMarket = (x: unknown): x is Market => typeof x === "string" && (MARKET_LIST as string[]).includes(x);
+
+/** Markets with an Associates tag configured: the ones you're an affiliate of. */
+export const enabledMarkets = (): Market[] => MARKET_LIST.filter((m) => !!process.env[MARKETS[m].tagEnv]);
+
 /**
- * Store to send the shopper to. Order: country from geolocation header (if a CDN such as
- * Cloudflare provides it) → region in the browser language (es-ES, en-US, en-GB, en-AU…) →
- * site language. Only ES, US, UK and AU have a program; any other country uses the site language.
+ * Store to send the shopper to. Order: country chosen in the selector (cookie) → country from
+ * geolocation header (if a CDN such as Cloudflare provides it) → region in the browser language
+ * (es-ES, en-US, en-GB, en-AU…) → site language. Only markets with a tag configured are used;
+ * with no tag configured at all (local development) every market is allowed.
  */
 const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", UK: "UK", AU: "AU" };
 
 export function marketFor(headers: Headers, lang: Locale): Market {
+  const enabled = enabledMarkets();
+  const allowed = (m: Market | undefined): m is Market => !!m && (enabled.length === 0 || enabled.includes(m));
+  const chosen = /(?:^|;\s*)selfree_market=([A-Z]{2})/.exec(headers.get("cookie") ?? "")?.[1];
+  if (isMarket(chosen) && allowed(chosen)) return chosen;
   const geo = (headers.get("cf-ipcountry") ?? headers.get("x-vercel-ip-country") ?? "").toUpperCase();
-  if (COUNTRY_TO_MARKET[geo]) return COUNTRY_TO_MARKET[geo];
-  if (!geo) {
+  let detected: Market | undefined = COUNTRY_TO_MARKET[geo];
+  if (!detected && !geo) {
     const first = (headers.get("accept-language") ?? "").split(",")[0]?.trim().split(";")[0] ?? "";
-    const region = first.split("-")[1]?.toUpperCase() ?? "";
-    if (COUNTRY_TO_MARKET[region]) return COUNTRY_TO_MARKET[region];
+    detected = COUNTRY_TO_MARKET[first.split("-")[1]?.toUpperCase() ?? ""];
   }
-  return defaultMarket(lang);
+  if (allowed(detected)) return detected;
+  const fallback = defaultMarket(lang);
+  return allowed(fallback) ? fallback : enabled[0];
 }

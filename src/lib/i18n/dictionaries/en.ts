@@ -18,6 +18,9 @@ const en: Dictionary = {
     cta: "Calculate my self-sufficiency",
     menu: "Menu",
     language: "Language",
+    country: "Shopping country",
+    countryHint: "We show products and stores for this country",
+    countries: { ES: "Spain", US: "United States", UK: "United Kingdom", AU: "Australia" },
   },
   areas: {
     energy: { title: "Energy independence", short: "Energy", desc: "Solar panels, batteries, inverters and generators to produce your own electricity." },
