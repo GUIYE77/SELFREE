@@ -20,7 +20,7 @@ const en: Dictionary = {
     language: "Language",
     country: "Shopping country",
     countryHint: "We show products and stores for this country",
-    countries: { ES: "Spain", US: "United States", UK: "United Kingdom", AU: "Australia" },
+    countries: { ES: "Spain", US: "United States", UK: "United Kingdom", IE: "Ireland", AU: "Australia" },
   },
   areas: {
     energy: { title: "Energy independence", short: "Energy", desc: "Solar panels, batteries, inverters and generators to produce your own electricity." },
@@ -338,7 +338,7 @@ const en: Dictionary = {
     affiliateNote: "Affiliate link: if you buy, we may earn a commission at no extra cost to you.",
     genericNote: "Guide to this type of product. Compare specific models before buying.",
     amazonTitle: "Search on {store}",
-    stores: { ES: "Amazon Spain", US: "Amazon US", UK: "Amazon UK", AU: "Amazon Australia" },
+    stores: { ES: "Amazon Spain", US: "Amazon US", UK: "Amazon UK", AU: "Amazon Australia", IE: "Amazon Ireland" },
     picksTitle: "Recommended models",
     picksIntro: "Chosen from published tests and comparisons. Check that the model suits your setup before buying.",
     picksSource: "Source",

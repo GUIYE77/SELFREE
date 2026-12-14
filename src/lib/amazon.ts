@@ -5,16 +5,17 @@
  * price, rating or availability is invented. When you pick a specific model with its
  * link, add it from the admin panel (field «Enlace de afiliado»).
  *
- * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») AMAZON_ASSOCIATE_TAG_UK («…-21») and AMAZON_ASSOCIATE_TAG_AU («…-22»).
+ * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») AMAZON_ASSOCIATE_TAG_UK («…-21»), AMAZON_ASSOCIATE_TAG_AU («…-22») and AMAZON_ASSOCIATE_TAG_IE.
  */
 import type { Locale } from "./i18n/config";
 
-export type Market = "ES" | "US" | "UK" | "AU";
+export type Market = "ES" | "US" | "UK" | "AU" | "IE";
 export const MARKETS: Record<Market, { host: string; tagEnv: string }> = {
   ES: { host: "www.amazon.es", tagEnv: "AMAZON_ASSOCIATE_TAG_ES" },
   US: { host: "www.amazon.com", tagEnv: "AMAZON_ASSOCIATE_TAG_US" },
   UK: { host: "www.amazon.co.uk", tagEnv: "AMAZON_ASSOCIATE_TAG_UK" },
   AU: { host: "www.amazon.com.au", tagEnv: "AMAZON_ASSOCIATE_TAG_AU" },
+  IE: { host: "www.amazon.ie", tagEnv: "AMAZON_ASSOCIATE_TAG_IE" },
 };
 
 /** Default market per site language: Spanish → Amazon.es; English → Amazon.com. */
@@ -144,6 +145,14 @@ export const AMAZON_PICKS: Record<string, ModelPick[]> = {
   ],
 };
 
+/**
+ * Ireland: same plugs, voltage and everyday English as the UK, so it uses the UK search terms
+ * and the UK selection of models (amazon.ie's catalogue is smaller: the search shows what's there).
+ */
+for (const list of [...Object.values(AMAZON_SEARCHES), ...Object.values(AMAZON_PICKS)]) {
+  for (const entry of list) if (entry.q.UK && !entry.q.IE) entry.q.IE = entry.q.UK;
+}
+
 export const searchesFor = (slug: string, market: Market) =>
   (AMAZON_SEARCHES[slug] ?? []).map((s, i) => ({ ...s, i })).filter((s) => s.q[market]);
 export const picksFor = (slug: string, market: Market) =>
@@ -160,7 +169,7 @@ export function amazonUrl(market: Market, q: string) {
 
 /** Cookie where the visitor's chosen shopping country is kept (country selector in the header). */
 export const MARKET_COOKIE = "selfree_market";
-export const MARKET_LIST: Market[] = ["ES", "US", "UK", "AU"];
+export const MARKET_LIST: Market[] = ["ES", "US", "UK", "IE", "AU"];
 export const isMarket = (x: unknown): x is Market => typeof x === "string" && (MARKET_LIST as string[]).includes(x);
 
 /** Markets with an Associates tag configured: the ones you're an affiliate of. */
@@ -169,10 +178,10 @@ export const enabledMarkets = (): Market[] => MARKET_LIST.filter((m) => !!proces
 /**
  * Store to send the shopper to. Order: country chosen in the selector (cookie) → country from
  * geolocation header (if a CDN such as Cloudflare provides it) → region in the browser language
- * (es-ES, en-US, en-GB, en-AU…) → site language. Only markets with a tag configured are used;
+ * (es-ES, en-US, en-GB, en-AU, en-IE…) → site language. Only markets with a tag configured are used;
  * with no tag configured at all (local development) every market is allowed.
  */
-const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", UK: "UK", AU: "AU" };
+const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", UK: "UK", AU: "AU", IE: "IE" };
 
 export function marketFor(headers: Headers, lang: Locale): Market {
   const enabled = enabledMarkets();

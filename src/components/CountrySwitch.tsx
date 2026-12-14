@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n/config";
 
 /** Same cookie and detection order as marketFor() in src/lib/amazon.ts (minus the geolocation header). */
 const COOKIE = "selfree_market";
-const REGION_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", AU: "AU" };
+const REGION_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", GB: "UK", AU: "AU", IE: "IE" };
 
 function initialMarket(markets: Market[], lang: Locale): Market {
   const chosen = /(?:^|;\s*)selfree_market=([A-Z]{2})/.exec(document.cookie)?.[1] as Market | undefined;
@@ -123,6 +123,14 @@ export function Flag({ market }: { market: Market }) {
       <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6" />
     </g>
   );
+  if (market === "IE")
+    return (
+      <svg viewBox="0 0 30 15" preserveAspectRatio="none" className={cls} aria-hidden>
+        <rect width="10" height="15" fill="#169B62" />
+        <rect x="10" width="10" height="15" fill="#fff" />
+        <rect x="20" width="10" height="15" fill="#FF883E" />
+      </svg>
+    );
   if (market === "UK")
     return (
       <svg viewBox="0 0 60 30" preserveAspectRatio="none" className={cls} aria-hidden>
