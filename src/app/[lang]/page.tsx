@@ -80,7 +80,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </form>
         </div>
 
-        {/* Pie del tablero: la ruta de 7 etapas sobre el paisaje */}
+        {/* Pie del tablero: los temas que cubre la calculadora, sobre el paisaje */}
         <div className="relative mt-2 h-[370px] md:h-[260px]">
           <TrailLandscape className="absolute inset-0 h-full w-full" />
           <div className="container-x relative pt-[150px] md:pt-[136px]">
@@ -88,7 +88,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <div className="relative">
               <span className="trail-draw absolute inset-x-[7%] top-[17px] hidden border-t-[3px] border-dashed border-sand/50 md:block" aria-hidden />
               <ol className="relative grid grid-cols-4 gap-x-3 gap-y-5 md:grid-cols-7">
-                {d.calc.steps.map((s, i) => (
+                {d.calc.topics.map((s, i) => (
                   <li key={s} className="flex flex-col items-start md:items-center">
                     <span
                       className="waymark flex h-9 w-9 items-center justify-center rounded-full bg-sand font-display text-[15px] font-bold text-forest ring-4 ring-[#2C5F4B]"

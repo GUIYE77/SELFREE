@@ -2,7 +2,7 @@
 
 > *Live freely. Be self-sufficient.* · Energía · Agua · Alimentación · Independencia
 
-Plataforma web bilingüe (ES/EN) que ayuda a calcular, planificar y equipar una vida más autosuficiente: calculadora de 7 pasos con tres escenarios, catálogo de productos con afiliación, directorio de empresas con patrocinios, solicitudes de presupuesto con consentimiento explícito, blog SEO y panel de administración con roles.
+Plataforma web bilingüe (ES/EN) que ayuda a calcular, planificar y equipar una vida más autosuficiente: calculadora de 3 pasos con tres escenarios, catálogo de productos con afiliación, directorio de empresas con patrocinios, solicitudes de presupuesto con consentimiento explícito, blog SEO y panel de administración con roles.
 
 ## Puesta en marcha
 

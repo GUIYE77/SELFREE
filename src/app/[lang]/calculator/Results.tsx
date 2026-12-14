@@ -43,7 +43,7 @@ export default function Results({
   resultId: string;
   country: CountryOption;
   products: ProductLite[];
-  onEdit: (step?: number) => void;
+  onEdit: (step?: number, details?: boolean) => void;
   onRestart: () => void;
 }) {
   const d = getDict(lang);
@@ -105,14 +105,14 @@ export default function Results({
           <ul className="mt-3 flex flex-wrap gap-2">
             {output.missingInputs.map((k) => (
               <li key={k}>
-                <button className="chip lift-sm bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(STEP_FOR_INPUT[k] ?? 0)}>
+                <button className="chip lift-sm bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(STEP_FOR_INPUT[k] ?? 0, k !== "monthlyKwh")}>
                   {R.missingInputs[k as keyof typeof R.missingInputs] ?? k}
                 </button>
               </li>
             ))}
             {[...allMissing].map((k) => (
               <li key={k}>
-                <button className="chip lift-sm bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(stepForKey(k))}>
+                <button className="chip lift-sm bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(stepForKey(k), true)}>
                   {keyMeta[k]?.[lang] ?? k}
                 </button>
               </li>

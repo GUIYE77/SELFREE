@@ -28,7 +28,7 @@ const defaultInput = (country?: CountryOption): CalcInput => ({
   adults: 2,
   children: 0,
   dependents: 0,
-  housing: { tenure: "own", setting: "rural", housingCostMonthly: null, hasLand: true, plotM2: 500, roofM2: 100, needsLand: false, landToBuyM2: 0, improvementsBudget: 0 },
+  housing: { tenure: "own", setting: "rural", housingCostMonthly: null, hasLand: true, plotM2: 1000, roofM2: 100, needsLand: false, landToBuyM2: 0, improvementsBudget: 0 },
   energy: { current: "grid", monthlyKwh: null, existingKwp: 0, existingBatteryKwh: 0, hasGenerator: false },
   water: { sources: ["municipal"], monthlyM3: null, ownSharePct: 0, existingTankM3: 0 },
   food: { current: "conventional", currentOwnPct: 0, existingGardenM2: 0, hasAnimals: false, hasPreservation: false },
@@ -67,19 +67,42 @@ export default function Calculator({
   const [result, setResult] = useState<{ id: string; output: CalcOutput } | null>(initial ? { id: initial.id, output: initial.output } : null);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  // La factura se puede indicar en dinero o en kWh; el motor siempre recibe kWh.
+  const [billMode, setBillMode] = useState<"money" | "kwh">(initial ? "kwh" : "money");
+  const [billMoney, setBillMoney] = useState<number | null>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const country = countries.find((x) => x.code === input.country);
   const region = country?.regions.find((r) => r.code === input.region);
   const total = c.steps.length;
+  const s = c.simple;
 
   const set = <K extends keyof CalcInput>(k: K, v: CalcInput[K]) => setInput((p) => ({ ...p, [k]: v }));
-  const setIn = <S extends "housing" | "energy" | "water" | "food">(s: S, patch: Partial<CalcInput[S]>) =>
-    setInput((p) => ({ ...p, [s]: { ...p[s], ...patch } }));
+  const setIn = <S extends "housing" | "energy" | "water" | "food">(sec: S, patch: Partial<CalcInput[S]>) =>
+    setInput((p) => ({ ...p, [sec]: { ...p[sec], ...patch } }));
+
+  // Precio de la luz: el tuyo si lo has puesto, si no el de la región o el país.
+  const refPrice = (() => {
+    const o = input.overrides.electricityPricePerKwh;
+    if (typeof o === "number" && o > 0) return o;
+    const dp = region?.data.electricityPricePerKwh ?? country?.data.electricityPricePerKwh;
+    return dp && dp.value !== null && dp.status !== "missing" && dp.value > 0 ? dp.value : null;
+  })();
+  const kwhFromBill = billMode === "money" && billMoney !== null && refPrice ? Math.round(billMoney / refPrice) : null;
+  const effectiveKwh = billMode === "money" ? kwhFromBill : input.energy.monthlyKwh;
+  const canContinue = step !== 1 || (effectiveKwh !== null && effectiveKwh > 0);
+
+  const landLevel = !input.housing.hasLand ? "none" : input.housing.plotM2 <= 200 ? "small" : input.housing.plotM2 <= 2500 ? "medium" : "large";
+  const setLand = (lv: "none" | "small" | "medium" | "large") =>
+    setIn("housing", lv === "none" ? { hasLand: false, plotM2: 0 } : { hasLand: true, plotM2: lv === "small" ? 100 : lv === "medium" ? 1000 : 5000 });
 
   const submit = () => {
     setError(null);
+    const finalInput: CalcInput = { ...input, energy: { ...input.energy, monthlyKwh: effectiveKwh } };
+    setInput(finalInput);
+    if (billMode === "money" && effectiveKwh !== null) setBillMode("kwh");
     start(async () => {
-      const r = await runCalculation(input, lang);
+      const r = await runCalculation(finalInput, lang);
       if (!r.ok) {
         setError(r.error);
         return;
@@ -101,53 +124,47 @@ export default function Calculator({
         resultId={result.id}
         country={country}
         products={products}
-        onEdit={(s) => {
+        onEdit={(st, details) => {
           setResult(null);
-          setStep(s ?? 0);
+          setDetailsOpen(!!details);
+          setStep(st ?? 0);
         }}
         onRestart={() => {
           setResult(null);
           setInput(defaultInput(country));
+          setBillMode("money");
+          setBillMoney(null);
           setStep(0);
         }}
       />
     );
   }
 
+  const fmtPrice = (n: number) => `${n.toLocaleString(lang === "es" ? "es-ES" : "en-GB", { maximumFractionDigits: 3 })} ${country?.currency ?? ""}/kWh`;
+
   return (
-    <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
+    <div className="mx-auto max-w-3xl">
       {/* Progreso */}
-      <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="font-display text-[15px] font-semibold text-ink-muted">{c.stepOf.replace("{n}", String(step + 1)).replace("{total}", String(total))}</p>
-        <div className="mt-3 flex gap-1.5 lg:hidden" aria-hidden>
-          {c.steps.map((s, i) => (
-            <span key={s} className={`h-2 flex-1 rounded-sm ${i <= step ? "bg-forest" : "bg-sand-300"}`} />
-          ))}
-        </div>
-        <ol className="relative mt-4 hidden lg:block">
-          <span className="absolute top-5 bottom-5 left-[29px] border-l-[3px] border-dashed border-sand-300" aria-hidden />
-          {c.steps.map((s, i) => (
-            <li key={s} className="relative">
-              <button
-                onClick={() => setStep(i)}
-                aria-current={i === step ? "step" : undefined}
-                className={`lift-sm flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left font-display text-[16px] font-semibold hover:bg-sand ${i === step ? "text-forest" : i < step ? "text-forest/85" : "text-ink-muted"}`}
-              >
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[14px] font-bold ring-4 ring-white ${i === step ? "bg-forest text-sand" : i < step ? "bg-leaf text-white" : "bg-sand-200 text-ink-muted"}`}
-                >
-                  {i < step ? <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3.5 8.5l3 3 6-6.5" /></svg> : i + 1}
-                </span>
-                <span className={i === step ? "underline decoration-leaf decoration-2 underline-offset-[6px]" : ""}>{s}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </aside>
+      <ol className="mb-6 grid grid-cols-3 gap-2" aria-label={c.stepOf.replace("{n}", String(step + 1)).replace("{total}", String(total))}>
+        {c.steps.map((label, i) => (
+          <li key={label}>
+            <button
+              type="button"
+              onClick={() => (i < step || canContinue ? setStep(i) : undefined)}
+              aria-current={i === step ? "step" : undefined}
+              className="group flex w-full flex-col items-start gap-2 text-left"
+            >
+              <span className={`h-2 w-full rounded-sm transition-colors ${i <= step ? "bg-forest" : "bg-sand-300"}`} />
+              <span className={`font-display text-[15px] font-semibold ${i === step ? "text-forest" : "text-ink-muted group-hover:text-forest"}`}>
+                {i + 1}. {label}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
 
       <div className="card p-6 sm:p-10">
-        <h2 className="text-[2rem] leading-tight font-bold">{c.steps[step]}</h2>
-        <div className="mt-8 space-y-7">
+        <div className="space-y-8">
           {step === 0 && (
             <>
               <div className="grid gap-5 sm:grid-cols-2">
@@ -177,167 +194,214 @@ export default function Calculator({
                     ))}
                   </select>
                 </Field>
-                <Field label={c.location.currency}>
-                  <input className="input bg-sand/50" value={country?.currency ?? ""} readOnly />
-                </Field>
-                <Field label={c.location.costOfLiving} help={c.location.costOfLivingHelp}>
-                  <NumInput value={input.costOfLivingMonthly ?? null} onChange={(v) => set("costOfLivingMonthly", v)} suffix={country?.currency} />
-                </Field>
               </div>
+
+              <Question title={s.household}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Stepper label={c.household.adults} value={input.adults} min={1} onChange={(v) => set("adults", v)} />
+                  <Stepper label={c.household.children} value={input.children} min={0} onChange={(v) => set("children", v)} />
+                </div>
+              </Question>
+
+              <Question title={s.home}>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Pills
+                    value={input.housing.tenure}
+                    onChange={(v) => setIn("housing", { tenure: v as "own" | "rent" })}
+                    options={[
+                      { v: "own", l: c.housing.own },
+                      { v: "rent", l: c.housing.rent },
+                    ]}
+                  />
+                  <Pills
+                    value={input.housing.setting}
+                    onChange={(v) => setIn("housing", { setting: v as "rural" | "urban" })}
+                    options={[
+                      { v: "rural", l: c.housing.rural },
+                      { v: "urban", l: c.housing.urban },
+                    ]}
+                  />
+                </div>
+              </Question>
+
+              <Question title={s.land} help={landLevel !== "none" ? s.landNote : undefined}>
+                <Cards
+                  value={landLevel}
+                  onChange={(v) => setLand(v as "none" | "small" | "medium" | "large")}
+                  options={[
+                    { v: "none", l: s.landNone },
+                    { v: "small", l: s.landSmall, h: s.landSmallHint },
+                    { v: "medium", l: s.landMedium, h: s.landMediumHint },
+                    { v: "large", l: s.landLarge, h: s.landLargeHint },
+                  ]}
+                />
+              </Question>
+
+              <Advanced title={s.advanced} help={s.advancedHelp} open={detailsOpen}>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label={c.household.dependents}>
+                    <NumInput value={input.dependents} onChange={(v) => set("dependents", Math.min(20, v ?? 0))} />
+                  </Field>
+                  <Field label={c.location.costOfLiving} help={c.location.costOfLivingHelp}>
+                    <NumInput value={input.costOfLivingMonthly ?? null} onChange={(v) => set("costOfLivingMonthly", v)} suffix={country?.currency} />
+                  </Field>
+                  <Field label={c.housing.housingCost} help={c.housing.housingCostHelp}>
+                    <NumInput value={input.housing.housingCostMonthly ?? null} onChange={(v) => setIn("housing", { housingCostMonthly: v })} suffix={country?.currency} />
+                  </Field>
+                  <Field label={c.housing.roofM2} help={c.housing.roofHelp}>
+                    <NumInput value={input.housing.roofM2} onChange={(v) => setIn("housing", { roofM2: v ?? 0 })} suffix="m²" />
+                  </Field>
+                  {input.housing.hasLand && (
+                    <Field label={c.housing.plotM2}>
+                      <NumInput value={input.housing.plotM2} onChange={(v) => setIn("housing", { plotM2: v ?? 0 })} suffix="m²" />
+                    </Field>
+                  )}
+                  <Field label={c.housing.improvements} help={c.housing.improvementsHelp}>
+                    <NumInput value={input.housing.improvementsBudget} onChange={(v) => setIn("housing", { improvementsBudget: v ?? 0 })} suffix={country?.currency} />
+                  </Field>
+                </div>
+                <Toggle label={c.housing.needsLand} checked={input.housing.needsLand} onChange={(v) => setIn("housing", { needsLand: v })} />
+                {input.housing.needsLand && (
+                  <Field label={c.housing.landToBuyM2}>
+                    <NumInput value={input.housing.landToBuyM2} onChange={(v) => setIn("housing", { landToBuyM2: v ?? 0 })} suffix="m²" />
+                  </Field>
+                )}
+                {country && <ReferenceData lang={lang} keys={STEP_DATA[0]} country={country} region={region} input={input} setInput={setInput} />}
+              </Advanced>
               <p className="text-xs text-ink-muted">{c.location.noCountry}</p>
             </>
           )}
 
           {step === 1 && (
             <>
-              <div className="grid gap-5 sm:grid-cols-3">
-                <Stepper label={c.household.adults} value={input.adults} min={1} onChange={(v) => set("adults", v)} />
-                <Stepper label={c.household.children} value={input.children} min={0} onChange={(v) => set("children", v)} />
-                <Stepper label={c.household.dependents} value={input.dependents} min={0} onChange={(v) => set("dependents", v)} />
-              </div>
-              <p className="help">{c.household.help}</p>
+              <Question title={s.bill}>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+                  <div className="inline-flex shrink-0 rounded-xl bg-sand p-1" role="group">
+                    {(["money", "kwh"] as const).map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        aria-pressed={billMode === m}
+                        onClick={() => setBillMode(m)}
+                        className={`min-h-11 rounded-lg px-4 text-sm font-semibold transition-colors ${billMode === m ? "bg-forest text-sand" : "text-forest hover:bg-sand-200"}`}
+                      >
+                        {m === "money" ? s.billEuro : s.billKwh}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="w-full sm:max-w-xs">
+                    {billMode === "money" ? (
+                      <NumInput ariaLabel={s.bill} value={billMoney} onChange={setBillMoney} suffix={`${country?.currency ?? ""}/${lang === "es" ? "mes" : "month"}`} />
+                    ) : (
+                      <NumInput ariaLabel={s.bill} value={input.energy.monthlyKwh} onChange={(v) => setIn("energy", { monthlyKwh: v })} suffix={lang === "es" ? "kWh/mes" : "kWh/month"} />
+                    )}
+                  </div>
+                </div>
+                <p className="help mt-2">
+                  {billMode === "kwh"
+                    ? s.billHelpKwh
+                    : !refPrice
+                      ? s.billNoPrice
+                      : kwhFromBill !== null
+                        ? s.billConverted.replace("{kwh}", kwhFromBill.toLocaleString(lang === "es" ? "es-ES" : "en-GB")).replace("{price}", fmtPrice(refPrice))
+                        : s.billHelpMoney}
+                </p>
+              </Question>
+
+              <Question title={s.energyNow}>
+                <Pills
+                  value={input.energy.current}
+                  onChange={(v) => setIn("energy", { current: v as CalcInput["energy"]["current"] })}
+                  options={[
+                    { v: "grid", l: s.energyNo },
+                    { v: "solar_partial", l: s.energySome },
+                    { v: "solar_full", l: s.energyFull },
+                  ]}
+                />
+              </Question>
+
+              <Question title={s.waterNow} help={s.waterHint}>
+                <div className="flex flex-wrap gap-2">
+                  {(["municipal", "well", "rain"] as const).map((src) => {
+                    const on = input.water.sources.includes(src);
+                    return (
+                      <button
+                        key={src}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => setIn("water", { sources: on ? input.water.sources.filter((x) => x !== src) : [...input.water.sources, src] })}
+                        className={`lift-sm min-h-11 rounded-xl border px-4 text-sm font-semibold transition-colors ${on ? "border-forest bg-forest text-sand" : "border-sand-300 bg-white text-forest hover:border-forest"}`}
+                      >
+                        {c.water[src]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </Question>
+
+              <Question title={s.foodNow}>
+                <Pills
+                  value={input.food.current}
+                  onChange={(v) => setIn("food", { current: v as CalcInput["food"]["current"] })}
+                  options={[
+                    { v: "conventional", l: s.foodNone },
+                    { v: "partial_garden", l: s.foodSome },
+                    { v: "full_garden", l: s.foodMuch },
+                  ]}
+                />
+              </Question>
+
+              <Advanced title={s.advanced} help={s.advancedHelp} open={detailsOpen}>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {input.energy.current !== "grid" && (
+                    <>
+                      <Field label={c.energy.existingKwp}>
+                        <NumInput value={input.energy.existingKwp} onChange={(v) => setIn("energy", { existingKwp: v ?? 0 })} suffix="kWp" />
+                      </Field>
+                      <Field label={c.energy.existingBattery}>
+                        <NumInput value={input.energy.existingBatteryKwh} onChange={(v) => setIn("energy", { existingBatteryKwh: v ?? 0 })} suffix="kWh" />
+                      </Field>
+                    </>
+                  )}
+                  <Field label={c.water.monthlyM3} help={c.water.monthlyM3Help}>
+                    <NumInput value={input.water.monthlyM3} onChange={(v) => setIn("water", { monthlyM3: v })} suffix="m³" />
+                  </Field>
+                  {input.water.sources.includes("municipal") && (
+                    <Field label={c.water.ownShare}>
+                      <NumInput value={input.water.ownSharePct} onChange={(v) => setIn("water", { ownSharePct: Math.min(100, v ?? 0) })} suffix="%" />
+                    </Field>
+                  )}
+                  <Field label={c.water.existingTank}>
+                    <NumInput value={input.water.existingTankM3} onChange={(v) => setIn("water", { existingTankM3: v ?? 0 })} suffix="m³" />
+                  </Field>
+                  {input.food.current !== "conventional" && (
+                    <>
+                      <Field label={c.food.ownPct}>
+                        <NumInput value={input.food.currentOwnPct} onChange={(v) => setIn("food", { currentOwnPct: Math.min(100, v ?? 0) })} suffix="%" />
+                      </Field>
+                      <Field label={c.food.existingGarden}>
+                        <NumInput value={input.food.existingGardenM2} onChange={(v) => setIn("food", { existingGardenM2: v ?? 0 })} suffix="m²" />
+                      </Field>
+                    </>
+                  )}
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Toggle label={c.energy.hasGenerator} checked={input.energy.hasGenerator} onChange={(v) => setIn("energy", { hasGenerator: v })} />
+                  <Toggle
+                    label={c.water.filtration}
+                    checked={input.water.sources.includes("filtration")}
+                    onChange={(v) => setIn("water", { sources: v ? [...input.water.sources, "filtration"] : input.water.sources.filter((x) => x !== "filtration") })}
+                  />
+                  <Toggle label={c.food.hasAnimals} checked={input.food.hasAnimals} onChange={(v) => setIn("food", { hasAnimals: v })} />
+                  <Toggle label={c.food.hasPreservation} checked={input.food.hasPreservation} onChange={(v) => setIn("food", { hasPreservation: v })} />
+                </div>
+                {country && <ReferenceData lang={lang} keys={STEP_DATA[1]} country={country} region={region} input={input} setInput={setInput} />}
+              </Advanced>
             </>
           )}
 
           {step === 2 && (
-            <>
-              <Choice
-                label={c.housing.tenure}
-                value={input.housing.tenure}
-                onChange={(v) => setIn("housing", { tenure: v as "own" | "rent" })}
-                options={[
-                  { v: "own", l: c.housing.own },
-                  { v: "rent", l: c.housing.rent },
-                ]}
-              />
-              <Choice
-                label={c.housing.setting}
-                value={input.housing.setting}
-                onChange={(v) => setIn("housing", { setting: v as "rural" | "urban" })}
-                options={[
-                  { v: "rural", l: c.housing.rural },
-                  { v: "urban", l: c.housing.urban },
-                ]}
-              />
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label={c.housing.housingCost} help={c.housing.housingCostHelp}>
-                  <NumInput value={input.housing.housingCostMonthly ?? null} onChange={(v) => setIn("housing", { housingCostMonthly: v })} suffix={country?.currency} />
-                </Field>
-                <Field label={c.housing.roofM2} help={c.housing.roofHelp}>
-                  <NumInput value={input.housing.roofM2} onChange={(v) => setIn("housing", { roofM2: v ?? 0 })} suffix="m²" />
-                </Field>
-              </div>
-              <Toggle label={c.housing.hasLand} checked={input.housing.hasLand} onChange={(v) => setIn("housing", { hasLand: v, plotM2: v ? input.housing.plotM2 : 0 })} />
-              {input.housing.hasLand && (
-                <Field label={c.housing.plotM2}>
-                  <NumInput value={input.housing.plotM2} onChange={(v) => setIn("housing", { plotM2: v ?? 0 })} suffix="m²" />
-                </Field>
-              )}
-              <Toggle label={c.housing.needsLand} checked={input.housing.needsLand} onChange={(v) => setIn("housing", { needsLand: v })} />
-              {input.housing.needsLand && (
-                <Field label={c.housing.landToBuyM2}>
-                  <NumInput value={input.housing.landToBuyM2} onChange={(v) => setIn("housing", { landToBuyM2: v ?? 0 })} suffix="m²" />
-                </Field>
-              )}
-              <Field label={c.housing.improvements} help={c.housing.improvementsHelp}>
-                <NumInput value={input.housing.improvementsBudget} onChange={(v) => setIn("housing", { improvementsBudget: v ?? 0 })} suffix={country?.currency} />
-              </Field>
-            </>
-          )}
-
-          {step === 3 && (
-            <>
-              <Choice
-                label={c.energy.current}
-                value={input.energy.current}
-                onChange={(v) => setIn("energy", { current: v as CalcInput["energy"]["current"] })}
-                options={(["grid", "solar_partial", "solar_full"] as const).map((v) => ({ v, l: c.energy[v] }))}
-              />
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label={c.energy.monthlyKwh} help={c.energy.monthlyKwhHelp} required>
-                  <NumInput value={input.energy.monthlyKwh} onChange={(v) => setIn("energy", { monthlyKwh: v })} suffix="kWh" />
-                </Field>
-                {input.energy.current !== "grid" && (
-                  <>
-                    <Field label={c.energy.existingKwp}>
-                      <NumInput value={input.energy.existingKwp} onChange={(v) => setIn("energy", { existingKwp: v ?? 0 })} suffix="kWp" />
-                    </Field>
-                    <Field label={c.energy.existingBattery}>
-                      <NumInput value={input.energy.existingBatteryKwh} onChange={(v) => setIn("energy", { existingBatteryKwh: v ?? 0 })} suffix="kWh" />
-                    </Field>
-                  </>
-                )}
-              </div>
-              <Toggle label={c.energy.hasGenerator} checked={input.energy.hasGenerator} onChange={(v) => setIn("energy", { hasGenerator: v })} />
-            </>
-          )}
-
-          {step === 4 && (
-            <>
-              <fieldset>
-                <legend className="label">{c.water.sources}</legend>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {(["municipal", "well", "rain", "filtration", "tanks"] as const).map((s) => (
-                    <label key={s} className="option">
-                      <input
-                        type="checkbox"
-                        className="mt-0.5 h-4 w-4 accent-forest"
-                        checked={input.water.sources.includes(s)}
-                        onChange={(e) =>
-                          setIn("water", {
-                            sources: e.target.checked ? [...input.water.sources, s] : input.water.sources.filter((x) => x !== s),
-                          })
-                        }
-                      />
-                      <span className="text-sm font-medium">{c.water[s]}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label={c.water.monthlyM3} help={c.water.monthlyM3Help}>
-                  <NumInput value={input.water.monthlyM3} onChange={(v) => setIn("water", { monthlyM3: v })} suffix="m³" />
-                </Field>
-                {input.water.sources.includes("municipal") && (
-                  <Field label={c.water.ownShare}>
-                    <NumInput value={input.water.ownSharePct} onChange={(v) => setIn("water", { ownSharePct: Math.min(100, v ?? 0) })} suffix="%" />
-                  </Field>
-                )}
-                {input.water.sources.includes("tanks") && (
-                  <Field label={c.water.existingTank}>
-                    <NumInput value={input.water.existingTankM3} onChange={(v) => setIn("water", { existingTankM3: v ?? 0 })} suffix="m³" />
-                  </Field>
-                )}
-              </div>
-            </>
-          )}
-
-          {step === 5 && (
-            <>
-              <Choice
-                label={c.food.current}
-                value={input.food.current}
-                onChange={(v) => setIn("food", { current: v as CalcInput["food"]["current"] })}
-                options={(["conventional", "partial_garden", "full_garden"] as const).map((v) => ({ v, l: c.food[v] }))}
-              />
-              {input.food.current !== "conventional" && (
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label={c.food.ownPct}>
-                    <NumInput value={input.food.currentOwnPct} onChange={(v) => setIn("food", { currentOwnPct: Math.min(100, v ?? 0) })} suffix="%" />
-                  </Field>
-                  <Field label={c.food.existingGarden}>
-                    <NumInput value={input.food.existingGardenM2} onChange={(v) => setIn("food", { existingGardenM2: v ?? 0 })} suffix="m²" />
-                  </Field>
-                </div>
-              )}
-              <Toggle label={c.food.hasAnimals} checked={input.food.hasAnimals} onChange={(v) => setIn("food", { hasAnimals: v })} />
-              <Toggle label={c.food.hasPreservation} checked={input.food.hasPreservation} onChange={(v) => setIn("food", { hasPreservation: v })} />
-            </>
-          )}
-
-          {step === 6 && (
-            <fieldset>
-              <legend className="label">{c.goal.title}</legend>
+            <Question title={c.goal.title}>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {(
                   [
@@ -355,31 +419,93 @@ export default function Calculator({
                   </label>
                 ))}
               </div>
-            </fieldset>
-          )}
-
-          {country && STEP_DATA[step] && (
-            <ReferenceData lang={lang} keys={STEP_DATA[step]} country={country} region={region} input={input} setInput={setInput} />
+            </Question>
           )}
         </div>
 
         {error && <p className="mt-6 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{d.quote.errors.generic} ({error})</p>}
+        {step === 1 && !canContinue && <p className="mt-6 text-sm text-ink-muted">{s.required}</p>}
 
-        <div className="mt-10 flex items-center justify-between border-t border-sand-200 pt-6">
-          <button className="btn-secondary" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
-            ← {d.common.previous}
+        <div className="mt-8 flex items-center justify-between border-t border-sand-200 pt-6">
+          <button className="btn-secondary" onClick={() => setStep((x) => Math.max(0, x - 1))} disabled={step === 0}>
+            {d.common.previous}
           </button>
           {step < total - 1 ? (
-            <button className="btn-primary" onClick={() => setStep((s) => s + 1)} disabled={!input.country}>
+            <button className="btn-primary" onClick={() => setStep((x) => x + 1)} disabled={!input.country || !canContinue}>
               {d.common.next}
             </button>
           ) : (
-            <button className="btn-primary" onClick={submit} disabled={pending || !input.country}>
+            <button className="btn-primary" onClick={submit} disabled={pending || !input.country || effectiveKwh === null}>
               {pending ? c.calculating : c.calculate}
             </button>
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+// ── Bloques de pregunta ───────────────────────────────────────────────
+function Question({ title, help, children }: { title: string; help?: string; children: React.ReactNode }) {
+  return (
+    <fieldset>
+      <legend className="mb-3 font-display text-xl font-bold text-forest">{title}</legend>
+      {children}
+      {help && <p className="help mt-2">{help}</p>}
+    </fieldset>
+  );
+}
+
+function Advanced({ title, help, open, children }: { title: string; help: string; open?: boolean; children: React.ReactNode }) {
+  return (
+    <details className="group rounded-xl border border-sand-300" open={open}>
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3 font-display font-bold text-forest hover:bg-sand [&::-webkit-details-marker]:hidden">
+        {title}
+        <svg aria-hidden="true" viewBox="0 0 20 20" className="h-5 w-5 shrink-0 transition-transform duration-200 group-open:rotate-180"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </summary>
+      <div className="space-y-5 px-5 pb-5">
+        <p className="help">{help}</p>
+        {children}
+      </div>
+    </details>
+  );
+}
+
+function Pills({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { v: string; l: string }[] }) {
+  return (
+    <div className="flex flex-wrap gap-2" role="radiogroup">
+      {options.map((o) => (
+        <button
+          key={o.v}
+          type="button"
+          role="radio"
+          aria-checked={value === o.v}
+          onClick={() => onChange(o.v)}
+          className={`lift-sm min-h-11 rounded-xl border px-4 text-sm font-semibold transition-colors ${value === o.v ? "border-forest bg-forest text-sand" : "border-sand-300 bg-white text-forest hover:border-forest"}`}
+        >
+          {o.l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Cards({ value, onChange, options }: { value: string; onChange: (v: string) => void; options: { v: string; l: string; h?: string }[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup">
+      {options.map((o) => (
+        <button
+          key={o.v}
+          type="button"
+          role="radio"
+          aria-checked={value === o.v}
+          onClick={() => onChange(o.v)}
+          className={`lift-sm flex min-h-16 flex-col items-start justify-center rounded-xl border px-4 py-3 text-left transition-colors ${value === o.v ? "border-forest bg-forest text-sand" : "border-sand-300 bg-white text-forest hover:border-forest"}`}
+        >
+          <span className="text-sm font-semibold">{o.l}</span>
+          {o.h && <span className={`text-xs ${value === o.v ? "text-sand/80" : "text-ink-muted"}`}>{o.h}</span>}
+        </button>
+      ))}
     </div>
   );
 }
@@ -501,22 +627,6 @@ function Stepper({ label, value, min, onChange }: { label: string; value: number
         </button>
       </div>
     </div>
-  );
-}
-
-function Choice({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: { v: string; l: string }[] }) {
-  return (
-    <fieldset>
-      <legend className="label">{label}</legend>
-      <div className={`grid gap-3 ${options.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-        {options.map((o) => (
-          <label key={o.v} className="option items-center">
-            <input type="radio" className="h-4 w-4 accent-forest" checked={value === o.v} onChange={() => onChange(o.v)} />
-            <span className="text-sm font-medium">{o.l}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
   );
 }
 
