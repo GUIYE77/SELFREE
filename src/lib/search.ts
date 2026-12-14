@@ -39,7 +39,7 @@ export function search(lang: Locale, query: string): SearchHit[] {
 
   for (const raw of db.select().from(schema.products).where(eq(schema.products.active, true)).all()) {
     const p = localizeProduct(raw, lang);
-    const picks = (AMAZON_PICKS[p.slug] ?? []).map((m) => `${m.name.es} ${m.name.en}`).join(" ");
+    const picks = (AMAZON_PICKS[p.slug] ?? []).map((m) => `${m.name.es} ${m.name.en} ${m.name.de ?? ""} ${m.name.fr ?? ""}`).join(" ");
     const kindLabel = d.products.kinds[p.kind as keyof typeof d.products.kinds] ?? "";
     // Both languages in the body, so "solar panel" also finds the Spanish page and vice versa.
     const body = [p.desc, p.features.join(" "), kindLabel, raw.nameEs, raw.nameEn, raw.brand ?? "", picks, d.areas[p.area].title].join(" ");

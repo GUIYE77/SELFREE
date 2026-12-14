@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale, path } from "@/lib/i18n/config";
+import { isLocale, path, type Locale } from "@/lib/i18n/config";
 import { getDict, t } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { search } from "@/lib/search";
@@ -84,7 +84,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   );
 }
 
-function Suggestions({ lang, label, terms, intro }: { lang: "es" | "en"; label: string; terms: string[]; intro?: string }) {
+function Suggestions({ lang, label, terms, intro }: { lang: Locale; label: string; terms: string[]; intro?: string }) {
   return (
     <div className="mt-8">
       {intro && <p className="text-ink-muted">{intro}</p>}

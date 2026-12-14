@@ -6,9 +6,9 @@ import { translatePath, type Locale } from "@/lib/i18n/config";
 
 /** Same cookie and detection order as marketFor() in src/lib/amazon.ts (minus the geolocation header). */
 const COOKIE = "selfree_market";
-const REGION_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", CA: "CA", GB: "UK", AU: "AU", IE: "IE" };
-/** Language each store switches the site to when chosen; the visitor can still switch it back with ES/EN. */
-const MARKET_LANG: Record<Market, Locale> = { ES: "es", US: "en", CA: "en", UK: "en", IE: "en", AU: "en" };
+const REGION_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", CA: "CA", GB: "UK", AU: "AU", IE: "IE", DE: "DE", AT: "DE", FR: "FR", BE: "FR", LU: "FR" };
+/** Language each store switches the site to when chosen; the visitor can still switch it back with the language buttons. */
+const MARKET_LANG: Record<Market, Locale> = { ES: "es", DE: "de", FR: "fr", US: "en", CA: "en", UK: "en", IE: "en", AU: "en" };
 
 function initialMarket(markets: Market[], lang: Locale): Market {
   const chosen = /(?:^|;\s*)selfree_market=([A-Z]{2})/.exec(document.cookie)?.[1] as Market | undefined;
@@ -16,7 +16,7 @@ function initialMarket(markets: Market[], lang: Locale): Market {
   const region = (navigator.languages?.[0] ?? navigator.language ?? "").split("-")[1]?.toUpperCase() ?? "";
   const detected = REGION_TO_MARKET[region];
   if (detected && markets.includes(detected)) return detected;
-  const fallback: Market = lang === "es" ? "ES" : "US";
+  const fallback: Market = ({ es: "ES", de: "DE", fr: "FR", en: "US" } as const)[lang];
   return markets.includes(fallback) ? fallback : markets[0];
 }
 
@@ -110,6 +110,22 @@ export function Flag({ market }: { market: Market }) {
       <svg viewBox="0 0 30 20" className={cls} aria-hidden>
         <rect width="30" height="20" fill="#AA151B" />
         <rect y="5" width="30" height="10" fill="#F1BF00" />
+      </svg>
+    );
+  if (market === "DE")
+    return (
+      <svg viewBox="0 0 30 18" preserveAspectRatio="none" className={cls} aria-hidden>
+        <rect width="30" height="6" fill="#000" />
+        <rect y="6" width="30" height="6" fill="#DD0000" />
+        <rect y="12" width="30" height="6" fill="#FFCE00" />
+      </svg>
+    );
+  if (market === "FR")
+    return (
+      <svg viewBox="0 0 30 20" className={cls} aria-hidden>
+        <rect width="10" height="20" fill="#002654" />
+        <rect x="10" width="10" height="20" fill="#fff" />
+        <rect x="20" width="10" height="20" fill="#CE1126" />
       </svg>
     );
   if (market === "US")

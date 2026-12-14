@@ -103,6 +103,100 @@ Los resultados son orientativos y no sustituyen un presupuesto profesional ni un
 
 Results are indicative and don't replace a professional quote or technical study.`,
     },
+    de: {
+      title: "Methodik & Quellen",
+      description: "Wie Selfree Investition, Einsparungen und Selbstversorgung berechnet und woher die Daten stammen.",
+      body: `## Grundsätze
+
+- **Wir erfinden keine Zahlen.** Jede Zahl im Bericht zeigt, ob sie ein *geprüfter Wert*, eine *Referenzschätzung*, *deine Angabe* oder eine *Annahme* der Methode ist.
+- **Fehlen Daten, sagen wir es.** Posten ohne Daten werden nicht in die Summen eingerechnet, und du wirst gebeten, sie einzugeben.
+- **Quellen pro Land und Region konfigurierbar.** Die Daten werden im Verwaltungsbereich mit Quelle und Datum gepflegt.
+
+## Arten von Werten
+
+| Art | Bedeutung |
+|---|---|
+| Geprüfter Wert | Aus einer offiziellen oder autorisierten Quelle, vom Team geprüft. |
+| Referenzschätzung | Referenzwert mit Quelle, noch nicht geprüft oder ungefähr. |
+| Deine Angabe | Ein von dir eingegebener Wert; er ersetzt den Länderwert. |
+| Annahme | Eine technische Auslegungsregel (kein Preis), änderbar und im Bericht sichtbar. |
+
+## Wichtigste Berechnungen
+
+- **Haushaltsgröße:** modifizierte OECD-Äquivalenzskala (1 / 0,5 / 0,3).
+- **Solar:** kWp = Jahresverbrauch × Deckung ÷ Jahresertrag pro kWp. Ohne Speicher ist die Deckung auf den direkten Eigenverbrauch begrenzt (Annahme).
+- **Speicher:** kWh = Tagesverbrauch × Deckung × Autonomietage ÷ Entladetiefe.
+- **Regenwasser:** m³/Jahr = Dachfläche × Niederschlag (mm) × Abflussbeiwert ÷ 1000.
+- **Ernährung:** Deckung je Szenario auf ein realistisches Maß begrenzt; Gartenfläche proportional zu den Äquivalenz-Erwachsenen.
+- **Einsparung:** Differenz der Ausgaben für Energie, Wasser und Lebensmittel vorher und nachher.
+- **Amortisation:** Investition in Ausrüstung ÷ jährliche Nettoeinsparung (nach Wartung). Ohne Grundstück und Umbauten.
+- **Empfohlenes Einkommen:** monatliche Kosten nach dem Projekt × (1 + Sicherheitspuffer), optional plus die Ersparnis, die nötig ist, um die Investition in N Jahren zu finanzieren.
+- **Gesamte Selbstversorgung:** Deckung bei Energie, Wasser und Ernährung, gewichtet nach Ausgaben.
+
+## Szenarien
+
+- **Sparsam:** Solar ohne Speicher, einfache Regenwassernutzung und ein kleiner Garten.
+- **Ausgewogen:** erreicht dein Ziel mit Speicher, Filterung und Hühnern (ländliche Lage).
+- **Komplett:** dein Ziel mit Reserve: mehr Speichertage, größere Solaranlage, Generator (Ziele ≥ 75 %), Gewächshaus, Haltbarmachen und ein Brunnen, wenn der Regen nicht reicht.
+
+## Empfohlene Quellen für Länderdaten
+
+- Solarertrag: PVGIS (Europäische Kommission) oder NREL PVWatts (USA).
+- Strompreise: Eurostat, nationale Energieregulierer, EIA (USA).
+- Löhne und Haushaltsausgaben: nationale Statistikämter, Eurostat, OECD.
+- Niederschlag: nationale Wetterdienste.
+
+## Grenzen
+
+Die Ergebnisse sind Richtwerte und ersetzen kein Fachangebot und keine technische Planung.`,
+    },
+    fr: {
+      title: "Méthodologie et sources",
+      description: "Comment Selfree calcule l’investissement, les économies et l’autonomie, et d’où viennent les données.",
+      body: `## Principes
+
+- **Nous n’inventons pas de chiffres.** Chaque chiffre du rapport indique s’il s’agit d’une *donnée vérifiée*, d’une *estimation de référence*, de *votre donnée* ou d’une *hypothèse* de la méthode.
+- **S’il manque une donnée, nous le disons.** Les postes sans données sont exclus des totaux et vous êtes invité à les saisir.
+- **Sources configurables par pays et région.** Les données sont gérées depuis le panneau d’administration avec leur source et leur date.
+
+## Types de valeurs
+
+| Type | Signification |
+|---|---|
+| Donnée vérifiée | Issue d’une source officielle ou autorisée, revue par l’équipe. |
+| Estimation de référence | Valeur de référence sourcée, en attente de vérification ou approximative. |
+| Votre donnée | Une valeur que vous avez saisie ; elle remplace celle du pays. |
+| Hypothèse | Une règle technique de dimensionnement (pas un prix), modifiable et affichée dans le rapport. |
+
+## Calculs principaux
+
+- **Taille du foyer :** échelle d’équivalence OCDE modifiée (1 / 0,5 / 0,3).
+- **Solaire :** kWc = consommation annuelle × couverture ÷ production annuelle par kWc. Sans batteries, la couverture est limitée à l’autoconsommation directe (hypothèse).
+- **Batteries :** kWh = consommation journalière × couverture × jours d’autonomie ÷ profondeur de décharge.
+- **Eau de pluie :** m³/an = surface de toit × pluviométrie (mm) × coefficient de ruissellement ÷ 1000.
+- **Alimentation :** couverture plafonnée à un niveau réaliste selon le scénario ; surface de potager proportionnelle aux adultes équivalents.
+- **Économies :** différence des dépenses d’énergie, d’eau et d’alimentation avant et après.
+- **Retour sur investissement :** investissement en équipement ÷ économie annuelle nette (après entretien). Hors terrain et travaux.
+- **Revenu recommandé :** coûts mensuels après le projet × (1 + marge de sécurité), plus en option l’épargne nécessaire pour financer l’investissement en N années.
+- **Autonomie globale :** couverture en énergie, eau et alimentation pondérée par les dépenses.
+
+## Scénarios
+
+- **Économique :** solaire sans batteries, récupération d’eau de pluie simple et petit potager.
+- **Équilibré :** atteint votre objectif avec batteries, filtration et poules (en milieu rural).
+- **Complet :** votre objectif avec marge : plus de jours de batterie, solaire surdimensionné, groupe électrogène (objectifs ≥ 75 %), serre, conserves et un puits si la pluie ne suffit pas.
+
+## Sources recommandées pour les données par pays
+
+- Production solaire : PVGIS (Commission européenne) ou NREL PVWatts (États-Unis).
+- Prix de l’électricité : Eurostat, régulateurs nationaux de l’énergie, EIA (États-Unis).
+- Salaires et dépenses des ménages : instituts nationaux de statistique, Eurostat, OCDE.
+- Pluviométrie : services météorologiques nationaux.
+
+## Limites
+
+Les résultats sont indicatifs et ne remplacent ni un devis professionnel ni une étude technique.`,
+    },
   },
   privacy: {
     es: {
@@ -161,6 +255,62 @@ We only share your data with the companies you explicitly select in the quote fo
 
 You can exercise your rights of access, rectification, erasure, objection, restriction and portability, and withdraw consent, by writing to [email]. You can also complain to your data protection authority.`,
     },
+    de: {
+      title: "Datenschutzerklärung",
+      description: "Wie Selfree deine personenbezogenen Daten gemäß DSGVO verarbeitet.",
+      body: `> Basisvorlage: Angaben in eckigen Klammern ergänzen und vor der Veröffentlichung rechtlich prüfen lassen.
+
+## Verantwortlicher
+
+[Name oder Firma] · [Steuernummer] · [Anschrift] · [E-Mail für Datenschutz]
+
+## Was wir verarbeiten und warum
+
+| Verarbeitung | Daten | Rechtsgrundlage | Speicherdauer |
+|---|---|---|---|
+| Rechner | Antworten im Formular (keine identifizierenden Daten) | Berechtigtes Interesse (Erbringung des Dienstes) | 24 Monate |
+| Angebotsanfragen | Name, E-Mail, Telefon, Projektbeschreibung | Ausdrückliche Einwilligung | Bis zu 24 Monate oder bis zum Widerruf |
+| Weitergabe an Unternehmen | Die obigen Daten, nur an von dir ausgewählte Unternehmen | Ausdrückliche Einwilligung | Gemäß der Richtlinie jedes Unternehmens |
+| Newsletter | E-Mail | Einwilligung | Bis zur Abmeldung |
+| Unternehmensanfragen | Berufliche Kontaktdaten | Vorvertragliche Maßnahmen | 24 Monate |
+| Sicherheit und Betrugsschutz | Nicht umkehrbarer IP-Hash | Berechtigtes Interesse | 12 Monate |
+
+## Empfänger
+
+Wir geben deine Daten nur an die Unternehmen weiter, die du im Angebotsformular ausdrücklich auswählst. Technische Dienstleister (Hosting, E-Mail) handeln als Auftragsverarbeiter.
+
+## Deine Rechte
+
+Du kannst deine Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einschränkung und Datenübertragbarkeit ausüben und deine Einwilligung widerrufen, indem du an [E-Mail] schreibst. Du kannst dich auch bei deiner Datenschutzbehörde beschweren.`,
+    },
+    fr: {
+      title: "Politique de confidentialité",
+      description: "Comment Selfree traite vos données personnelles conformément au RGPD.",
+      body: `> Modèle de base : complétez les informations entre crochets et faites-le relire par un conseiller juridique avant publication.
+
+## Responsable du traitement
+
+[Nom ou raison sociale] · [Numéro d’identification fiscale] · [Adresse] · [E-mail de contact confidentialité]
+
+## Ce que nous traitons et pourquoi
+
+| Traitement | Données | Base légale | Conservation |
+|---|---|---|---|
+| Calculateur | Réponses au formulaire (aucune donnée identifiante) | Intérêt légitime (fourniture du service) | 24 mois |
+| Demandes de devis | Nom, e-mail, téléphone, description du projet | Consentement explicite | Jusqu’à 24 mois ou jusqu’au retrait du consentement |
+| Partage avec des entreprises | Les données ci-dessus, uniquement avec les entreprises que vous choisissez | Consentement explicite | Selon la politique de chaque entreprise |
+| Newsletter | E-mail | Consentement | Jusqu’à la désinscription |
+| Demandes des entreprises | Coordonnées professionnelles | Mesures précontractuelles | 24 mois |
+| Sécurité et lutte contre la fraude | Empreinte irréversible de l’IP | Intérêt légitime | 12 mois |
+
+## Destinataires
+
+Nous ne partageons vos données qu’avec les entreprises que vous sélectionnez explicitement dans le formulaire de devis. Les prestataires techniques (hébergement, e-mail) agissent en tant que sous-traitants.
+
+## Vos droits
+
+Vous pouvez exercer vos droits d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité, et retirer votre consentement, en écrivant à [e-mail]. Vous pouvez aussi introduire une réclamation auprès de votre autorité de protection des données.`,
+    },
   },
   cookies: {
     es: {
@@ -205,6 +355,48 @@ Affiliate link clicks and page views are logged on our server without cookies: w
 
 You can change your choice at any time by clearing your browser cookies or from the cookie notice.`,
     },
+    de: {
+      title: "Cookie-Richtlinie",
+      description: "Welche Cookies Selfree verwendet und wie du sie verwaltest.",
+      body: `## Notwendige Cookies (immer aktiv)
+
+| Cookie | Zweck | Dauer |
+|---|---|---|
+| selfora_lang | Deine Sprache speichern | 1 Jahr |
+| selfree_market | Das gewählte Einkaufsland speichern (Shops und Produkte) | 1 Jahr |
+| selfora_consent | Deine Cookie-Auswahl speichern | 6 Monate |
+| selfora_admin | Sitzung im Verwaltungsbereich (nur autorisiertes Personal) | 8 Stunden |
+
+## Optionale Cookies (nur mit deiner Einwilligung)
+
+- **Analyse** (Google Analytics 4 oder Plausible, falls aktiviert): zusammengefasste Nutzungsmessung.
+- **Werbung** (Google AdSense, falls aktiviert): Anzeige von Werbung.
+
+Klicks auf Affiliate-Links und Seitenaufrufe werden ohne Cookies auf unserem Server erfasst: Wir speichern Seite, Sprache, Einkaufsland, verweisende Website und Gerätetyp mit einer nicht umkehrbaren Tageskennung, die dich von einem Tag zum nächsten nicht wiedererkennen kann. Deine IP speichern wir nicht.
+
+Du kannst deine Wahl jederzeit ändern, indem du die Cookies deines Browsers löschst oder über den Cookie-Hinweis.`,
+    },
+    fr: {
+      title: "Politique de cookies",
+      description: "Quels cookies Selfree utilise et comment les gérer.",
+      body: `## Cookies nécessaires (toujours actifs)
+
+| Cookie | Finalité | Durée |
+|---|---|---|
+| selfora_lang | Mémoriser votre langue | 1 an |
+| selfree_market | Mémoriser le pays d’achat choisi (boutiques et produits) | 1 an |
+| selfora_consent | Mémoriser votre choix sur les cookies | 6 mois |
+| selfora_admin | Session du panneau d’administration (personnel autorisé uniquement) | 8 heures |
+
+## Cookies optionnels (uniquement avec votre consentement)
+
+- **Mesure d’audience** (Google Analytics 4 ou Plausible, si activé) : mesure agrégée de l’utilisation.
+- **Publicité** (Google AdSense, si activé) : affichage d’annonces.
+
+Les clics sur les liens d’affiliation et les pages vues sont enregistrés sur notre serveur sans cookies : nous conservons la page, la langue, le pays d’achat, le site d’origine et le type d’appareil, avec un identifiant journalier irréversible qui ne permet pas de vous reconnaître d’un jour à l’autre. Nous ne conservons pas votre IP.
+
+Vous pouvez modifier votre choix à tout moment en supprimant les cookies de votre navigateur ou depuis le bandeau cookies.`,
+    },
   },
   "legal-notice": {
     es: {
@@ -248,6 +440,48 @@ Some links are affiliate links: if you buy through them we may earn a commission
 ## Intellectual property
 
 The content, design and Selfree brand belong to their owner or are used under licence.`,
+    },
+    de: {
+      title: "Impressum",
+      description: "Rechtliche Angaben zum Betreiber von Selfree und Nutzungsbedingungen.",
+      body: `> Basisvorlage: Angaben in eckigen Klammern vor der Veröffentlichung ergänzen.
+
+## Betreiber
+
+[Name oder Firma] · [Steuernummer] · [Anschrift] · [E-Mail] · [Registerangaben, falls zutreffend]
+
+## Nutzungsbedingungen
+
+Die Informationen und Berechnungen von Selfree sind Richtwerte und stellen keine technische, finanzielle oder rechtliche Beratung dar. Hol dir vor jeder Investition Angebote und fachlichen Rat ein.
+
+## Affiliate-Links und Sponsoring
+
+Einige Links sind Affiliate-Links: Wenn du darüber kaufst, erhalten wir möglicherweise eine Provision, ohne Mehrkosten für dich. Als Amazon-Partner verdient Selfree an qualifizierten Verkäufen. Gesponserte Unternehmen sind immer als „Gesponsert“ gekennzeichnet. Sponsoring beeinflusst die Ergebnisse des Rechners nicht.
+
+## Geistiges Eigentum
+
+Inhalte, Design und die Marke Selfree gehören ihrem Inhaber oder werden unter Lizenz verwendet.`,
+    },
+    fr: {
+      title: "Mentions légales",
+      description: "Informations légales sur l’éditeur de Selfree et conditions d’utilisation.",
+      body: `> Modèle de base : complétez les informations entre crochets avant publication.
+
+## Éditeur
+
+[Nom ou raison sociale] · [Numéro d’identification fiscale] · [Adresse] · [E-mail] · [Immatriculation, le cas échéant]
+
+## Conditions d’utilisation
+
+Les informations et calculs de Selfree sont indicatifs et ne constituent pas un conseil technique, financier ou juridique. Demandez des devis et l’avis d’un professionnel avant tout investissement.
+
+## Affiliation et parrainage
+
+Certains liens sont des liens d’affiliation : si vous achetez par leur intermédiaire, nous pouvons percevoir une commission, sans surcoût pour vous. En tant que Partenaire Amazon, Selfree réalise un bénéfice sur les achats remplissant les conditions requises. Les entreprises sponsorisées sont toujours signalées « Sponsorisé ». Le parrainage n’influence pas les résultats du calculateur.
+
+## Propriété intellectuelle
+
+Les contenus, le design et la marque Selfree appartiennent à leur titulaire ou sont utilisés sous licence.`,
     },
   },
 };

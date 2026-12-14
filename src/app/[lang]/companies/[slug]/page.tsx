@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, path } from "@/lib/i18n/config";
-import { getDict } from "@/lib/i18n";
+import { countryName, getDict } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { activeTier, getCompany, getCountries } from "@/lib/data";
 import { Breadcrumbs, SponsorBadge, DataBadge } from "@/components/ui";
@@ -23,7 +23,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
   if (!c) notFound();
   const d = getDict(lang);
   const tier = activeTier(c);
-  const names = Object.fromEntries(getCountries(false).map((k) => [k.code, lang === "es" ? k.nameEs : k.nameEn]));
+  const names = Object.fromEntries(getCountries(false).map((k) => [k.code, countryName(k, lang)]));
   const services = lang === "es" ? c.servicesEs : c.servicesEn;
   const ld = {
     "@context": "https://schema.org",

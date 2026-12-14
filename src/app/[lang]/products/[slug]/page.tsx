@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale, path } from "@/lib/i18n/config";
+import { isLocale, path, L } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
 import { getProduct, listProducts, localizeProduct } from "@/lib/data";
@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
               <div className="mt-3 flex flex-wrap gap-2">
                 {amazon.map((s) => (
                   <a key={s.i} href={`/go/amazon?p=${encodeURIComponent(p.slug)}&i=${s.i}&lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-secondary">
-                    {s[lang]}
+                    {L(lang, s)}
                     <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M4 2h6v6M10 2 3 9" /></svg>
                   </a>
                 ))}
@@ -101,8 +101,8 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
           <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {picks.map((m) => (
               <li key={m.i} className="card lift flex flex-col p-6">
-                <h3 className="text-xl font-bold">{m.name[lang]}</h3>
-                <p className="mt-2 flex-1 text-[15px] leading-6 text-ink-muted">{m.why[lang]}</p>
+                <h3 className="text-xl font-bold">{L(lang, m.name)}</h3>
+                <p className="mt-2 flex-1 text-[15px] leading-6 text-ink-muted">{L(lang, m.why)}</p>
                 <p className="mt-3 text-[12px] text-ink-muted">
                   {d.products.picksSource}:{" "}
                   <a href={m.source.url} target="_blank" rel="noopener nofollow" className="underline decoration-leaf underline-offset-2 hover:text-forest">{m.source.name}</a>

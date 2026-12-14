@@ -2,7 +2,7 @@
 import { useActionState } from "react";
 import { submitCompanyApplication } from "@/app/actions";
 import { FormMessage, SpamGuard } from "@/components/forms";
-import type { Locale } from "@/lib/i18n/config";
+import { LOCALE_META, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 
 export default function CompanyApplicationForm({ lang, countries, categories }: { lang: Locale; countries: { code: string; name: string }[]; categories: { id: string; label: string }[] }) {
@@ -20,7 +20,7 @@ export default function CompanyApplicationForm({ lang, countries, categories }: 
       <label><span className="label">{d.quote.phone}</span><input name="phone" className="input" maxLength={40} /></label>
       <label><span className="label">{d.companies.website}</span><input name="site" type="text" inputMode="url" autoComplete="url" placeholder="www.tuempresa.com" className="input" maxLength={300} /></label>
       <label><span className="label">{d.common.country} *</span>
-        <select name="country" className="input" defaultValue={lang === "es" ? "ES" : "US"}>{countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select>
+        <select name="country" className="input" defaultValue={LOCALE_META[lang].defaultCountry}>{countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select>
       </label>
       <fieldset className="sm:col-span-2"><legend className="label">{f.categories}</legend>
         <div className="grid gap-2 sm:grid-cols-2">{categories.map((c) => (

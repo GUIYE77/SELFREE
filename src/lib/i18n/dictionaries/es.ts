@@ -19,7 +19,7 @@ const es = {
     country: "País de compra",
     countryHint: "Te mostramos productos y tiendas de este país",
     search: "Buscar",
-    countries: { ES: "España", US: "Estados Unidos", CA: "Canadá", UK: "Reino Unido", IE: "Irlanda", AU: "Australia" },
+    countries: { ES: "España", US: "Estados Unidos", CA: "Canadá", UK: "Reino Unido", IE: "Irlanda", AU: "Australia", DE: "Alemania", FR: "Francia" },
   },
   areas: {
     energy: { title: "Energía independiente", short: "Energía", desc: "Paneles solares, baterías, inversores y generadores para producir tu propia electricidad." },
@@ -394,7 +394,7 @@ const es = {
     affiliateNote: "Enlace de afiliado: si compras, podemos recibir una comisión sin coste para ti.",
     genericNote: "Ficha orientativa del tipo de producto. Compara modelos concretos antes de comprar.",
     amazonTitle: "Buscar en {store}",
-    stores: { ES: "Amazon España", US: "Amazon EE. UU.", CA: "Amazon Canadá", UK: "Amazon Reino Unido", AU: "Amazon Australia", IE: "Amazon Irlanda" },
+    stores: { ES: "Amazon España", US: "Amazon EE. UU.", CA: "Amazon Canadá", UK: "Amazon Reino Unido", AU: "Amazon Australia", IE: "Amazon Irlanda", DE: "Amazon Alemania", FR: "Amazon Francia" },
     picksTitle: "Modelos recomendados",
     picksIntro: "Elegidos a partir de pruebas y comparativas publicadas. Comprueba que el modelo encaja con tu instalación antes de comprar.",
     picksSource: "Fuente",

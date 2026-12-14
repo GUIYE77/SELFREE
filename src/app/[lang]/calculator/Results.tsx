@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { recommendedKinds, type CalcInput, type CalcOutput, type ScenarioId, type ScenarioResult } from "@/lib/calc/engine";
 import { COUNTRY_DATA_KEYS, METHOD_PARAM_LABELS, unitLabel, type MethodParams } from "@/lib/calc/params";
-import { path, type Locale } from "@/lib/i18n/config";
+import { L, path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, fmtNum, fmtPct, getDict, t } from "@/lib/i18n";
 import type { CountryOption } from "./Calculator";
 import { STEP_FOR_INPUT, stepForKey } from "./steps";
@@ -113,7 +113,7 @@ export default function Results({
             {[...allMissing].map((k) => (
               <li key={k}>
                 <button className="chip lift-sm bg-white text-amber-900 ring-1 ring-amber-200 hover:ring-amber-400" onClick={() => onEdit(stepForKey(k), true)}>
-                  {keyMeta[k]?.[lang] ?? k}
+                  {(keyMeta[k] ? L(lang, keyMeta[k]) : undefined) ?? k}
                 </button>
               </li>
             ))}
@@ -230,15 +230,15 @@ export default function Results({
               [
                 [R.sizing.pv, s.sizing.pvKwpNew > 0 ? `${fmtNum(s.sizing.pvKwpNew, lang)} kWp` : null],
                 [R.sizing.battery, s.sizing.batteryKwhNew > 0 ? `${fmtNum(s.sizing.batteryKwhNew, lang)} kWh` : null],
-                [R.sizing.generator, s.sizing.generator ? (lang === "es" ? "Sí" : "Yes") : null],
-                [R.sizing.rain, s.sizing.rainYieldM3Year !== null ? `${fmtNum(s.sizing.rainYieldM3Year, lang, 0)} m³/${lang === "es" ? "año" : "yr"}` : null],
+                [R.sizing.generator, s.sizing.generator ? L(lang, { es: "Sí", en: "Yes", de: "Ja", fr: "Oui" }) : null],
+                [R.sizing.rain, s.sizing.rainYieldM3Year !== null ? `${fmtNum(s.sizing.rainYieldM3Year, lang, 0)} m³/${L(lang, { es: "año", en: "yr", de: "Jahr", fr: "an" })}` : null],
                 [R.sizing.tank, s.sizing.tankM3New > 0 ? `${fmtNum(s.sizing.tankM3New, lang)} m³` : null],
-                [R.sizing.filtration, s.sizing.filtration ? (lang === "es" ? "Sí" : "Yes") : null],
-                [R.sizing.well, s.sizing.well ? (lang === "es" ? "Sí" : "Yes") : null],
+                [R.sizing.filtration, s.sizing.filtration ? L(lang, { es: "Sí", en: "Yes", de: "Ja", fr: "Oui" }) : null],
+                [R.sizing.well, s.sizing.well ? L(lang, { es: "Sí", en: "Yes", de: "Ja", fr: "Oui" }) : null],
                 [R.sizing.garden, s.sizing.gardenM2 > 0 ? `${fmtNum(s.sizing.gardenM2, lang, 0)} m²` : null],
-                [R.sizing.greenhouse, s.sizing.greenhouse ? (lang === "es" ? "Sí" : "Yes") : null],
-                [R.sizing.animals, s.sizing.animals ? (lang === "es" ? "Sí" : "Yes") : null],
-                [R.sizing.preservation, s.sizing.preservation ? (lang === "es" ? "Sí" : "Yes") : null],
+                [R.sizing.greenhouse, s.sizing.greenhouse ? L(lang, { es: "Sí", en: "Yes", de: "Ja", fr: "Oui" }) : null],
+                [R.sizing.animals, s.sizing.animals ? L(lang, { es: "Sí", en: "Yes", de: "Ja", fr: "Oui" }) : null],
+                [R.sizing.preservation, s.sizing.preservation ? L(lang, { es: "Sí", en: "Yes", de: "Ja", fr: "Oui" }) : null],
                 [R.sizing.land, s.sizing.landM2 > 0 ? `${fmtNum(s.sizing.landM2, lang, 0)} m²` : null],
               ] as [string, string | null][]
             )
@@ -273,7 +273,7 @@ export default function Results({
               r ? (
                 <li key={r.key} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <span>
-                    {keyMeta[r.key]?.[lang]}
+                    {keyMeta[r.key] ? L(lang, keyMeta[r.key]) : null}
                     {r.source && (
                       <span className="block text-[11px] text-ink-muted">
                         {r.sourceUrl ? <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{r.source}</a> : r.source}
@@ -303,7 +303,7 @@ export default function Results({
           <ul className="divide-y divide-sand-200 text-sm">
             {(Object.keys(METHOD_PARAM_LABELS) as (keyof MethodParams)[]).map((k) => (
               <li key={k} className="flex items-center justify-between gap-3 py-2">
-                <span className="text-ink-muted">{METHOD_PARAM_LABELS[k][lang]}</span>
+                <span className="text-ink-muted">{L(lang, METHOD_PARAM_LABELS[k])}</span>
                 <span className="tabular-nums font-medium">{fmtNum(output.params[k], lang, 3)}</span>
               </li>
             ))}
@@ -474,7 +474,7 @@ function MonthlyChart({ s, lang, money }: { s: ScenarioResult; lang: Locale; mon
         })}
       </div>
       <p className="mt-3 text-xs text-ink-muted">
-        {R.lines.housing}: {money(s.monthlyAfter.housing)} · {R.lines.other}: {money(s.monthlyAfter.other)} — {lang === "es" ? "no cambian con el proyecto" : "unchanged by the project"}
+        {R.lines.housing}: {money(s.monthlyAfter.housing)} · {R.lines.other}: {money(s.monthlyAfter.other)} — {L(lang, { es: "no cambian con el proyecto", en: "unchanged by the project", de: "ändern sich durch das Projekt nicht", fr: "inchangés par le projet" })}
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
         <div className="rounded-xl bg-sand/70 p-3"><span className="text-ink-muted">{R.before}</span> <b className="float-right tabular-nums text-forest">{money(s.monthlyBefore.total)}</b></div>

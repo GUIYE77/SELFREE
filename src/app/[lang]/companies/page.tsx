@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, path } from "@/lib/i18n/config";
-import { getDict } from "@/lib/i18n";
+import { countryName, getDict } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { activeTier, getCountries, listCompanies } from "@/lib/data";
 import { COMPANY_CATEGORIES } from "@/lib/db/schema";
@@ -38,7 +38,7 @@ export default async function CompaniesPage({ params, searchParams }: { params: 
             <span className="label">{d.common.country}</span>
             <select name="country" defaultValue={country?.code ?? ""} className="input">
               <option value="">{d.companies.allCountries}</option>
-              {countries.map((c) => <option key={c.code} value={c.code}>{lang === "es" ? c.nameEs : c.nameEn}</option>)}
+              {countries.map((c) => <option key={c.code} value={c.code}>{countryName(c, lang)}</option>)}
             </select>
           </label>
           <label>

@@ -79,12 +79,13 @@ export async function logout() {
 export async function saveArticle(form: FormData) {
   const s = await requirePermission("articles.manage");
   const id = optNum(form, "id");
-  const lang = str(form, "lang") === "en" ? "en" : "es";
+  const rawLang = str(form, "lang");
+  const lang = (["es", "en", "de", "fr"] as const).find((l) => l === rawLang) ?? "es";
   const title = str(form, "title");
   const publish = str(form, "status") === "published";
   const data = {
-    lang: lang as "es" | "en",
-    slug: uniqueSlug("articles", slugify(str(form, "slug") || title), id, str(form, "lang") === "en" ? "en" : "es"),
+    lang,
+    slug: uniqueSlug("articles", slugify(str(form, "slug") || title), id, lang),
     translationKey: str(form, "translationKey") || slugify(title),
     title,
     seoTitle: str(form, "seoTitle") || title,

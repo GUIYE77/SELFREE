@@ -1,4 +1,4 @@
-export const LOCALES = ["es", "en"] as const;
+export const LOCALES = ["es", "en", "de", "fr"] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 export const isLocale = (x: string | undefined | null): x is Locale => !!x && (LOCALES as readonly string[]).includes(x);
@@ -8,21 +8,21 @@ export const isLocale = (x: string | undefined | null): x is Locale => !!x && (L
  * los valores son los segmentos públicos por idioma (SEO).
  */
 export const ROUTES = {
-  calculator: { es: "calculadora", en: "calculator" },
-  products: { es: "productos", en: "products" },
-  companies: { es: "empresas", en: "companies" },
-  quote: { es: "presupuesto", en: "quote" },
-  blog: { es: "blog", en: "blog" },
-  "for-companies": { es: "para-empresas", en: "for-companies" },
-  search: { es: "buscar", en: "search" },
-  methodology: { es: "metodologia", en: "methodology" },
-  privacy: { es: "privacidad", en: "privacy" },
-  cookies: { es: "cookies", en: "cookies" },
-  "legal-notice": { es: "aviso-legal", en: "legal-notice" },
-  "hub/energy": { es: "energia", en: "energy" },
-  "hub/water": { es: "agua", en: "water" },
-  "hub/food": { es: "alimentacion", en: "food" },
-  "hub/housing": { es: "vivienda", en: "housing" },
+  calculator: { es: "calculadora", en: "calculator", de: "rechner", fr: "calculateur" },
+  products: { es: "productos", en: "products", de: "produkte", fr: "produits" },
+  companies: { es: "empresas", en: "companies", de: "unternehmen", fr: "entreprises" },
+  quote: { es: "presupuesto", en: "quote", de: "angebot", fr: "devis" },
+  blog: { es: "blog", en: "blog", de: "blog", fr: "blog" },
+  "for-companies": { es: "para-empresas", en: "for-companies", de: "fuer-unternehmen", fr: "pour-entreprises" },
+  search: { es: "buscar", en: "search", de: "suche", fr: "recherche" },
+  methodology: { es: "metodologia", en: "methodology", de: "methodik", fr: "methodologie" },
+  privacy: { es: "privacidad", en: "privacy", de: "datenschutz", fr: "confidentialite" },
+  cookies: { es: "cookies", en: "cookies", de: "cookies", fr: "cookies" },
+  "legal-notice": { es: "aviso-legal", en: "legal-notice", de: "impressum", fr: "mentions-legales" },
+  "hub/energy": { es: "energia", en: "energy", de: "energie", fr: "energie" },
+  "hub/water": { es: "agua", en: "water", de: "wasser", fr: "eau" },
+  "hub/food": { es: "alimentacion", en: "food", de: "ernaehrung", fr: "alimentation" },
+  "hub/housing": { es: "vivienda", en: "housing", de: "wohnen", fr: "habitat" },
 } as const satisfies Record<string, Record<Locale, string>>;
 export type RouteKey = keyof typeof ROUTES;
 
@@ -60,4 +60,14 @@ export function internalFor(lang: Locale, seg: string): { internal: string; cano
 export const LOCALE_META: Record<Locale, { label: string; htmlLang: string; ogLocale: string; defaultCountry: string }> = {
   es: { label: "Español", htmlLang: "es", ogLocale: "es_ES", defaultCountry: "ES" },
   en: { label: "English", htmlLang: "en", ogLocale: "en_US", defaultCountry: "US" },
+  de: { label: "Deutsch", htmlLang: "de", ogLocale: "de_DE", defaultCountry: "DE" },
+  fr: { label: "Français", htmlLang: "fr", ogLocale: "fr_FR", defaultCountry: "FR" },
 };
+
+/** Intl locale per site language (numbers, currency, dates). */
+export const INTL_LOCALE: Record<Locale, string> = { es: "es-ES", en: "en-US", de: "de-DE", fr: "fr-FR" };
+
+/** Picks the text for the site language, falling back to English (then Spanish). */
+export function L<T>(lang: Locale, v: { es: T; en: T; de?: T; fr?: T }): T {
+  return (v as Record<string, T | undefined>)[lang] ?? v.en ?? v.es;
+}

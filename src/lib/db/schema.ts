@@ -219,7 +219,7 @@ export const articles = sqliteTable(
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
     slug: text("slug").notNull(),
-    lang: text("lang", { enum: ["es", "en"] }).notNull(),
+    lang: text("lang", { enum: ["es", "en", "de", "fr"] }).notNull(),
     translationKey: text("translation_key").notNull(),
     title: text("title").notNull(),
     seoTitle: text("seo_title").notNull(),

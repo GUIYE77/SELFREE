@@ -31,7 +31,7 @@ export default async function EditArticle({ params }: { params: Promise<{ id: st
           <Box title="Publicación">
             <div className="space-y-4">
               <Sel label="Estado" name="status" defaultValue={a?.status ?? "draft"} options={[["draft", "Borrador"], ["published", "Publicado"]]} />
-              <Sel label="Idioma" name="lang" defaultValue={a?.lang ?? "es"} options={[["es", "Español"], ["en", "English"]]} />
+              <Sel label="Idioma" name="lang" defaultValue={a?.lang ?? "es"} options={[["es", "Español"], ["en", "English"], ["de", "Deutsch"], ["fr", "Français"]]} />
               <Sel label="Categoría" name="category" defaultValue={a?.category} options={ARTICLE_CATEGORIES.map((c) => [c, cats[c]])} />
               <F label="Clave de traducción" name="translationKey" defaultValue={a?.translationKey} help="Igual en las versiones ES y EN del mismo artículo (hreflang)." />
               <Check label="Destacado en portada" name="featured" defaultChecked={a?.featured} />

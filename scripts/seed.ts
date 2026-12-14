@@ -10,6 +10,9 @@ import { SEED_COUNTRIES } from "./seed-data/countries";
 import { SEED_PRODUCTS } from "./seed-data/products";
 import { SEED_ARTICLES as BASE_ARTICLES, PREVIOUS_SEED_HASHES } from "./seed-data/articles";
 import { FUNDAMENTAL_ARTICLES } from "./seed-data/articles-fundamentals";
+import { DE_ARTICLES } from "./seed-data/articles-de";
+import { FR_ARTICLES } from "./seed-data/articles-fr";
+import type { Body } from "./seed-data/articles";
 const SEED_ARTICLES = [...BASE_ARTICLES, ...FUNDAMENTAL_ARTICLES];
 import { createHash } from "node:crypto";
 
@@ -31,9 +34,11 @@ for (const s of SEED_PRODUCTS) {
   }).onConflictDoNothing().run();
   p += r.changes;
 }
+const EXTRA: Record<"de" | "fr", Record<string, Body>> = { de: DE_ARTICLES, fr: FR_ARTICLES };
 for (const art of SEED_ARTICLES) {
-  for (const lang of ["es", "en"] as const) {
-    const b = art[lang];
+  for (const lang of ["es", "en", "de", "fr"] as const) {
+    const b = lang === "es" || lang === "en" ? art[lang] : EXTRA[lang][art.key];
+    if (!b) continue;
     const r = db.insert(schema.articles).values({
       slug: b.slug, lang, translationKey: art.key, title: b.title, seoTitle: b.seoTitle, metaDescription: b.meta, excerpt: b.excerpt,
       category: art.category, content: b.content, sources: art.sources, relatedProductSlugs: art.related,

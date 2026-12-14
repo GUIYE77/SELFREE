@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { isLocale } from "@/lib/i18n/config";
-import { getDict } from "@/lib/i18n";
+import { countryName, getDict } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { getCountries, getMethodParams, listProducts, localizeProduct } from "@/lib/data";
 import { db, schema } from "@/lib/db";
@@ -37,7 +37,7 @@ export default async function CalculatorPage({ params, searchParams }: { params:
   const countries: CountryOption[] = getCountries()
     .map((c) => ({
       code: c.code,
-      name: lang === "es" ? c.nameEs : c.nameEn,
+      name: countryName(c, lang),
       currency: c.currency,
       units: c.units,
       data: c.data,

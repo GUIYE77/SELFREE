@@ -98,11 +98,11 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
                 {l.label}
               </Link>
             ))}
-            <div className="mt-3 flex items-center justify-between gap-3">
+            <div className="mt-3 flex flex-col items-start gap-3">
               <div onClick={(e) => e.stopPropagation()}>
                 <LangSwitch lang={lang} pathname={pathname} label={nav.language} />
               </div>
-              <Link href={path(lang, "calculator")} className="btn-light">
+              <Link href={path(lang, "calculator")} className="btn-light w-full justify-center">
                 {nav.cta}
               </Link>
             </div>

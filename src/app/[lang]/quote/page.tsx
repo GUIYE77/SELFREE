@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { isLocale, path } from "@/lib/i18n/config";
-import { getDict } from "@/lib/i18n";
+import { LOCALE_META, isLocale, path } from "@/lib/i18n/config";
+import { countryName, getDict } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { AREA_TO_COMPANY_CATEGORIES, getCountries, listCompanies } from "@/lib/data";
 import { PageHero } from "@/components/ui";
@@ -26,7 +26,7 @@ export default async function QuotePage({
   const sp = await searchParams;
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
-  const countries = getCountries().map((c) => ({ code: c.code, name: lang === "es" ? c.nameEs : c.nameEn, currency: c.currency, regions: c.regions.map((r) => ({ code: r.code, name: r.name })) })).sort((a, b) => a.name.localeCompare(b.name, lang));
+  const countries = getCountries().map((c) => ({ code: c.code, name: countryName(c, lang), currency: c.currency, regions: c.regions.map((r) => ({ code: r.code, name: r.name })) })).sort((a, b) => a.name.localeCompare(b.name, lang));
   const companies = listCompanies({ acceptsQuotes: true }).map((c) => ({ id: c.id, name: c.name, countries: c.countries, regions: c.regions, categories: c.categories as string[] }));
   const preCompany = companies.find((c) => String(c.id) === sp.company);
   const area = (["energy", "water", "food", "housing"] as const).find((a) => a === sp.area) ?? (preCompany ? (Object.entries(AREA_TO_COMPANY_CATEGORIES).find(([, cats]) => cats.some((k) => preCompany.categories.includes(k)))?.[0] as "energy") : "energy") ?? "energy";
@@ -43,7 +43,7 @@ export default async function QuotePage({
           privacyHref={path(lang, "privacy")}
           initial={{
             area,
-            country: sp.country ?? preCompany?.countries[0] ?? (lang === "es" ? "ES" : "US"),
+            country: sp.country ?? preCompany?.countries[0] ?? LOCALE_META[lang].defaultCountry,
             region: sp.region ?? "",
             kwh: sp.kwh ?? "",
             calc: sp.calc ?? "",

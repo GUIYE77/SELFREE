@@ -5,7 +5,7 @@ import { runCalculation } from "@/app/actions";
 import type { CalcInput, CalcOutput, Goal } from "@/lib/calc/engine";
 import { COUNTRY_DATA_KEYS, unitLabel, type DataKey, type MethodParams } from "@/lib/calc/params";
 import type { CountryData } from "@/lib/db/schema";
-import type { Locale } from "@/lib/i18n/config";
+import { INTL_LOCALE, L, LOCALE_META, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 import Results, { type ProductLite } from "./Results";
 import { STEP_DATA } from "./steps";
@@ -54,7 +54,7 @@ export default function Calculator({
   const d = getDict(lang);
   const c = d.calc;
   const defaultCountry =
-    countries.find((x) => x.code === prefill?.country) ?? countries.find((x) => x.code === (lang === "es" ? "ES" : "US")) ?? countries[0];
+    countries.find((x) => x.code === prefill?.country) ?? countries.find((x) => x.code === LOCALE_META[lang].defaultCountry) ?? countries[0];
   const hasPrefill = !initial && prefill?.country !== undefined && defaultCountry?.code === prefill.country;
   const [input, setInput] = useState<CalcInput>(
     initial?.input ?? {
@@ -140,7 +140,7 @@ export default function Calculator({
     );
   }
 
-  const fmtPrice = (n: number) => `${n.toLocaleString(lang === "es" ? "es-ES" : "en-GB", { maximumFractionDigits: 3 })} ${country?.currency ?? ""}/kWh`;
+  const fmtPrice = (n: number) => `${n.toLocaleString(INTL_LOCALE[lang], { maximumFractionDigits: 3 })} ${country?.currency ?? ""}/kWh`;
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -291,9 +291,9 @@ export default function Calculator({
                   </div>
                   <div className="w-full sm:max-w-xs">
                     {billMode === "money" ? (
-                      <NumInput ariaLabel={s.bill} value={billMoney} onChange={setBillMoney} suffix={`${country?.currency ?? ""}/${lang === "es" ? "mes" : "month"}`} />
+                      <NumInput ariaLabel={s.bill} value={billMoney} onChange={setBillMoney} suffix={`${country?.currency ?? ""}/${L(lang, { es: "mes", en: "month", de: "Monat", fr: "mois" })}`} />
                     ) : (
-                      <NumInput ariaLabel={s.bill} value={input.energy.monthlyKwh} onChange={(v) => setIn("energy", { monthlyKwh: v })} suffix={lang === "es" ? "kWh/mes" : "kWh/month"} />
+                      <NumInput ariaLabel={s.bill} value={input.energy.monthlyKwh} onChange={(v) => setIn("energy", { monthlyKwh: v })} suffix={`kWh/${L(lang, { es: "mes", en: "month", de: "Monat", fr: "mois" })}`} />
                     )}
                   </div>
                 </div>
@@ -303,7 +303,7 @@ export default function Calculator({
                     : !refPrice
                       ? s.billNoPrice
                       : kwhFromBill !== null
-                        ? s.billConverted.replace("{kwh}", kwhFromBill.toLocaleString(lang === "es" ? "es-ES" : "en-GB")).replace("{price}", fmtPrice(refPrice))
+                        ? s.billConverted.replace("{kwh}", kwhFromBill.toLocaleString(INTL_LOCALE[lang])).replace("{price}", fmtPrice(refPrice))
                         : s.billHelpMoney}
                 </p>
               </Question>
@@ -544,7 +544,7 @@ function ReferenceData({
           return (
             <div key={k} className="grid items-center gap-2 rounded-xl bg-white p-3 sm:grid-cols-[1fr_auto_200px]">
               <div>
-                <p className="text-sm font-medium">{meta[k][lang]}</p>
+                <p className="text-sm font-medium">{L(lang, meta[k])}</p>
                 {has && dp?.source && <p className="text-[11px] text-ink-muted">{dp.source}{dp.updatedAt ? ` · ${dp.updatedAt}` : ""}</p>}
               </div>
               <div className="text-right text-sm">
@@ -560,7 +560,7 @@ function ReferenceData({
                 )}
               </div>
               <NumInput
-                ariaLabel={meta[k][lang]}
+                ariaLabel={L(lang, meta[k])}
                 value={override ?? null}
                 placeholder={has ? d.calc.manual.useMine : d.calc.manual.placeholderMissing}
                 suffix={unit}

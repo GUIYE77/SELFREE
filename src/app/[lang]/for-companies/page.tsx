@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
-import { getDict } from "@/lib/i18n";
+import { countryName, getDict } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { getCountries } from "@/lib/data";
 import { COMPANY_CATEGORIES } from "@/lib/db/schema";
@@ -21,7 +21,7 @@ export default async function ForCompanies({ params }: { params: Promise<{ lang:
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
   const f = d.forCompanies;
-  const countries = getCountries().map((c) => ({ code: c.code, name: lang === "es" ? c.nameEs : c.nameEn })).sort((a, b) => a.name.localeCompare(b.name));
+  const countries = getCountries().map((c) => ({ code: c.code, name: countryName(c, lang) })).sort((a, b) => a.name.localeCompare(b.name));
   return (
     <>
       <PageHero eyebrow={d.nav.forCompanies} title={f.title} sub={f.subtitle} />

@@ -1,15 +1,15 @@
 /**
- * Amazon affiliate links by market (Spain, United States, Canada, United Kingdom, Ireland and Australia).
+ * Amazon affiliate links by market (Spain, Germany, France, United States, Canada, United Kingdom, Ireland and Australia).
  *
  * These are amazon.es / amazon.com / amazon.ca / amazon.co.uk / amazon.ie / amazon.com.au searches, not specific product pages: no ASIN,
  * price, rating or availability is invented. When you pick a specific model with its
  * link, add it from the admin panel (field «Enlace de afiliado»).
  *
- * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») AMAZON_ASSOCIATE_TAG_UK («…-21»), AMAZON_ASSOCIATE_TAG_AU («…-22»), AMAZON_ASSOCIATE_TAG_IE and AMAZON_ASSOCIATE_TAG_CA («…-20»).
+ * Tags: AMAZON_ASSOCIATE_TAG_ES («…-21»), AMAZON_ASSOCIATE_TAG_US («…-20») AMAZON_ASSOCIATE_TAG_UK («…-21»), AMAZON_ASSOCIATE_TAG_AU («…-22»), AMAZON_ASSOCIATE_TAG_IE, AMAZON_ASSOCIATE_TAG_CA («…-20»), AMAZON_ASSOCIATE_TAG_DE and AMAZON_ASSOCIATE_TAG_FR («…-21»).
  */
 import type { Locale } from "./i18n/config";
 
-export type Market = "ES" | "US" | "CA" | "UK" | "AU" | "IE";
+export type Market = "ES" | "US" | "CA" | "UK" | "AU" | "IE" | "DE" | "FR";
 export const MARKETS: Record<Market, { host: string; tagEnv: string }> = {
   ES: { host: "www.amazon.es", tagEnv: "AMAZON_ASSOCIATE_TAG_ES" },
   US: { host: "www.amazon.com", tagEnv: "AMAZON_ASSOCIATE_TAG_US" },
@@ -17,19 +17,21 @@ export const MARKETS: Record<Market, { host: string; tagEnv: string }> = {
   UK: { host: "www.amazon.co.uk", tagEnv: "AMAZON_ASSOCIATE_TAG_UK" },
   AU: { host: "www.amazon.com.au", tagEnv: "AMAZON_ASSOCIATE_TAG_AU" },
   IE: { host: "www.amazon.ie", tagEnv: "AMAZON_ASSOCIATE_TAG_IE" },
+  DE: { host: "www.amazon.de", tagEnv: "AMAZON_ASSOCIATE_TAG_DE" },
+  FR: { host: "www.amazon.fr", tagEnv: "AMAZON_ASSOCIATE_TAG_FR" },
 };
 
-/** Default market per site language: Spanish → Amazon.es; English → Amazon.com. */
-export const defaultMarket = (lang: Locale): Market => (lang === "es" ? "ES" : "US");
+/** Default market per site language: Spanish → Amazon.es; German → Amazon.de; French → Amazon.fr; English → Amazon.com. */
+export const defaultMarket = (lang: Locale): Market => ({ es: "ES", de: "DE", fr: "FR", en: "US" } as const)[lang];
 
 /** Query per market; with no query for a market, that store isn't offered. */
 type Queries = Partial<Record<Market, string>>;
 
-export type AmazonSearch = { es: string; en: string; q: Queries };
+export type AmazonSearch = { es: string; en: string; de?: string; fr?: string; q: Queries };
 
 export type ModelPick = {
-  name: { es: string; en: string };
-  why: { es: string; en: string };
+  name: { es: string; en: string; de?: string; fr?: string };
+  why: { es: string; en: string; de?: string; fr?: string };
   source: { name: string; url: string };
   q: Queries;
 };
@@ -162,6 +164,157 @@ export const AMAZON_PICKS: Record<string, ModelPick[]> = {
 };
 
 /**
+ * Germany and France (amazon.de, amazon.fr): same 230 V plugs as Spain, so they get the EU selection of
+ * models; searches use the words people actually type there (Regentonne, Kaminofen, poêle à bois…).
+ */
+const DE_FR_SEARCHES: Record<string, [de: string, fr: string, DE: string, FR: string][]> = {
+  "paneles-solares-monocristalinos": [["Monokristalline Solarmodule", "Panneaux solaires monocristallins", "monokristallines Solarmodul", "panneau solaire monocristallin"]],
+  "inversor-hibrido": [["Hybrid-Wechselrichter", "Onduleurs hybrides", "Hybrid Wechselrichter", "onduleur hybride solaire"]],
+  "baterias-litio-lfp": [["LiFePO4-Akkus", "Batteries LiFePO4", "LiFePO4 Akku", "batterie lithium LiFePO4"]],
+  "regulador-de-carga-mppt": [["MPPT-Laderegler", "Régulateurs MPPT", "MPPT Laderegler", "régulateur de charge MPPT"]],
+  "generador-auxiliar": [["Inverter-Stromerzeuger", "Groupes électrogènes inverter", "Inverter Stromerzeuger", "groupe électrogène inverter"]],
+  "kit-recogida-agua-lluvia": [["Regenwassernutzung", "Récupération d’eau de pluie", "Regenwasser Fallrohrfilter", "collecteur eau de pluie gouttière"]],
+  "deposito-de-agua": [["Regentonnen und Zisternen", "Cuves d’eau de pluie", "Regentonne", "cuve récupération eau de pluie"]],
+  "bomba-de-agua": [["Brunnenpumpen", "Pompes de puits", "Tiefbrunnenpumpe", "pompe de puits immergée"]],
+  "sistema-filtracion-agua": [["Wasserfilter", "Filtration de l’eau", "Schwerkraft Wasserfilter", "filtre à eau par gravité"]],
+  "semillas-de-huerto": [["Gemüsesamen", "Graines potagères", "Gemüsesamen Bio", "graines potagères bio"]],
+  "herramientas-de-huerto": [["Gartenwerkzeug", "Outils de jardin", "Gartenwerkzeug Set", "outils de jardinage"]],
+  "riego-por-goteo": [["Tropfbewässerung", "Kits goutte-à-goutte", "Tropfbewässerung Set", "kit arrosage goutte à goutte"]],
+  invernadero: [["Gewächshäuser", "Serres", "Gewächshaus", "serre de jardin"]],
+  gallinero: [["Hühnerställe", "Poulaillers", "Hühnerstall", "poulailler"]],
+  "equipo-de-apicultura": [
+    ["Bienenbeuten", "Ruches", "Bienenbeute", "ruche Dadant"],
+    ["Imkeranzüge", "Combinaisons d’apiculteur", "Imkeranzug", "combinaison apiculteur"],
+    ["Smoker und Stockmeißel", "Enfumoirs et lève-cadres", "Imker Smoker Stockmeißel", "enfumoir apiculture lève-cadre"],
+  ],
+  "equipos-de-conservacion": [
+    ["Dörrautomaten", "Déshydrateurs", "Dörrautomat", "déshydrateur alimentaire"],
+    ["Vakuumierer", "Machines sous vide", "Vakuumierer", "machine sous vide"],
+    ["Einkochautomaten", "Stérilisateurs de bocaux", "Einkochautomat", "stérilisateur bocaux"],
+  ],
+  "aislamiento-termico": [["Wärmedämmung", "Isolation thermique", "Mineralwolle Dämmung", "laine minérale isolation"]],
+  "climatizacion-eficiente": [
+    ["Wärmepumpen", "Pompes à chaleur", "Split Klimaanlage Wärmepumpe", "climatisation réversible"],
+    ["Kamin- und Pelletöfen", "Poêles à bois et à granulés", "Kaminofen", "poêle à bois"],
+    ["Lüftung mit Wärmerückgewinnung", "VMC double flux", "dezentrale Lüftung Wärmerückgewinnung", "VMC double flux"],
+  ],
+  "calefaccion-de-biomasa": [
+    ["Kaminöfen", "Poêles à bois", "Kaminofen", "poêle à bois"],
+    ["Pelletöfen", "Poêles à granulés", "Pelletofen", "poêle à granulés"],
+    ["Holzfeuchtemessgeräte", "Humidimètres pour bois", "Holzfeuchtemessgerät", "humidimètre bois de chauffage"],
+    ["Spaltäxte", "Haches à fendre", "Spaltaxt", "hache à fendre"],
+  ],
+  "equipamiento-rural": [
+    ["Motorhacken", "Motobineuses", "Motorhacke", "motobineuse"],
+    ["Motorsensen", "Débroussailleuses", "Motorsense", "débroussailleuse"],
+    ["Kettensägen", "Tronçonneuses", "Kettensäge", "tronçonneuse"],
+  ],
+  "kit-de-herramientas": [
+    ["Akku-Bohrschrauber", "Perceuses sans fil", "Akku Schlagbohrschrauber", "perceuse visseuse sans fil"],
+    ["Multimeter", "Multimètres", "Multimeter", "multimètre"],
+    ["Werkzeugkoffer", "Mallettes à outils", "Werkzeugkoffer", "mallette à outils"],
+  ],
+};
+for (const [slug, rows] of Object.entries(DE_FR_SEARCHES)) {
+  rows.forEach(([de, fr, DE, FR], i) => {
+    const s = AMAZON_SEARCHES[slug]?.[i];
+    if (s) Object.assign(s, { de, fr }), Object.assign(s.q, { DE, FR });
+  });
+}
+
+type T2 = [name: string, why: string];
+/** EU picks shown in Germany and France: [query DE, query FR, German text, French text]. */
+const DE_FR_PICKS: Record<string, ([DE: string, FR: string, de: T2, fr: T2] | null)[]> = {
+  "paneles-solares-monocristalinos": [
+    ["LONGi Solarmodul", "panneau solaire LONGi", ["LONGi (monokristalline Module)", "Tier-1-Hersteller 2026 mit einem von Fraunhofer ISE bestätigten Rekord beim Modulwirkungsgrad und langen Produktgarantien."], ["LONGi (panneaux monocristallins)", "Fabricant Tier 1 en 2026, avec un record de rendement de module vérifié par le Fraunhofer ISE et de longues garanties produit."]],
+    ["AIKO Solarmodul", "panneau solaire AIKO", ["AIKO (Hochleistungsmodule)", "Tier-1-Hersteller, bekannt für den Wirkungsgrad seiner Zellen; laut einem Vergleich 25–30 Jahre Produktgarantie."], ["AIKO (panneaux haut rendement)", "Fabricant Tier 1 reconnu pour le rendement de ses cellules ; garantie produit de 25 à 30 ans selon un comparatif."]],
+  ],
+  "inversor-hibrido": [
+    ["Deye SUN-5K Hybrid Wechselrichter", "onduleur hybride Deye SUN-5K", ["Deye SUN-5K (Hybrid)", "Flexible, günstige Wahl für Solar mit Speicher: offenes System, funktioniert mit den meisten Akkus."], ["Deye SUN-5K (hybride)", "Choix souple et abordable pour le solaire avec batteries : écosystème ouvert, compatible avec la plupart des batteries."]],
+    ["Victron MultiPlus-II 48/5000", "Victron MultiPlus-II 48/5000", ["Victron MultiPlus-II", "Die Referenz für netzunabhängige Häuser: tiefste Integration mit Lithium-Akkus und sehr feine Steuerung; teurer."], ["Victron MultiPlus-II", "La référence pour les maisons autonomes : intégration la plus poussée avec les batteries lithium et pilotage très fin ; plus cher."]],
+  ],
+  "baterias-litio-lfp": [
+    ["LiThink 280Ah LiFePO4", "LiThink 280Ah LiFePO4", ["LiThink 280Ah LiFePO4", "Lieferte in einem Test mit 22 Modellen 110 % der angegebenen Kapazität; gewählt für 12-V-Anlagen mit großer Kapazität."], ["LiThink 280Ah LiFePO4", "A fourni 110 % de sa capacité annoncée lors d’un test de 22 modèles ; retenue pour les installations 12 V de grande capacité."]],
+    null,
+  ],
+  "regulador-de-carga-mppt": [
+    ["Victron SmartSolar MPPT 100/30", "Victron SmartSolar MPPT 100/30", ["Victron SmartSolar MPPT 100/30", "Erster in einem unabhängigen Leistungstest, Bluetooth mit App und 5 Jahre Garantie."], ["Victron SmartSolar MPPT 100/30", "Premier d’un test de puissance indépendant, Bluetooth avec appli et 5 ans de garantie."]],
+    ["EPEver Tracer 4210AN", "EPEver Tracer 4210AN", ["EPEver Tracer 4210AN", "Günstige Alternative: mehr Ampere pro Euro, 2 Jahre Garantie."], ["EPEver Tracer 4210AN", "Alternative économique : plus d’ampères par euro, 2 ans de garantie."]],
+  ],
+  "generador-auxiliar": [
+    ["Honda EU22i", "Honda EU22i", ["Honda EU22i (Inverter-Stromerzeuger)", "Der Maßstab für Zuverlässigkeit bei kompakten Invertern: leise, rund 21 kg, Motor aus der Profi-Serie."], ["Honda EU22i (groupe inverter)", "La référence de fiabilité parmi les inverters compacts : silencieux, environ 21 kg, moteur de série professionnelle."]],
+    ["Anker SOLIX C1000 Gen 2", "Anker SOLIX C1000 Gen 2", ["Anker SOLIX C1000 Gen 2 (Powerstation)", "Ohne Kraftstoff und geräuschlos für Stromausfälle und kleine Verbraucher; in Tests das beste Preis-Leistungs-Verhältnis für die meisten."], ["Anker SOLIX C1000 Gen 2 (station portable)", "Sans carburant ni bruit, pour les coupures et les petites charges ; meilleur rapport qualité-prix pour la plupart selon les tests."]],
+    ["EcoFlow DELTA 3 Plus", "EcoFlow DELTA 3 Plus", ["EcoFlow DELTA 3 Plus (Powerstation)", "Eine weitere Top-Empfehlung 2026; erweiterbar mit Zusatzakkus und Solarladung."], ["EcoFlow DELTA 3 Plus (station portable)", "Autre modèle très recommandé en 2026 ; extensible avec des batteries supplémentaires et recharge solaire."]],
+    ["Bluetti Elite 200 V2", "Bluetti Elite 200 V2", ["Bluetti Elite 200 V2 (Powerstation)", "Beste Powerstation insgesamt in den Tests von Popular Science."], ["Bluetti Elite 200 V2 (station portable)", "Meilleure station portable au global dans les tests de Popular Science."]],
+  ],
+  "kit-recogida-agua-lluvia": [
+    ["GRAF Fallrohrfilter", "GRAF filtre collecteur", ["GRAF Fallrohrfilter", "Verbindet das Fallrohr mit dem Tank und filtert Laub und Schmutz; von einem Spezialisten für Regenwassernutzung."], ["Filtre collecteur GRAF", "Relie la descente de gouttière à la cuve en filtrant feuilles et saletés ; d’un spécialiste de la récupération d’eau de pluie."]],
+  ],
+  "deposito-de-agua": [
+    ["GRAF Carat Zisterne", "cuve GRAF Carat", ["GRAF Carat (Erdtank)", "2.700 bis 56.000 l; der Klassiker zum Eingraben, für Regenwasser in Haus und Garten."], ["GRAF Carat (cuve enterrée)", "De 2 700 à 56 000 L ; la cuve enterrée classique pour l’eau de pluie de la maison et du jardin."]],
+    ["GRAF Platin Flachtank", "cuve GRAF Platin", ["GRAF Platin (Flachtank)", "1.500 bis 50.000 l bei geringer Einbautiefe; nützlich bei felsigem Boden oder hohem Grundwasser."], ["GRAF Platin (cuve plate)", "De 1 500 à 50 000 L avec une faible profondeur de fouille ; utile en sol rocheux ou avec une nappe haute."]],
+  ],
+  "bomba-de-agua": [
+    ["Gardena 6000/5 inox Tiefbrunnenpumpe", "Gardena 6000/5 inox pompe de puits", ["Gardena 6000/5 inox", "Tiefbrunnenpumpe: 6.000 l/h und 5 bar, Gehäuse aus Edelstahl."], ["Gardena 6000/5 inox", "Pompe pour puits profond : 6 000 l/h et 5 bar, corps en inox."]],
+    ["Grundfos SQ 3-55", "Grundfos SQ 3-55", ["Grundfos SQ 3-55", "Brunnenpumpe in Profiqualität: Edelstahl, bis 3.000 l/h und 56 m Förderhöhe."], ["Grundfos SQ 3-55", "Pompe de puits de gamme professionnelle : inox, jusqu’à 3 000 l/h et 56 m de hauteur manométrique."]],
+  ],
+  "sistema-filtracion-agua": [
+    ["Waterdrop King Tank", "Waterdrop King Tank", ["Waterdrop King Tank (Schwerkraftfilter)", "Bester Schwerkraftfilter in einem 6-wöchigen Test mit 7 Modellen; braucht keinen Strom."], ["Waterdrop King Tank (filtre par gravité)", "Meilleur filtre par gravité lors d’un test de 6 semaines sur 7 modèles ; sans électricité."]],
+  ],
+  "semillas-de-huerto": [null],
+  "herramientas-de-huerto": [
+    ["Fiskars Ergo Pflanzkelle", "Fiskars Ergo transplantoir", ["Fiskars Ergo (Pflanzkelle)", "Bestes Preis-Leistungs-Verhältnis in Tests: zuverlässig bei dicken Wurzeln und verdichtetem Boden."], ["Fiskars Ergo (transplantoir)", "Meilleur rapport qualité-prix dans les tests : fiable avec les grosses racines et les sols tassés."]],
+    ["Felco 2 Gartenschere", "Felco 2 sécateur", ["Felco 2 (Gartenschere)", "Beste Gartenschere insgesamt in den Tests von Reviewed."], ["Felco 2 (sécateur)", "Meilleur sécateur au global dans les tests de Reviewed."]],
+  ],
+  "riego-por-goteo": [
+    ["Gardena Micro-Drip Start-Set", "Gardena Micro-Drip kit de démarrage", ["Gardena Micro-Drip-System (Start-Set)", "Erweiterbar und kompatibel mit den Bewässerungscomputern der Marke; gut bewertet in Vergleichen."], ["Gardena Micro-Drip-System (kit de démarrage)", "Extensible et compatible avec les programmateurs d’arrosage de la marque ; bien noté dans les comparatifs."]],
+  ],
+  gallinero: [
+    ["Omlet Eglu Cube", "Omlet Eglu Cube", ["Omlet Eglu Cube", "In mehreren Tests für Robustheit und leichte Reinigung gelobt; teuer, Zubehör kostet extra."], ["Omlet Eglu Cube", "Salué pour sa solidité et son nettoyage facile dans plusieurs tests ; cher, accessoires en supplément."]],
+  ],
+  "equipos-de-conservacion": [
+    ["Excalibur Dörrautomat", "déshydrateur Excalibur", ["Excalibur (Dörrautomat)", "Klarer Sieger in den Tests von Cook's Illustrated; teuer, ohne Sichtfenster."], ["Excalibur (déshydrateur)", "Vainqueur net des tests de Cook's Illustrated ; cher, sans fenêtre."]],
+    ["Weck Einmachgläser", "bocaux Weck", ["Weck-Gläser", "Geeignet zum Einkochen im Wasserbad und unter Druck; hochwertiges, wiederverwendbares Glas."], ["Bocaux Weck", "Adaptés aux conserves au bain-marie et sous pression ; verre de grande qualité et réutilisable."]],
+    null, null, null,
+  ],
+  "calefaccion-de-biomasa": [
+    ["Fiskars X27 Spaltaxt", "Fiskars X27 hache à fendre", ["Fiskars X27 (Spaltaxt)", "Beste Axt insgesamt in den Tests von Bob Vila (19 Äxte, 38 Stunden Holzspalten) und beste günstige Spaltaxt bei GearJunkie. Langer Stiel, passt zu großen Personen."], ["Fiskars X27 (hache à fendre)", "Meilleure hache au global dans les tests de Bob Vila (19 haches, 38 heures de fendage) et meilleure hache à fendre économique chez GearJunkie. Long manche, adapté aux grandes personnes."]],
+    null,
+  ],
+  "equipamiento-rural": [
+    ["Husqvarna 440 Kettensäge", "Husqvarna 440 tronçonneuse", ["Husqvarna 440 (Benzin-Kettensäge)", "Beste Benzin-Kettensäge in den Tests von Reviewed: passende Größe für ein Haus mit Grundstück, kräftig und leicht zu starten."], ["Husqvarna 440 (tronçonneuse thermique)", "Meilleure tronçonneuse thermique dans les tests de Reviewed : taille adaptée à une maison avec terrain, puissante et facile à démarrer."]],
+    ["EGO Power+ CS1610E", "EGO Power+ CS1610E", ["EGO Power+ CS1610E (Akku-Kettensäge)", "Beste Akku-Kettensäge in den Tests von Reviewed (in den USA als CS1611): kein Benzingemisch, leiser und sofort startklar."], ["EGO Power+ CS1610E (tronçonneuse sans fil)", "Meilleure tronçonneuse sur batterie dans les tests de Reviewed (CS1611 aux États-Unis) : pas de mélange, moins de bruit, démarrage immédiat."]],
+  ],
+  "kit-de-herramientas": [
+    ["Fluke 117", "Fluke 117", ["Fluke 117 (Multimeter)", "Bestes Multimeter insgesamt: True RMS, berührungslose Spannungsprüfung und 3 Jahre Garantie."], ["Fluke 117 (multimètre)", "Meilleur multimètre au global : True RMS, détection de tension sans contact et 3 ans de garantie."]],
+    ["KAIWEETS HT118A", "KAIWEETS HT118A", ["KAIWEETS HT118A (Multimeter)", "Günstige True-RMS-Option für gelegentliche Nutzung zu Hause."], ["KAIWEETS HT118A (multimètre)", "Option True RMS économique pour un usage occasionnel à la maison."]],
+  ],
+};
+for (const [slug, rows] of Object.entries(DE_FR_PICKS)) {
+  rows.forEach((row, i) => {
+    const m = AMAZON_PICKS[slug]?.[i];
+    if (!m || !row) return;
+    const [DE, FR, [deName, deWhy], [frName, frWhy]] = row;
+    Object.assign(m.q, { DE, FR });
+    Object.assign(m.name, { de: deName, fr: frName });
+    Object.assign(m.why, { de: deWhy, fr: frWhy });
+  });
+}
+
+/** Models that make particular sense in France. */
+(AMAZON_PICKS["equipos-de-conservacion"] ??= []).push({
+  name: { es: "Tarros Le Parfait (con junta)", en: "Le Parfait jars (rubber seal)", fr: "Bocaux Le Parfait (à joint)", de: "Le Parfait Gläser (mit Dichtring)" },
+  why: {
+    es: "El tarro de cierre con junta y estribo clásico en Francia para conservas esterilizadas. La junta de goma se cambia en cada esterilización, que debe llegar al menos a 100 °C.",
+    en: "France's classic clamp-and-seal jar for sterilised preserves. Fit a new rubber seal every time, and sterilise at 100 °C or more.",
+    fr: "Le bocal à joint et étrier de référence en France pour les conserves stérilisées. Le joint en caoutchouc se change à chaque utilisation, et la stérilisation doit atteindre au moins 100 °C.",
+    de: "Das klassische französische Bügelglas für sterilisierte Konserven. Der Gummiring wird bei jedem Einkochen erneuert, und es muss mindestens 100 °C erreicht werden.",
+  },
+  source: { name: "Generali : stériliser des bocaux en verre", url: "https://www.generali.fr/actu/steriliser-bocaux-en-verre/" },
+  q: { FR: "bocaux Le Parfait Super" },
+});
+
+/**
  * Ireland: same plugs, voltage and everyday English as the UK, so it uses the UK search terms
  * and the UK selection of models (amazon.ie's catalogue is smaller: the search shows what's there).
  */
@@ -228,7 +381,7 @@ export function amazonUrl(market: Market, q: string) {
 
 /** Cookie where the visitor's chosen shopping country is kept (country selector in the header). */
 export const MARKET_COOKIE = "selfree_market";
-export const MARKET_LIST: Market[] = ["ES", "US", "CA", "UK", "IE", "AU"];
+export const MARKET_LIST: Market[] = ["ES", "DE", "FR", "US", "CA", "UK", "IE", "AU"];
 export const isMarket = (x: unknown): x is Market => typeof x === "string" && (MARKET_LIST as string[]).includes(x);
 
 /** Markets with an Associates tag configured: the ones you're an affiliate of. */
@@ -240,7 +393,7 @@ export const enabledMarkets = (): Market[] => MARKET_LIST.filter((m) => !!proces
  * (es-ES, en-US, en-CA, fr-CA, en-GB, en-AU, en-IE…) → site language. Only markets with a tag configured are used;
  * with no tag configured at all (local development) every market is allowed.
  */
-const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", CA: "CA", GB: "UK", UK: "UK", AU: "AU", IE: "IE" };
+const COUNTRY_TO_MARKET: Record<string, Market> = { ES: "ES", US: "US", CA: "CA", GB: "UK", UK: "UK", AU: "AU", IE: "IE", DE: "DE", AT: "DE", FR: "FR", BE: "FR", LU: "FR" };
 
 export function marketFor(headers: Headers, lang: Locale): Market {
   const enabled = enabledMarkets();

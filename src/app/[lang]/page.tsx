@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale, path } from "@/lib/i18n/config";
-import { getDict, t } from "@/lib/i18n";
+import { LOCALE_META, isLocale, path } from "@/lib/i18n/config";
+import { countryName, getDict, t } from "@/lib/i18n";
 import { getCountries, listCompanies } from "@/lib/data";
 import { getMedia } from "@/lib/media";
 import { AreaIcon, TrailLandscape } from "@/components/illustrations";
@@ -19,9 +19,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const media = getMedia();
   const companies = listCompanies();
   const countries = getCountries()
-    .map((c) => ({ code: c.code, name: lang === "es" ? c.nameEs : c.nameEn }))
+    .map((c) => ({ code: c.code, name: countryName(c, lang) }))
     .sort((a, b) => a.name.localeCompare(b.name, lang));
-  const defaultCountry = lang === "es" ? "ES" : "US";
+  const defaultCountry = LOCALE_META[lang].defaultCountry;
 
   return (
     <>

@@ -47,7 +47,7 @@ function quoteRows(q: QuoteSummary) {
     ["Nombre", q.name],
     ["Email", q.email],
     ["Teléfono", q.phone],
-    ["Idioma de la web", q.lang === "es" ? "Español" : "Inglés"],
+    ["Idioma de la web", ({ es: "Español", en: "Inglés", de: "Alemán", fr: "Francés" } as Record<string, string>)[q.lang] ?? q.lang],
   ];
   return { project, contact };
 }
@@ -136,7 +136,7 @@ export async function notifyCompanyApplication(a: ApplicationSummary) {
           ["Persona de contacto", a.contactName],
           ["Email", a.email],
           ["Teléfono", a.phone],
-          ["Idioma de la web", a.lang === "es" ? "Español" : "Inglés"],
+          ["Idioma de la web", ({ es: "Español", en: "Inglés", de: "Alemán", fr: "Francés" } as Record<string, string>)[a.lang] ?? a.lang],
         ],
       },
     ],

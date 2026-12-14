@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { GUIDE_ART } from "@/lib/guides";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { isLocale, path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, getDict, t } from "@/lib/i18n";
 import { pageMeta, SITE_URL } from "@/lib/seo";
-import { getArticle, getArticleTranslations, listProducts, localizeProduct } from "@/lib/data";
+import { articleSlugIn, getArticle, getArticleTranslations, listProducts, localizeProduct } from "@/lib/data";
 import { renderMarkdown } from "@/lib/markdown";
 import { Breadcrumbs, ProductCard, ProductVisual, SponsorSlot } from "@/components/ui";
 
@@ -25,7 +25,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
   const a = getArticle(lang, slug);
-  if (!a) notFound();
+  if (!a) {
+    const other = articleSlugIn(decodeURIComponent(slug), lang);
+    if (other) redirect(path(lang, "blog", other));
+    notFound();
+  }
   const d = getDict(lang);
   const { html, minutes } = renderMarkdown(a.content);
   const related = a.relatedProductSlugs.length ? listProducts().filter((p) => a.relatedProductSlugs.includes(p.slug)).map((p) => localizeProduct(p, lang)) : [];

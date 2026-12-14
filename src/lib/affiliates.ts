@@ -12,6 +12,8 @@ const AMAZON_TAGS: Record<string, string | undefined> = {
   "amazon.co.uk": process.env.AMAZON_ASSOCIATE_TAG_UK,
   "amazon.com.au": process.env.AMAZON_ASSOCIATE_TAG_AU,
   "amazon.ie": process.env.AMAZON_ASSOCIATE_TAG_IE,
+  "amazon.de": process.env.AMAZON_ASSOCIATE_TAG_DE,
+  "amazon.fr": process.env.AMAZON_ASSOCIATE_TAG_FR,
 };
 
 export function buildAffiliateUrl(p: Pick<Product, "affiliateUrl" | "affiliateNetwork">, ctx: { clickId: number; country?: string | null }) {

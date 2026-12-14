@@ -1,4 +1,5 @@
 import "server-only";
+import { PRODUCT_I18N } from "./content/products-i18n";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db, schema } from "./db";
 import { DEFAULT_METHOD_PARAMS, type MethodParams } from "./calc/params";
@@ -51,6 +52,8 @@ export function getProduct(slug: string) {
   return db.select().from(products).where(and(eq(products.slug, slug), eq(products.active, true))).get();
 }
 export function localizeProduct(p: Product, lang: Locale) {
+  const t = lang === "de" || lang === "fr" ? PRODUCT_I18N[p.slug]?.[lang] : undefined;
+  if (t) return { ...p, ...t };
   const L = lang === "es";
   return {
     ...p,
@@ -105,6 +108,12 @@ export function getArticle(lang: Locale, slug: string) {
     .from(articles)
     .where(and(eq(articles.lang, lang), eq(articles.slug, slug), eq(articles.status, "published")))
     .get();
+}
+/** Slug of the same guide in another language (for language switches on a guide URL). */
+export function articleSlugIn(slug: string, lang: Locale) {
+  const src = db.select({ key: articles.translationKey }).from(articles).where(and(eq(articles.slug, slug), eq(articles.status, "published"))).get();
+  if (!src) return null;
+  return db.select({ slug: articles.slug }).from(articles).where(and(eq(articles.translationKey, src.key), eq(articles.lang, lang), eq(articles.status, "published"))).get()?.slug ?? null;
 }
 export function getArticleTranslations(translationKey: string) {
   return db

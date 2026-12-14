@@ -11,7 +11,7 @@ import { LEGAL } from "@/lib/content/legal";
 export const dynamic = "force-dynamic";
 
 const DAY = 86400_000;
-const MARKET_NAMES: Record<string, string> = { ES: "España", US: "EE. UU.", CA: "Canadá", UK: "Reino Unido", IE: "Irlanda", AU: "Australia" };
+const MARKET_NAMES: Record<string, string> = { ES: "España", US: "EE. UU.", CA: "Canadá", UK: "Reino Unido", IE: "Irlanda", AU: "Australia", DE: "Alemania", FR: "Francia" };
 const GOALS: Record<string, string> = { reduce: "Reducir gastos", "25": "25 % de autosuficiencia", "50": "50 % de autosuficiencia", "75": "75 % de autosuficiencia", "100": "100 % de autosuficiencia" };
 
 export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string; days?: string }> }) {
@@ -64,7 +64,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   const pages = top(group(pv.path, pv, pv.createdAt, 10));
   const sources = top(group(pv.referrer, pv, pv.createdAt)).map((r) => ({ ...r, label: r.label || "Directo / sin procedencia" }));
-  const langs = top(group(pv.lang, pv, pv.createdAt)).map((r) => ({ ...r, label: r.label === "es" ? "Español" : r.label === "en" ? "Inglés" : r.label }));
+  const langs = top(group(pv.lang, pv, pv.createdAt)).map((r) => ({ ...r, label: ({ es: "Español", en: "Inglés", de: "Alemán", fr: "Francés" } as Record<string, string>)[r.label] ?? r.label }));
   const visitMarkets = top(group(pv.market, pv, pv.createdAt)).map((r) => ({ ...r, label: MARKET_NAMES[r.label] ?? (r.label || "—") }));
   const devices = top(group(pv.device, pv, pv.createdAt)).map((r) => ({ ...r, label: { mobile: "Móvil", desktop: "Ordenador", tablet: "Tableta" }[r.label] ?? r.label }));
   const clickStores = top(group(clicks.country, clicks, clicks.createdAt)).map((r) => ({ ...r, label: MARKET_NAMES[r.label] ?? (r.label || "Sin país") }));
@@ -118,7 +118,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     { label: "Datos de referencia por país", ok: countriesWithData > 0, detail: `${countriesWithData} de ${allCountries.length} países con datos; el resto pide los valores al usuario`, href: "/admin/countries" },
     { label: "Fotografías de producto", ok: productsWithImage === products.length, detail: `${productsWithImage} de ${products.length} productos con foto propia`, href: "/admin/products" },
     { label: "Directorio de empresas", ok: companiesActive > 0, detail: `${companiesActive} empresas publicadas`, href: "/admin/companies" },
-    { label: "Artículos publicados", ok: articlesByLang.length > 0, detail: articlesByLang.map((a) => `${a.l === "es" ? "Español" : "Inglés"}: ${a.n}`).join(" · ") || "Ninguno", href: "/admin/articles" },
+    { label: "Artículos publicados", ok: articlesByLang.length > 0, detail: articlesByLang.map((a) => `${({ es: "Español", en: "Inglés", de: "Alemán", fr: "Francés" } as Record<string, string>)[a.l] ?? a.l}: ${a.n}`).join(" · ") || "Ninguno", href: "/admin/articles" },
     { label: "Recuento de visitas", ok: !!lastPageview, detail: lastPageview ? `Última visita registrada: ${lastPageview.toLocaleString("es-ES")}` : "Aún no hay visitas registradas" },
   ];
   const checksOk = checks.filter((c) => c.ok).length;

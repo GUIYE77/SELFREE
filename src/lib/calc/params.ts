@@ -132,7 +132,8 @@ export const METHOD_PARAM_LABELS: Record<keyof MethodParams, { es: string; en: s
 };
 
 /** Unidad legible y localizada ("currency/month" → "EUR/mes"). */
-export function unitLabel(unit: string, currency: string, lang: "es" | "en") {
+export function unitLabel(unit: string, currency: string, lang: "es" | "en" | "de" | "fr") {
   const u = unit.replace("currency", currency).replace("m2", "m²").replace("m3", "m³");
-  return lang === "es" ? u.replace("/year", "/año").replace("/month", "/mes") : u.replace("/year", "/yr").replace("/month", "/mo");
+  const [yr, mo] = { es: ["año", "mes"], en: ["yr", "mo"], de: ["Jahr", "Monat"], fr: ["an", "mois"] }[lang];
+  return u.replace("/year", `/${yr}`).replace("/month", `/${mo}`);
 }
