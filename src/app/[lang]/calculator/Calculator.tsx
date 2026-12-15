@@ -5,7 +5,7 @@ import { runCalculation } from "@/app/actions";
 import type { CalcInput, CalcOutput, Goal } from "@/lib/calc/engine";
 import { COUNTRY_DATA_KEYS, unitLabel, type DataKey, type MethodParams } from "@/lib/calc/params";
 import type { CountryData } from "@/lib/db/schema";
-import { INTL_LOCALE, L, LOCALE_META, type Locale } from "@/lib/i18n/config";
+import { INTL_LOCALE, L, LOCALE_META, currencySymbol, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 import Results, { type ProductLite } from "./Results";
 import { STEP_DATA } from "./steps";
@@ -140,7 +140,7 @@ export default function Calculator({
     );
   }
 
-  const fmtPrice = (n: number) => `${n.toLocaleString(INTL_LOCALE[lang], { maximumFractionDigits: 3 })} ${country?.currency ?? ""}/kWh`;
+  const fmtPrice = (n: number) => `${n.toLocaleString(INTL_LOCALE[lang], { maximumFractionDigits: 3 })} ${currencySymbol(country?.currency, lang)}/kWh`;
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -243,10 +243,10 @@ export default function Calculator({
                     <NumInput value={input.dependents} onChange={(v) => set("dependents", Math.min(20, v ?? 0))} />
                   </Field>
                   <Field label={c.location.costOfLiving} help={c.location.costOfLivingHelp}>
-                    <NumInput value={input.costOfLivingMonthly ?? null} onChange={(v) => set("costOfLivingMonthly", v)} suffix={country?.currency} />
+                    <NumInput value={input.costOfLivingMonthly ?? null} onChange={(v) => set("costOfLivingMonthly", v)} suffix={currencySymbol(country?.currency, lang)} />
                   </Field>
                   <Field label={c.housing.housingCost} help={c.housing.housingCostHelp}>
-                    <NumInput value={input.housing.housingCostMonthly ?? null} onChange={(v) => setIn("housing", { housingCostMonthly: v })} suffix={country?.currency} />
+                    <NumInput value={input.housing.housingCostMonthly ?? null} onChange={(v) => setIn("housing", { housingCostMonthly: v })} suffix={currencySymbol(country?.currency, lang)} />
                   </Field>
                   <Field label={c.housing.roofM2} help={c.housing.roofHelp}>
                     <NumInput value={input.housing.roofM2} onChange={(v) => setIn("housing", { roofM2: v ?? 0 })} suffix="m²" />
@@ -257,7 +257,7 @@ export default function Calculator({
                     </Field>
                   )}
                   <Field label={c.housing.improvements} help={c.housing.improvementsHelp}>
-                    <NumInput value={input.housing.improvementsBudget} onChange={(v) => setIn("housing", { improvementsBudget: v ?? 0 })} suffix={country?.currency} />
+                    <NumInput value={input.housing.improvementsBudget} onChange={(v) => setIn("housing", { improvementsBudget: v ?? 0 })} suffix={currencySymbol(country?.currency, lang)} />
                   </Field>
                 </div>
                 <Toggle label={c.housing.needsLand} checked={input.housing.needsLand} onChange={(v) => setIn("housing", { needsLand: v })} />
@@ -291,7 +291,7 @@ export default function Calculator({
                   </div>
                   <div className="w-full sm:max-w-xs">
                     {billMode === "money" ? (
-                      <NumInput ariaLabel={s.bill} value={billMoney} onChange={setBillMoney} suffix={`${country?.currency ?? ""}/${L(lang, { es: "mes", en: "month", de: "Monat", fr: "mois" })}`} />
+                      <NumInput ariaLabel={s.bill} value={billMoney} onChange={setBillMoney} suffix={`${currencySymbol(country?.currency, lang)}/${L(lang, { es: "mes", en: "month", de: "Monat", fr: "mois" })}`} />
                     ) : (
                       <NumInput ariaLabel={s.bill} value={input.energy.monthlyKwh} onChange={(v) => setIn("energy", { monthlyKwh: v })} suffix={`kWh/${L(lang, { es: "mes", en: "month", de: "Monat", fr: "mois" })}`} />
                     )}
@@ -539,7 +539,7 @@ function ReferenceData({
         {keys.map((k) => {
           const dp = region?.data[k] ?? country.data[k];
           const has = dp && dp.value !== null && dp.status !== "missing";
-          const unit = unitLabel(meta[k].unit, country.currency, lang);
+          const unit = unitLabel(meta[k].unit, currencySymbol(country.currency, lang), lang);
           const override = input.overrides[k];
           return (
             <div key={k} className="grid items-center gap-2 rounded-xl bg-white p-3 sm:grid-cols-[1fr_auto_200px]">

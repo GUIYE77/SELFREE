@@ -71,3 +71,14 @@ export const INTL_LOCALE: Record<Locale, string> = { es: "es-ES", en: "en-US", d
 export function L<T>(lang: Locale, v: { es: T; en: T; de?: T; fr?: T }): T {
   return (v as Record<string, T | undefined>)[lang] ?? v.en ?? v.es;
 }
+
+/** Símbolo de una moneda para mostrar junto a un importe (€, £, US$, CA$…); si no se conoce, su código. */
+export function currencySymbol(code: string | undefined, lang: Locale): string {
+  if (!code) return "";
+  try {
+    const part = new Intl.NumberFormat(INTL_LOCALE[lang], { style: "currency", currency: code }).formatToParts(0).find((p) => p.type === "currency");
+    return part?.value ?? code;
+  } catch {
+    return code;
+  }
+}

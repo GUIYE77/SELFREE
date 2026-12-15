@@ -8,6 +8,8 @@ import { db, schema } from "../src/lib/db";
 import { DEFAULT_METHOD_PARAMS } from "../src/lib/calc/params";
 import { SEED_COUNTRIES } from "./seed-data/countries";
 import { SEED_PRODUCTS } from "./seed-data/products";
+import { ENERGY_PRICES } from "./seed-data/energy-prices";
+import type { CountryData, DataPoint, Region } from "../src/lib/db/schema";
 import { SEED_ARTICLES as BASE_ARTICLES, PREVIOUS_SEED_HASHES } from "./seed-data/articles";
 import { FUNDAMENTAL_ARTICLES } from "./seed-data/articles-fundamentals";
 import { DE_ARTICLES } from "./seed-data/articles-de";
@@ -34,6 +36,23 @@ for (const s of SEED_PRODUCTS) {
     featuresEs: s.es.features, featuresEn: s.en.features, prosEs: s.es.pros, prosEn: s.en.pros, consEs: s.es.cons, consEn: s.en.cons,
   }).onConflictDoNothing().run();
   p += r.changes;
+}
+// Precio de la luz por país y región: solo si falta o si sigue siendo el que cargó este seed (misma fuente).
+const KEY = "electricityPricePerKwh";
+const mayWrite = (cur: DataPoint | undefined, dp: Omit<DataPoint, "value">) => !cur || cur.status === "missing" || cur.value === null || cur.sourceUrl === dp.sourceUrl;
+let e = 0;
+for (const ep of ENERGY_PRICES) {
+  const row = db.select().from(schema.countries).where(sql`${schema.countries.code} = ${ep.country}`).get();
+  if (!row) continue;
+  const data: CountryData = { ...row.data };
+  if (ep.value !== undefined && ep.dp && mayWrite(data[KEY], ep.dp)) { data[KEY] = { value: ep.value, ...ep.dp }; e++; }
+  const regions: Region[] = row.regions.map((rg) => {
+    const v = ep.regions?.[rg.name];
+    if (v === undefined || !ep.regionDp || !mayWrite(rg.data?.[KEY], ep.regionDp)) return rg;
+    e++;
+    return { ...rg, data: { ...(rg.data ?? {}), [KEY]: { value: v, ...ep.regionDp } } };
+  });
+  db.update(schema.countries).set({ data, regions }).where(sql`${schema.countries.code} = ${ep.country}`).run();
 }
 const EXTRA: Record<"de" | "fr", Record<string, Body>> = { de: { ...DE_ARTICLES, greenhouse: GREENHOUSE_DE }, fr: { ...FR_ARTICLES, greenhouse: GREENHOUSE_FR } };
 for (const art of SEED_ARTICLES) {
@@ -62,4 +81,4 @@ for (const art of SEED_ARTICLES) {
 // Cambio de marca: actualiza los títulos SEO de los artículos iniciales ya cargados.
 db.update(schema.articles).set({ seoTitle: sql`replace(${schema.articles.seoTitle}, '| Selfora', '| Selfree')` }).where(sql`${schema.articles.seoTitle} like '%| Selfora'`).run();
 db.insert(schema.settings).values({ key: "methodParams", value: DEFAULT_METHOD_PARAMS }).onConflictDoNothing().run();
-console.log(`Seed OK · países +${c} · productos +${p} · artículos +${a} (actualizados ${u})`);
+console.log(`Seed OK · países +${c} · productos +${p} · artículos +${a} (actualizados ${u}) · precios de luz ${e}`);
