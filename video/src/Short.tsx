@@ -82,7 +82,7 @@ const Camera: React.FC<ShortProps> = ({ script, timing }) => {
 };
 
 /** Brazo del poste indicador con la idea clave de cada escena. */
-const Sign: React.FC<{ text: string; tone: "forest" | "sand"; size: number; exit?: boolean }> = ({ text, tone, size, exit = true }) => {
+export const Sign: React.FC<{ text: string; tone: "forest" | "sand"; size: number; exit?: boolean }> = ({ text, tone, size, exit = true }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const inP = interpolate(frame, [0, 0.45 * fps], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.5, 0.64, 1) });
@@ -109,7 +109,7 @@ const Sign: React.FC<{ text: string; tone: "forest" | "sand"; size: number; exit
 };
 
 /** Subtítulos palabra a palabra: la frase de la escena, con la palabra que suena resaltada. */
-const Captions: React.FC<{ timing: Timing; part: number; color: string; dim: string }> = ({ timing, part, color, dim }) => {
+export const Captions: React.FC<{ timing: Timing; part: number; color: string; dim: string }> = ({ timing, part, color, dim }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps + timing.partTimes[part];
@@ -126,7 +126,7 @@ const Captions: React.FC<{ timing: Timing; part: number; color: string; dim: str
 };
 
 /** Hojas que flotan despacio por el fondo. */
-const Leaves: React.FC<{ color: string }> = ({ color }) => {
+export const Leaves: React.FC<{ color: string }> = ({ color }) => {
   const frame = useCurrentFrame();
   const leaves = [
     { x: 940, y: 1800, s: 1.2, v: 1.1, r: 20 },
@@ -149,7 +149,7 @@ const Leaves: React.FC<{ color: string }> = ({ color }) => {
   );
 };
 
-const Progress: React.FC = () => {
+export const Progress: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   return <div style={{ position: "absolute", left: 0, top: 0, height: 12, width: `${(frame / durationInFrames) * 100}%`, background: C.sun }} />;
@@ -165,7 +165,7 @@ export const Short: React.FC<ShortProps> = ({ script, timing }) => {
   return (
     <AbsoluteFill style={{ background: C.sand }}>
       {/* La voz inglesa sale unos 4 dB más baja que la española: se iguala. */}
-      <Audio src={staticFile(`audio/${script.id}.mp3`)} volume={script.lang === "en" ? 1.58 : 1} />
+      <Audio src={staticFile(`audio/${script.id}.mp3`)} volume={script.gain ?? (script.lang === "en" ? 1.58 : 1)} />
       <Leaves color={C.leaf} />
       <Img src={staticFile("brand/selfree-wordmark.png")} style={{ position: "absolute", left: 80, top: 100, height: 70 }} />
       <Camera script={script} timing={timing} />
@@ -202,7 +202,7 @@ export const Short: React.FC<ShortProps> = ({ script, timing }) => {
 };
 
 /** «Enlace en el perfil» con una flecha que late hacia arriba. */
-const CtaSub: React.FC<{ text: string }> = ({ text }) => {
+export const CtaSub: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = interpolate(frame, [0.5 * fps, 0.9 * fps], [0, 1], { ...clamp, easing: ease });

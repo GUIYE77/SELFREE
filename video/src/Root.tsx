@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { Short } from "./Short";
+import { Intro } from "./Intro";
 import { SCRIPTS } from "./scripts";
 import { TIMINGS } from "./data/index";
 
@@ -11,7 +12,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition
         key={s.id}
         id={s.id}
-        component={Short}
+        component={s.art === "intro" ? Intro : Short}
         width={1080}
         height={1920}
         fps={FPS}

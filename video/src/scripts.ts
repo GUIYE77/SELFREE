@@ -5,13 +5,15 @@
  */
 import type { Fx } from "./fx";
 
-export type Scene = { say: string; sign: string; focus: [number, number, number]; fx?: Fx[] };
+export type Scene = { say: string; sign: string; focus: [number, number, number]; fx?: Fx[]; /** Solo en el vídeo de presentación: qué función de la web muestra. */ panel?: string };
 export type VideoScript = {
   id: string;
   /** Personajes animados (src/cast.tsx) que se dibujan sobre la ilustración. */
   cast?: string;
   /** Palabras de la versión inglesa que sustituyen a las españolas en las marcas de tiempo. */
   cues?: Record<string, string>;
+  /** Ajuste del volumen de la voz para igualar todos los vídeos (por defecto: 1, o 1,58 en inglés). */
+  gain?: number;
   lang: "es" | "en";
   art: string;
   voice: string;
@@ -225,4 +227,32 @@ const toEn = (es: VideoScript): VideoScript => {
   return { ...es, id: `${key}-en`, lang: "en", voice: VOZ_EN, cta: CTA_EN, cues: en.cues, scenes: es.scenes.map((sc, i) => ({ ...sc, say: en.lines[i][0], sign: en.lines[i][1] })) };
 };
 
-export const SCRIPTS: VideoScript[] = [...ES_SCRIPTS, ...ES_SCRIPTS.map(toEn)];
+/** Vídeo de presentación (para fijar en el perfil): resume qué ofrece Selfree. */
+const F: [number, number, number] = [0, 0, 1];
+const INTRO_ES: VideoScript = {
+  id: "selfree-es", lang: "es", art: "intro", voice: VOZ_ES,
+  scenes: [
+    { panel: "hook", say: "¿Quieres depender menos de los demás? Esto es Selfree.", sign: "Esto es Selfree", focus: F },
+    { panel: "calc", say: "Calcula en tres pasos cuánto te costaría ser autosuficiente: energía, agua y comida.", sign: "Calcula tu autosuficiencia", focus: F },
+    { panel: "guides", say: "Aprende con guías prácticas: huerto, gallinas, abejas, agua de lluvia y energía solar.", sign: "Guías prácticas", focus: F },
+    { panel: "products", say: "Encuentra los productos recomendados en la tienda de tu país.", sign: "Productos recomendados", focus: F },
+    { panel: "companies", say: "Y contacta con empresas especializadas en autosuficiencia.", sign: "Empresas especializadas", focus: F },
+    { panel: "langs", say: "En español, inglés, alemán y francés.", sign: "En 4 idiomas", focus: F },
+  ],
+  cta: { say: "Empieza gratis en Selfree. Enlace en el perfil.", sign: "Empieza gratis en Selfree", sub: "Enlace en el perfil" },
+};
+const INTRO_EN: VideoScript = {
+  id: "selfree-en", lang: "en", art: "intro", voice: VOZ_EN, gain: 0.67,
+  scenes: [
+    { panel: "hook", say: "Want to depend less on others? This is Selfree.", sign: "This is Selfree", focus: F },
+    { panel: "calc", say: "Work out in three steps what it would cost you to be self-sufficient: energy, water and food.", sign: "Plan your self-sufficiency", focus: F },
+    { panel: "guides", say: "Learn with practical guides: gardening, chickens, bees, rainwater and solar power.", sign: "Practical guides", focus: F },
+    { panel: "products", say: "Find recommended products in your country's store.", sign: "Recommended products", focus: F },
+    { panel: "companies", say: "And reach companies that specialize in self-sufficiency.", sign: "Specialist companies", focus: F },
+    { panel: "langs", say: "In English, Spanish, German and French.", sign: "In 4 languages", focus: F },
+  ],
+  cta: { say: "Start free on Selfree. Link in bio.", sign: "Start free on Selfree", sub: "Link in bio" },
+  cues: { tres: "three", energia: "energy", agua: "water", comida: "food", huerto: "gardening", gallinas: "chickens", abejas: "bees", lluvia: "rainwater", solar: "solar", productos: "products", pais: "country", empresas: "companies" },
+};
+
+export const SCRIPTS: VideoScript[] = [...ES_SCRIPTS, ...ES_SCRIPTS.map(toEn), INTRO_ES, INTRO_EN];

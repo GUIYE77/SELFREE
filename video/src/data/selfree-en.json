@@ -1,0 +1,398 @@
+{
+ "duration": 29.536,
+ "partTimes": [
+  0,
+  3.994,
+  10.728,
+  16.87,
+  19.749,
+  23.418,
+  26.727
+ ],
+ "words": [
+  {
+   "w": "Want",
+   "start": 0,
+   "end": 0.221,
+   "part": 0
+  },
+  {
+   "w": "to",
+   "start": 0.244,
+   "end": 0.302,
+   "part": 0
+  },
+  {
+   "w": "depend",
+   "start": 0.348,
+   "end": 0.673,
+   "part": 0
+  },
+  {
+   "w": "less",
+   "start": 0.755,
+   "end": 0.987,
+   "part": 0
+  },
+  {
+   "w": "on",
+   "start": 1.045,
+   "end": 1.138,
+   "part": 0
+  },
+  {
+   "w": "others?",
+   "start": 1.196,
+   "end": 1.776,
+   "part": 0
+  },
+  {
+   "w": "This",
+   "start": 2.589,
+   "end": 2.81,
+   "part": 0
+  },
+  {
+   "w": "is",
+   "start": 2.879,
+   "end": 2.961,
+   "part": 0
+  },
+  {
+   "w": "Selfree.",
+   "start": 3.03,
+   "end": 3.715,
+   "part": 0
+  },
+  {
+   "w": "Work",
+   "start": 3.994,
+   "end": 4.261,
+   "part": 1
+  },
+  {
+   "w": "out",
+   "start": 4.319,
+   "end": 4.458,
+   "part": 1
+  },
+  {
+   "w": "in",
+   "start": 4.516,
+   "end": 4.598,
+   "part": 1
+  },
+  {
+   "w": "three",
+   "start": 4.679,
+   "end": 4.981,
+   "part": 1
+  },
+  {
+   "w": "steps",
+   "start": 5.039,
+   "end": 5.468,
+   "part": 1
+  },
+  {
+   "w": "what",
+   "start": 5.584,
+   "end": 5.782,
+   "part": 1
+  },
+  {
+   "w": "it",
+   "start": 5.805,
+   "end": 5.851,
+   "part": 1
+  },
+  {
+   "w": "would",
+   "start": 5.875,
+   "end": 6.014,
+   "part": 1
+  },
+  {
+   "w": "cost",
+   "start": 6.06,
+   "end": 6.362,
+   "part": 1
+  },
+  {
+   "w": "you",
+   "start": 6.409,
+   "end": 6.49,
+   "part": 1
+  },
+  {
+   "w": "to",
+   "start": 6.536,
+   "end": 6.583,
+   "part": 1
+  },
+  {
+   "w": "be",
+   "start": 6.629,
+   "end": 6.711,
+   "part": 1
+  },
+  {
+   "w": "self-sufficient:",
+   "start": 6.745,
+   "end": 7.732,
+   "part": 1
+  },
+  {
+   "w": "energy,",
+   "start": 8.057,
+   "end": 8.603,
+   "part": 1
+  },
+  {
+   "w": "water",
+   "start": 8.777,
+   "end": 9.183,
+   "part": 1
+  },
+  {
+   "w": "and",
+   "start": 9.358,
+   "end": 9.555,
+   "part": 1
+  },
+  {
+   "w": "food.",
+   "start": 9.671,
+   "end": 10.124,
+   "part": 1
+  },
+  {
+   "w": "Learn",
+   "start": 10.728,
+   "end": 10.995,
+   "part": 2
+  },
+  {
+   "w": "with",
+   "start": 11.041,
+   "end": 11.18,
+   "part": 2
+  },
+  {
+   "w": "practical",
+   "start": 11.238,
+   "end": 11.714,
+   "part": 2
+  },
+  {
+   "w": "guides:",
+   "start": 11.784,
+   "end": 12.365,
+   "part": 2
+  },
+  {
+   "w": "gardening,",
+   "start": 12.516,
+   "end": 13.084,
+   "part": 2
+  },
+  {
+   "w": "chickens,",
+   "start": 13.142,
+   "end": 13.735,
+   "part": 2
+  },
+  {
+   "w": "bees,",
+   "start": 13.851,
+   "end": 14.42,
+   "part": 2
+  },
+  {
+   "w": "rainwater",
+   "start": 14.547,
+   "end": 15.081,
+   "part": 2
+  },
+  {
+   "w": "and",
+   "start": 15.197,
+   "end": 15.372,
+   "part": 2
+  },
+  {
+   "w": "solar",
+   "start": 15.441,
+   "end": 15.743,
+   "part": 2
+  },
+  {
+   "w": "power.",
+   "start": 15.79,
+   "end": 16.359,
+   "part": 2
+  },
+  {
+   "w": "Find",
+   "start": 16.87,
+   "end": 17.195,
+   "part": 3
+  },
+  {
+   "w": "recommended",
+   "start": 17.311,
+   "end": 17.81,
+   "part": 3
+  },
+  {
+   "w": "products",
+   "start": 17.856,
+   "end": 18.298,
+   "part": 3
+  },
+  {
+   "w": "in",
+   "start": 18.333,
+   "end": 18.391,
+   "part": 3
+  },
+  {
+   "w": "your",
+   "start": 18.437,
+   "end": 18.541,
+   "part": 3
+  },
+  {
+   "w": "country's",
+   "start": 18.588,
+   "end": 18.936,
+   "part": 3
+  },
+  {
+   "w": "store.",
+   "start": 18.959,
+   "end": 19.424,
+   "part": 3
+  },
+  {
+   "w": "And",
+   "start": 19.749,
+   "end": 19.911,
+   "part": 4
+  },
+  {
+   "w": "reach",
+   "start": 20.004,
+   "end": 20.237,
+   "part": 4
+  },
+  {
+   "w": "companies",
+   "start": 20.295,
+   "end": 20.771,
+   "part": 4
+  },
+  {
+   "w": "that",
+   "start": 20.887,
+   "end": 21.061,
+   "part": 4
+  },
+  {
+   "w": "specialize",
+   "start": 21.096,
+   "end": 21.723,
+   "part": 4
+  },
+  {
+   "w": "in",
+   "start": 21.781,
+   "end": 21.862,
+   "part": 4
+  },
+  {
+   "w": "self-sufficiency.",
+   "start": 21.943,
+   "end": 22.976,
+   "part": 4
+  },
+  {
+   "w": "In",
+   "start": 23.418,
+   "end": 23.569,
+   "part": 5
+  },
+  {
+   "w": "English,",
+   "start": 23.65,
+   "end": 24.172,
+   "part": 5
+  },
+  {
+   "w": "Spanish,",
+   "start": 24.288,
+   "end": 24.915,
+   "part": 5
+  },
+  {
+   "w": "German",
+   "start": 25.031,
+   "end": 25.449,
+   "part": 5
+  },
+  {
+   "w": "and",
+   "start": 25.531,
+   "end": 25.786,
+   "part": 5
+  },
+  {
+   "w": "French.",
+   "start": 25.867,
+   "end": 26.401,
+   "part": 5
+  },
+  {
+   "w": "Start",
+   "start": 26.727,
+   "end": 27.005,
+   "part": 6
+  },
+  {
+   "w": "free",
+   "start": 27.063,
+   "end": 27.307,
+   "part": 6
+  },
+  {
+   "w": "on",
+   "start": 27.365,
+   "end": 27.493,
+   "part": 6
+  },
+  {
+   "w": "Selfree.",
+   "start": 27.574,
+   "end": 28.236,
+   "part": 6
+  },
+  {
+   "w": "Link",
+   "start": 28.41,
+   "end": 28.631,
+   "part": 6
+  },
+  {
+   "w": "in",
+   "start": 28.677,
+   "end": 28.735,
+   "part": 6
+  },
+  {
+   "w": "bio.",
+   "start": 28.793,
+   "end": 29.536,
+   "part": 6
+  }
+ ]
+}

@@ -1,0 +1,410 @@
+{
+ "duration": 34.134,
+ "partTimes": [
+  0,
+  4.609,
+  11.366,
+  18.623,
+  22.442,
+  26.274,
+  29.942
+ ],
+ "words": [
+  {
+   "w": "¿Quieres",
+   "start": 0,
+   "end": 0.406,
+   "part": 0
+  },
+  {
+   "w": "depender",
+   "start": 0.453,
+   "end": 0.894,
+   "part": 0
+  },
+  {
+   "w": "menos",
+   "start": 0.964,
+   "end": 1.347,
+   "part": 0
+  },
+  {
+   "w": "de",
+   "start": 1.393,
+   "end": 1.463,
+   "part": 0
+  },
+  {
+   "w": "los",
+   "start": 1.521,
+   "end": 1.625,
+   "part": 0
+  },
+  {
+   "w": "demás?",
+   "start": 1.672,
+   "end": 2.264,
+   "part": 0
+  },
+  {
+   "w": "Esto",
+   "start": 2.705,
+   "end": 3.065,
+   "part": 0
+  },
+  {
+   "w": "es",
+   "start": 3.146,
+   "end": 3.297,
+   "part": 0
+  },
+  {
+   "w": "Selfree.",
+   "start": 3.576,
+   "end": 4.284,
+   "part": 0
+  },
+  {
+   "w": "Calcula",
+   "start": 4.609,
+   "end": 5.097,
+   "part": 1
+  },
+  {
+   "w": "en",
+   "start": 5.132,
+   "end": 5.19,
+   "part": 1
+  },
+  {
+   "w": "tres",
+   "start": 5.248,
+   "end": 5.41,
+   "part": 1
+  },
+  {
+   "w": "pasos",
+   "start": 5.48,
+   "end": 5.817,
+   "part": 1
+  },
+  {
+   "w": "cuánto",
+   "start": 5.898,
+   "end": 6.269,
+   "part": 1
+  },
+  {
+   "w": "te",
+   "start": 6.316,
+   "end": 6.385,
+   "part": 1
+  },
+  {
+   "w": "costaría",
+   "start": 6.444,
+   "end": 6.885,
+   "part": 1
+  },
+  {
+   "w": "ser",
+   "start": 6.943,
+   "end": 7.094,
+   "part": 1
+  },
+  {
+   "w": "autosuficiente:",
+   "start": 7.152,
+   "end": 8.231,
+   "part": 1
+  },
+  {
+   "w": "energía,",
+   "start": 8.44,
+   "end": 9.253,
+   "part": 1
+  },
+  {
+   "w": "agua",
+   "start": 9.497,
+   "end": 9.938,
+   "part": 1
+  },
+  {
+   "w": "y",
+   "start": 9.985,
+   "end": 10.019,
+   "part": 1
+  },
+  {
+   "w": "comida.",
+   "start": 10.136,
+   "end": 10.762,
+   "part": 1
+  },
+  {
+   "w": "Aprende",
+   "start": 11.366,
+   "end": 11.796,
+   "part": 2
+  },
+  {
+   "w": "con",
+   "start": 11.842,
+   "end": 11.981,
+   "part": 2
+  },
+  {
+   "w": "guías",
+   "start": 12.04,
+   "end": 12.307,
+   "part": 2
+  },
+  {
+   "w": "prácticas:",
+   "start": 12.376,
+   "end": 13.142,
+   "part": 2
+  },
+  {
+   "w": "huerto,",
+   "start": 13.259,
+   "end": 13.978,
+   "part": 2
+  },
+  {
+   "w": "gallinas,",
+   "start": 14.095,
+   "end": 14.814,
+   "part": 2
+  },
+  {
+   "w": "abejas,",
+   "start": 14.942,
+   "end": 15.604,
+   "part": 2
+  },
+  {
+   "w": "agua",
+   "start": 15.755,
+   "end": 15.999,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 16.045,
+   "end": 16.115,
+   "part": 2
+  },
+  {
+   "w": "lluvia",
+   "start": 16.149,
+   "end": 16.556,
+   "part": 2
+  },
+  {
+   "w": "y",
+   "start": 16.765,
+   "end": 16.916,
+   "part": 2
+  },
+  {
+   "w": "energía",
+   "start": 17.032,
+   "end": 17.647,
+   "part": 2
+  },
+  {
+   "w": "solar.",
+   "start": 17.705,
+   "end": 18.344,
+   "part": 2
+  },
+  {
+   "w": "Encuentra",
+   "start": 18.623,
+   "end": 19.133,
+   "part": 3
+  },
+  {
+   "w": "los",
+   "start": 19.168,
+   "end": 19.296,
+   "part": 3
+  },
+  {
+   "w": "productos",
+   "start": 19.354,
+   "end": 19.853,
+   "part": 3
+  },
+  {
+   "w": "recomendados",
+   "start": 20.004,
+   "end": 20.759,
+   "part": 3
+  },
+  {
+   "w": "en",
+   "start": 20.875,
+   "end": 20.921,
+   "part": 3
+  },
+  {
+   "w": "la",
+   "start": 20.991,
+   "end": 21.072,
+   "part": 3
+  },
+  {
+   "w": "tienda",
+   "start": 21.119,
+   "end": 21.432,
+   "part": 3
+  },
+  {
+   "w": "de",
+   "start": 21.49,
+   "end": 21.572,
+   "part": 3
+  },
+  {
+   "w": "tu",
+   "start": 21.618,
+   "end": 21.711,
+   "part": 3
+  },
+  {
+   "w": "país.",
+   "start": 21.757,
+   "end": 22.233,
+   "part": 3
+  },
+  {
+   "w": "Y",
+   "start": 22.442,
+   "end": 22.535,
+   "part": 4
+  },
+  {
+   "w": "contacta",
+   "start": 22.628,
+   "end": 23.069,
+   "part": 4
+  },
+  {
+   "w": "con",
+   "start": 23.116,
+   "end": 23.243,
+   "part": 4
+  },
+  {
+   "w": "empresas",
+   "start": 23.29,
+   "end": 23.719,
+   "part": 4
+  },
+  {
+   "w": "especializadas",
+   "start": 23.777,
+   "end": 24.648,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 24.764,
+   "end": 24.846,
+   "part": 4
+  },
+  {
+   "w": "autosuficiencia.",
+   "start": 24.927,
+   "end": 26.065,
+   "part": 4
+  },
+  {
+   "w": "En",
+   "start": 26.274,
+   "end": 26.425,
+   "part": 5
+  },
+  {
+   "w": "español,",
+   "start": 26.471,
+   "end": 27.179,
+   "part": 5
+  },
+  {
+   "w": "inglés,",
+   "start": 27.353,
+   "end": 28.027,
+   "part": 5
+  },
+  {
+   "w": "alemán",
+   "start": 28.143,
+   "end": 28.688,
+   "part": 5
+  },
+  {
+   "w": "y",
+   "start": 28.839,
+   "end": 28.932,
+   "part": 5
+  },
+  {
+   "w": "francés.",
+   "start": 29.025,
+   "end": 29.733,
+   "part": 5
+  },
+  {
+   "w": "Empieza",
+   "start": 29.942,
+   "end": 30.418,
+   "part": 6
+  },
+  {
+   "w": "gratis",
+   "start": 30.488,
+   "end": 30.941,
+   "part": 6
+  },
+  {
+   "w": "en",
+   "start": 31.057,
+   "end": 31.254,
+   "part": 6
+  },
+  {
+   "w": "Selfree.",
+   "start": 31.37,
+   "end": 32.125,
+   "part": 6
+  },
+  {
+   "w": "Enlace",
+   "start": 32.334,
+   "end": 32.961,
+   "part": 6
+  },
+  {
+   "w": "en",
+   "start": 33.077,
+   "end": 33.17,
+   "part": 6
+  },
+  {
+   "w": "el",
+   "start": 33.24,
+   "end": 33.321,
+   "part": 6
+  },
+  {
+   "w": "perfil.",
+   "start": 33.391,
+   "end": 34.134,
+   "part": 6
+  }
+ ]
+}

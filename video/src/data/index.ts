@@ -18,6 +18,8 @@ import t_patos_en from "./patos-en.json";
 import t_patos_es from "./patos-es.json";
 import t_pozo_en from "./pozo-en.json";
 import t_pozo_es from "./pozo-es.json";
+import t_selfree_en from "./selfree-en.json";
+import t_selfree_es from "./selfree-es.json";
 import t_solar_en from "./solar-en.json";
 import t_solar_es from "./solar-es.json";
 
@@ -42,6 +44,8 @@ export const TIMINGS = {
   "patos-es": t_patos_es,
   "pozo-en": t_pozo_en,
   "pozo-es": t_pozo_es,
+  "selfree-en": t_selfree_en,
+  "selfree-es": t_selfree_es,
   "solar-en": t_solar_en,
   "solar-es": t_solar_es,
 } as Record<string, import("../Short").Timing>;
