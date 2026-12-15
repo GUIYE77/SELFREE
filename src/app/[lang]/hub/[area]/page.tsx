@@ -35,7 +35,7 @@ export default async function Hub({ params }: { params: Promise<{ lang: string; 
     <>
       <section className="sign-board">
         <div className="container-x grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-2">
-          <div>
+          <div key={`copy-${area}`} className="area-copy">
             <AreaIcon area={area} className="h-10 w-10 text-leaf-300" />
             <h1 className="mt-4 text-[2.6rem] leading-[1.02] font-bold !text-sand sm:text-[3.4rem]">{d.areas[area].title}</h1>
             <p className="mt-4 max-w-xl text-lg leading-8 text-sand/80">{d.areas[area].desc}</p>
@@ -43,7 +43,7 @@ export default async function Hub({ params }: { params: Promise<{ lang: string; 
               <Link href={path(lang, "calculator")} className="btn-light">{d.nav.cta}</Link>
             </div>
           </div>
-          <div className="overflow-hidden rounded-[var(--radius-sign)] ring-2 ring-sand/30">
+          <div key={`art-${area}`} className="area-reveal overflow-hidden rounded-[var(--radius-sign)] ring-2 ring-sand/30">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {m ? <img src={m.url} alt={m.alt ?? d.areas[area].title} className="aspect-[3/2] w-full object-cover" /> : <Art className="block aspect-[3/2] w-full" title={d.areas[area].title} />}
           </div>

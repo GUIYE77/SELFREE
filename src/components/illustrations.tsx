@@ -3,6 +3,8 @@
  * administrador configure fotografías con licencia en Ajustes → Imágenes.
  */
 type P = { className?: string; title?: string };
+/** Retardo de una pieza animada de las ilustraciones de área (solo se anima dentro de .area-reveal). */
+const dl = (s: number) => ({ ["--d" as string]: `${s}s` }) as React.CSSProperties;
 
 export function HeroScene({ className, title }: P) {
   return (
@@ -88,15 +90,19 @@ const frame = (children: React.ReactNode, bg: string, title?: string, className?
 export function EnergyArt({ className, title }: P) {
   return frame(
     <>
-      <circle cx="320" cy="70" r="38" fill="#e8a530" />
-      <circle cx="320" cy="70" r="60" fill="#e8a530" opacity="0.15" />
-      <path d="M0 210 C120 180 260 200 400 180 L400 260 L0 260Z" fill="#5b8c65" />
+      <g className="ar-sun" style={dl(0.25)}>
+        <circle cx="320" cy="70" r="60" fill="#e8a530" opacity="0.15" className="ar-glow" />
+        <circle cx="320" cy="70" r="38" fill="#e8a530" />
+      </g>
+      <path className="ar-ground" style={dl(0.1)} d="M0 210 C120 180 260 200 400 180 L400 260 L0 260Z" fill="#5b8c65" />
       {[0, 1, 2].map((i) => (
-        <g key={i} transform={`translate(${40 + i * 95} ${120 + i * 6}) skewX(-18)`}>
+        <g key={i} className="ar-drop" style={dl(0.55 + i * 0.18)}>
+        <g transform={`translate(${40 + i * 95} ${120 + i * 6}) skewX(-18)`}>
           <rect width="85" height="58" rx="4" fill="#1f4f80" />
           {[1, 2, 3].map((c) => <line key={c} x1={c * 21} y1="0" x2={c * 21} y2="58" stroke="#8fc3ef" strokeWidth="1.2" opacity="0.6" />)}
           <line x1="0" y1="29" x2="85" y2="29" stroke="#8fc3ef" strokeWidth="1.2" opacity="0.6" />
           <rect x="38" y="58" width="6" height="30" fill="#292e2b" />
+        </g>
         </g>
       ))}
     </>,
@@ -109,12 +115,16 @@ export function EnergyArt({ className, title }: P) {
 export function WaterArt({ className, title }: P) {
   return frame(
     <>
-      <path d="M0 190 C100 165 200 210 300 185 C350 172 380 180 400 176 L400 260 L0 260Z" fill="#2f8fc4" />
-      <path d="M0 215 C110 195 220 235 400 205 L400 260 L0 260Z" fill="#5fb6e3" />
-      <path d="M200 40 C200 40 150 105 150 135 C150 163 172 185 200 185 C228 185 250 163 250 135 C250 105 200 40 200 40Z" fill="#2f8fc4" />
-      <path d="M180 120 C176 140 186 160 205 165" stroke="#bfe3f5" strokeWidth="7" fill="none" strokeLinecap="round" />
-      <rect x="290" y="95" width="60" height="80" rx="9" fill="#e9f4fa" stroke="#183d32" strokeWidth="4" />
-      <rect x="294" y="130" width="52" height="41" rx="6" fill="#5fb6e3" />
+      <path className="ar-ground" style={dl(0.1)} d="M0 190 C100 165 200 210 300 185 C350 172 380 180 400 176 L400 260 L0 260Z" fill="#2f8fc4" />
+      <path className="ar-ground ar-wave" style={dl(0.25)} d="M-20 218 C110 195 220 235 420 203 L420 260 L-20 260Z" fill="#5fb6e3" />
+      <g className="ar-fall" style={dl(0.45)}>
+        <path d="M200 40 C200 40 150 105 150 135 C150 163 172 185 200 185 C228 185 250 163 250 135 C250 105 200 40 200 40Z" fill="#2f8fc4" />
+        <path d="M180 120 C176 140 186 160 205 165" stroke="#bfe3f5" strokeWidth="7" fill="none" strokeLinecap="round" />
+      </g>
+      <g className="ar-pop" style={dl(0.7)}>
+        <rect x="290" y="95" width="60" height="80" rx="9" fill="#e9f4fa" stroke="#183d32" strokeWidth="4" />
+        <rect className="ar-fill" style={dl(1)} x="294" y="130" width="52" height="41" rx="6" fill="#5fb6e3" />
+      </g>
     </>,
     "#e6f1ec",
     title,
@@ -125,20 +135,22 @@ export function WaterArt({ className, title }: P) {
 export function FoodArt({ className, title }: P) {
   return frame(
     <>
-      <circle cx="330" cy="60" r="30" fill="#e8a530" opacity="0.9" />
-      <path d="M0 120 L400 120 L400 260 L0 260Z" fill="#7a5a3a" />
+      <g className="ar-sun" style={dl(0.25)}><circle cx="330" cy="60" r="30" fill="#e8a530" opacity="0.9" /></g>
+      <path className="ar-ground" style={dl(0.1)} d="M0 120 L400 120 L400 260 L0 260Z" fill="#7a5a3a" />
       {[0, 1, 2, 3, 4].map((r) => (
-        <g key={r}>
+        <g key={r} className="ar-ground" style={dl(0.15 + r * 0.05)}>
           <rect x="0" y={130 + r * 26} width="400" height="12" fill="#5c4128" />
           {Array.from({ length: 11 }).map((_, c) => (
             <g key={c} transform={`translate(${18 + c * 36 + (r % 2) * 14} ${130 + r * 26})`}>
-              <path d="M0 0 C-10 -14 -2 -22 0 -22 C2 -22 10 -14 0 0Z" fill="#6fae6b" />
-              <path d="M0 0 C-14 -6 -16 -14 -12 -16 C-6 -14 -2 -8 0 0Z" fill="#4f8f57" />
+              <g className="ar-sprout" style={dl(0.5 + r * 0.12 + c * 0.03)}>
+                <path d="M0 0 C-10 -14 -2 -22 0 -22 C2 -22 10 -14 0 0Z" fill="#6fae6b" />
+                <path d="M0 0 C-14 -6 -16 -14 -12 -16 C-6 -14 -2 -8 0 0Z" fill="#4f8f57" />
+              </g>
             </g>
           ))}
         </g>
       ))}
-      <path d="M40 120 L40 70 L100 40 L160 70 L160 120Z" fill="#ffffff" opacity="0.7" stroke="#183d32" strokeWidth="3" />
+      <path className="ar-pop" style={dl(0.35)} d="M40 120 L40 70 L100 40 L160 70 L160 120Z" fill="#ffffff" opacity="0.7" stroke="#183d32" strokeWidth="3" />
     </>,
     "#eef3e2",
     title,
@@ -149,21 +161,27 @@ export function FoodArt({ className, title }: P) {
 export function HousingArt({ className, title }: P) {
   return frame(
     <>
-      <path d="M0 200 C120 180 280 205 400 190 L400 260 L0 260Z" fill="#5b8c65" />
+      <path className="ar-ground" style={dl(0.1)} d="M0 200 C120 180 280 205 400 190 L400 260 L0 260Z" fill="#5b8c65" />
       <g transform="translate(110 70)">
-        <rect x="15" y="60" width="160" height="90" fill="#fbf8ef" stroke="#183d32" strokeWidth="4" />
-        <path d="M0 68 L95 0 L190 68Z" fill="#183d32" />
-        <rect x="35" y="85" width="40" height="35" rx="3" fill="#ffd36b" stroke="#183d32" strokeWidth="3" />
-        <rect x="115" y="95" width="30" height="55" fill="#5b8c65" />
-        <rect x="8" y="58" width="174" height="10" fill="#c08a2e" opacity="0.5" />
+        <rect className="ar-sprout" style={dl(0.35)} x="15" y="60" width="160" height="90" fill="#fbf8ef" stroke="#183d32" strokeWidth="4" />
+        <g className="ar-fall" style={dl(0.7)}>
+          <path d="M0 68 L95 0 L190 68Z" fill="#183d32" />
+          <rect x="8" y="58" width="174" height="10" fill="#c08a2e" opacity="0.5" />
+        </g>
+        <rect className="ar-light" style={dl(1.05)} x="35" y="85" width="40" height="35" rx="3" fill="#ffd36b" stroke="#183d32" strokeWidth="3" />
+        <rect className="ar-sprout" style={dl(0.9)} x="115" y="95" width="30" height="55" fill="#5b8c65" />
       </g>
       <g transform="translate(50 120)">
-        <rect x="12" y="35" width="8" height="45" fill="#5a4630" />
-        <circle cx="16" cy="30" r="26" fill="#4f8f57" />
+        <g className="ar-sprout" style={dl(0.55)}>
+          <rect x="12" y="35" width="8" height="45" fill="#5a4630" />
+          <circle cx="16" cy="30" r="26" fill="#4f8f57" />
+        </g>
       </g>
       <g transform="translate(320 130)" stroke="#183d32" strokeWidth="4" strokeLinecap="round">
-        <line x1="0" y1="60" x2="30" y2="0" />
-        <line x1="30" y1="0" x2="40" y2="8" />
+        <g className="ar-pop" style={dl(1.2)}>
+          <line x1="0" y1="60" x2="30" y2="0" />
+          <line x1="30" y1="0" x2="40" y2="8" />
+        </g>
       </g>
     </>,
     "#f4f1e8",
