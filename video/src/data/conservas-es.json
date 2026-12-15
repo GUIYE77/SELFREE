@@ -1,0 +1,336 @@
+{
+ "duration": 23.778,
+ "partTimes": [
+  0,
+  5.654,
+  9.044,
+  13.769,
+  18.797
+ ],
+ "words": [
+  {
+   "w": "¿Quieres",
+   "start": 0,
+   "end": 0.43,
+   "part": 0
+  },
+  {
+   "w": "conservar",
+   "start": 0.499,
+   "end": 1.033,
+   "part": 0
+  },
+  {
+   "w": "lo",
+   "start": 1.149,
+   "end": 1.265,
+   "part": 0
+  },
+  {
+   "w": "que",
+   "start": 1.324,
+   "end": 1.393,
+   "part": 0
+  },
+  {
+   "w": "cultivas?",
+   "start": 1.44,
+   "end": 2.229,
+   "part": 0
+  },
+  {
+   "w": "Empieza",
+   "start": 2.926,
+   "end": 3.46,
+   "part": 0
+  },
+  {
+   "w": "por",
+   "start": 3.529,
+   "end": 3.704,
+   "part": 0
+  },
+  {
+   "w": "congelar",
+   "start": 3.785,
+   "end": 4.365,
+   "part": 0
+  },
+  {
+   "w": "y",
+   "start": 4.54,
+   "end": 4.621,
+   "part": 0
+  },
+  {
+   "w": "secar.",
+   "start": 4.714,
+   "end": 5.271,
+   "part": 0
+  },
+  {
+   "w": "Escalda",
+   "start": 5.654,
+   "end": 6.223,
+   "part": 1
+  },
+  {
+   "w": "casi",
+   "start": 6.269,
+   "end": 6.49,
+   "part": 1
+  },
+  {
+   "w": "todas",
+   "start": 6.56,
+   "end": 6.85,
+   "part": 1
+  },
+  {
+   "w": "las",
+   "start": 6.908,
+   "end": 7.036,
+   "part": 1
+  },
+  {
+   "w": "verduras",
+   "start": 7.094,
+   "end": 7.523,
+   "part": 1
+  },
+  {
+   "w": "antes",
+   "start": 7.593,
+   "end": 7.848,
+   "part": 1
+  },
+  {
+   "w": "de",
+   "start": 7.895,
+   "end": 7.953,
+   "part": 1
+  },
+  {
+   "w": "congelarlas.",
+   "start": 7.999,
+   "end": 8.835,
+   "part": 1
+  },
+  {
+   "w": "Para",
+   "start": 9.044,
+   "end": 9.3,
+   "part": 2
+  },
+  {
+   "w": "fermentar",
+   "start": 9.381,
+   "end": 9.903,
+   "part": 2
+  },
+  {
+   "w": "verdura",
+   "start": 9.973,
+   "end": 10.391,
+   "part": 2
+  },
+  {
+   "w": "rallada,",
+   "start": 10.472,
+   "end": 11.006,
+   "part": 2
+  },
+  {
+   "w": "usa",
+   "start": 11.122,
+   "end": 11.355,
+   "part": 2
+  },
+  {
+   "w": "alrededor",
+   "start": 11.378,
+   "end": 11.947,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 12.005,
+   "end": 12.063,
+   "part": 2
+  },
+  {
+   "w": "un",
+   "start": 12.109,
+   "end": 12.167,
+   "part": 2
+  },
+  {
+   "w": "tres",
+   "start": 12.214,
+   "end": 12.388,
+   "part": 2
+  },
+  {
+   "w": "por",
+   "start": 12.458,
+   "end": 12.597,
+   "part": 2
+  },
+  {
+   "w": "ciento",
+   "start": 12.632,
+   "end": 12.957,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 13.015,
+   "end": 13.096,
+   "part": 2
+  },
+  {
+   "w": "sal.",
+   "start": 13.131,
+   "end": 13.526,
+   "part": 2
+  },
+  {
+   "w": "Y",
+   "start": 13.769,
+   "end": 13.886,
+   "part": 3
+  },
+  {
+   "w": "para",
+   "start": 14.002,
+   "end": 14.187,
+   "part": 3
+  },
+  {
+   "w": "embotar",
+   "start": 14.222,
+   "end": 14.663,
+   "part": 3
+  },
+  {
+   "w": "verduras",
+   "start": 14.745,
+   "end": 15.221,
+   "part": 3
+  },
+  {
+   "w": "y",
+   "start": 15.279,
+   "end": 15.302,
+   "part": 3
+  },
+  {
+   "w": "legumbres:",
+   "start": 15.349,
+   "end": 16.01,
+   "part": 3
+  },
+  {
+   "w": "olla",
+   "start": 16.161,
+   "end": 16.44,
+   "part": 3
+  },
+  {
+   "w": "a",
+   "start": 16.51,
+   "end": 16.533,
+   "part": 3
+  },
+  {
+   "w": "presión",
+   "start": 16.603,
+   "end": 17.102,
+   "part": 3
+  },
+  {
+   "w": "y",
+   "start": 17.218,
+   "end": 17.311,
+   "part": 3
+  },
+  {
+   "w": "recetas",
+   "start": 17.427,
+   "end": 17.891,
+   "part": 3
+  },
+  {
+   "w": "probadas.",
+   "start": 17.949,
+   "end": 18.588,
+   "part": 3
+  },
+  {
+   "w": "Tienes",
+   "start": 18.797,
+   "end": 19.134,
+   "part": 4
+  },
+  {
+   "w": "la",
+   "start": 19.226,
+   "end": 19.308,
+   "part": 4
+  },
+  {
+   "w": "guía",
+   "start": 19.366,
+   "end": 19.598,
+   "part": 4
+  },
+  {
+   "w": "completa,",
+   "start": 19.656,
+   "end": 20.364,
+   "part": 4
+  },
+  {
+   "w": "gratis,",
+   "start": 20.515,
+   "end": 21.096,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 21.223,
+   "end": 21.374,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 21.444,
+   "end": 21.99,
+   "part": 4
+  },
+  {
+   "w": "Enlace",
+   "start": 22.268,
+   "end": 22.802,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 22.872,
+   "end": 22.942,
+   "part": 4
+  },
+  {
+   "w": "el",
+   "start": 23,
+   "end": 23.069,
+   "part": 4
+  },
+  {
+   "w": "perfil.",
+   "start": 23.127,
+   "end": 23.778,
+   "part": 4
+  }
+ ]
+}

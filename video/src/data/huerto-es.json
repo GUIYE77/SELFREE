@@ -1,0 +1,451 @@
+{
+ "duration": 30.186,
+ "partTimes": [
+  0,
+  3.042,
+  9.114,
+  14.222,
+  17.903,
+  24.718
+ ],
+ "words": [
+  {
+   "w": "¿Cuánto",
+   "start": 0,
+   "end": 0.499,
+   "part": 0
+  },
+  {
+   "w": "huerto",
+   "start": 0.522,
+   "end": 0.859,
+   "part": 0
+  },
+  {
+   "w": "necesitas",
+   "start": 0.917,
+   "end": 1.556,
+   "part": 0
+  },
+  {
+   "w": "el",
+   "start": 1.637,
+   "end": 1.718,
+   "part": 0
+  },
+  {
+   "w": "primer",
+   "start": 1.788,
+   "end": 2.09,
+   "part": 0
+  },
+  {
+   "w": "año?",
+   "start": 2.125,
+   "end": 2.601,
+   "part": 0
+  },
+  {
+   "w": "Empieza",
+   "start": 3.042,
+   "end": 3.576,
+   "part": 1
+  },
+  {
+   "w": "con",
+   "start": 3.646,
+   "end": 3.82,
+   "part": 1
+  },
+  {
+   "w": "diez",
+   "start": 3.878,
+   "end": 4.145,
+   "part": 1
+  },
+  {
+   "w": "a",
+   "start": 4.226,
+   "end": 4.249,
+   "part": 1
+  },
+  {
+   "w": "veinte",
+   "start": 4.307,
+   "end": 4.667,
+   "part": 1
+  },
+  {
+   "w": "metros",
+   "start": 4.725,
+   "end": 5.039,
+   "part": 1
+  },
+  {
+   "w": "cuadrados.",
+   "start": 5.108,
+   "end": 5.851,
+   "part": 1
+  },
+  {
+   "w": "Ya",
+   "start": 6.13,
+   "end": 6.269,
+   "part": 1
+  },
+  {
+   "w": "es",
+   "start": 6.304,
+   "end": 6.42,
+   "part": 1
+  },
+  {
+   "w": "suficiente",
+   "start": 6.502,
+   "end": 7.14,
+   "part": 1
+  },
+  {
+   "w": "para",
+   "start": 7.198,
+   "end": 7.384,
+   "part": 1
+  },
+  {
+   "w": "tener",
+   "start": 7.43,
+   "end": 7.663,
+   "part": 1
+  },
+  {
+   "w": "comida",
+   "start": 7.721,
+   "end": 8.092,
+   "part": 1
+  },
+  {
+   "w": "en",
+   "start": 8.15,
+   "end": 8.22,
+   "part": 1
+  },
+  {
+   "w": "la",
+   "start": 8.278,
+   "end": 8.336,
+   "part": 1
+  },
+  {
+   "w": "mesa.",
+   "start": 8.382,
+   "end": 8.87,
+   "part": 1
+  },
+  {
+   "w": "Busca",
+   "start": 9.114,
+   "end": 9.555,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 9.625,
+   "end": 9.729,
+   "part": 2
+  },
+  {
+   "w": "seis",
+   "start": 9.799,
+   "end": 10.159,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 10.24,
+   "end": 10.263,
+   "part": 2
+  },
+  {
+   "w": "ocho",
+   "start": 10.344,
+   "end": 10.6,
+   "part": 2
+  },
+  {
+   "w": "horas",
+   "start": 10.623,
+   "end": 10.902,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 10.948,
+   "end": 11.006,
+   "part": 2
+  },
+  {
+   "w": "sol",
+   "start": 11.053,
+   "end": 11.25,
+   "part": 2
+  },
+  {
+   "w": "directo,",
+   "start": 11.308,
+   "end": 11.877,
+   "part": 2
+  },
+  {
+   "w": "cerca",
+   "start": 11.993,
+   "end": 12.399,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 12.457,
+   "end": 12.55,
+   "part": 2
+  },
+  {
+   "w": "casa",
+   "start": 12.62,
+   "end": 12.992,
+   "part": 2
+  },
+  {
+   "w": "y",
+   "start": 13.108,
+   "end": 13.201,
+   "part": 2
+  },
+  {
+   "w": "del",
+   "start": 13.317,
+   "end": 13.444,
+   "part": 2
+  },
+  {
+   "w": "agua.",
+   "start": 13.502,
+   "end": 13.978,
+   "part": 2
+  },
+  {
+   "w": "Siembra",
+   "start": 14.222,
+   "end": 14.675,
+   "part": 3
+  },
+  {
+   "w": "lo",
+   "start": 14.733,
+   "end": 14.814,
+   "part": 3
+  },
+  {
+   "w": "de",
+   "start": 14.872,
+   "end": 14.942,
+   "part": 3
+  },
+  {
+   "w": "verano",
+   "start": 14.988,
+   "end": 15.337,
+   "part": 3
+  },
+  {
+   "w": "después",
+   "start": 15.406,
+   "end": 15.767,
+   "part": 3
+  },
+  {
+   "w": "de",
+   "start": 15.813,
+   "end": 15.871,
+   "part": 3
+  },
+  {
+   "w": "la",
+   "start": 15.918,
+   "end": 15.976,
+   "part": 3
+  },
+  {
+   "w": "última",
+   "start": 16.045,
+   "end": 16.382,
+   "part": 3
+  },
+  {
+   "w": "helada",
+   "start": 16.417,
+   "end": 16.789,
+   "part": 3
+  },
+  {
+   "w": "de",
+   "start": 16.858,
+   "end": 16.963,
+   "part": 3
+  },
+  {
+   "w": "tu",
+   "start": 17.021,
+   "end": 17.114,
+   "part": 3
+  },
+  {
+   "w": "zona.",
+   "start": 17.172,
+   "end": 17.659,
+   "part": 3
+  },
+  {
+   "w": "Y",
+   "start": 17.903,
+   "end": 18.019,
+   "part": 4
+  },
+  {
+   "w": "riego",
+   "start": 18.17,
+   "end": 18.6,
+   "part": 4
+  },
+  {
+   "w": "por",
+   "start": 18.658,
+   "end": 18.774,
+   "part": 4
+  },
+  {
+   "w": "goteo",
+   "start": 18.832,
+   "end": 19.273,
+   "part": 4
+  },
+  {
+   "w": "con",
+   "start": 19.319,
+   "end": 19.47,
+   "part": 4
+  },
+  {
+   "w": "programador,",
+   "start": 19.54,
+   "end": 20.306,
+   "part": 4
+  },
+  {
+   "w": "más",
+   "start": 20.585,
+   "end": 20.887,
+   "part": 4
+  },
+  {
+   "w": "acolchado:",
+   "start": 20.945,
+   "end": 21.676,
+   "part": 4
+  },
+  {
+   "w": "menos",
+   "start": 22.059,
+   "end": 22.385,
+   "part": 4
+  },
+  {
+   "w": "trabajo",
+   "start": 22.431,
+   "end": 22.977,
+   "part": 4
+  },
+  {
+   "w": "y",
+   "start": 23.302,
+   "end": 23.418,
+   "part": 4
+  },
+  {
+   "w": "menos",
+   "start": 23.534,
+   "end": 23.859,
+   "part": 4
+  },
+  {
+   "w": "agua.",
+   "start": 23.94,
+   "end": 24.393,
+   "part": 4
+  },
+  {
+   "w": "Tienes",
+   "start": 24.718,
+   "end": 25.124,
+   "part": 5
+  },
+  {
+   "w": "la",
+   "start": 25.194,
+   "end": 25.275,
+   "part": 5
+  },
+  {
+   "w": "guía",
+   "start": 25.333,
+   "end": 25.566,
+   "part": 5
+  },
+  {
+   "w": "completa,",
+   "start": 25.624,
+   "end": 26.367,
+   "part": 5
+  },
+  {
+   "w": "gratis,",
+   "start": 26.518,
+   "end": 27.203,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 27.354,
+   "end": 27.505,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 27.574,
+   "end": 28.201,
+   "part": 5
+  },
+  {
+   "w": "Enlace",
+   "start": 28.445,
+   "end": 29.072,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 29.188,
+   "end": 29.281,
+   "part": 5
+  },
+  {
+   "w": "el",
+   "start": 29.339,
+   "end": 29.42,
+   "part": 5
+  },
+  {
+   "w": "perfil.",
+   "start": 29.478,
+   "end": 30.186,
+   "part": 5
+  }
+ ]
+}

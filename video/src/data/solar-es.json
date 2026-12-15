@@ -1,0 +1,408 @@
+{
+ "duration": 28.003,
+ "partTimes": [
+  0,
+  7.001,
+  12.086,
+  18.564,
+  22.454
+ ],
+ "words": [
+  {
+   "w": "¿Vas",
+   "start": 0,
+   "end": 0.29,
+   "part": 0
+  },
+  {
+   "w": "a",
+   "start": 0.372,
+   "end": 0.395,
+   "part": 0
+  },
+  {
+   "w": "vivir",
+   "start": 0.441,
+   "end": 0.813,
+   "part": 0
+  },
+  {
+   "w": "sin",
+   "start": 0.882,
+   "end": 1.045,
+   "part": 0
+  },
+  {
+   "w": "red",
+   "start": 1.126,
+   "end": 1.347,
+   "part": 0
+  },
+  {
+   "w": "eléctrica?",
+   "start": 1.393,
+   "end": 2.159,
+   "part": 0
+  },
+  {
+   "w": "Dimensiona",
+   "start": 3.274,
+   "end": 3.831,
+   "part": 0
+  },
+  {
+   "w": "tus",
+   "start": 3.878,
+   "end": 4.017,
+   "part": 0
+  },
+  {
+   "w": "placas",
+   "start": 4.063,
+   "end": 4.4,
+   "part": 0
+  },
+  {
+   "w": "para",
+   "start": 4.47,
+   "end": 4.679,
+   "part": 0
+  },
+  {
+   "w": "diciembre,",
+   "start": 4.737,
+   "end": 5.422,
+   "part": 0
+  },
+  {
+   "w": "no",
+   "start": 5.596,
+   "end": 5.782,
+   "part": 0
+  },
+  {
+   "w": "para",
+   "start": 5.875,
+   "end": 6.13,
+   "part": 0
+  },
+  {
+   "w": "el",
+   "start": 6.153,
+   "end": 6.223,
+   "part": 0
+  },
+  {
+   "w": "año.",
+   "start": 6.258,
+   "end": 6.722,
+   "part": 0
+  },
+  {
+   "w": "Parte",
+   "start": 7.001,
+   "end": 7.372,
+   "part": 1
+  },
+  {
+   "w": "de",
+   "start": 7.454,
+   "end": 7.535,
+   "part": 1
+  },
+  {
+   "w": "tu",
+   "start": 7.581,
+   "end": 7.663,
+   "part": 1
+  },
+  {
+   "w": "consumo",
+   "start": 7.721,
+   "end": 8.255,
+   "part": 1
+  },
+  {
+   "w": "hora",
+   "start": 8.301,
+   "end": 8.626,
+   "part": 1
+  },
+  {
+   "w": "a",
+   "start": 8.649,
+   "end": 8.673,
+   "part": 1
+  },
+  {
+   "w": "hora,",
+   "start": 8.707,
+   "end": 9.183,
+   "part": 1
+  },
+  {
+   "w": "no",
+   "start": 9.358,
+   "end": 9.532,
+   "part": 1
+  },
+  {
+   "w": "del",
+   "start": 9.601,
+   "end": 9.729,
+   "part": 1
+  },
+  {
+   "w": "total",
+   "start": 9.787,
+   "end": 10.066,
+   "part": 1
+  },
+  {
+   "w": "de",
+   "start": 10.112,
+   "end": 10.17,
+   "part": 1
+  },
+  {
+   "w": "la",
+   "start": 10.217,
+   "end": 10.275,
+   "part": 1
+  },
+  {
+   "w": "factura.",
+   "start": 10.321,
+   "end": 10.971,
+   "part": 1
+  },
+  {
+   "w": "Ojo:",
+   "start": 12.086,
+   "end": 12.632,
+   "part": 2
+  },
+  {
+   "w": "un",
+   "start": 12.748,
+   "end": 12.887,
+   "part": 2
+  },
+  {
+   "w": "inversor",
+   "start": 12.945,
+   "end": 13.317,
+   "part": 2
+  },
+  {
+   "w": "encendido",
+   "start": 13.363,
+   "end": 13.886,
+   "part": 2
+  },
+  {
+   "w": "sin",
+   "start": 13.944,
+   "end": 14.118,
+   "part": 2
+  },
+  {
+   "w": "carga",
+   "start": 14.199,
+   "end": 14.571,
+   "part": 2
+  },
+  {
+   "w": "puede",
+   "start": 14.629,
+   "end": 14.93,
+   "part": 2
+  },
+  {
+   "w": "gastar",
+   "start": 14.977,
+   "end": 15.267,
+   "part": 2
+  },
+  {
+   "w": "entre",
+   "start": 15.325,
+   "end": 15.546,
+   "part": 2
+  },
+  {
+   "w": "medio",
+   "start": 15.592,
+   "end": 15.975,
+   "part": 2
+  },
+  {
+   "w": "y",
+   "start": 16.091,
+   "end": 16.149,
+   "part": 2
+  },
+  {
+   "w": "un",
+   "start": 16.277,
+   "end": 16.405,
+   "part": 2
+  },
+  {
+   "w": "kilovatio",
+   "start": 16.486,
+   "end": 17.206,
+   "part": 2
+  },
+  {
+   "w": "hora",
+   "start": 17.264,
+   "end": 17.647,
+   "part": 2
+  },
+  {
+   "w": "al",
+   "start": 17.693,
+   "end": 17.786,
+   "part": 2
+  },
+  {
+   "w": "día.",
+   "start": 17.856,
+   "end": 18.355,
+   "part": 2
+  },
+  {
+   "w": "Y",
+   "start": 18.564,
+   "end": 18.657,
+   "part": 3
+  },
+  {
+   "w": "comprueba",
+   "start": 18.75,
+   "end": 19.203,
+   "part": 3
+  },
+  {
+   "w": "las",
+   "start": 19.238,
+   "end": 19.354,
+   "part": 3
+  },
+  {
+   "w": "sombras",
+   "start": 19.377,
+   "end": 19.737,
+   "part": 3
+  },
+  {
+   "w": "de",
+   "start": 19.783,
+   "end": 19.83,
+   "part": 3
+  },
+  {
+   "w": "invierno,",
+   "start": 19.888,
+   "end": 20.445,
+   "part": 3
+  },
+  {
+   "w": "no",
+   "start": 20.619,
+   "end": 20.793,
+   "part": 3
+  },
+  {
+   "w": "solo",
+   "start": 20.875,
+   "end": 21.234,
+   "part": 3
+  },
+  {
+   "w": "las",
+   "start": 21.304,
+   "end": 21.443,
+   "part": 3
+  },
+  {
+   "w": "de",
+   "start": 21.502,
+   "end": 21.56,
+   "part": 3
+  },
+  {
+   "w": "verano.",
+   "start": 21.606,
+   "end": 22.128,
+   "part": 3
+  },
+  {
+   "w": "Tienes",
+   "start": 22.454,
+   "end": 22.883,
+   "part": 4
+  },
+  {
+   "w": "la",
+   "start": 22.953,
+   "end": 23.034,
+   "part": 4
+  },
+  {
+   "w": "guía",
+   "start": 23.104,
+   "end": 23.336,
+   "part": 4
+  },
+  {
+   "w": "completa,",
+   "start": 23.394,
+   "end": 24.091,
+   "part": 4
+  },
+  {
+   "w": "gratis,",
+   "start": 24.265,
+   "end": 24.95,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 25.101,
+   "end": 25.252,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 25.333,
+   "end": 25.902,
+   "part": 4
+  },
+  {
+   "w": "Enlace",
+   "start": 26.227,
+   "end": 26.865,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 26.935,
+   "end": 27.028,
+   "part": 4
+  },
+  {
+   "w": "el",
+   "start": 27.098,
+   "end": 27.179,
+   "part": 4
+  },
+  {
+   "w": "perfil.",
+   "start": 27.237,
+   "end": 28.003,
+   "part": 4
+  }
+ ]
+}

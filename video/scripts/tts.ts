@@ -3,7 +3,7 @@
  *   npx tsx scripts/tts.ts [id]
  * La clave de API la añade el proxy del entorno (cabecera xi-api-key); aquí va un valor de relleno.
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { SCRIPTS } from "../src/scripts";
 
 type Align = { characters: string[]; character_start_times_seconds: number[]; character_end_times_seconds: number[] };
@@ -44,4 +44,9 @@ async function run(id?: string) {
     console.log(s.id, duration.toFixed(1) + "s", partTimes.map((t) => t.toFixed(1)).join(" "));
   }
 }
-run(process.argv[2]);
+run(process.argv[2]).then(() => {
+  // Índice de los tiempos generados, para registrar solo los vídeos que tienen voz.
+  const ids = readdirSync("src/data").filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));
+  const v = (id: string) => "t_" + id.replace(/-/g, "_");
+  writeFileSync("src/data/index.ts", ids.map((id) => `import ${v(id)} from "./${id}.json";`).join("\n") + `\n\nexport const TIMINGS = {\n${ids.map((id) => `  "${id}": ${v(id)},`).join("\n")}\n} as Record<string, import("../Short").Timing>;\n`);
+});

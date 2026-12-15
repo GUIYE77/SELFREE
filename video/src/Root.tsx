@@ -1,11 +1,8 @@
 import { Composition } from "remotion";
-import { Short, type Timing } from "./Short";
+import { Short } from "./Short";
 import { SCRIPTS } from "./scripts";
-import gallinasEs from "./data/gallinas-es.json";
-import voz1 from "./data/gallinas-es-voz1.json";
-import voz2 from "./data/gallinas-es-voz2.json";
+import { TIMINGS } from "./data/index";
 
-const TIMINGS: Record<string, Timing> = { "gallinas-es": gallinasEs, "gallinas-es-voz1": voz1, "gallinas-es-voz2": voz2 };
 const FPS = 30;
 
 export const RemotionRoot: React.FC = () => (

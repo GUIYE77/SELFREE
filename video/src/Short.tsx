@@ -2,6 +2,7 @@ import { AbsoluteFill, Easing, Img, Sequence, continueRender, delayRender, inter
 import { Audio } from "@remotion/media";
 import FONTS from "./fonts.json";
 import { ProductArt } from "./product-art";
+import { HeroScene } from "./illustrations";
 import type { VideoScript } from "./scripts";
 
 // Tipografías de la web, guardadas en public/fonts (el render no descarga nada de internet).
@@ -39,34 +40,50 @@ const Camera: React.FC<ShortProps> = ({ script, timing }) => {
   const [x, y, z] = [0, 1, 2].map((i) => prev[i] + (cur[i] - prev[i]) * p);
   // Leve deriva continua para que la imagen nunca esté quieta.
   const drift = 1 + 0.03 * Math.sin(t * 0.6);
-  const W = 920, H = 860, sx = W / 400, AH = 260 * sx;
+  const [VW, VH] = script.art === "hero" ? [800, 600] : [400, 260];
+  const W = 920, H = 860, sx = W / VW, AH = VH * sx;
   // Escala mínima para que la ilustración siempre llene el marco.
-  const scale = Math.max(z * (H / AH), H / AH) * drift;
+  // El zoom del guion se suaviza para no acercarse demasiado.
+  const scale = (H / AH) * (1 + (z - 1) * 0.55) * drift;
   const tx = Math.min(0, Math.max(W - W * scale, W / 2 - x * sx * scale));
   const ty = Math.min(0, Math.max(H - AH * scale, H / 2 - y * sx * scale));
-  const enter = interpolate(frame, [0, 0.8 * fps], [0, 1], { ...clamp, easing: ease });
+  const Art = script.art === "hero" ? <HeroScene /> : <ProductArt kind={script.art} />;
+  const enter = interpolate(frame, [0, 0.7 * fps], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.35, 0.64, 1) });
+  // Golpe de zoom al empezar cada escena y leve balanceo continuo.
+  const since = t - starts[k];
+  const punch = k === 0 ? 1 : interpolate(since, [0, 0.18, 0.55], [1.05, 0.985, 1], clamp);
+  const sway = Math.sin(t * 1.1) * 0.6;
   return (
-    <div style={{ position: "absolute", left: 80, top: 230, width: W, height: H, borderRadius: 44, overflow: "hidden", background: "#EEF2E2", boxShadow: `0 0 0 12px ${C.white}, 0 30px 60px rgba(24,61,50,.18)`, opacity: enter, translate: `0 ${(1 - enter) * 60}px` }}>
+    <div style={{ position: "absolute", left: 80, top: 230, width: W, height: H, borderRadius: 44, overflow: "hidden", background: "#EEF2E2", boxShadow: `0 0 0 12px ${C.white}, 0 30px 60px rgba(24,61,50,.18)`, opacity: Math.min(1, enter * 1.5), translate: `0 ${(1 - enter) * 120}px`, scale: String((0.85 + 0.15 * enter) * punch), rotate: `${sway}deg` }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: AH, transformOrigin: "0 0", translate: `${tx}px ${ty}px`, scale: String(scale) }}>
-        <ProductArt kind={script.art} />
+        {Art}
       </div>
     </div>
   );
 };
 
 /** Brazo del poste indicador con la idea clave de cada escena. */
-const Sign: React.FC<{ text: string; tone: "forest" | "sand"; size: number }> = ({ text, tone, size }) => {
+const Sign: React.FC<{ text: string; tone: "forest" | "sand"; size: number; exit?: boolean }> = ({ text, tone, size, exit = true }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const inP = interpolate(frame, [0, 0.55 * fps], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.4, 0.64, 1) });
+  const { fps, durationInFrames } = useVideoConfig();
+  const inP = interpolate(frame, [0, 0.45 * fps], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.5, 0.64, 1) });
+  const outP = exit ? interpolate(frame, [durationInFrames - 8, durationInFrames], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) }) : 0;
   const bg = tone === "forest" ? C.forest : C.sand;
   const fg = tone === "forest" ? C.sand : C.forest;
+  const words = text.split(" ");
   return (
-    <div style={{ position: "relative", display: "inline-block", translate: `${(1 - inP) * -700}px 0`, rotate: `${(1 - inP) * -4}deg` }}>
+    <div style={{ position: "relative", display: "inline-block", translate: `${(1 - inP) * -700 + outP * 1100}px 0`, rotate: `${(1 - inP) * -5 + outP * 3}deg` }}>
       <div style={{ position: "absolute", left: 48, top: -70, width: 22, height: 90, borderRadius: 4, background: tone === "forest" ? C.forest : "rgba(244,241,232,.4)" }} />
       <div style={{ position: "relative", background: bg, color: fg, fontFamily: serif, fontSize: size, lineHeight: 1.1, padding: "34px 120px 38px 48px", maxWidth: 900, clipPath: "polygon(0 0, calc(100% - 70px) 0, 100% 50%, calc(100% - 70px) 100%, 0 100%)" }}>
         <div style={{ position: "absolute", inset: 10, border: `3px solid ${fg}`, opacity: 0.25, clipPath: "polygon(0 0, calc(100% - 62px) 0, 100% 50%, calc(100% - 62px) 100%, 0 100%)" }} />
-        {text}
+        {words.map((w, i) => {
+          const p = interpolate(frame, [6 + i * 3, 14 + i * 3], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.6, 0.64, 1) });
+          return (
+            <span key={i}>
+              <span style={{ display: "inline-block", opacity: p, translate: `0 ${(1 - p) * 30}px`, scale: String(0.7 + 0.3 * p) }}>{w}</span>{" "}
+            </span>
+          );
+        })}
       </div>
     </div>
   );
@@ -81,12 +98,42 @@ const Captions: React.FC<{ timing: Timing; part: number; color: string; dim: str
   return (
     <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 54, lineHeight: 1.3, color: dim, maxWidth: 920 }}>
       {words.map((w, i) => (
-        <span key={i} style={{ color: t >= w.start ? color : dim, transitionProperty: "none" }}>
-          {w.w}{" "}
+        <span key={i}>
+          <span style={{ display: "inline-block", marginRight: "0.3em", color: t >= w.start ? color : dim, scale: String(t >= w.start && t < w.end + 0.08 ? 1.06 : 1), textDecoration: t >= w.start && t < w.end + 0.08 ? `underline 6px ${C.sun}` : "none", textUnderlineOffset: 10 }}>{w.w}</span>
         </span>
       ))}
     </div>
   );
+};
+
+/** Hojas que flotan despacio por el fondo. */
+const Leaves: React.FC<{ color: string }> = ({ color }) => {
+  const frame = useCurrentFrame();
+  const leaves = [
+    { x: 940, y: 1800, s: 1.2, v: 1.1, r: 20 },
+    { x: 120, y: 2050, s: 0.8, v: 0.8, r: -30 },
+    { x: 620, y: 2300, s: 1, v: 1.3, r: 60 },
+    { x: 980, y: 2600, s: 0.7, v: 0.9, r: -10 },
+    { x: 300, y: 2900, s: 1.1, v: 1, r: 35 },
+  ];
+  return (
+    <>
+      {leaves.map((l, i) => {
+        const y = ((l.y - frame * 3 * l.v) % 2400 + 2400) % 2400 - 200;
+        return (
+          <svg key={i} viewBox="0 0 40 60" style={{ position: "absolute", left: l.x + Math.sin((frame + i * 40) / 25) * 40, top: y, width: 60 * l.s, opacity: 0.16, rotate: `${l.r + Math.sin((frame + i * 20) / 30) * 25}deg` }}>
+            <path d="M20 2 C38 18 36 44 20 58 C4 44 2 18 20 2Z" fill={color} />
+          </svg>
+        );
+      })}
+    </>
+  );
+};
+
+const Progress: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  return <div style={{ position: "absolute", left: 0, top: 0, height: 12, width: `${(frame / durationInFrames) * 100}%`, background: C.sun }} />;
 };
 
 export const Short: React.FC<ShortProps> = ({ script, timing }) => {
@@ -99,6 +146,7 @@ export const Short: React.FC<ShortProps> = ({ script, timing }) => {
   return (
     <AbsoluteFill style={{ background: C.sand }}>
       <Audio src={staticFile(`audio/${script.id}.mp3`)} />
+      <Leaves color={C.leaf} />
       <Img src={staticFile("brand/selfree-wordmark.png")} style={{ position: "absolute", left: 80, top: 100, height: 70 }} />
       <Camera script={script} timing={timing} />
       {script.scenes.map((s, i) => {
@@ -120,14 +168,29 @@ export const Short: React.FC<ShortProps> = ({ script, timing }) => {
         <Sequence name="Cierre" from={ctaFrom} durationInFrames={durationInFrames - ctaFrom} layout="none">
           <Img src={staticFile("brand/selfree-wordmark-light.png")} style={{ position: "absolute", left: 80, top: 100, height: 70 }} />
           <div style={{ position: "absolute", left: 80, right: 80, top: 520 }}>
-            <Sign text={script.cta.sign} tone="sand" size={92} />
-            <div style={{ marginTop: 70, fontFamily: sans, fontWeight: 600, fontSize: 60, color: C.sun }}>{script.cta.sub}</div>
+            <Sign text={script.cta.sign} tone="sand" size={92} exit={false} />
+            <CtaSub text={script.cta.sub} />
           </div>
           <div style={{ position: "absolute", left: 80, top: 1520 }}>
             <Captions timing={timing} part={n} color={C.sand} dim="rgba(244,241,232,.3)" />
           </div>
         </Sequence>
       </AbsoluteFill>
+      <Progress />
     </AbsoluteFill>
+  );
+};
+
+/** «Enlace en el perfil» con una flecha que late hacia arriba. */
+const CtaSub: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = interpolate(frame, [0.5 * fps, 0.9 * fps], [0, 1], { ...clamp, easing: ease });
+  const bob = Math.sin(frame / 5) * 10;
+  return (
+    <div style={{ marginTop: 70, display: "flex", alignItems: "center", gap: 24, fontFamily: sans, fontWeight: 600, fontSize: 60, color: C.sun, opacity: p, translate: `0 ${(1 - p) * 40}px` }}>
+      <svg viewBox="0 0 24 24" style={{ width: 64, translate: `0 ${bob}px` }}><path d="M12 20 V5 M5 11 L12 4 L19 11" stroke={C.sun} strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      {text}
+    </div>
   );
 };

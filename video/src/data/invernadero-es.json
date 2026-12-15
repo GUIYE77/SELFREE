@@ -1,0 +1,427 @@
+{
+ "duration": 28.514,
+ "partTimes": [
+  0,
+  4.783,
+  8.754,
+  14.965,
+  19.168,
+  23.406
+ ],
+ "words": [
+  {
+   "w": "En",
+   "start": 0,
+   "end": 0.151,
+   "part": 0
+  },
+  {
+   "w": "un",
+   "start": 0.221,
+   "end": 0.302,
+   "part": 0
+  },
+  {
+   "w": "invernadero,",
+   "start": 0.36,
+   "end": 1.138,
+   "part": 0
+  },
+  {
+   "w": "el",
+   "start": 1.312,
+   "end": 1.451,
+   "part": 0
+  },
+  {
+   "w": "enemigo",
+   "start": 1.521,
+   "end": 1.939,
+   "part": 0
+  },
+  {
+   "w": "no",
+   "start": 2.09,
+   "end": 2.287,
+   "part": 0
+  },
+  {
+   "w": "es",
+   "start": 2.403,
+   "end": 2.531,
+   "part": 0
+  },
+  {
+   "w": "el",
+   "start": 2.601,
+   "end": 2.67,
+   "part": 0
+  },
+  {
+   "w": "frío:",
+   "start": 2.717,
+   "end": 3.228,
+   "part": 0
+  },
+  {
+   "w": "es",
+   "start": 3.471,
+   "end": 3.692,
+   "part": 0
+  },
+  {
+   "w": "el",
+   "start": 3.808,
+   "end": 3.901,
+   "part": 0
+  },
+  {
+   "w": "calor.",
+   "start": 3.982,
+   "end": 4.54,
+   "part": 0
+  },
+  {
+   "w": "Hacia",
+   "start": 4.783,
+   "end": 5.085,
+   "part": 1
+  },
+  {
+   "w": "los",
+   "start": 5.12,
+   "end": 5.224,
+   "part": 1
+  },
+  {
+   "w": "cuarenta",
+   "start": 5.283,
+   "end": 5.689,
+   "part": 1
+  },
+  {
+   "w": "grados,",
+   "start": 5.724,
+   "end": 6.177,
+   "part": 1
+  },
+  {
+   "w": "el",
+   "start": 6.327,
+   "end": 6.455,
+   "part": 1
+  },
+  {
+   "w": "tomate",
+   "start": 6.525,
+   "end": 6.861,
+   "part": 1
+  },
+  {
+   "w": "empieza",
+   "start": 6.885,
+   "end": 7.361,
+   "part": 1
+  },
+  {
+   "w": "a",
+   "start": 7.396,
+   "end": 7.419,
+   "part": 1
+  },
+  {
+   "w": "tirar",
+   "start": 7.477,
+   "end": 7.814,
+   "part": 1
+  },
+  {
+   "w": "la",
+   "start": 7.895,
+   "end": 7.976,
+   "part": 1
+  },
+  {
+   "w": "flor.",
+   "start": 8.034,
+   "end": 8.51,
+   "part": 1
+  },
+  {
+   "w": "Por",
+   "start": 8.754,
+   "end": 8.951,
+   "part": 2
+  },
+  {
+   "w": "eso,",
+   "start": 9.021,
+   "end": 9.346,
+   "part": 2
+  },
+  {
+   "w": "primero",
+   "start": 9.462,
+   "end": 9.903,
+   "part": 2
+  },
+  {
+   "w": "ventilación:",
+   "start": 9.95,
+   "end": 10.809,
+   "part": 2
+  },
+  {
+   "w": "ventanas",
+   "start": 11.25,
+   "end": 11.854,
+   "part": 2
+  },
+  {
+   "w": "en",
+   "start": 11.935,
+   "end": 11.993,
+   "part": 2
+  },
+  {
+   "w": "el",
+   "start": 12.051,
+   "end": 12.098,
+   "part": 2
+  },
+  {
+   "w": "techo",
+   "start": 12.156,
+   "end": 12.562,
+   "part": 2
+  },
+  {
+   "w": "y",
+   "start": 12.771,
+   "end": 12.887,
+   "part": 2
+  },
+  {
+   "w": "aperturas",
+   "start": 12.98,
+   "end": 13.688,
+   "part": 2
+  },
+  {
+   "w": "automáticas.",
+   "start": 13.758,
+   "end": 14.721,
+   "part": 2
+  },
+  {
+   "w": "Cómpralo",
+   "start": 14.965,
+   "end": 15.441,
+   "part": 3
+  },
+  {
+   "w": "más",
+   "start": 15.499,
+   "end": 15.627,
+   "part": 3
+  },
+  {
+   "w": "grande",
+   "start": 15.662,
+   "end": 16.033,
+   "part": 3
+  },
+  {
+   "w": "de",
+   "start": 16.091,
+   "end": 16.161,
+   "part": 3
+  },
+  {
+   "w": "lo",
+   "start": 16.208,
+   "end": 16.277,
+   "part": 3
+  },
+  {
+   "w": "que",
+   "start": 16.324,
+   "end": 16.405,
+   "part": 3
+  },
+  {
+   "w": "crees.",
+   "start": 16.44,
+   "end": 16.962,
+   "part": 3
+  },
+  {
+   "w": "Casi",
+   "start": 17.136,
+   "end": 17.392,
+   "part": 3
+  },
+  {
+   "w": "nadie",
+   "start": 17.45,
+   "end": 17.705,
+   "part": 3
+  },
+  {
+   "w": "lo",
+   "start": 17.752,
+   "end": 17.833,
+   "part": 3
+  },
+  {
+   "w": "quiere",
+   "start": 17.891,
+   "end": 18.135,
+   "part": 3
+  },
+  {
+   "w": "más",
+   "start": 18.181,
+   "end": 18.32,
+   "part": 3
+  },
+  {
+   "w": "pequeño.",
+   "start": 18.39,
+   "end": 18.959,
+   "part": 3
+  },
+  {
+   "w": "Y",
+   "start": 19.168,
+   "end": 19.284,
+   "part": 4
+  },
+  {
+   "w": "antes",
+   "start": 19.377,
+   "end": 19.69,
+   "part": 4
+  },
+  {
+   "w": "de",
+   "start": 19.737,
+   "end": 19.795,
+   "part": 4
+  },
+  {
+   "w": "una",
+   "start": 19.865,
+   "end": 20.016,
+   "part": 4
+  },
+  {
+   "w": "tormenta,",
+   "start": 20.062,
+   "end": 20.666,
+   "part": 4
+  },
+  {
+   "w": "cierra",
+   "start": 20.782,
+   "end": 21.223,
+   "part": 4
+  },
+  {
+   "w": "todas",
+   "start": 21.304,
+   "end": 21.722,
+   "part": 4
+  },
+  {
+   "w": "las",
+   "start": 21.78,
+   "end": 21.908,
+   "part": 4
+  },
+  {
+   "w": "puertas",
+   "start": 21.966,
+   "end": 22.372,
+   "part": 4
+  },
+  {
+   "w": "y",
+   "start": 22.442,
+   "end": 22.465,
+   "part": 4
+  },
+  {
+   "w": "ventanas.",
+   "start": 22.523,
+   "end": 23.231,
+   "part": 4
+  },
+  {
+   "w": "Tienes",
+   "start": 23.406,
+   "end": 23.8,
+   "part": 5
+  },
+  {
+   "w": "la",
+   "start": 23.87,
+   "end": 23.951,
+   "part": 5
+  },
+  {
+   "w": "guía",
+   "start": 24.009,
+   "end": 24.253,
+   "part": 5
+  },
+  {
+   "w": "completa,",
+   "start": 24.311,
+   "end": 25.008,
+   "part": 5
+  },
+  {
+   "w": "gratis,",
+   "start": 25.159,
+   "end": 25.762,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 25.879,
+   "end": 26.029,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 26.099,
+   "end": 26.633,
+   "part": 5
+  },
+  {
+   "w": "Enlace",
+   "start": 26.877,
+   "end": 27.446,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 27.504,
+   "end": 27.574,
+   "part": 5
+  },
+  {
+   "w": "el",
+   "start": 27.643,
+   "end": 27.713,
+   "part": 5
+  },
+  {
+   "w": "perfil.",
+   "start": 27.771,
+   "end": 28.514,
+   "part": 5
+  }
+ ]
+}

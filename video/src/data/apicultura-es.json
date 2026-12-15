@@ -1,0 +1,355 @@
+{
+ "duration": 23.777,
+ "partTimes": [
+  0,
+  5.05,
+  8.719,
+  12.388,
+  15.975,
+  18.669
+ ],
+ "words": [
+  {
+   "w": "¿Quieres",
+   "start": 0,
+   "end": 0.395,
+   "part": 0
+  },
+  {
+   "w": "empezar",
+   "start": 0.476,
+   "end": 0.859,
+   "part": 0
+  },
+  {
+   "w": "con",
+   "start": 0.929,
+   "end": 1.057,
+   "part": 0
+  },
+  {
+   "w": "abejas?",
+   "start": 1.103,
+   "end": 1.73,
+   "part": 0
+  },
+  {
+   "w": "Empieza",
+   "start": 2.113,
+   "end": 2.635,
+   "part": 0
+  },
+  {
+   "w": "con",
+   "start": 2.694,
+   "end": 2.868,
+   "part": 0
+  },
+  {
+   "w": "dos",
+   "start": 2.926,
+   "end": 3.065,
+   "part": 0
+  },
+  {
+   "w": "colmenas,",
+   "start": 3.135,
+   "end": 3.808,
+   "part": 0
+  },
+  {
+   "w": "no",
+   "start": 3.959,
+   "end": 4.122,
+   "part": 0
+  },
+  {
+   "w": "con",
+   "start": 4.191,
+   "end": 4.331,
+   "part": 0
+  },
+  {
+   "w": "una.",
+   "start": 4.412,
+   "end": 4.772,
+   "part": 0
+  },
+  {
+   "w": "Así",
+   "start": 5.05,
+   "end": 5.317,
+   "part": 1
+  },
+  {
+   "w": "puedes",
+   "start": 5.387,
+   "end": 5.677,
+   "part": 1
+  },
+  {
+   "w": "compararlas",
+   "start": 5.724,
+   "end": 6.385,
+   "part": 1
+  },
+  {
+   "w": "y",
+   "start": 6.502,
+   "end": 6.618,
+   "part": 1
+  },
+  {
+   "w": "ver",
+   "start": 6.687,
+   "end": 6.815,
+   "part": 1
+  },
+  {
+   "w": "a",
+   "start": 6.873,
+   "end": 6.896,
+   "part": 1
+  },
+  {
+   "w": "tiempo",
+   "start": 6.954,
+   "end": 7.361,
+   "part": 1
+  },
+  {
+   "w": "si",
+   "start": 7.419,
+   "end": 7.523,
+   "part": 1
+  },
+  {
+   "w": "una",
+   "start": 7.581,
+   "end": 7.755,
+   "part": 1
+  },
+  {
+   "w": "va",
+   "start": 7.802,
+   "end": 7.883,
+   "part": 1
+  },
+  {
+   "w": "mal.",
+   "start": 7.93,
+   "end": 8.336,
+   "part": 1
+  },
+  {
+   "w": "Compra",
+   "start": 8.719,
+   "end": 9.079,
+   "part": 2
+  },
+  {
+   "w": "un",
+   "start": 9.125,
+   "end": 9.183,
+   "part": 2
+  },
+  {
+   "w": "núcleo",
+   "start": 9.242,
+   "end": 9.718,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 9.787,
+   "end": 9.822,
+   "part": 2
+  },
+  {
+   "w": "un",
+   "start": 9.938,
+   "end": 10.054,
+   "part": 2
+  },
+  {
+   "w": "apicultor",
+   "start": 10.101,
+   "end": 10.623,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 10.681,
+   "end": 10.751,
+   "part": 2
+  },
+  {
+   "w": "confianza",
+   "start": 10.797,
+   "end": 11.378,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 11.436,
+   "end": 11.517,
+   "part": 2
+  },
+  {
+   "w": "tu",
+   "start": 11.564,
+   "end": 11.656,
+   "part": 2
+  },
+  {
+   "w": "zona.",
+   "start": 11.703,
+   "end": 12.144,
+   "part": 2
+  },
+  {
+   "w": "Cuenta",
+   "start": 12.388,
+   "end": 12.841,
+   "part": 3
+  },
+  {
+   "w": "la",
+   "start": 12.899,
+   "end": 12.98,
+   "part": 3
+  },
+  {
+   "w": "varroa:",
+   "start": 13.038,
+   "end": 13.688,
+   "part": 3
+  },
+  {
+   "w": "mirar",
+   "start": 13.967,
+   "end": 14.431,
+   "part": 3
+  },
+  {
+   "w": "no",
+   "start": 14.872,
+   "end": 15.047,
+   "part": 3
+  },
+  {
+   "w": "basta.",
+   "start": 15.105,
+   "end": 15.65,
+   "part": 3
+  },
+  {
+   "w": "Y",
+   "start": 15.975,
+   "end": 16.103,
+   "part": 4
+  },
+  {
+   "w": "el",
+   "start": 16.196,
+   "end": 16.266,
+   "part": 4
+  },
+  {
+   "w": "primer",
+   "start": 16.324,
+   "end": 16.591,
+   "part": 4
+  },
+  {
+   "w": "año,",
+   "start": 16.625,
+   "end": 17.067,
+   "part": 4
+  },
+  {
+   "w": "no",
+   "start": 17.241,
+   "end": 17.38,
+   "part": 4
+  },
+  {
+   "w": "esperes",
+   "start": 17.438,
+   "end": 17.879,
+   "part": 4
+  },
+  {
+   "w": "miel.",
+   "start": 17.926,
+   "end": 18.39,
+   "part": 4
+  },
+  {
+   "w": "Tienes",
+   "start": 18.669,
+   "end": 19.087,
+   "part": 5
+  },
+  {
+   "w": "la",
+   "start": 19.168,
+   "end": 19.249,
+   "part": 5
+  },
+  {
+   "w": "guía",
+   "start": 19.307,
+   "end": 19.54,
+   "part": 5
+  },
+  {
+   "w": "completa,",
+   "start": 19.598,
+   "end": 20.283,
+   "part": 5
+  },
+  {
+   "w": "gratis,",
+   "start": 20.399,
+   "end": 21.002,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 21.119,
+   "end": 21.27,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 21.351,
+   "end": 21.873,
+   "part": 5
+  },
+  {
+   "w": "Enlace",
+   "start": 22.152,
+   "end": 22.767,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 22.825,
+   "end": 22.907,
+   "part": 5
+  },
+  {
+   "w": "el",
+   "start": 22.965,
+   "end": 23.046,
+   "part": 5
+  },
+  {
+   "w": "perfil.",
+   "start": 23.104,
+   "end": 23.777,
+   "part": 5
+  }
+ ]
+}

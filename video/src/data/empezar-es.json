@@ -1,0 +1,354 @@
+{
+ "duration": 26.192,
+ "partTimes": [
+  0,
+  6.142,
+  10.391,
+  14.129,
+  20.909
+ ],
+ "words": [
+  {
+   "w": "¿Quieres",
+   "start": 0,
+   "end": 0.464,
+   "part": 0
+  },
+  {
+   "w": "ser",
+   "start": 0.557,
+   "end": 0.743,
+   "part": 0
+  },
+  {
+   "w": "más",
+   "start": 0.824,
+   "end": 1.033,
+   "part": 0
+  },
+  {
+   "w": "autosuficiente?",
+   "start": 1.103,
+   "end": 2.183,
+   "part": 0
+  },
+  {
+   "w": "Empieza",
+   "start": 2.624,
+   "end": 3.17,
+   "part": 0
+  },
+  {
+   "w": "por",
+   "start": 3.251,
+   "end": 3.413,
+   "part": 0
+  },
+  {
+   "w": "reducir,",
+   "start": 3.529,
+   "end": 4.249,
+   "part": 0
+  },
+  {
+   "w": "no",
+   "start": 4.493,
+   "end": 4.702,
+   "part": 0
+  },
+  {
+   "w": "por",
+   "start": 4.795,
+   "end": 4.957,
+   "part": 0
+  },
+  {
+   "w": "producir.",
+   "start": 5.027,
+   "end": 5.759,
+   "part": 0
+  },
+  {
+   "w": "Observa",
+   "start": 6.142,
+   "end": 6.583,
+   "part": 1
+  },
+  {
+   "w": "tu",
+   "start": 6.629,
+   "end": 6.722,
+   "part": 1
+  },
+  {
+   "w": "terreno",
+   "start": 6.769,
+   "end": 7.163,
+   "part": 1
+  },
+  {
+   "w": "un",
+   "start": 7.291,
+   "end": 7.454,
+   "part": 1
+  },
+  {
+   "w": "año",
+   "start": 7.488,
+   "end": 7.674,
+   "part": 1
+  },
+  {
+   "w": "entero",
+   "start": 7.709,
+   "end": 8.139,
+   "part": 1
+  },
+  {
+   "w": "antes",
+   "start": 8.29,
+   "end": 8.684,
+   "part": 1
+  },
+  {
+   "w": "de",
+   "start": 8.731,
+   "end": 8.789,
+   "part": 1
+  },
+  {
+   "w": "los",
+   "start": 8.824,
+   "end": 8.94,
+   "part": 1
+  },
+  {
+   "w": "grandes",
+   "start": 8.986,
+   "end": 9.369,
+   "part": 1
+  },
+  {
+   "w": "proyectos.",
+   "start": 9.416,
+   "end": 10.182,
+   "part": 1
+  },
+  {
+   "w": "Mide",
+   "start": 10.391,
+   "end": 10.716,
+   "part": 2
+  },
+  {
+   "w": "tu",
+   "start": 10.774,
+   "end": 10.867,
+   "part": 2
+  },
+  {
+   "w": "consumo",
+   "start": 10.925,
+   "end": 11.366,
+   "part": 2
+  },
+  {
+   "w": "real",
+   "start": 11.436,
+   "end": 11.773,
+   "part": 2
+  },
+  {
+   "w": "antes",
+   "start": 11.947,
+   "end": 12.318,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 12.365,
+   "end": 12.423,
+   "part": 2
+  },
+  {
+   "w": "comprar",
+   "start": 12.469,
+   "end": 12.841,
+   "part": 2
+  },
+  {
+   "w": "ningún",
+   "start": 12.922,
+   "end": 13.27,
+   "part": 2
+  },
+  {
+   "w": "equipo.",
+   "start": 13.317,
+   "end": 13.886,
+   "part": 2
+  },
+  {
+   "w": "Y",
+   "start": 14.129,
+   "end": 14.245,
+   "part": 3
+  },
+  {
+   "w": "el",
+   "start": 14.327,
+   "end": 14.396,
+   "part": 3
+  },
+  {
+   "w": "orden",
+   "start": 14.466,
+   "end": 14.826,
+   "part": 3
+  },
+  {
+   "w": "importa:",
+   "start": 14.942,
+   "end": 15.882,
+   "part": 3
+  },
+  {
+   "w": "primero",
+   "start": 16.126,
+   "end": 16.59,
+   "part": 3
+  },
+  {
+   "w": "el",
+   "start": 16.718,
+   "end": 16.857,
+   "part": 3
+  },
+  {
+   "w": "agua",
+   "start": 16.939,
+   "end": 17.171,
+   "part": 3
+  },
+  {
+   "w": "y",
+   "start": 17.194,
+   "end": 17.217,
+   "part": 3
+  },
+  {
+   "w": "las",
+   "start": 17.275,
+   "end": 17.391,
+   "part": 3
+  },
+  {
+   "w": "vallas;",
+   "start": 17.438,
+   "end": 17.949,
+   "part": 3
+  },
+  {
+   "w": "después,",
+   "start": 18.158,
+   "end": 18.773,
+   "part": 3
+  },
+  {
+   "w": "el",
+   "start": 18.889,
+   "end": 19.028,
+   "part": 3
+  },
+  {
+   "w": "huerto",
+   "start": 19.075,
+   "end": 19.47,
+   "part": 3
+  },
+  {
+   "w": "y",
+   "start": 19.586,
+   "end": 19.62,
+   "part": 3
+  },
+  {
+   "w": "los",
+   "start": 19.702,
+   "end": 19.876,
+   "part": 3
+  },
+  {
+   "w": "animales.",
+   "start": 19.946,
+   "end": 20.665,
+   "part": 3
+  },
+  {
+   "w": "Tienes",
+   "start": 20.909,
+   "end": 21.304,
+   "part": 4
+  },
+  {
+   "w": "la",
+   "start": 21.385,
+   "end": 21.478,
+   "part": 4
+  },
+  {
+   "w": "guía",
+   "start": 21.525,
+   "end": 21.768,
+   "part": 4
+  },
+  {
+   "w": "completa,",
+   "start": 21.826,
+   "end": 22.558,
+   "part": 4
+  },
+  {
+   "w": "gratis,",
+   "start": 22.674,
+   "end": 23.347,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 23.463,
+   "end": 23.614,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 23.684,
+   "end": 24.264,
+   "part": 4
+  },
+  {
+   "w": "Enlace",
+   "start": 24.543,
+   "end": 25.124,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 25.193,
+   "end": 25.275,
+   "part": 4
+  },
+  {
+   "w": "el",
+   "start": 25.356,
+   "end": 25.425,
+   "part": 4
+  },
+  {
+   "w": "perfil.",
+   "start": 25.484,
+   "end": 26.192,
+   "part": 4
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "duration": 23.498,
+ "partTimes": [
+  0,
+  4.447,
+  9.195,
+  13.967,
+  18.216
+ ],
+ "words": [
+  {
+   "w": "¿Patos",
+   "start": 0,
+   "end": 0.604,
+   "part": 0
+  },
+  {
+   "w": "o",
+   "start": 0.778,
+   "end": 0.859,
+   "part": 0
+  },
+  {
+   "w": "gallinas?",
+   "start": 0.929,
+   "end": 1.718,
+   "part": 0
+  },
+  {
+   "w": "Esto",
+   "start": 2.159,
+   "end": 2.45,
+   "part": 0
+  },
+  {
+   "w": "cuentan",
+   "start": 2.496,
+   "end": 2.833,
+   "part": 0
+  },
+  {
+   "w": "quienes",
+   "start": 2.891,
+   "end": 3.17,
+   "part": 0
+  },
+  {
+   "w": "tienen",
+   "start": 3.216,
+   "end": 3.506,
+   "part": 0
+  },
+  {
+   "w": "los",
+   "start": 3.564,
+   "end": 3.715,
+   "part": 0
+  },
+  {
+   "w": "dos.",
+   "start": 3.762,
+   "end": 4.203,
+   "part": 0
+  },
+  {
+   "w": "Los",
+   "start": 4.447,
+   "end": 4.632,
+   "part": 1
+  },
+  {
+   "w": "patos",
+   "start": 4.69,
+   "end": 4.969,
+   "part": 1
+  },
+  {
+   "w": "llevan",
+   "start": 4.992,
+   "end": 5.259,
+   "part": 1
+  },
+  {
+   "w": "mejor",
+   "start": 5.317,
+   "end": 5.584,
+   "part": 1
+  },
+  {
+   "w": "el",
+   "start": 5.631,
+   "end": 5.689,
+   "part": 1
+  },
+  {
+   "w": "frío",
+   "start": 5.759,
+   "end": 6.049,
+   "part": 1
+  },
+  {
+   "w": "y",
+   "start": 6.107,
+   "end": 6.142,
+   "part": 1
+  },
+  {
+   "w": "la",
+   "start": 6.211,
+   "end": 6.293,
+   "part": 1
+  },
+  {
+   "w": "lluvia.",
+   "start": 6.327,
+   "end": 6.838,
+   "part": 1
+  },
+  {
+   "w": "Y",
+   "start": 7.047,
+   "end": 7.221,
+   "part": 1
+  },
+  {
+   "w": "se",
+   "start": 7.396,
+   "end": 7.57,
+   "part": 1
+  },
+  {
+   "w": "comen",
+   "start": 7.639,
+   "end": 7.976,
+   "part": 1
+  },
+  {
+   "w": "las",
+   "start": 8.046,
+   "end": 8.173,
+   "part": 1
+  },
+  {
+   "w": "babosas.",
+   "start": 8.231,
+   "end": 8.986,
+   "part": 1
+  },
+  {
+   "w": "Pero",
+   "start": 9.195,
+   "end": 9.509,
+   "part": 2
+  },
+  {
+   "w": "necesitan",
+   "start": 9.567,
+   "end": 10.112,
+   "part": 2
+  },
+  {
+   "w": "agua:",
+   "start": 10.159,
+   "end": 10.588,
+   "part": 2
+  },
+  {
+   "w": "cada",
+   "start": 10.832,
+   "end": 11.146,
+   "part": 2
+  },
+  {
+   "w": "pato",
+   "start": 11.215,
+   "end": 11.517,
+   "part": 2
+  },
+  {
+   "w": "bebe",
+   "start": 11.598,
+   "end": 11.877,
+   "part": 2
+  },
+  {
+   "w": "alrededor",
+   "start": 11.923,
+   "end": 12.527,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 12.597,
+   "end": 12.643,
+   "part": 2
+  },
+  {
+   "w": "un",
+   "start": 12.69,
+   "end": 12.736,
+   "part": 2
+  },
+  {
+   "w": "litro",
+   "start": 12.783,
+   "end": 13.096,
+   "part": 2
+  },
+  {
+   "w": "al",
+   "start": 13.166,
+   "end": 13.259,
+   "part": 2
+  },
+  {
+   "w": "día.",
+   "start": 13.317,
+   "end": 13.758,
+   "part": 2
+  },
+  {
+   "w": "Y",
+   "start": 13.967,
+   "end": 14.06,
+   "part": 3
+  },
+  {
+   "w": "nunca",
+   "start": 14.176,
+   "end": 14.524,
+   "part": 3
+  },
+  {
+   "w": "tengas",
+   "start": 14.582,
+   "end": 14.965,
+   "part": 3
+  },
+  {
+   "w": "uno",
+   "start": 15.081,
+   "end": 15.22,
+   "part": 3
+  },
+  {
+   "w": "solo:",
+   "start": 15.267,
+   "end": 15.754,
+   "part": 3
+  },
+  {
+   "w": "empieza",
+   "start": 15.998,
+   "end": 16.532,
+   "part": 3
+  },
+  {
+   "w": "con",
+   "start": 16.602,
+   "end": 16.764,
+   "part": 3
+  },
+  {
+   "w": "al",
+   "start": 16.822,
+   "end": 16.88,
+   "part": 3
+  },
+  {
+   "w": "menos",
+   "start": 16.927,
+   "end": 17.287,
+   "part": 3
+  },
+  {
+   "w": "tres.",
+   "start": 17.356,
+   "end": 17.972,
+   "part": 3
+  },
+  {
+   "w": "Tienes",
+   "start": 18.216,
+   "end": 18.61,
+   "part": 4
+  },
+  {
+   "w": "la",
+   "start": 18.692,
+   "end": 18.785,
+   "part": 4
+  },
+  {
+   "w": "guía",
+   "start": 18.843,
+   "end": 19.098,
+   "part": 4
+  },
+  {
+   "w": "completa,",
+   "start": 19.156,
+   "end": 19.876,
+   "part": 4
+  },
+  {
+   "w": "gratis,",
+   "start": 19.992,
+   "end": 20.619,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 20.735,
+   "end": 20.886,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 20.956,
+   "end": 21.536,
+   "part": 4
+  },
+  {
+   "w": "Enlace",
+   "start": 21.815,
+   "end": 22.372,
+   "part": 4
+  },
+  {
+   "w": "en",
+   "start": 22.453,
+   "end": 22.535,
+   "part": 4
+  },
+  {
+   "w": "el",
+   "start": 22.604,
+   "end": 22.685,
+   "part": 4
+  },
+  {
+   "w": "perfil.",
+   "start": 22.744,
+   "end": 23.498,
+   "part": 4
+  }
+ ]
+}
