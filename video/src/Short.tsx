@@ -3,6 +3,7 @@ import { Audio } from "@remotion/media";
 import FONTS from "./fonts.json";
 import { ProductArt } from "./product-art";
 import { HeroScene } from "./illustrations";
+import { FxLayer } from "./fx";
 import type { VideoScript } from "./scripts";
 
 // Tipografías de la web, guardadas en public/fonts (el render no descarga nada de internet).
@@ -57,6 +58,8 @@ const Camera: React.FC<ShortProps> = ({ script, timing }) => {
     <div style={{ position: "absolute", left: 80, top: 230, width: W, height: H, borderRadius: 44, overflow: "hidden", background: "#EEF2E2", boxShadow: `0 0 0 12px ${C.white}, 0 30px 60px rgba(24,61,50,.18)`, opacity: Math.min(1, enter * 1.5), translate: `0 ${(1 - enter) * 120}px`, scale: String((0.85 + 0.15 * enter) * punch), rotate: `${sway}deg` }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: AH, transformOrigin: "0 0", translate: `${tx}px ${ty}px`, scale: String(scale) }}>
         {Art}
+        <FxLayer list={script.ambient ?? []} t={t} W={VW} H={VH} u={VW / 400} />
+        <FxLayer key={k} list={script.scenes[k].fx ?? []} t={t - starts[k]} W={VW} H={VH} u={VW / 400} fade={interpolate(t - starts[k], [0, 0.2], [0, 1], clamp)} />
       </div>
     </div>
   );
