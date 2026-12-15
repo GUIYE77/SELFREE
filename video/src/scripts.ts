@@ -14,6 +14,8 @@ export type VideoScript = {
 };
 
 const GEORGE = "JBFqnCBsd6RMkjVDRZzb";
+export const VOZ_1 = "KLv9Wqs8HolAO49FpRg4";
+export const VOZ_2 = "zwSWYVxFlUKxjj6xOUAx";
 
 export const SCRIPTS: VideoScript[] = [
   {
@@ -31,3 +33,7 @@ export const SCRIPTS: VideoScript[] = [
     cta: { say: "Tienes la guía completa, gratis, en Selfree. Enlace en el perfil.", sign: "Guía gratis en Selfree", sub: "Enlace en el perfil" },
   },
 ];
+
+// Pruebas de voz: el mismo guion de gallinas con cada voz candidata.
+const base = SCRIPTS[0];
+SCRIPTS.push({ ...base, id: "gallinas-es-voz1", voice: VOZ_1 }, { ...base, id: "gallinas-es-voz2", voice: VOZ_2 });
