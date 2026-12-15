@@ -10,6 +10,8 @@ export type VideoScript = {
   id: string;
   /** Personajes animados (src/cast.tsx) que se dibujan sobre la ilustración. */
   cast?: string;
+  /** Palabras de la versión inglesa que sustituyen a las españolas en las marcas de tiempo. */
+  cues?: Record<string, string>;
   lang: "es" | "en";
   art: string;
   voice: string;
@@ -25,7 +27,7 @@ const VOZ_ES = "zwSWYVxFlUKxjj6xOUAx";
 const CTA_ES = { say: "Tienes la guía completa, gratis, en Selfree. Enlace en el perfil.", sign: "Guía gratis en Selfree", sub: "Enlace en el perfil" };
 const es = (id: string, art: string, scenes: Scene[], ambient: Fx[] = [], cast?: string): VideoScript => ({ id, lang: "es", art, voice: VOZ_ES, scenes, ambient, cast, cta: CTA_ES });
 
-export const SCRIPTS: VideoScript[] = [
+const ES_SCRIPTS: VideoScript[] = [
   es("empezar-es", "hero", [
     { say: "¿Quieres ser más autosuficiente? Empieza por reducir, no por producir.", sign: "Reduce antes de producir", focus: [400, 300, 1], fx: [{ k: "sun", x: 600, y: 150, r: 70 }, { k: "sparkle", x: 465, y: 300 }] },
     { say: "Observa tu terreno un año entero antes de los grandes proyectos.", sign: "Observa un año entero", focus: [260, 460, 1.5], fx: [{ k: "sprout", xs: [140, 220, 300, 380], y: 500 }] },
@@ -100,3 +102,127 @@ export const SCRIPTS: VideoScript[] = [
   ]),
 ];
 
+/** Voz elegida para los vídeos en inglés (ElevenLabs). */
+const VOZ_EN = "WNPU2f2Gr5PpDLI9wPbq";
+const CTA_EN = { say: "The full guide is free on Selfree. Link in bio.", sign: "Free guide on Selfree", sub: "Link in bio" };
+
+/**
+ * Versión inglesa: mismas escenas, encuadres y animaciones que la española.
+ * lines = [lo que dice la voz, el cartel] por escena; cues = palabra española → palabra inglesa.
+ */
+const EN: Record<string, { lines: [string, string][]; cues: Record<string, string> }> = {
+  empezar: {
+    lines: [
+      ["Want to be more self-sufficient? Start by cutting back, not by producing more.", "Cut back before you produce"],
+      ["Watch your land for a full year before any big project.", "Watch for a full year"],
+      ["Measure your real energy use before you buy any equipment.", "Measure before you buy"],
+      ["And order matters: water and fences first; then the garden and the animals.", "Water first"],
+    ],
+    cues: { consumo: "energy", agua: "water" },
+  },
+  huerto: {
+    lines: [
+      ["How big should your garden be in the first year?", "How big a garden?"],
+      ["Start with ten to twenty square meters. That's enough to put food on the table.", "10 to 20 m²"],
+      ["Look for six to eight hours of direct sun, close to the house and to water.", "6–8 hours of sun"],
+      ["Plant summer crops after the last frost in your area.", "After the last frost"],
+      ["And drip irrigation on a timer, plus mulch: less work and less water.", "Drip and mulch"],
+    ],
+    cues: { diez: "ten", veinte: "twenty", suficiente: "enough", horas: "hours", helada: "frost", goteo: "drip", programador: "timer", acolchado: "mulch" },
+  },
+  invernadero: {
+    lines: [
+      ["In a greenhouse, the enemy isn't the cold: it's the heat.", "The enemy is heat"],
+      ["At around forty degrees Celsius, tomatoes start dropping their flowers.", "40 °C: flowers drop"],
+      ["So ventilation comes first: roof vents and automatic openers.", "Vent through the roof"],
+      ["Buy it bigger than you think. Almost nobody wishes it were smaller.", "Bigger than you think"],
+      ["And before a storm, close every door and window.", "Shut it before a storm"],
+    ],
+    cues: { hacia: "around", grande: "bigger", cierra: "close" },
+  },
+  gallinas: {
+    lines: [
+      ["How many hens do you need for eggs at home?", "How many hens?"],
+      ["A common rule: two hens for every person who eats eggs.", "2 per person"],
+      ["Start with three to six pullets that are about to lay. Never just one.", "3 to 6. Never just one"],
+      ["And you don't need a rooster to get eggs.", "No rooster needed"],
+      ["What matters is keeping them safe: strong mesh buried in the ground, and the coop shut every night.", "Shut every night"],
+    ],
+    cues: { necesitas: "need", dos: "two", persona: "person", tres: "three", seis: "six", nunca: "never", sola: "one", gallo: "rooster", huevos: "eggs", malla: "mesh", enterrada: "buried", cerrado: "shut", noche: "night" },
+  },
+  patos: {
+    lines: [
+      ["Ducks or chickens? Here's what people who keep both say.", "Ducks or chickens?"],
+      ["Ducks handle cold and rain better. And they eat slugs.", "They handle cold and rain"],
+      ["But they need water: each duck drinks about one liter a day.", "1 liter a day"],
+      ["And never keep just one: start with at least three.", "At least 3"],
+    ],
+    cues: { gallinas: "chickens", tienen: "keep", frio: "cold", lluvia: "rain", comen: "eat", babosas: "slugs", agua: "water", bebe: "drinks", litro: "liter", solo: "one", con: "with", tres: "three" },
+  },
+  apicultura: {
+    lines: [
+      ["Want to start with bees? Start with two hives, not one.", "Two hives, not one"],
+      ["That way you can compare them and spot early if one is struggling.", "So you can compare"],
+      ["Buy a nucleus colony from a trusted local beekeeper.", "A local nucleus"],
+      ["Count the varroa mites: looking isn't enough.", "Count the varroa"],
+      ["And in the first year, don't expect honey.", "Year one: no honey"],
+    ],
+    cues: { dos: "two", compararlas: "compare", mal: "struggling", nucleo: "nucleus", zona: "local", cuenta: "count", mirar: "looking", basta: "enough", primer: "first", esperes: "expect", miel: "honey" },
+  },
+  lluvia: {
+    lines: [
+      ["How much rainwater can your roof collect?", "How much water?"],
+      ["The math is simple: one millimeter of rain on one square meter is one liter.", "1 mm on 1 m² = 1 liter"],
+      ["Size your tank for your longest drought, not for the whole year.", "Plan for the drought"],
+      ["Keep it opaque and covered: light brings algae.", "Opaque and covered"],
+      ["And remember: no roof gives drinkable water without treatment.", "Not drinkable untreated"],
+    ],
+    cues: { milimetro: "millimeter", metro: "meter", litro: "liter", sequia: "drought", opaco: "opaque", tapado: "covered", algas: "algae", potable: "drinkable" },
+  },
+  pozo: {
+    lines: [
+      ["If you drink well water, test it at least once a year.", "Test it every year"],
+      ["Test for coliforms, E. coli and nitrates.", "Coliforms, E. coli, nitrates"],
+      ["Keep the well away from septic tanks, manure and chicken coops.", "Away from septic and manure"],
+      ["And if it needs treating, in this order: sediment, carbon and UV light.", "Sediment, carbon, UV"],
+    ],
+    cues: { ano: "year", lejos: "away", ultravioleta: "uv" },
+  },
+  solar: {
+    lines: [
+      ["Going off-grid? Size your panels for December, not for the year.", "Size for December"],
+      ["Start from your hour-by-hour use, not your total bill.", "Hour-by-hour use"],
+      ["Careful: an inverter left on with no load can burn half to one kilowatt-hour a day.", "0.5–1 kWh a day"],
+      ["And check your winter shadows, not just the summer ones.", "Winter shadows"],
+    ],
+    cues: { entre: "half" },
+  },
+  conservas: {
+    lines: [
+      ["Want to preserve what you grow? Start with freezing and drying.", "Freeze and dry first"],
+      ["Blanch most vegetables before freezing them.", "Blanch first"],
+      ["To ferment shredded vegetables, use about three percent salt.", "3% salt"],
+      ["And for canning vegetables and beans: a pressure canner and tested recipes.", "Pressure canner"],
+    ],
+    cues: { escalda: "blanch", tres: "three", olla: "pressure", presion: "canner" },
+  },
+  biomasa: {
+    lines: [
+      ["Firewood, pellets or wood chips: which one suits you?", "Wood, pellets or chips?"],
+      ["First of all, insulate your home. Then choose your fuel.", "Insulate first"],
+      ["Firewood is the most independent. Pellets, the most convenient.", "Independence or comfort"],
+      ["Burn firewood at under twenty percent moisture.", "Under 20% moisture"],
+      ["And put a carbon monoxide detector next to every stove.", "CO detector"],
+    ],
+    cues: { veinte: "twenty", detector: "detector" },
+  },
+};
+
+const toEn = (es: VideoScript): VideoScript => {
+  const key = es.id.replace(/-es$/, "");
+  const en = EN[key];
+  if (en.lines.length !== es.scenes.length) throw new Error(`${key}: faltan escenas en inglés`);
+  return { ...es, id: `${key}-en`, lang: "en", voice: VOZ_EN, cta: CTA_EN, cues: en.cues, scenes: es.scenes.map((sc, i) => ({ ...sc, say: en.lines[i][0], sign: en.lines[i][1] })) };
+};
+
+export const SCRIPTS: VideoScript[] = [...ES_SCRIPTS, ...ES_SCRIPTS.map(toEn)];

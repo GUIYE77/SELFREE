@@ -1,0 +1,324 @@
+{
+ "duration": 22.57,
+ "partTimes": [
+  0,
+  4.458,
+  8.812,
+  13.41,
+  17.984
+ ],
+ "words": [
+  {
+   "w": "Ducks",
+   "start": 0,
+   "end": 0.453,
+   "part": 0
+  },
+  {
+   "w": "or",
+   "start": 0.546,
+   "end": 0.72,
+   "part": 0
+  },
+  {
+   "w": "chickens?",
+   "start": 0.801,
+   "end": 1.556,
+   "part": 0
+  },
+  {
+   "w": "Here's",
+   "start": 1.881,
+   "end": 2.183,
+   "part": 0
+  },
+  {
+   "w": "what",
+   "start": 2.206,
+   "end": 2.345,
+   "part": 0
+  },
+  {
+   "w": "people",
+   "start": 2.392,
+   "end": 2.67,
+   "part": 0
+  },
+  {
+   "w": "who",
+   "start": 2.694,
+   "end": 2.798,
+   "part": 0
+  },
+  {
+   "w": "keep",
+   "start": 2.868,
+   "end": 3.065,
+   "part": 0
+  },
+  {
+   "w": "both",
+   "start": 3.146,
+   "end": 3.402,
+   "part": 0
+  },
+  {
+   "w": "say.",
+   "start": 3.483,
+   "end": 4.017,
+   "part": 0
+  },
+  {
+   "w": "Ducks",
+   "start": 4.458,
+   "end": 4.83,
+   "part": 1
+  },
+  {
+   "w": "handle",
+   "start": 4.888,
+   "end": 5.248,
+   "part": 1
+  },
+  {
+   "w": "cold",
+   "start": 5.306,
+   "end": 5.712,
+   "part": 1
+  },
+  {
+   "w": "and",
+   "start": 5.782,
+   "end": 5.933,
+   "part": 1
+  },
+  {
+   "w": "rain",
+   "start": 6.049,
+   "end": 6.327,
+   "part": 1
+  },
+  {
+   "w": "better.",
+   "start": 6.409,
+   "end": 6.943,
+   "part": 1
+  },
+  {
+   "w": "And",
+   "start": 7.268,
+   "end": 7.477,
+   "part": 1
+  },
+  {
+   "w": "they",
+   "start": 7.535,
+   "end": 7.663,
+   "part": 1
+  },
+  {
+   "w": "eat",
+   "start": 7.732,
+   "end": 7.918,
+   "part": 1
+  },
+  {
+   "w": "slugs.",
+   "start": 7.999,
+   "end": 8.731,
+   "part": 1
+  },
+  {
+   "w": "But",
+   "start": 8.812,
+   "end": 8.975,
+   "part": 2
+  },
+  {
+   "w": "they",
+   "start": 9.009,
+   "end": 9.137,
+   "part": 2
+  },
+  {
+   "w": "need",
+   "start": 9.23,
+   "end": 9.474,
+   "part": 2
+  },
+  {
+   "w": "water:",
+   "start": 9.567,
+   "end": 10.17,
+   "part": 2
+  },
+  {
+   "w": "each",
+   "start": 10.553,
+   "end": 10.786,
+   "part": 2
+  },
+  {
+   "w": "duck",
+   "start": 10.867,
+   "end": 11.169,
+   "part": 2
+  },
+  {
+   "w": "drinks",
+   "start": 11.285,
+   "end": 11.61,
+   "part": 2
+  },
+  {
+   "w": "about",
+   "start": 11.656,
+   "end": 11.889,
+   "part": 2
+  },
+  {
+   "w": "one",
+   "start": 11.97,
+   "end": 12.214,
+   "part": 2
+  },
+  {
+   "w": "liter",
+   "start": 12.283,
+   "end": 12.585,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 12.643,
+   "end": 12.678,
+   "part": 2
+  },
+  {
+   "w": "day.",
+   "start": 12.748,
+   "end": 13.235,
+   "part": 2
+  },
+  {
+   "w": "And",
+   "start": 13.41,
+   "end": 13.572,
+   "part": 3
+  },
+  {
+   "w": "never",
+   "start": 13.688,
+   "end": 13.99,
+   "part": 3
+  },
+  {
+   "w": "keep",
+   "start": 14.071,
+   "end": 14.303,
+   "part": 3
+  },
+  {
+   "w": "just",
+   "start": 14.42,
+   "end": 14.733,
+   "part": 3
+  },
+  {
+   "w": "one:",
+   "start": 14.849,
+   "end": 15.337,
+   "part": 3
+  },
+  {
+   "w": "start",
+   "start": 15.72,
+   "end": 16.068,
+   "part": 3
+  },
+  {
+   "w": "with",
+   "start": 16.126,
+   "end": 16.277,
+   "part": 3
+  },
+  {
+   "w": "at",
+   "start": 16.324,
+   "end": 16.405,
+   "part": 3
+  },
+  {
+   "w": "least",
+   "start": 16.475,
+   "end": 16.776,
+   "part": 3
+  },
+  {
+   "w": "three.",
+   "start": 16.893,
+   "end": 17.473,
+   "part": 3
+  },
+  {
+   "w": "The",
+   "start": 17.984,
+   "end": 18.123,
+   "part": 4
+  },
+  {
+   "w": "full",
+   "start": 18.193,
+   "end": 18.425,
+   "part": 4
+  },
+  {
+   "w": "guide",
+   "start": 18.495,
+   "end": 18.831,
+   "part": 4
+  },
+  {
+   "w": "is",
+   "start": 18.878,
+   "end": 19.006,
+   "part": 4
+  },
+  {
+   "w": "free",
+   "start": 19.098,
+   "end": 19.447,
+   "part": 4
+  },
+  {
+   "w": "on",
+   "start": 19.528,
+   "end": 19.737,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 19.853,
+   "end": 20.654,
+   "part": 4
+  },
+  {
+   "w": "Link",
+   "start": 21.095,
+   "end": 21.42,
+   "part": 4
+  },
+  {
+   "w": "in",
+   "start": 21.502,
+   "end": 21.664,
+   "part": 4
+  },
+  {
+   "w": "bio.",
+   "start": 21.78,
+   "end": 22.57,
+   "part": 4
+  }
+ ]
+}

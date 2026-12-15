@@ -1,0 +1,343 @@
+{
+ "duration": 23.731,
+ "partTimes": [
+  0,
+  4.342,
+  8.371,
+  13.293,
+  16.556,
+  20.329
+ ],
+ "words": [
+  {
+   "w": "Firewood,",
+   "start": 0,
+   "end": 0.755,
+   "part": 0
+  },
+  {
+   "w": "pellets",
+   "start": 0.871,
+   "end": 1.3,
+   "part": 0
+  },
+  {
+   "w": "or",
+   "start": 1.393,
+   "end": 1.556,
+   "part": 0
+  },
+  {
+   "w": "wood",
+   "start": 1.637,
+   "end": 1.834,
+   "part": 0
+  },
+  {
+   "w": "chips:",
+   "start": 1.869,
+   "end": 2.45,
+   "part": 0
+  },
+  {
+   "w": "which",
+   "start": 2.566,
+   "end": 2.821,
+   "part": 0
+  },
+  {
+   "w": "one",
+   "start": 2.891,
+   "end": 3.088,
+   "part": 0
+  },
+  {
+   "w": "suits",
+   "start": 3.135,
+   "end": 3.425,
+   "part": 0
+  },
+  {
+   "w": "you?",
+   "start": 3.471,
+   "end": 3.831,
+   "part": 0
+  },
+  {
+   "w": "First",
+   "start": 4.342,
+   "end": 4.621,
+   "part": 1
+  },
+  {
+   "w": "of",
+   "start": 4.667,
+   "end": 4.725,
+   "part": 1
+  },
+  {
+   "w": "all,",
+   "start": 4.772,
+   "end": 5.004,
+   "part": 1
+  },
+  {
+   "w": "insulate",
+   "start": 5.085,
+   "end": 5.538,
+   "part": 1
+  },
+  {
+   "w": "your",
+   "start": 5.561,
+   "end": 5.677,
+   "part": 1
+  },
+  {
+   "w": "home.",
+   "start": 5.724,
+   "end": 6.177,
+   "part": 1
+  },
+  {
+   "w": "Then",
+   "start": 6.56,
+   "end": 6.803,
+   "part": 1
+  },
+  {
+   "w": "choose",
+   "start": 6.873,
+   "end": 7.152,
+   "part": 1
+  },
+  {
+   "w": "your",
+   "start": 7.187,
+   "end": 7.303,
+   "part": 1
+  },
+  {
+   "w": "fuel.",
+   "start": 7.361,
+   "end": 7.86,
+   "part": 1
+  },
+  {
+   "w": "Firewood",
+   "start": 8.371,
+   "end": 8.963,
+   "part": 2
+  },
+  {
+   "w": "is",
+   "start": 9.021,
+   "end": 9.137,
+   "part": 2
+  },
+  {
+   "w": "the",
+   "start": 9.195,
+   "end": 9.265,
+   "part": 2
+  },
+  {
+   "w": "most",
+   "start": 9.323,
+   "end": 9.567,
+   "part": 2
+  },
+  {
+   "w": "independent.",
+   "start": 9.625,
+   "end": 10.484,
+   "part": 2
+  },
+  {
+   "w": "Pellets,",
+   "start": 10.925,
+   "end": 11.529,
+   "part": 2
+  },
+  {
+   "w": "the",
+   "start": 11.61,
+   "end": 11.714,
+   "part": 2
+  },
+  {
+   "w": "most",
+   "start": 11.773,
+   "end": 11.97,
+   "part": 2
+  },
+  {
+   "w": "convenient.",
+   "start": 12.005,
+   "end": 12.783,
+   "part": 2
+  },
+  {
+   "w": "Burn",
+   "start": 13.293,
+   "end": 13.595,
+   "part": 3
+  },
+  {
+   "w": "firewood",
+   "start": 13.677,
+   "end": 14.211,
+   "part": 3
+  },
+  {
+   "w": "at",
+   "start": 14.269,
+   "end": 14.396,
+   "part": 3
+  },
+  {
+   "w": "under",
+   "start": 14.512,
+   "end": 14.803,
+   "part": 3
+  },
+  {
+   "w": "twenty",
+   "start": 14.861,
+   "end": 15.139,
+   "part": 3
+  },
+  {
+   "w": "percent",
+   "start": 15.197,
+   "end": 15.499,
+   "part": 3
+  },
+  {
+   "w": "moisture.",
+   "start": 15.546,
+   "end": 16.173,
+   "part": 3
+  },
+  {
+   "w": "And",
+   "start": 16.556,
+   "end": 16.707,
+   "part": 4
+  },
+  {
+   "w": "put",
+   "start": 16.765,
+   "end": 16.916,
+   "part": 4
+  },
+  {
+   "w": "a",
+   "start": 16.951,
+   "end": 16.974,
+   "part": 4
+  },
+  {
+   "w": "carbon",
+   "start": 17.044,
+   "end": 17.38,
+   "part": 4
+  },
+  {
+   "w": "monoxide",
+   "start": 17.427,
+   "end": 17.984,
+   "part": 4
+  },
+  {
+   "w": "detector",
+   "start": 18.007,
+   "end": 18.437,
+   "part": 4
+  },
+  {
+   "w": "next",
+   "start": 18.53,
+   "end": 18.797,
+   "part": 4
+  },
+  {
+   "w": "to",
+   "start": 18.831,
+   "end": 18.89,
+   "part": 4
+  },
+  {
+   "w": "every",
+   "start": 18.971,
+   "end": 19.238,
+   "part": 4
+  },
+  {
+   "w": "stove.",
+   "start": 19.296,
+   "end": 19.888,
+   "part": 4
+  },
+  {
+   "w": "The",
+   "start": 20.329,
+   "end": 20.445,
+   "part": 5
+  },
+  {
+   "w": "full",
+   "start": 20.503,
+   "end": 20.712,
+   "part": 5
+  },
+  {
+   "w": "guide",
+   "start": 20.77,
+   "end": 21.084,
+   "part": 5
+  },
+  {
+   "w": "is",
+   "start": 21.13,
+   "end": 21.246,
+   "part": 5
+  },
+  {
+   "w": "free",
+   "start": 21.316,
+   "end": 21.571,
+   "part": 5
+  },
+  {
+   "w": "on",
+   "start": 21.629,
+   "end": 21.769,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 21.838,
+   "end": 22.465,
+   "part": 5
+  },
+  {
+   "w": "Link",
+   "start": 22.64,
+   "end": 22.86,
+   "part": 5
+  },
+  {
+   "w": "in",
+   "start": 22.907,
+   "end": 22.965,
+   "part": 5
+  },
+  {
+   "w": "bio.",
+   "start": 23.023,
+   "end": 23.731,
+   "part": 5
+  }
+ ]
+}

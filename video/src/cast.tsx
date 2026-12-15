@@ -24,7 +24,7 @@ const win = (t: number, a: number, b = Infinity, d = 0.25) => Math.min(ramp(t, a
 const bump = (t: number, at: number) => (t < at ? 1 : 1 + 0.28 * Math.exp(-(t - at) * 7) * Math.cos((t - at) * 14));
 
 export type Cue = (part: number, word: string) => number;
-export type CastProps = { t: number; cue: Cue; P: number[] };
+export type CastProps = { t: number; cue: Cue; P: number[]; lang?: "es" | "en" };
 
 // ───────────────────────────── Movimiento ─────────────────────────────
 
@@ -328,7 +328,7 @@ const fly = (f: Flight, t: number, i: number) => {
   return { ...a, dir: b.x >= a.x ? 1 : -1, tilt: Math.max(-25, Math.min(25, (b.y - a.y) * 12)), o: Math.min(1, a.leg * 10) };
 };
 
-export const Abejas: React.FC<CastProps> = ({ t, cue, P }) => {
+export const Abejas: React.FC<CastProps> = ({ t, cue, P, lang }) => {
   const E1: Pt = [187, 176], E2: Pt = [335, 195];
   const dos = cue(0, "dos"), compar = cue(1, "compararlas"), mal = cue(1, "mal"), nucleo = cue(2, "nucleo"), zona = cue(2, "zona");
   const cuenta = cue(3, "cuenta"), mirar = cue(3, "mirar"), basta = cue(3, "basta"), anio = cue(4, "primer"), miel = cue(4, "miel"), esperes = cue(4, "esperes");
@@ -446,7 +446,7 @@ export const Abejas: React.FC<CastProps> = ({ t, cue, P }) => {
             <rect x={-26} y={-24} width={52} height={50} rx={6} fill={K.white} stroke={K.forest} strokeWidth={3} />
             <rect x={-26} y={-24} width={52} height={14} rx={5} fill={K.red} />
             <text textAnchor="middle" y={20} fontFamily="Young Serif" fontSize={24} fill={K.forest}>1</text>
-            <text textAnchor="middle" y={-13} fontFamily="Barlow" fontWeight={700} fontSize={9} fill={K.white}>AÑO</text>
+            <text textAnchor="middle" y={-13} fontFamily="Barlow" fontWeight={700} fontSize={9} fill={K.white}>{lang === "en" ? "YEAR" : "AÑO"}</text>
           </g>
         ) : null;
       })()}

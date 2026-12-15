@@ -53,7 +53,7 @@ const Camera: React.FC<ShortProps> = ({ script, timing }) => {
   // Momento exacto (en segundos) en que la voz dice una palabra de una escena.
   const norm = (w: string) => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9%]/g, "");
   const cue = (part: number, word: string) => {
-    const n = norm(word);
+    const n = norm(script.cues?.[word] ?? word);
     const w = timing.words.find((x) => x.part === part && norm(x.w) === n) ?? timing.words.find((x) => x.part === part && norm(x.w).startsWith(n));
     if (!w) throw new Error(`${script.id}: la escena ${part + 1} no dice «${word}»`);
     return w.start;
@@ -72,7 +72,7 @@ const Camera: React.FC<ShortProps> = ({ script, timing }) => {
         <FxLayer list={script.ambient ?? []} t={t} W={VW} H={VH} u={VW / 400} />
         {Cast && (
           <svg viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
-            <Cast t={t} cue={cue} P={timing.partTimes} />
+            <Cast t={t} cue={cue} P={timing.partTimes} lang={script.lang} />
           </svg>
         )}
         <FxLayer key={k} list={sceneFx} t={t - starts[k]} W={VW} H={VH} u={VW / 400} fade={interpolate(t - starts[k], [0, 0.2], [0, 1], clamp)} />
@@ -164,7 +164,8 @@ export const Short: React.FC<ShortProps> = ({ script, timing }) => {
   const wipe = interpolate(frame, [ctaFrom, ctaFrom + 0.6 * fps], [0, 1], { ...clamp, easing: ease });
   return (
     <AbsoluteFill style={{ background: C.sand }}>
-      <Audio src={staticFile(`audio/${script.id}.mp3`)} />
+      {/* La voz inglesa sale unos 4 dB más baja que la española: se iguala. */}
+      <Audio src={staticFile(`audio/${script.id}.mp3`)} volume={script.lang === "en" ? 1.58 : 1} />
       <Leaves color={C.leaf} />
       <Img src={staticFile("brand/selfree-wordmark.png")} style={{ position: "absolute", left: 80, top: 100, height: 70 }} />
       <Camera script={script} timing={timing} />

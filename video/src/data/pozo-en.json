@@ -1,0 +1,330 @@
+{
+ "duration": 22.616,
+ "partTimes": [
+  0,
+  4.18,
+  8.255,
+  12.725,
+  18.46
+ ],
+ "words": [
+  {
+   "w": "If",
+   "start": 0,
+   "end": 0.139,
+   "part": 0
+  },
+  {
+   "w": "you",
+   "start": 0.186,
+   "end": 0.267,
+   "part": 0
+  },
+  {
+   "w": "drink",
+   "start": 0.337,
+   "end": 0.569,
+   "part": 0
+  },
+  {
+   "w": "well",
+   "start": 0.639,
+   "end": 0.848,
+   "part": 0
+  },
+  {
+   "w": "water,",
+   "start": 0.917,
+   "end": 1.37,
+   "part": 0
+  },
+  {
+   "w": "test",
+   "start": 1.486,
+   "end": 1.8,
+   "part": 0
+  },
+  {
+   "w": "it",
+   "start": 1.858,
+   "end": 1.962,
+   "part": 0
+  },
+  {
+   "w": "at",
+   "start": 2.032,
+   "end": 2.171,
+   "part": 0
+  },
+  {
+   "w": "least",
+   "start": 2.264,
+   "end": 2.543,
+   "part": 0
+  },
+  {
+   "w": "once",
+   "start": 2.659,
+   "end": 2.961,
+   "part": 0
+  },
+  {
+   "w": "a",
+   "start": 2.995,
+   "end": 3.03,
+   "part": 0
+  },
+  {
+   "w": "year.",
+   "start": 3.1,
+   "end": 3.576,
+   "part": 0
+  },
+  {
+   "w": "Test",
+   "start": 4.18,
+   "end": 4.528,
+   "part": 1
+  },
+  {
+   "w": "for",
+   "start": 4.598,
+   "end": 4.714,
+   "part": 1
+  },
+  {
+   "w": "coliforms,",
+   "start": 4.772,
+   "end": 5.666,
+   "part": 1
+  },
+  {
+   "w": "E.",
+   "start": 5.84,
+   "end": 6.072,
+   "part": 1
+  },
+  {
+   "w": "coli",
+   "start": 6.118,
+   "end": 6.629,
+   "part": 1
+  },
+  {
+   "w": "and",
+   "start": 6.722,
+   "end": 6.815,
+   "part": 1
+  },
+  {
+   "w": "nitrates.",
+   "start": 6.885,
+   "end": 7.744,
+   "part": 1
+  },
+  {
+   "w": "Keep",
+   "start": 8.255,
+   "end": 8.487,
+   "part": 2
+  },
+  {
+   "w": "the",
+   "start": 8.557,
+   "end": 8.626,
+   "part": 2
+  },
+  {
+   "w": "well",
+   "start": 8.696,
+   "end": 8.905,
+   "part": 2
+  },
+  {
+   "w": "away",
+   "start": 8.963,
+   "end": 9.16,
+   "part": 2
+  },
+  {
+   "w": "from",
+   "start": 9.218,
+   "end": 9.358,
+   "part": 2
+  },
+  {
+   "w": "septic",
+   "start": 9.439,
+   "end": 9.845,
+   "part": 2
+  },
+  {
+   "w": "tanks,",
+   "start": 9.892,
+   "end": 10.495,
+   "part": 2
+  },
+  {
+   "w": "manure",
+   "start": 10.612,
+   "end": 11.169,
+   "part": 2
+  },
+  {
+   "w": "and",
+   "start": 11.227,
+   "end": 11.389,
+   "part": 2
+  },
+  {
+   "w": "chicken",
+   "start": 11.447,
+   "end": 11.749,
+   "part": 2
+  },
+  {
+   "w": "coops.",
+   "start": 11.796,
+   "end": 12.399,
+   "part": 2
+  },
+  {
+   "w": "And",
+   "start": 12.725,
+   "end": 12.864,
+   "part": 3
+  },
+  {
+   "w": "if",
+   "start": 12.922,
+   "end": 12.98,
+   "part": 3
+  },
+  {
+   "w": "it",
+   "start": 13.038,
+   "end": 13.096,
+   "part": 3
+  },
+  {
+   "w": "needs",
+   "start": 13.142,
+   "end": 13.386,
+   "part": 3
+  },
+  {
+   "w": "treating,",
+   "start": 13.444,
+   "end": 13.897,
+   "part": 3
+  },
+  {
+   "w": "in",
+   "start": 14.013,
+   "end": 14.141,
+   "part": 3
+  },
+  {
+   "w": "this",
+   "start": 14.199,
+   "end": 14.385,
+   "part": 3
+  },
+  {
+   "w": "order:",
+   "start": 14.454,
+   "end": 14.965,
+   "part": 3
+  },
+  {
+   "w": "sediment,",
+   "start": 15.174,
+   "end": 15.813,
+   "part": 3
+  },
+  {
+   "w": "carbon",
+   "start": 15.964,
+   "end": 16.428,
+   "part": 3
+  },
+  {
+   "w": "and",
+   "start": 16.579,
+   "end": 16.811,
+   "part": 3
+  },
+  {
+   "w": "UV",
+   "start": 16.927,
+   "end": 17.218,
+   "part": 3
+  },
+  {
+   "w": "light.",
+   "start": 17.392,
+   "end": 17.949,
+   "part": 3
+  },
+  {
+   "w": "The",
+   "start": 18.46,
+   "end": 18.588,
+   "part": 4
+  },
+  {
+   "w": "full",
+   "start": 18.646,
+   "end": 18.866,
+   "part": 4
+  },
+  {
+   "w": "guide",
+   "start": 18.924,
+   "end": 19.238,
+   "part": 4
+  },
+  {
+   "w": "is",
+   "start": 19.273,
+   "end": 19.365,
+   "part": 4
+  },
+  {
+   "w": "free",
+   "start": 19.447,
+   "end": 19.679,
+   "part": 4
+  },
+  {
+   "w": "on",
+   "start": 19.737,
+   "end": 19.841,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 19.923,
+   "end": 20.712,
+   "part": 4
+  },
+  {
+   "w": "Link",
+   "start": 21.316,
+   "end": 21.595,
+   "part": 4
+  },
+  {
+   "w": "in",
+   "start": 21.687,
+   "end": 21.792,
+   "part": 4
+  },
+  {
+   "w": "bio.",
+   "start": 21.862,
+   "end": 22.616,
+   "part": 4
+  }
+ ]
+}

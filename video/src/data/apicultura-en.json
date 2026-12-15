@@ -1,0 +1,361 @@
+{
+ "duration": 19.969,
+ "partTimes": [
+  0,
+  3.855,
+  7.628,
+  11.111,
+  14.373,
+  16.8
+ ],
+ "words": [
+  {
+   "w": "Want",
+   "start": 0,
+   "end": 0.29,
+   "part": 0
+  },
+  {
+   "w": "to",
+   "start": 0.325,
+   "end": 0.383,
+   "part": 0
+  },
+  {
+   "w": "start",
+   "start": 0.43,
+   "end": 0.639,
+   "part": 0
+  },
+  {
+   "w": "with",
+   "start": 0.673,
+   "end": 0.789,
+   "part": 0
+  },
+  {
+   "w": "bees?",
+   "start": 0.836,
+   "end": 1.37,
+   "part": 0
+  },
+  {
+   "w": "Start",
+   "start": 1.579,
+   "end": 1.858,
+   "part": 0
+  },
+  {
+   "w": "with",
+   "start": 1.892,
+   "end": 2.032,
+   "part": 0
+  },
+  {
+   "w": "two",
+   "start": 2.078,
+   "end": 2.252,
+   "part": 0
+  },
+  {
+   "w": "hives,",
+   "start": 2.322,
+   "end": 2.786,
+   "part": 0
+  },
+  {
+   "w": "not",
+   "start": 2.902,
+   "end": 3.123,
+   "part": 0
+  },
+  {
+   "w": "one.",
+   "start": 3.204,
+   "end": 3.611,
+   "part": 0
+  },
+  {
+   "w": "That",
+   "start": 3.855,
+   "end": 4.075,
+   "part": 1
+  },
+  {
+   "w": "way",
+   "start": 4.122,
+   "end": 4.238,
+   "part": 1
+  },
+  {
+   "w": "you",
+   "start": 4.284,
+   "end": 4.354,
+   "part": 1
+  },
+  {
+   "w": "can",
+   "start": 4.4,
+   "end": 4.516,
+   "part": 1
+  },
+  {
+   "w": "compare",
+   "start": 4.563,
+   "end": 4.946,
+   "part": 1
+  },
+  {
+   "w": "them",
+   "start": 4.981,
+   "end": 5.132,
+   "part": 1
+  },
+  {
+   "w": "and",
+   "start": 5.213,
+   "end": 5.375,
+   "part": 1
+  },
+  {
+   "w": "spot",
+   "start": 5.433,
+   "end": 5.724,
+   "part": 1
+  },
+  {
+   "w": "early",
+   "start": 5.793,
+   "end": 6.107,
+   "part": 1
+  },
+  {
+   "w": "if",
+   "start": 6.188,
+   "end": 6.293,
+   "part": 1
+  },
+  {
+   "w": "one",
+   "start": 6.385,
+   "end": 6.525,
+   "part": 1
+  },
+  {
+   "w": "is",
+   "start": 6.56,
+   "end": 6.629,
+   "part": 1
+  },
+  {
+   "w": "struggling.",
+   "start": 6.664,
+   "end": 7.303,
+   "part": 1
+  },
+  {
+   "w": "Buy",
+   "start": 7.628,
+   "end": 7.883,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 7.953,
+   "end": 7.976,
+   "part": 2
+  },
+  {
+   "w": "nucleus",
+   "start": 8.057,
+   "end": 8.522,
+   "part": 2
+  },
+  {
+   "w": "colony",
+   "start": 8.58,
+   "end": 8.94,
+   "part": 2
+  },
+  {
+   "w": "from",
+   "start": 9.009,
+   "end": 9.149,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 9.195,
+   "end": 9.218,
+   "part": 2
+  },
+  {
+   "w": "trusted",
+   "start": 9.265,
+   "end": 9.683,
+   "part": 2
+  },
+  {
+   "w": "local",
+   "start": 9.752,
+   "end": 10.019,
+   "part": 2
+  },
+  {
+   "w": "beekeeper.",
+   "start": 10.077,
+   "end": 10.786,
+   "part": 2
+  },
+  {
+   "w": "Count",
+   "start": 11.111,
+   "end": 11.355,
+   "part": 3
+  },
+  {
+   "w": "the",
+   "start": 11.389,
+   "end": 11.459,
+   "part": 3
+  },
+  {
+   "w": "varroa",
+   "start": 11.505,
+   "end": 11.9,
+   "part": 3
+  },
+  {
+   "w": "mites:",
+   "start": 11.97,
+   "end": 12.55,
+   "part": 3
+  },
+  {
+   "w": "looking",
+   "start": 12.829,
+   "end": 13.201,
+   "part": 3
+  },
+  {
+   "w": "isn't",
+   "start": 13.317,
+   "end": 13.607,
+   "part": 3
+  },
+  {
+   "w": "enough.",
+   "start": 13.665,
+   "end": 14.164,
+   "part": 3
+  },
+  {
+   "w": "And",
+   "start": 14.373,
+   "end": 14.501,
+   "part": 4
+  },
+  {
+   "w": "in",
+   "start": 14.559,
+   "end": 14.617,
+   "part": 4
+  },
+  {
+   "w": "the",
+   "start": 14.663,
+   "end": 14.733,
+   "part": 4
+  },
+  {
+   "w": "first",
+   "start": 14.803,
+   "end": 15.093,
+   "part": 4
+  },
+  {
+   "w": "year,",
+   "start": 15.139,
+   "end": 15.43,
+   "part": 4
+  },
+  {
+   "w": "don't",
+   "start": 15.557,
+   "end": 15.778,
+   "part": 4
+  },
+  {
+   "w": "expect",
+   "start": 15.813,
+   "end": 16.184,
+   "part": 4
+  },
+  {
+   "w": "honey.",
+   "start": 16.242,
+   "end": 16.591,
+   "part": 4
+  },
+  {
+   "w": "The",
+   "start": 16.8,
+   "end": 16.904,
+   "part": 5
+  },
+  {
+   "w": "full",
+   "start": 16.95,
+   "end": 17.148,
+   "part": 5
+  },
+  {
+   "w": "guide",
+   "start": 17.206,
+   "end": 17.473,
+   "part": 5
+  },
+  {
+   "w": "is",
+   "start": 17.508,
+   "end": 17.589,
+   "part": 5
+  },
+  {
+   "w": "free",
+   "start": 17.659,
+   "end": 17.891,
+   "part": 5
+  },
+  {
+   "w": "on",
+   "start": 17.937,
+   "end": 18.019,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 18.1,
+   "end": 18.68,
+   "part": 5
+  },
+  {
+   "w": "Link",
+   "start": 18.854,
+   "end": 19.075,
+   "part": 5
+  },
+  {
+   "w": "in",
+   "start": 19.122,
+   "end": 19.168,
+   "part": 5
+  },
+  {
+   "w": "bio.",
+   "start": 19.238,
+   "end": 19.969,
+   "part": 5
+  }
+ ]
+}

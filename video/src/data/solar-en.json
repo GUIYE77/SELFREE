@@ -1,0 +1,348 @@
+{
+ "duration": 22.431,
+ "partTimes": [
+  0,
+  4.957,
+  9.114,
+  15.639,
+  19.203
+ ],
+ "words": [
+  {
+   "w": "Going",
+   "start": 0,
+   "end": 0.36,
+   "part": 0
+  },
+  {
+   "w": "off-grid?",
+   "start": 0.418,
+   "end": 1.01,
+   "part": 0
+  },
+  {
+   "w": "Size",
+   "start": 1.614,
+   "end": 2.009,
+   "part": 0
+  },
+  {
+   "w": "your",
+   "start": 2.032,
+   "end": 2.148,
+   "part": 0
+  },
+  {
+   "w": "panels",
+   "start": 2.194,
+   "end": 2.543,
+   "part": 0
+  },
+  {
+   "w": "for",
+   "start": 2.589,
+   "end": 2.694,
+   "part": 0
+  },
+  {
+   "w": "December,",
+   "start": 2.752,
+   "end": 3.39,
+   "part": 0
+  },
+  {
+   "w": "not",
+   "start": 3.564,
+   "end": 3.773,
+   "part": 0
+  },
+  {
+   "w": "for",
+   "start": 3.82,
+   "end": 3.924,
+   "part": 0
+  },
+  {
+   "w": "the",
+   "start": 3.971,
+   "end": 4.04,
+   "part": 0
+  },
+  {
+   "w": "year.",
+   "start": 4.11,
+   "end": 4.516,
+   "part": 0
+  },
+  {
+   "w": "Start",
+   "start": 4.957,
+   "end": 5.248,
+   "part": 1
+  },
+  {
+   "w": "from",
+   "start": 5.294,
+   "end": 5.41,
+   "part": 1
+  },
+  {
+   "w": "your",
+   "start": 5.457,
+   "end": 5.573,
+   "part": 1
+  },
+  {
+   "w": "hour-by-hour",
+   "start": 5.642,
+   "end": 6.502,
+   "part": 1
+  },
+  {
+   "w": "use,",
+   "start": 6.618,
+   "end": 7.152,
+   "part": 1
+  },
+  {
+   "w": "not",
+   "start": 7.326,
+   "end": 7.558,
+   "part": 1
+  },
+  {
+   "w": "your",
+   "start": 7.605,
+   "end": 7.732,
+   "part": 1
+  },
+  {
+   "w": "total",
+   "start": 7.79,
+   "end": 8.057,
+   "part": 1
+  },
+  {
+   "w": "bill.",
+   "start": 8.115,
+   "end": 8.51,
+   "part": 1
+  },
+  {
+   "w": "Careful:",
+   "start": 9.114,
+   "end": 9.741,
+   "part": 2
+  },
+  {
+   "w": "an",
+   "start": 9.95,
+   "end": 10.089,
+   "part": 2
+  },
+  {
+   "w": "inverter",
+   "start": 10.147,
+   "end": 10.565,
+   "part": 2
+  },
+  {
+   "w": "left",
+   "start": 10.635,
+   "end": 10.855,
+   "part": 2
+  },
+  {
+   "w": "on",
+   "start": 10.925,
+   "end": 11.076,
+   "part": 2
+  },
+  {
+   "w": "with",
+   "start": 11.134,
+   "end": 11.273,
+   "part": 2
+  },
+  {
+   "w": "no",
+   "start": 11.366,
+   "end": 11.564,
+   "part": 2
+  },
+  {
+   "w": "load",
+   "start": 11.68,
+   "end": 12.028,
+   "part": 2
+  },
+  {
+   "w": "can",
+   "start": 12.121,
+   "end": 12.283,
+   "part": 2
+  },
+  {
+   "w": "burn",
+   "start": 12.33,
+   "end": 12.562,
+   "part": 2
+  },
+  {
+   "w": "half",
+   "start": 12.643,
+   "end": 12.91,
+   "part": 2
+  },
+  {
+   "w": "to",
+   "start": 12.968,
+   "end": 13.038,
+   "part": 2
+  },
+  {
+   "w": "one",
+   "start": 13.189,
+   "end": 13.456,
+   "part": 2
+  },
+  {
+   "w": "kilowatt-hour",
+   "start": 13.514,
+   "end": 14.315,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 14.431,
+   "end": 14.478,
+   "part": 2
+  },
+  {
+   "w": "day.",
+   "start": 14.571,
+   "end": 15.035,
+   "part": 2
+  },
+  {
+   "w": "And",
+   "start": 15.639,
+   "end": 15.801,
+   "part": 3
+  },
+  {
+   "w": "check",
+   "start": 15.859,
+   "end": 16.057,
+   "part": 3
+  },
+  {
+   "w": "your",
+   "start": 16.091,
+   "end": 16.208,
+   "part": 3
+  },
+  {
+   "w": "winter",
+   "start": 16.254,
+   "end": 16.498,
+   "part": 3
+  },
+  {
+   "w": "shadows,",
+   "start": 16.545,
+   "end": 17.195,
+   "part": 3
+  },
+  {
+   "w": "not",
+   "start": 17.369,
+   "end": 17.532,
+   "part": 3
+  },
+  {
+   "w": "just",
+   "start": 17.578,
+   "end": 17.74,
+   "part": 3
+  },
+  {
+   "w": "the",
+   "start": 17.775,
+   "end": 17.845,
+   "part": 3
+  },
+  {
+   "w": "summer",
+   "start": 17.891,
+   "end": 18.135,
+   "part": 3
+  },
+  {
+   "w": "ones.",
+   "start": 18.205,
+   "end": 18.693,
+   "part": 3
+  },
+  {
+   "w": "The",
+   "start": 19.203,
+   "end": 19.319,
+   "part": 4
+  },
+  {
+   "w": "full",
+   "start": 19.366,
+   "end": 19.563,
+   "part": 4
+  },
+  {
+   "w": "guide",
+   "start": 19.633,
+   "end": 19.877,
+   "part": 4
+  },
+  {
+   "w": "is",
+   "start": 19.9,
+   "end": 19.981,
+   "part": 4
+  },
+  {
+   "w": "free",
+   "start": 20.051,
+   "end": 20.26,
+   "part": 4
+  },
+  {
+   "w": "on",
+   "start": 20.306,
+   "end": 20.388,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 20.469,
+   "end": 21.119,
+   "part": 4
+  },
+  {
+   "w": "Link",
+   "start": 21.293,
+   "end": 21.525,
+   "part": 4
+  },
+  {
+   "w": "in",
+   "start": 21.583,
+   "end": 21.641,
+   "part": 4
+  },
+  {
+   "w": "bio.",
+   "start": 21.711,
+   "end": 22.431,
+   "part": 4
+  }
+ ]
+}

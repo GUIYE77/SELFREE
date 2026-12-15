@@ -1,0 +1,379 @@
+{
+ "duration": 26.099,
+ "partTimes": [
+  0,
+  4.481,
+  9.091,
+  13.816,
+  18.39,
+  22.349
+ ],
+ "words": [
+  {
+   "w": "In",
+   "start": 0,
+   "end": 0.139,
+   "part": 0
+  },
+  {
+   "w": "a",
+   "start": 0.186,
+   "end": 0.209,
+   "part": 0
+  },
+  {
+   "w": "greenhouse,",
+   "start": 0.267,
+   "end": 1.057,
+   "part": 0
+  },
+  {
+   "w": "the",
+   "start": 1.207,
+   "end": 1.335,
+   "part": 0
+  },
+  {
+   "w": "enemy",
+   "start": 1.416,
+   "end": 1.741,
+   "part": 0
+  },
+  {
+   "w": "isn't",
+   "start": 1.858,
+   "end": 2.159,
+   "part": 0
+  },
+  {
+   "w": "the",
+   "start": 2.194,
+   "end": 2.264,
+   "part": 0
+  },
+  {
+   "w": "cold:",
+   "start": 2.322,
+   "end": 2.833,
+   "part": 0
+  },
+  {
+   "w": "it's",
+   "start": 3.042,
+   "end": 3.251,
+   "part": 0
+  },
+  {
+   "w": "the",
+   "start": 3.309,
+   "end": 3.39,
+   "part": 0
+  },
+  {
+   "w": "heat.",
+   "start": 3.46,
+   "end": 3.971,
+   "part": 0
+  },
+  {
+   "w": "At",
+   "start": 4.481,
+   "end": 4.656,
+   "part": 1
+  },
+  {
+   "w": "around",
+   "start": 4.69,
+   "end": 5.016,
+   "part": 1
+  },
+  {
+   "w": "forty",
+   "start": 5.132,
+   "end": 5.457,
+   "part": 1
+  },
+  {
+   "w": "degrees",
+   "start": 5.515,
+   "end": 6.026,
+   "part": 1
+  },
+  {
+   "w": "Celsius,",
+   "start": 6.2,
+   "end": 6.815,
+   "part": 1
+  },
+  {
+   "w": "tomatoes",
+   "start": 6.85,
+   "end": 7.338,
+   "part": 1
+  },
+  {
+   "w": "start",
+   "start": 7.361,
+   "end": 7.581,
+   "part": 1
+  },
+  {
+   "w": "dropping",
+   "start": 7.616,
+   "end": 7.964,
+   "part": 1
+  },
+  {
+   "w": "their",
+   "start": 7.999,
+   "end": 8.139,
+   "part": 1
+  },
+  {
+   "w": "flowers.",
+   "start": 8.162,
+   "end": 8.847,
+   "part": 1
+  },
+  {
+   "w": "So",
+   "start": 9.091,
+   "end": 9.23,
+   "part": 2
+  },
+  {
+   "w": "ventilation",
+   "start": 9.3,
+   "end": 9.88,
+   "part": 2
+  },
+  {
+   "w": "comes",
+   "start": 9.938,
+   "end": 10.159,
+   "part": 2
+  },
+  {
+   "w": "first:",
+   "start": 10.228,
+   "end": 10.739,
+   "part": 2
+  },
+  {
+   "w": "roof",
+   "start": 11.018,
+   "end": 11.273,
+   "part": 2
+  },
+  {
+   "w": "vents",
+   "start": 11.355,
+   "end": 11.68,
+   "part": 2
+  },
+  {
+   "w": "and",
+   "start": 11.796,
+   "end": 12.028,
+   "part": 2
+  },
+  {
+   "w": "automatic",
+   "start": 12.109,
+   "end": 12.632,
+   "part": 2
+  },
+  {
+   "w": "openers.",
+   "start": 12.701,
+   "end": 13.375,
+   "part": 2
+  },
+  {
+   "w": "Buy",
+   "start": 13.816,
+   "end": 14.048,
+   "part": 3
+  },
+  {
+   "w": "it",
+   "start": 14.106,
+   "end": 14.187,
+   "part": 3
+  },
+  {
+   "w": "bigger",
+   "start": 14.269,
+   "end": 14.571,
+   "part": 3
+  },
+  {
+   "w": "than",
+   "start": 14.617,
+   "end": 14.745,
+   "part": 3
+  },
+  {
+   "w": "you",
+   "start": 14.791,
+   "end": 14.872,
+   "part": 3
+  },
+  {
+   "w": "think.",
+   "start": 14.942,
+   "end": 15.418,
+   "part": 3
+  },
+  {
+   "w": "Almost",
+   "start": 15.929,
+   "end": 16.347,
+   "part": 3
+  },
+  {
+   "w": "nobody",
+   "start": 16.463,
+   "end": 16.893,
+   "part": 3
+  },
+  {
+   "w": "wishes",
+   "start": 16.974,
+   "end": 17.322,
+   "part": 3
+  },
+  {
+   "w": "it",
+   "start": 17.369,
+   "end": 17.427,
+   "part": 3
+  },
+  {
+   "w": "were",
+   "start": 17.462,
+   "end": 17.601,
+   "part": 3
+  },
+  {
+   "w": "smaller.",
+   "start": 17.636,
+   "end": 18.216,
+   "part": 3
+  },
+  {
+   "w": "And",
+   "start": 18.39,
+   "end": 18.53,
+   "part": 4
+  },
+  {
+   "w": "before",
+   "start": 18.576,
+   "end": 18.924,
+   "part": 4
+  },
+  {
+   "w": "a",
+   "start": 18.971,
+   "end": 18.994,
+   "part": 4
+  },
+  {
+   "w": "storm,",
+   "start": 19.087,
+   "end": 19.575,
+   "part": 4
+  },
+  {
+   "w": "close",
+   "start": 19.691,
+   "end": 20.109,
+   "part": 4
+  },
+  {
+   "w": "every",
+   "start": 20.225,
+   "end": 20.585,
+   "part": 4
+  },
+  {
+   "w": "door",
+   "start": 20.654,
+   "end": 20.968,
+   "part": 4
+  },
+  {
+   "w": "and",
+   "start": 21.084,
+   "end": 21.339,
+   "part": 4
+  },
+  {
+   "w": "window.",
+   "start": 21.455,
+   "end": 22.024,
+   "part": 4
+  },
+  {
+   "w": "The",
+   "start": 22.349,
+   "end": 22.477,
+   "part": 5
+  },
+  {
+   "w": "full",
+   "start": 22.547,
+   "end": 22.756,
+   "part": 5
+  },
+  {
+   "w": "guide",
+   "start": 22.825,
+   "end": 23.185,
+   "part": 5
+  },
+  {
+   "w": "is",
+   "start": 23.232,
+   "end": 23.348,
+   "part": 5
+  },
+  {
+   "w": "free",
+   "start": 23.441,
+   "end": 23.789,
+   "part": 5
+  },
+  {
+   "w": "on",
+   "start": 23.859,
+   "end": 24.021,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 24.137,
+   "end": 24.799,
+   "part": 5
+  },
+  {
+   "w": "Link",
+   "start": 24.973,
+   "end": 25.229,
+   "part": 5
+  },
+  {
+   "w": "in",
+   "start": 25.275,
+   "end": 25.333,
+   "part": 5
+  },
+  {
+   "w": "bio.",
+   "start": 25.391,
+   "end": 26.099,
+   "part": 5
+  }
+ ]
+}

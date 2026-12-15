@@ -1,0 +1,300 @@
+{
+ "duration": 22.059,
+ "partTimes": [
+  0,
+  5.016,
+  8.29,
+  12.399,
+  18.1
+ ],
+ "words": [
+  {
+   "w": "Want",
+   "start": 0,
+   "end": 0.232,
+   "part": 0
+  },
+  {
+   "w": "to",
+   "start": 0.255,
+   "end": 0.302,
+   "part": 0
+  },
+  {
+   "w": "preserve",
+   "start": 0.348,
+   "end": 0.778,
+   "part": 0
+  },
+  {
+   "w": "what",
+   "start": 0.813,
+   "end": 0.94,
+   "part": 0
+  },
+  {
+   "w": "you",
+   "start": 0.987,
+   "end": 1.068,
+   "part": 0
+  },
+  {
+   "w": "grow?",
+   "start": 1.138,
+   "end": 1.614,
+   "part": 0
+  },
+  {
+   "w": "Start",
+   "start": 2.218,
+   "end": 2.531,
+   "part": 0
+  },
+  {
+   "w": "with",
+   "start": 2.577,
+   "end": 2.717,
+   "part": 0
+  },
+  {
+   "w": "freezing",
+   "start": 2.786,
+   "end": 3.251,
+   "part": 0
+  },
+  {
+   "w": "and",
+   "start": 3.344,
+   "end": 3.564,
+   "part": 0
+  },
+  {
+   "w": "drying.",
+   "start": 3.646,
+   "end": 4.319,
+   "part": 0
+  },
+  {
+   "w": "Blanch",
+   "start": 5.016,
+   "end": 5.457,
+   "part": 1
+  },
+  {
+   "w": "most",
+   "start": 5.573,
+   "end": 5.875,
+   "part": 1
+  },
+  {
+   "w": "vegetables",
+   "start": 5.933,
+   "end": 6.467,
+   "part": 1
+  },
+  {
+   "w": "before",
+   "start": 6.536,
+   "end": 6.931,
+   "part": 1
+  },
+  {
+   "w": "freezing",
+   "start": 6.989,
+   "end": 7.361,
+   "part": 1
+  },
+  {
+   "w": "them.",
+   "start": 7.419,
+   "end": 7.779,
+   "part": 1
+  },
+  {
+   "w": "To",
+   "start": 8.29,
+   "end": 8.417,
+   "part": 2
+  },
+  {
+   "w": "ferment",
+   "start": 8.51,
+   "end": 8.893,
+   "part": 2
+  },
+  {
+   "w": "shredded",
+   "start": 8.951,
+   "end": 9.288,
+   "part": 2
+  },
+  {
+   "w": "vegetables,",
+   "start": 9.346,
+   "end": 10.054,
+   "part": 2
+  },
+  {
+   "w": "use",
+   "start": 10.228,
+   "end": 10.414,
+   "part": 2
+  },
+  {
+   "w": "about",
+   "start": 10.437,
+   "end": 10.658,
+   "part": 2
+  },
+  {
+   "w": "three",
+   "start": 10.716,
+   "end": 10.995,
+   "part": 2
+  },
+  {
+   "w": "percent",
+   "start": 11.041,
+   "end": 11.401,
+   "part": 2
+  },
+  {
+   "w": "salt.",
+   "start": 11.471,
+   "end": 12.074,
+   "part": 2
+  },
+  {
+   "w": "And",
+   "start": 12.399,
+   "end": 12.62,
+   "part": 3
+  },
+  {
+   "w": "for",
+   "start": 12.69,
+   "end": 12.806,
+   "part": 3
+  },
+  {
+   "w": "canning",
+   "start": 12.864,
+   "end": 13.166,
+   "part": 3
+  },
+  {
+   "w": "vegetables",
+   "start": 13.224,
+   "end": 13.804,
+   "part": 3
+  },
+  {
+   "w": "and",
+   "start": 13.862,
+   "end": 14.06,
+   "part": 3
+  },
+  {
+   "w": "beans:",
+   "start": 14.141,
+   "end": 14.733,
+   "part": 3
+  },
+  {
+   "w": "a",
+   "start": 14.942,
+   "end": 15,
+   "part": 3
+  },
+  {
+   "w": "pressure",
+   "start": 15.093,
+   "end": 15.441,
+   "part": 3
+  },
+  {
+   "w": "canner",
+   "start": 15.476,
+   "end": 15.79,
+   "part": 3
+  },
+  {
+   "w": "and",
+   "start": 15.94,
+   "end": 16.242,
+   "part": 3
+  },
+  {
+   "w": "tested",
+   "start": 16.312,
+   "end": 16.718,
+   "part": 3
+  },
+  {
+   "w": "recipes.",
+   "start": 16.788,
+   "end": 17.589,
+   "part": 3
+  },
+  {
+   "w": "The",
+   "start": 18.1,
+   "end": 18.228,
+   "part": 4
+  },
+  {
+   "w": "full",
+   "start": 18.297,
+   "end": 18.53,
+   "part": 4
+  },
+  {
+   "w": "guide",
+   "start": 18.599,
+   "end": 18.924,
+   "part": 4
+  },
+  {
+   "w": "is",
+   "start": 18.971,
+   "end": 19.087,
+   "part": 4
+  },
+  {
+   "w": "free",
+   "start": 19.156,
+   "end": 19.365,
+   "part": 4
+  },
+  {
+   "w": "on",
+   "start": 19.423,
+   "end": 19.516,
+   "part": 4
+  },
+  {
+   "w": "Selfree.",
+   "start": 19.586,
+   "end": 20.294,
+   "part": 4
+  },
+  {
+   "w": "Link",
+   "start": 20.991,
+   "end": 21.223,
+   "part": 4
+  },
+  {
+   "w": "in",
+   "start": 21.281,
+   "end": 21.328,
+   "part": 4
+  },
+  {
+   "w": "bio.",
+   "start": 21.386,
+   "end": 22.059,
+   "part": 4
+  }
+ ]
+}

@@ -1,0 +1,445 @@
+{
+ "duration": 24.474,
+ "partTimes": [
+  0,
+  3.065,
+  6.861,
+  11.157,
+  13.677,
+  20.48
+ ],
+ "words": [
+  {
+   "w": "How",
+   "start": 0,
+   "end": 0.209,
+   "part": 0
+  },
+  {
+   "w": "many",
+   "start": 0.255,
+   "end": 0.43,
+   "part": 0
+  },
+  {
+   "w": "hens",
+   "start": 0.499,
+   "end": 0.778,
+   "part": 0
+  },
+  {
+   "w": "do",
+   "start": 0.813,
+   "end": 0.882,
+   "part": 0
+  },
+  {
+   "w": "you",
+   "start": 0.94,
+   "end": 1.022,
+   "part": 0
+  },
+  {
+   "w": "need",
+   "start": 1.103,
+   "end": 1.3,
+   "part": 0
+  },
+  {
+   "w": "for",
+   "start": 1.358,
+   "end": 1.474,
+   "part": 0
+  },
+  {
+   "w": "eggs",
+   "start": 1.556,
+   "end": 1.8,
+   "part": 0
+  },
+  {
+   "w": "at",
+   "start": 1.834,
+   "end": 1.904,
+   "part": 0
+  },
+  {
+   "w": "home?",
+   "start": 1.962,
+   "end": 2.368,
+   "part": 0
+  },
+  {
+   "w": "A",
+   "start": 3.065,
+   "end": 3.135,
+   "part": 1
+  },
+  {
+   "w": "common",
+   "start": 3.216,
+   "end": 3.518,
+   "part": 1
+  },
+  {
+   "w": "rule:",
+   "start": 3.587,
+   "end": 3.994,
+   "part": 1
+  },
+  {
+   "w": "two",
+   "start": 4.168,
+   "end": 4.342,
+   "part": 1
+  },
+  {
+   "w": "hens",
+   "start": 4.423,
+   "end": 4.69,
+   "part": 1
+  },
+  {
+   "w": "for",
+   "start": 4.748,
+   "end": 4.853,
+   "part": 1
+  },
+  {
+   "w": "every",
+   "start": 4.934,
+   "end": 5.178,
+   "part": 1
+  },
+  {
+   "w": "person",
+   "start": 5.236,
+   "end": 5.561,
+   "part": 1
+  },
+  {
+   "w": "who",
+   "start": 5.608,
+   "end": 5.712,
+   "part": 1
+  },
+  {
+   "w": "eats",
+   "start": 5.782,
+   "end": 5.991,
+   "part": 1
+  },
+  {
+   "w": "eggs.",
+   "start": 6.049,
+   "end": 6.536,
+   "part": 1
+  },
+  {
+   "w": "Start",
+   "start": 6.861,
+   "end": 7.105,
+   "part": 2
+  },
+  {
+   "w": "with",
+   "start": 7.14,
+   "end": 7.268,
+   "part": 2
+  },
+  {
+   "w": "three",
+   "start": 7.314,
+   "end": 7.57,
+   "part": 2
+  },
+  {
+   "w": "to",
+   "start": 7.605,
+   "end": 7.651,
+   "part": 2
+  },
+  {
+   "w": "six",
+   "start": 7.721,
+   "end": 7.918,
+   "part": 2
+  },
+  {
+   "w": "pullets",
+   "start": 7.988,
+   "end": 8.348,
+   "part": 2
+  },
+  {
+   "w": "that",
+   "start": 8.406,
+   "end": 8.557,
+   "part": 2
+  },
+  {
+   "w": "are",
+   "start": 8.58,
+   "end": 8.707,
+   "part": 2
+  },
+  {
+   "w": "about",
+   "start": 8.742,
+   "end": 8.986,
+   "part": 2
+  },
+  {
+   "w": "to",
+   "start": 9.033,
+   "end": 9.091,
+   "part": 2
+  },
+  {
+   "w": "lay.",
+   "start": 9.172,
+   "end": 9.625,
+   "part": 2
+  },
+  {
+   "w": "Never",
+   "start": 9.903,
+   "end": 10.147,
+   "part": 2
+  },
+  {
+   "w": "just",
+   "start": 10.217,
+   "end": 10.403,
+   "part": 2
+  },
+  {
+   "w": "one.",
+   "start": 10.484,
+   "end": 10.879,
+   "part": 2
+  },
+  {
+   "w": "And",
+   "start": 11.157,
+   "end": 11.285,
+   "part": 3
+  },
+  {
+   "w": "you",
+   "start": 11.331,
+   "end": 11.401,
+   "part": 3
+  },
+  {
+   "w": "don't",
+   "start": 11.471,
+   "end": 11.645,
+   "part": 3
+  },
+  {
+   "w": "need",
+   "start": 11.68,
+   "end": 11.831,
+   "part": 3
+  },
+  {
+   "w": "a",
+   "start": 11.865,
+   "end": 11.889,
+   "part": 3
+  },
+  {
+   "w": "rooster",
+   "start": 11.958,
+   "end": 12.341,
+   "part": 3
+  },
+  {
+   "w": "to",
+   "start": 12.423,
+   "end": 12.481,
+   "part": 3
+  },
+  {
+   "w": "get",
+   "start": 12.539,
+   "end": 12.678,
+   "part": 3
+  },
+  {
+   "w": "eggs.",
+   "start": 12.736,
+   "end": 13.293,
+   "part": 3
+  },
+  {
+   "w": "What",
+   "start": 13.677,
+   "end": 13.874,
+   "part": 4
+  },
+  {
+   "w": "matters",
+   "start": 13.944,
+   "end": 14.338,
+   "part": 4
+  },
+  {
+   "w": "is",
+   "start": 14.408,
+   "end": 14.513,
+   "part": 4
+  },
+  {
+   "w": "keeping",
+   "start": 14.571,
+   "end": 14.826,
+   "part": 4
+  },
+  {
+   "w": "them",
+   "start": 14.873,
+   "end": 15,
+   "part": 4
+  },
+  {
+   "w": "safe:",
+   "start": 15.082,
+   "end": 15.593,
+   "part": 4
+  },
+  {
+   "w": "strong",
+   "start": 15.802,
+   "end": 16.196,
+   "part": 4
+  },
+  {
+   "w": "mesh",
+   "start": 16.289,
+   "end": 16.591,
+   "part": 4
+  },
+  {
+   "w": "buried",
+   "start": 16.684,
+   "end": 17.079,
+   "part": 4
+  },
+  {
+   "w": "in",
+   "start": 17.113,
+   "end": 17.172,
+   "part": 4
+  },
+  {
+   "w": "the",
+   "start": 17.218,
+   "end": 17.288,
+   "part": 4
+  },
+  {
+   "w": "ground,",
+   "start": 17.322,
+   "end": 17.845,
+   "part": 4
+  },
+  {
+   "w": "and",
+   "start": 17.961,
+   "end": 18.147,
+   "part": 4
+  },
+  {
+   "w": "the",
+   "start": 18.205,
+   "end": 18.274,
+   "part": 4
+  },
+  {
+   "w": "coop",
+   "start": 18.344,
+   "end": 18.623,
+   "part": 4
+  },
+  {
+   "w": "shut",
+   "start": 18.704,
+   "end": 18.994,
+   "part": 4
+  },
+  {
+   "w": "every",
+   "start": 19.145,
+   "end": 19.447,
+   "part": 4
+  },
+  {
+   "w": "night.",
+   "start": 19.517,
+   "end": 19.97,
+   "part": 4
+  },
+  {
+   "w": "The",
+   "start": 20.48,
+   "end": 20.608,
+   "part": 5
+  },
+  {
+   "w": "full",
+   "start": 20.666,
+   "end": 20.887,
+   "part": 5
+  },
+  {
+   "w": "guide",
+   "start": 20.956,
+   "end": 21.293,
+   "part": 5
+  },
+  {
+   "w": "is",
+   "start": 21.351,
+   "end": 21.467,
+   "part": 5
+  },
+  {
+   "w": "free",
+   "start": 21.56,
+   "end": 21.92,
+   "part": 5
+  },
+  {
+   "w": "on",
+   "start": 21.978,
+   "end": 22.152,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 22.233,
+   "end": 22.918,
+   "part": 5
+  },
+  {
+   "w": "Link",
+   "start": 23.127,
+   "end": 23.418,
+   "part": 5
+  },
+  {
+   "w": "in",
+   "start": 23.511,
+   "end": 23.627,
+   "part": 5
+  },
+  {
+   "w": "bio.",
+   "start": 23.708,
+   "end": 24.474,
+   "part": 5
+  }
+ ]
+}
