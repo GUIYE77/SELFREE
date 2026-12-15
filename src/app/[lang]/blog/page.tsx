@@ -28,7 +28,7 @@ export default async function BlogPage({ params, searchParams }: { params: Promi
   const base = path(lang, "blog");
   return (
     <>
-      <PageHero eyebrow={d.nav.blog} title={d.blog.title} sub={d.blog.subtitle} />
+      <PageHero sweep eyebrow={d.nav.blog} title={d.blog.title} sub={d.blog.subtitle} />
       <div className="container-x py-12">
         <nav className="flex flex-wrap gap-2" aria-label={d.products.filterArea}>
           <Link href={base} className={`btn !px-4 !py-2 ${!area ? "bg-forest text-white" : "bg-sand text-forest hover:bg-sand-200"}`}>{d.common.all}</Link>
