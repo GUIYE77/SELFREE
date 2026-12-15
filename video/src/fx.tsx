@@ -13,7 +13,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const pop = Easing.bezier(0.34, 1.6, 0.64, 1);
 const out = Easing.bezier(0.22, 1, 0.36, 1);
 
-export type Fx =
+export type Fx = (
   | { k: "sun"; x: number; y: number; r: number }
   | { k: "rain" }
   | { k: "snow" }
@@ -37,7 +37,13 @@ export type Fx =
   | { k: "lock"; x: number; y: number }
   | { k: "thermo"; x: number; y: number }
   | { k: "scan"; x: number; y: number; dx: number }
-  | { k: "alarm"; x: number; y: number };
+  | { k: "alarm"; x: number; y: number }
+) & {
+  /** Palabra de la voz en la que empieza (si no, al empezar la escena). */
+  at?: string;
+  /** Retraso en segundos desde el inicio de la escena (lo calcula la cámara a partir de at). */
+  d?: number;
+};
 
 /** Número pseudoaleatorio estable (los fotogramas deben ser deterministas). */
 const rnd = (i: number) => {
@@ -326,8 +332,6 @@ const One: React.FC<P> = ({ fx, t, W, H, u }) => {
 
 export const FxLayer: React.FC<{ list: Fx[]; t: number; W: number; H: number; u: number; fade?: number }> = ({ list, t, W, H, u, fade = 1 }) => (
   <svg viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: fade, overflow: "visible" }}>
-    {list.map((fx, i) => (
-      <One key={i} fx={fx} t={t} W={W} H={H} u={u} />
-    ))}
+    {list.map((fx, i) => (t >= (fx.d ?? 0) ? <One key={i} fx={fx} t={t - (fx.d ?? 0)} W={W} H={H} u={u} /> : null))}
   </svg>
 );

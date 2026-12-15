@@ -390,6 +390,52 @@ const ART: Record<string, Art> = {
       </>
     ),
   },
+  chicken_coop_bare: {
+    area: "food",
+    body: (
+      <>
+        {ground(C.leaf, 212)}
+        <path d="M70 110 L160 56 L250 110Z" fill={C.red} />
+        <rect x="86" y="110" width="148" height="70" fill={C.woodLight} />
+        {[0, 1, 2, 3].map((i) => <line key={i} x1="86" y1={126 + i * 16} x2="234" y2={126 + i * 16} stroke={C.wood} strokeWidth="2" />)}
+        <path d="M138 180 V140 C138 128 182 128 182 140 V180Z" fill={C.ink} />
+        <path d="M182 180 L214 212" stroke={C.wood} strokeWidth="9" strokeLinecap="round" />
+        <rect x="94" y="180" width="8" height="30" fill={C.wood} />
+        <rect x="218" y="180" width="8" height="30" fill={C.wood} />
+      </>
+    ),
+  },
+  beehive_bare: {
+    area: "food",
+    body: (
+      <>
+        {sun(330, 58, 26)}
+        {ground(C.leaf, 212)}
+        <path d="M40 212 C40 190 60 182 70 196 C76 176 100 180 98 204Z" fill={C.leafLight} />
+        <rect x="128" y="196" width="10" height="18" fill={C.wood} />
+        <rect x="236" y="196" width="10" height="18" fill={C.wood} />
+        <rect x="112" y="186" width="150" height="12" rx="2" fill={C.wood} />
+        <rect x="120" y="138" width="134" height="48" rx="3" fill={C.sun} stroke={C.wood} strokeWidth="3" />
+        <rect x="120" y="94" width="134" height="44" rx="3" fill="#f0c25c" stroke={C.wood} strokeWidth="3" />
+        <path d="M110 94 L264 94 L256 76 L118 76Z" fill={C.forest} />
+        <rect x="168" y="174" width="38" height="7" rx="3" fill={C.ink} />
+        <rect x="150" y="112" width="74" height="8" rx="4" fill={C.wood} opacity="0.35" />
+        <rect x="150" y="156" width="74" height="8" rx="4" fill={C.wood} opacity="0.35" />
+      </>
+    ),
+  },
+  duck_bare: {
+    area: "food",
+    body: (
+      <>
+        {sun(68, 56, 24)}
+        {ground(C.leaf, 200)}
+        <ellipse cx="250" cy="214" rx="120" ry="26" fill={C.water} opacity="0.85" />
+        <ellipse cx="236" cy="208" rx="70" ry="10" fill="#7fc0e3" opacity="0.6" />
+        <path d="M120 200 C112 176 130 168 136 186 C140 164 160 170 154 196Z" fill={C.leafLight} />
+      </>
+    ),
+  },
   preservation: {
     area: "food",
     body: (

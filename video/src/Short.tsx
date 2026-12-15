@@ -4,6 +4,7 @@ import FONTS from "./fonts.json";
 import { ProductArt } from "./product-art";
 import { HeroScene } from "./illustrations";
 import { FxLayer } from "./fx";
+import { CASTS } from "./cast";
 import type { VideoScript } from "./scripts";
 
 // Tipografías de la web, guardadas en public/fonts (el render no descarga nada de internet).
@@ -49,6 +50,16 @@ const Camera: React.FC<ShortProps> = ({ script, timing }) => {
   const tx = Math.min(0, Math.max(W - W * scale, W / 2 - x * sx * scale));
   const ty = Math.min(0, Math.max(H - AH * scale, H / 2 - y * sx * scale));
   const Art = script.art === "hero" ? <HeroScene /> : <ProductArt kind={script.art} />;
+  // Momento exacto (en segundos) en que la voz dice una palabra de una escena.
+  const norm = (w: string) => w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9%]/g, "");
+  const cue = (part: number, word: string) => {
+    const n = norm(word);
+    const w = timing.words.find((x) => x.part === part && norm(x.w) === n) ?? timing.words.find((x) => x.part === part && norm(x.w).startsWith(n));
+    if (!w) throw new Error(`${script.id}: la escena ${part + 1} no dice «${word}»`);
+    return w.start;
+  };
+  const sceneFx = (script.scenes[k].fx ?? []).map((fx) => (fx.at ? { ...fx, d: cue(k, fx.at) - starts[k] } : fx));
+  const Cast = script.cast ? CASTS[script.cast] : null;
   const enter = interpolate(frame, [0, 0.7 * fps], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.35, 0.64, 1) });
   // Golpe de zoom al empezar cada escena y leve balanceo continuo.
   const since = t - starts[k];
@@ -59,7 +70,12 @@ const Camera: React.FC<ShortProps> = ({ script, timing }) => {
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: AH, transformOrigin: "0 0", translate: `${tx}px ${ty}px`, scale: String(scale) }}>
         {Art}
         <FxLayer list={script.ambient ?? []} t={t} W={VW} H={VH} u={VW / 400} />
-        <FxLayer key={k} list={script.scenes[k].fx ?? []} t={t - starts[k]} W={VW} H={VH} u={VW / 400} fade={interpolate(t - starts[k], [0, 0.2], [0, 1], clamp)} />
+        {Cast && (
+          <svg viewBox={`0 0 ${VW} ${VH}`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
+            <Cast t={t} cue={cue} P={timing.partTimes} />
+          </svg>
+        )}
+        <FxLayer key={k} list={sceneFx} t={t - starts[k]} W={VW} H={VH} u={VW / 400} fade={interpolate(t - starts[k], [0, 0.2], [0, 1], clamp)} />
       </div>
     </div>
   );
