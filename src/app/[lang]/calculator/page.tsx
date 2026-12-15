@@ -58,7 +58,7 @@ export default async function CalculatorPage({ params, searchParams }: { params:
 
   return (
     <>
-      <PageHero sweep eyebrow={d.nav.calculator} title={d.calc.title} sub={d.calc.intro} />
+      <PageHero unfold eyebrow={d.nav.calculator} title={d.calc.title} sub={d.calc.intro} />
       <div className="container-x py-12 sm:py-16">
         <Calculator lang={lang} countries={countries} products={products} params={getMethodParams()} initial={initial} prefill={prefill} />
       </div>

@@ -31,7 +31,7 @@ export default async function CompaniesPage({ params, searchParams }: { params: 
 
   return (
     <>
-      <PageHero sweep eyebrow={d.nav.companies} title={d.companies.title} sub={d.companies.subtitle} />
+      <PageHero unfold eyebrow={d.nav.companies} title={d.companies.title} sub={d.companies.subtitle} />
       <div className="container-x py-12">
         <form className="card grid gap-4 p-5 sm:grid-cols-[1fr_1fr_1fr_auto]" method="get">
           <label>

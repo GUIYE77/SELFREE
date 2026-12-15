@@ -181,20 +181,14 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
 }
 
 /** Tablero de cabecera de página: mismo tablero verde que la portada, en formato corto. */
-export function PageHero({ title, sub, children, sweep }: { eyebrow?: string; title: string; sub?: string; children?: React.ReactNode; sweep?: boolean }) {
+export function PageHero({ title, sub, children, unfold }: { eyebrow?: string; title: string; sub?: string; children?: React.ReactNode; unfold?: boolean }) {
   return (
-    <section className="relative overflow-hidden bg-forest text-sand">
+    <section className={`relative overflow-hidden bg-forest text-sand ${unfold ? "hero-unfold" : ""}`}>
       <TrailLandscape className="pointer-events-none absolute inset-x-0 bottom-0 h-[84px] w-full sm:h-[100px] [&_g]:hidden" />
-      <div className="container-x relative pt-12 pb-28 sm:pt-16 sm:pb-32">
+      <div className={`container-x relative pt-12 pb-28 sm:pt-16 sm:pb-32 ${unfold ? "hero-unfold-in" : ""}`}>
         {children && <div className="mb-4 [&_a:hover]:text-sand [&_nav]:text-sand/70 [&_span]:text-sand">{children}</div>}
-        {sweep ? (
-          <h1 className="title-sweep max-w-3xl text-[2.5rem] leading-[1.02] font-bold !text-sand sm:text-[3.4rem]">
-            <span className="ts-text">{title}</span>
-          </h1>
-        ) : (
-          <h1 className="max-w-3xl text-[2.5rem] leading-[1.02] font-bold !text-sand sm:text-[3.4rem]">{title}</h1>
-        )}
-        {sub && <p className={`max-w-2xl text-lg leading-8 text-sand/80 ${sweep ? "ts-sub mt-3" : "mt-4"}`}>{sub}</p>}
+        <h1 className="max-w-3xl text-[2.5rem] leading-[1.02] font-bold !text-sand sm:text-[3.4rem]">{title}</h1>
+        {sub && <p className="mt-4 max-w-2xl text-lg leading-8 text-sand/80">{sub}</p>}
       </div>
     </section>
   );

@@ -28,7 +28,7 @@ export default async function ProductsPage({ params, searchParams }: { params: P
 
   return (
     <>
-      <PageHero sweep eyebrow={d.nav.products} title={d.products.title} sub={d.products.subtitle} />
+      <PageHero unfold eyebrow={d.nav.products} title={d.products.title} sub={d.products.subtitle} />
       <div className="container-x py-12">
         <nav className="flex flex-wrap gap-2" aria-label={d.products.filterArea}>
           <Link href={base} className={`btn !px-4 !py-2 ${!area ? "bg-forest text-white" : "bg-sand text-forest hover:bg-sand-200"}`}>{d.common.all}</Link>
