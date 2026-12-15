@@ -12,3 +12,5 @@ next-env.d.ts
 .impeccable/review/
 .impeccable/questions/
 .impeccable/mocks/
+marketing/out/
+marketing/*.zip
