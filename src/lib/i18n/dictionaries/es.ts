@@ -396,7 +396,7 @@ const es = {
     picksIntro: "Elegidos a partir de pruebas y comparativas publicadas. Comprueba que el modelo encaja con tu instalación antes de comprar.",
     picksSource: "Fuente",
     picksCta: "Ver en {store}",
-    amazonNote: "Enlaces a búsquedas en {store}: compara precio, valoraciones y garantía de cada modelo allí. En calidad de Afiliado de Amazon, Selfree obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables.",
+    amazonNote: "Enlaces a búsquedas en {store}: compara precio, valoraciones y garantía de cada modelo allí.",
     related: "Productos relacionados",
     kinds: {
       solar_panel: "Paneles solares",

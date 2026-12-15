@@ -71,7 +71,6 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
                   <div className="mt-4 flex flex-wrap gap-2">
                     <a href={`/go/${p.id}?lang=${lang}`} rel="sponsored nofollow noopener" target="_blank" className="btn-primary">{d.products.buy} ↗</a>
                   </div>
-                  <p className="mt-3 text-[11px] text-ink-muted">{d.products.affiliateNote}</p>
                 </>
               )}
             </div>
@@ -114,7 +113,6 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[11px] text-ink-muted">{t(d.products.amazonNote, { store })}</p>
         </section>
       )}
 

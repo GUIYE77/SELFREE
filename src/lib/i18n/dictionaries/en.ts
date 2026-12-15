@@ -398,7 +398,7 @@ const en: Dictionary = {
     picksIntro: "Chosen from published tests and comparisons. Check that the model suits your setup before buying.",
     picksSource: "Source",
     picksCta: "View on {store}",
-    amazonNote: "Links to searches on {store}: compare each model's price, reviews and warranty there. As an Amazon Associate, Selfree earns from qualifying purchases.",
+    amazonNote: "Links to searches on {store}: compare each model's price, reviews and warranty there.",
     related: "Related products",
     kinds: {
       solar_panel: "Solar panels",

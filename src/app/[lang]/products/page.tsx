@@ -46,7 +46,6 @@ export default async function ProductsPage({ params, searchParams }: { params: P
           <p className="mt-10 text-ink-muted">{d.common.empty}</p>
         )}
         <div className="mt-12"><SponsorSlot lang={lang} category={area === "energy" ? "solar_installers" : undefined} /></div>
-        <p className="mt-6 text-xs text-ink-muted">{d.footer.affiliate}</p>
       </div>
     </>
   );

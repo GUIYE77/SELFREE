@@ -728,70 +728,13 @@ Es bringt die meiste Unabhängigkeit, und es ist die einzige Methode mit ernstem
 3. Mit sauren Lebensmitteln im Wasserbad mit dem Einkochen beginnen.
 4. Erst dann, mit Druck-Einkochtopf und geprüften Rezepten, zu Gemüse und Bohnen übergehen.`,
   },
-  "home-heating": {
-    slug: "autark-heizen-daemmung-und-holz",
-    title: "Autark heizen: erst dämmen, dann gut getrocknetes Holz verbrennen",
-    seoTitle: "Autark heizen: Luftdichtheit, Dämmung und trockenes Brennholz | Selfree",
-    meta: "Warum Abdichten und Dämmen vor dem Ofen kommen, wie trocken Brennholz sein muss, wie lange es lagern muss und wie viel du brauchst.",
-    excerpt: "Die günstigste Wärme ist die, die du nicht brauchst. Erst abdichten und dämmen; dann Holz mit unter 20 % Feuchte verbrennen.",
-    content: `In kaltem Klima ist das Heizen der größte Energiebedarf eines Hauses und im Winter allein mit Solarmodulen am schwersten zu decken. Die Empfehlungen zur Energieeffizienz sind sich bei der Reihenfolge einig: **erst den Bedarf senken, dann Wärme erzeugen**.
-
-## 1. Vor dem Dämmen abdichten, und oben anfangen
-
-- **Luftdicht machen, bevor du dämmst.** Das ist der meistwiederholte Rat von ENERGY STAR.
-- Die wichtigsten Undichtigkeiten liegen **oben und unten** im Haus: Dachboden, Keller und Kriechkeller.
-- Prüfe die **Belüftung**, bevor du abdichtest. Ein Dachboden ohne Belüftung kann nach dem Abdichten Feuchtigkeit stauen und Schimmel oder Fäulnis verursachen.
-- Eine fachliche **Energieberatung** mit Blower-Door-Test misst die Undichtigkeiten vorher und nachher.
-- Dann **den Dachboden dämmen**, wo die meiste Wärme entweicht, und danach Wände, Böden und Fenster.
-
-## 2. Brennholz: Die Feuchte ist alles
-
-Holz ist die autarkste Wärmequelle, wenn du Wald hast oder Zugang dazu. Nasses Holz zu verbrennen verschwendet aber viel Wärme fürs Verdampfen von Wasser, verschmutzt den Schornstein und verpestet die Luft.
-
-- **Verbrenne Holz mit unter 20 % Feuchte**, am besten 15–20 %.
-- Frisch geschlagene **Eiche** liegt bei etwa **40 %**, **Kiefer** bei etwa **50 %**.
-- Nach einer Saison richtig gestapelt sinkt sie auf etwa 20 %. Dichte Harthölzer wie Eiche können **zwei Jahre** brauchen.
-- Die Feuchte **sieht man von außen nicht**: Ein kommunaler Brennholzleitfaden warnt, dass Steineiche nach sechs Monaten Trocknung noch bei 40 % liegen kann.
-- Nutze ein **Feuchtemessgerät**; sie sind günstig. Spalte ein Scheit und miss an der frischen Spaltfläche.
-
-## 3. Wie du es trocknest und lagerst
-
-- **Früh sägen und spalten**: Holz trocknet über die Spaltflächen, nicht durch die Rinde.
-- **Vom Boden weg** stapeln, oben abgedeckt und an den Seiten offen für den Wind.
-- **Im Frühling kaufen oder schlagen**, um es im nächsten Winter zu verbrennen, bei Eiche im übernächsten.
-
-## 4. Wie viel du brauchst
-
-Das hängt stark von Klima, Dämmung und Ofen ab. Als Anhaltspunkt schätzt die Beratung der West Virginia University etwa **4 Cords** (rund 14,5 Raummeter) in einer durchschnittlichen Saison für ein Haus mit etwa 140 m². Nach dem Dämmen sinkt diese Zahl deutlich.
-
-Schreib im ersten Winter auf, was du verbrennst, und plane den nächsten mit deiner eigenen Zahl.
-
-## 5. Den Ofen wählen und nutzen
-
-- Ein **moderner geschlossener Kaminofen** nutzt die Wärme viel besser als ein offener Kamin.
-- Leg ihn für das gedämmte Haus aus, nicht für das alte.
-- **Lass den Schornstein vor jeder Saison prüfen und kehren** und installiere einen **Kohlenmonoxid-Melder**.
-
-## 6. Weitere Möglichkeiten
-
-- Mit Solarmodulen kann eine effiziente **Wärmepumpe** Frühling und Herbst abdecken; sieh dir an, wie du [deine Anlage dimensionierst](/de/blog/solaranlage-richtig-dimensionieren).
-- Um Öfen und Kessel, Scheitholz, Pellets und Hackschnitzel zu vergleichen oder auszurechnen, wie viel Wald du für dein eigenes Brennholz brauchst, sieh dir den Leitfaden zur [Biomasseheizung](/de/blog/biomasseheizung-scheitholz-pellets-hackschnitzel) an.
-- Beim Neubau senken Südverglasung und thermische Masse den Heizbedarf vom ersten Tag an.
-
-## Die häufigsten Fehler
-
-- Einen großen Ofen kaufen, bevor gedämmt ist.
-- Holz vom selben Jahr verbrennen.
-- Sich auf „es ist trocken“ verlassen, ohne zu messen.
-- Den ganzen Holzstapel abdecken, sodass er nicht atmen kann.`,
-  },
   "biomass-heating": {
     slug: "biomasseheizung-scheitholz-pellets-hackschnitzel",
     title: "Heizen mit Biomasse: Scheitholz, Pellets oder Hackschnitzel, und wie du deinen eigenen Brennstoff erzeugst",
     seoTitle: "Biomasseheizung: Scheitholz, Pellets oder Hackschnitzel | Selfree",
     meta: "Ofen oder Kessel; Scheitholz, Pellets oder Hackschnitzel: was zu welchem Haus passt, wie viel Wald du für dein eigenes Brennholz brauchst und die häufigsten Fehler.",
     excerpt: "Scheitholz ist die unabhängigste Option, Pellets die bequemste. Wie du Brennstoff und Gerät wählst und wie viel Wald du für dein eigenes Brennholz brauchst.",
-    content: `Mit Biomasse ist gemeint, das Haus (und manchmal das Wasser) durch das Verbrennen pflanzlicher Stoffe zu heizen: **Scheitholz, Pellets, Hackschnitzel** oder landwirtschaftliche Reststoffe wie Olivenkerne oder Nussschalen. Es ist die autarkste Heizform überhaupt, wenn du Wald hast oder Zugang dazu, aber jeder Brennstoff verlangt sein eigenes Gerät, seinen Lagerplatz und seine Routine. Dieser Leitfaden hilft dir bei der Wahl. Wie du Brennholz trocknest und lagerst, steht im Leitfaden [Autark heizen](/de/blog/autark-heizen-daemmung-und-holz).
+    content: `Mit Biomasse ist gemeint, das Haus (und manchmal das Wasser) durch das Verbrennen pflanzlicher Stoffe zu heizen: **Scheitholz, Pellets, Hackschnitzel** oder landwirtschaftliche Reststoffe wie Olivenkerne oder Nussschalen. Es ist die autarkste Heizform überhaupt, wenn du Wald hast oder Zugang dazu, aber jeder Brennstoff verlangt sein eigenes Gerät, seinen Lagerplatz und seine Routine. Dieser Leitfaden hilft dir bei der Wahl.
 
 Das Wichtigste zuerst: **erst dämmen**. Je weniger Wärme das Haus verliert, desto kleiner (und günstiger) das Gerät und desto weniger Brennstoff musst du vorbereiten.
 

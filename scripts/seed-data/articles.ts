@@ -32,6 +32,10 @@ export const PREVIOUS_SEED_HASHES: Record<string, string[]> = {
   "food-preservation:en": ["0f384205ff723692"],
   "home-heating:es": ["a947051f9ea46ce1"],
   "home-heating:en": ["cfdc2c93529e5c51", "811929155a157add"],
+  "biomass-heating:es": ["1e05ea4e533c1990"],
+  "biomass-heating:en": ["82e73db31a81d994"],
+  "biomass-heating:de": ["efd2af1256a64ad4"],
+  "biomass-heating:fr": ["5d70fc3bdbb913e8"],
 };
 
 const PVGIS = { title: "PVGIS — Photovoltaic Geographical Information System (Comisión Europea, JRC)", url: "https://re.jrc.ec.europa.eu/pvg_tools/" };

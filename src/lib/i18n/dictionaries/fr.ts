@@ -398,7 +398,7 @@ const fr: Dictionary = {
     picksIntro: "Choisis à partir de tests et comparatifs publiés. Vérifiez que le modèle convient à votre installation avant d'acheter.",
     picksSource: "Source",
     picksCta: "Voir sur {store}",
-    amazonNote: "Liens vers des recherches sur {store} : comparez-y le prix, les avis et la garantie de chaque modèle. En tant que Partenaire Amazon, Selfree réalise un bénéfice sur les achats remplissant les conditions requises.",
+    amazonNote: "Liens vers des recherches sur {store} : comparez-y le prix, les avis et la garantie de chaque modèle.",
     related: "Produits associés",
     kinds: {
       solar_panel: "Panneaux solaires",

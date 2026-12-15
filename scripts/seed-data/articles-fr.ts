@@ -728,70 +728,13 @@ Ce sont elles qui donnent le plus d’indépendance, et c’est la seule méthod
 3. Commencer les conserves avec des aliments acides au bain-marie.
 4. Seulement ensuite, avec un autoclave et des recettes testées, passer aux légumes et aux haricots.`,
   },
-  "home-heating": {
-    slug: "chauffage-autonome-isolation-bois",
-    title: "Se chauffer en autonomie : isoler d’abord, puis brûler du bois bien sec",
-    seoTitle: "Chauffage autonome : étanchéité à l’air, isolation et bois de chauffage sec | Selfree",
-    meta: "Pourquoi l’étanchéité à l’air et l’isolation passent avant le poêle, à quel point le bois doit être sec, combien de temps le faire sécher et quelle quantité prévoir.",
-    excerpt: "La chaleur la moins chère est celle dont on n’a pas besoin. Étancher et isoler d’abord ; ensuite brûler du bois à moins de 20 % d’humidité.",
-    content: `Sous un climat froid, le chauffage est le premier besoin énergétique d’une maison, et le plus difficile à couvrir avec des panneaux solaires seuls en hiver. Les recommandations en efficacité énergétique s’accordent sur l’ordre : **d’abord réduire les besoins, ensuite produire de la chaleur**.
-
-## 1. Étancher avant d’isoler, et commencer par le haut
-
-- **Traitez l’étanchéité à l’air avant d’ajouter de l’isolant.** C’est le conseil le plus répété par ENERGY STAR.
-- Les fuites qui comptent le plus sont **en haut et en bas** de la maison : combles, sous-sol et vide sanitaire.
-- Vérifiez la **ventilation** avant d’étancher. Des combles étanchés sans ventilation peuvent piéger l’humidité et provoquer moisissures ou pourriture.
-- Un **audit énergétique** professionnel avec test d’infiltrométrie mesure les fuites avant et après.
-- Ensuite, **isolez les combles**, par où s’échappe le plus de chaleur, puis les murs, les sols et les fenêtres.
-
-## 2. Le bois de chauffage : l’humidité est tout
-
-Le bois est la source de chaleur la plus autonome si vous avez un bois ou y avez accès. Mais brûler du bois humide gaspille une grande partie de la chaleur à évaporer de l’eau, encrasse le conduit et pollue.
-
-- **Brûlez du bois à moins de 20 % d’humidité** ; idéalement 15 à 20 %.
-- Le **chêne** fraîchement coupé est autour de **40 %**, le **pin** autour de **50 %**.
-- Après une saison bien empilé, il descend vers 20 %. Les feuillus denses comme le chêne peuvent demander **deux ans**.
-- L’humidité **ne se voit pas de l’extérieur** : un guide municipal sur le bois de chauffage prévient que du chêne vert séché six mois peut encore être à 40 %.
-- Utilisez un **humidimètre** ; ils coûtent peu. Fendez une bûche et mesurez sur la face fraîchement fendue.
-
-## 3. Comment le faire sécher et le stocker
-
-- **Coupez et fendez** tôt : le bois sèche par les faces fendues, pas par l’écorce.
-- Empilez-le **au-dessus du sol**, couvert sur le dessus et ouvert au vent sur les côtés.
-- **Achetez ou coupez au printemps** pour brûler l’hiver suivant, ou celui d’après pour le chêne.
-
-## 4. Quelle quantité prévoir
-
-Cela dépend beaucoup du climat, de l’isolation et du poêle. À titre indicatif, le service de conseil de l’université de Virginie-Occidentale estime environ **4 cordes** (environ 14,5 stères) pour une saison moyenne dans une maison d’environ 140 m². Après isolation, ce chiffre baisse beaucoup.
-
-Notez ce que vous brûlez le premier hiver et prévoyez le suivant avec votre propre chiffre.
-
-## 5. Choisir et utiliser le poêle
-
-- Un **poêle à bois fermé moderne** exploite bien mieux la chaleur qu’une cheminée ouverte.
-- Dimensionnez-le pour la maison isolée, pas pour l’ancienne.
-- **Faites contrôler et ramoner le conduit** avant chaque saison et installez un **détecteur de monoxyde de carbone**.
-
-## 6. Autres options
-
-- Avec des panneaux solaires, une **pompe à chaleur** efficace peut couvrir le printemps et l’automne ; voyez comment [dimensionner votre installation](/fr/blog/dimensionner-installation-solaire).
-- Pour comparer poêles et chaudières, bûches, granulés et plaquettes, ou calculer la surface de bois nécessaire pour produire votre propre bois, voir le guide du [chauffage à la biomasse](/fr/blog/chauffage-biomasse-buches-granules-plaquettes).
-- En construction neuve, un vitrage orienté au sud et de l’inertie thermique réduisent les besoins de chauffage dès le premier jour.
-
-## Erreurs les plus courantes
-
-- Acheter un gros poêle avant d’isoler.
-- Brûler le bois de l’année.
-- Se fier à « il est sec » sans mesurer.
-- Couvrir tout le tas de bois au point qu’il ne respire plus.`,
-  },
   "biomass-heating": {
     slug: "chauffage-biomasse-buches-granules-plaquettes",
     title: "Se chauffer à la biomasse : bûches, granulés ou plaquettes, et comment produire son propre combustible",
     seoTitle: "Chauffage biomasse : bûches, granulés ou plaquettes | Selfree",
     meta: "Poêle ou chaudière ; bûches, granulés ou plaquettes : ce qui convient à chaque maison, quelle surface de bois pour produire votre propre bois de chauffage et les erreurs les plus courantes.",
     excerpt: "Le bois bûche est l’option la plus autonome ; les granulés, la plus pratique. Comment choisir combustible et appareil, et quelle surface de bois il faut pour produire votre bois.",
-    content: `Par biomasse, on entend chauffer la maison (et parfois l’eau) en brûlant des matières végétales : **bûches, granulés, plaquettes** ou résidus agricoles comme les noyaux d’olive ou les coques de noix. C’est le chauffage le plus autonome qui soit si vous avez un bois ou y avez accès, mais chaque combustible demande son appareil, son stockage et sa routine. Ce guide vous aide à choisir. La façon de faire sécher et de stocker le bois est traitée dans le guide [Se chauffer en autonomie](/fr/blog/chauffage-autonome-isolation-bois).
+    content: `Par biomasse, on entend chauffer la maison (et parfois l’eau) en brûlant des matières végétales : **bûches, granulés, plaquettes** ou résidus agricoles comme les noyaux d’olive ou les coques de noix. C’est le chauffage le plus autonome qui soit si vous avez un bois ou y avez accès, mais chaque combustible demande son appareil, son stockage et sa routine. Ce guide vous aide à choisir.
 
 Avant tout : **isolez d’abord**. Moins la maison perd de chaleur, plus l’appareil est petit (et bon marché) et moins vous aurez de combustible à préparer.
 

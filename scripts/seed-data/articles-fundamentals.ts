@@ -1160,127 +1160,6 @@ It gives the most independence, and it's the only method with a serious risk if 
     },
   },
 
-  // ───────────────────────────── CALEFACCIÓN ─────────────────────────────
-  {
-    key: "home-heating",
-    category: "homes",
-    related: ["calefaccion-de-biomasa", "aislamiento-termico", "climatizacion-eficiente", "equipamiento-rural"],
-    sources: [ESTAR_SEAL, DOE_AIR, PNNL_ATTIC, EPA_MOISTURE, CTFC_LENA, GUIA_LENAS, WVU_FIREWOOD, MIZZOU_WOOD, PSU_WOOD],
-    es: {
-      slug: "calefaccion-autosuficiente-aislar-y-lena",
-      title: "Calefacción autosuficiente: primero aislar, después leña bien seca",
-      seoTitle: "Calefacción autosuficiente: aislamiento y leña seca | Selfree",
-      meta: "Por qué el aislamiento y el sellado van antes que la estufa, cuánta humedad debe tener la leña, cuánto tarda en secarse y cuánta hace falta.",
-      excerpt: "La calefacción más barata es la que no necesitas. Primero sellar y aislar; después, leña por debajo del 20 % de humedad.",
-      content: `En climas fríos, la calefacción es la mayor necesidad de energía de una casa, y la más difícil de cubrir solo con placas solares en invierno. Las guías de eficiencia energética coinciden en el orden: **primero reducir lo que necesitas y después producir calor**.
-
-## 1. Sellar antes de aislar, y empezar por arriba
-
-- **Sella las fugas de aire antes de añadir aislamiento**. Es la recomendación más repetida en las guías de ENERGY STAR.
-- Las fugas que más importan están **arriba y abajo** de la casa: desván, bajo cubierta, sótano y cámaras.
-- Revisa la **ventilación** antes de sellar. Cerrar una cubierta sin ventilación puede atrapar humedad y provocar moho o pudrición.
-- Una **auditoría energética** con prueba de estanqueidad (*blower door*) mide las fugas antes y después.
-- Después, **aísla la cubierta**, que es donde más calor se escapa, y luego muros, suelos y ventanas.
-
-## 2. Leña: la humedad lo es todo
-
-La leña es la fuente de calor más autosuficiente si tienes monte o acceso a ella. Pero quemar leña húmeda desperdicia buena parte del calor en evaporar agua, ensucia la chimenea y contamina.
-
-- **Quema leña por debajo del 20 % de humedad**; idealmente entre el 15 y el 20 %.
-- Recién cortada, la **encina o el roble** rondan el **40 %**, y el **pino** el **50 %**.
-- Tras una temporada bien apilada baja a alrededor del 20 %. Las maderas duras y densas, como el roble o la encina, pueden necesitar **dos años**.
-- La humedad **no se ve por fuera**: una guía municipal advierte que la encina con seis meses de secado aún puede tener un 40 %.
-- Usa un **medidor de humedad**, que es barato. Parte un tronco y mide en la cara recién abierta.
-
-## 3. Cómo secarla y guardarla
-
-- **Corta y parte** la leña cuanto antes: secan las caras abiertas, no la corteza.
-- Apila **separada del suelo**, con la parte de arriba cubierta y los lados abiertos al viento.
-- **Compra o corta en primavera** para quemar el invierno siguiente, o el otro si es encina.
-
-## 4. Cuánta leña hace falta
-
-Depende mucho del clima, del aislamiento y de la estufa. Como referencia, una universidad estadounidense calcula unas **4 cuerdas** (unos 14,5 m³ apilados) en una temporada media para una casa de unos 140 m² en un clima frío continental. Tras aislar, las cifras bajan mucho.
-
-Anota lo que quemas el primer invierno y planifica el siguiente con tu dato real.
-
-## 5. Elegir y usar la estufa
-
-- Una **estufa de leña moderna y cerrada** aprovecha mucho mejor el calor que una chimenea abierta.
-- Dimensiónala para la casa ya aislada, no para la de antes.
-- **Revisa y limpia la chimenea** antes de cada temporada y pon un **detector de monóxido de carbono**.
-
-## 6. Otras opciones
-
-- Si tienes placas solares, una **bomba de calor** eficiente puede cubrir la entretemporada; consulta cómo [dimensionar la instalación](/es/blog/como-dimensionar-instalacion-solar).
-- Si quieres comparar estufa y caldera, leña, pellet o astilla, o saber cuánto monte necesitas para producir tu propia leña, consulta la guía de [calefacción con biomasa](/es/blog/calefaccion-con-biomasa-lena-pellet-astilla).
-- En casa nueva, la orientación al sur y la inercia térmica reducen la necesidad de calefacción desde el principio.
-
-## Errores más comunes
-
-- Comprar una estufa grande antes de aislar.
-- Quemar leña del año.
-- Fiarse del «está seca» del vendedor sin medir.
-- Apilar la leña tapada por completo, sin ventilación.`,
-    },
-    en: {
-      slug: "self-sufficient-heating-insulation-and-wood",
-      title: "Self-sufficient heating: insulate first, then burn properly dry wood",
-      seoTitle: "Self-sufficient home heating: air sealing, insulation and dry firewood | Selfree",
-      meta: "Why air sealing and insulation come before the stove, how dry firewood must be, how long it takes to season and how much you need.",
-      excerpt: "The cheapest heat is the heat you don't need. Seal and insulate first; then burn wood below 20% moisture.",
-      content: `In cold climates, heating is a home's biggest energy need, and the hardest to cover with solar panels alone in winter. Energy-efficiency guidance agrees on the order: **first cut what you need, then produce heat**.
-
-## 1. Seal before you insulate, and start at the top
-
-- **Air-seal before adding insulation**. It's ENERGY STAR's most repeated advice.
-- The leaks that matter most are at the **top and bottom** of the house: attic, basement and crawlspace.
-- Check **ventilation** before sealing. Sealing an attic without it can trap moisture and cause mould, rot or ice dams.
-- A professional **energy assessment** with a blower door test measures leaks before and after.
-- Then **insulate the attic**, where most heat escapes, and after that walls, floors and windows.
-
-## 2. Firewood: moisture is everything
-
-Wood is the most self-sufficient heat source if you have woodland or access to it. But burning wet wood wastes much of the heat boiling off water, dirties the chimney and pollutes.
-
-- **Burn wood below 20% moisture**; ideally 15–20%.
-- Freshly cut **oak** is around **40%**, and **pine** around **50%**.
-- After a season properly stacked it drops to about 20%. Dense hardwoods such as oak can take **two years**.
-- Moisture **isn't visible from outside**: one municipal firewood guide warns that holm oak dried for six months can still be at 40%.
-- Use a **moisture meter**; they're cheap. Split a log and measure the fresh face.
-
-## 3. How to season and store it
-
-- **Cut and split** early: wood dries through split faces, not bark.
-- Stack it **off the ground**, top covered and sides open to the wind.
-- **Buy or cut in spring** to burn next winter, or the one after for oak.
-
-## 4. How much you'll need
-
-It depends heavily on climate, insulation and stove. As a reference, West Virginia University Extension estimates about **4 cords** in an average season for a 1,500 sq ft home. After insulating, that number falls a lot.
-
-Record what you burn the first winter and plan the next one from your own figure.
-
-## 5. Choosing and using the stove
-
-- A **modern closed wood stove** uses heat far better than an open fireplace.
-- Size it for the insulated house, not the old one.
-- **Inspect and sweep the chimney** before each season and fit a **carbon monoxide detector**.
-
-## 6. Other options
-
-- With solar panels, an efficient **heat pump** can cover spring and autumn; see how to [size your system](/en/blog/how-to-size-a-home-solar-system).
-- To compare stoves and boilers, firewood, pellets and chips, or to work out how much woodland you need to grow your own firewood, see the [biomass heating](/en/blog/biomass-heating-firewood-pellets-wood-chips) guide.
-- In a new build, south-facing glazing and thermal mass cut heating needs from day one.
-
-## Most common mistakes
-
-- Buying a big stove before insulating.
-- Burning this year's wood.
-- Trusting "it's seasoned" without measuring.
-- Covering the whole woodpile so it can't breathe.`,
-    },
-  },
   {
     key: "biomass-heating",
     category: "homes",
@@ -1292,7 +1171,7 @@ Record what you burn the first winter and plan the next one from your own figure
       seoTitle: "Calefacción con biomasa: leña, pellet o astilla | Selfree",
       meta: "Estufa o caldera, leña, pellet o astilla: qué conviene a cada casa, cuánto monte hace falta para autoabastecerse de leña y cómo evitar los errores más comunes.",
       excerpt: "La leña es la opción más independiente; el pellet, la más cómoda. Cómo elegir combustible y equipo, y cuánto monte necesitas para producir tu propia leña.",
-      content: `Con biomasa nos referimos a calentar la casa (y, a veces, el agua) quemando materia vegetal: **leña, pellets, astilla** o restos agrícolas como el hueso de aceituna o la cáscara de almendra. Es la forma de calefacción más autosuficiente que existe si tienes monte o acceso a él, pero cada combustible pide un aparato, un almacén y una rutina distintos. Esta guía te ayuda a elegir. Cómo secar y guardar la leña lo explicamos en la guía de [calefacción autosuficiente](/es/blog/calefaccion-autosuficiente-aislar-y-lena).
+      content: `Con biomasa nos referimos a calentar la casa (y, a veces, el agua) quemando materia vegetal: **leña, pellets, astilla** o restos agrícolas como el hueso de aceituna o la cáscara de almendra. Es la forma de calefacción más autosuficiente que existe si tienes monte o acceso a él, pero cada combustible pide un aparato, un almacén y una rutina distintos. Esta guía te ayuda a elegir.
 
 Antes de nada: **aísla primero**. Cuanto menos calor pierda la casa, más pequeño (y barato) será el equipo y menos combustible tendrás que preparar.
 
@@ -1388,7 +1267,7 @@ Son un buen complemento en una casa con huerto y animales, no un sustituto de la
       seoTitle: "Biomass heating: firewood, pellets or wood chips | Selfree",
       meta: "Stove or boiler; firewood, pellets or chips: what suits each home, how much woodland you need to supply your own firewood and the most common mistakes.",
       excerpt: "Firewood is the most independent option; pellets the most convenient. How to choose fuel and appliance, and how much woodland you need to grow your own firewood.",
-      content: `By biomass we mean heating the house (and sometimes the water) by burning plant material: **firewood, pellets, wood chips** or farm residues such as olive pits or nut shells. It's the most self-sufficient kind of heating there is if you have woodland or access to it, but each fuel calls for its own appliance, storage and routine. This guide helps you choose. How to season and store firewood is covered in the [self-sufficient heating](/en/blog/self-sufficient-heating-insulation-and-wood) guide.
+      content: `By biomass we mean heating the house (and sometimes the water) by burning plant material: **firewood, pellets, wood chips** or farm residues such as olive pits or nut shells. It's the most self-sufficient kind of heating there is if you have woodland or access to it, but each fuel calls for its own appliance, storage and routine. This guide helps you choose.
 
 First things first: **insulate first**. The less heat the house loses, the smaller (and cheaper) the appliance and the less fuel you'll need to prepare.
 

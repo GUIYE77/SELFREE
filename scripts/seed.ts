@@ -54,6 +54,9 @@ for (const ep of ENERGY_PRICES) {
   });
   db.update(schema.countries).set({ data, regions }).where(sql`${schema.countries.code} = ${ep.country}`).run();
 }
+// Guías retiradas definitivamente: se borran de la base de datos en cada arranque.
+const REMOVED_GUIDES = ["home-heating"];
+for (const key of REMOVED_GUIDES) db.delete(schema.articles).where(sql`${schema.articles.translationKey} = ${key}`).run();
 const EXTRA: Record<"de" | "fr", Record<string, Body>> = { de: { ...DE_ARTICLES, greenhouse: GREENHOUSE_DE }, fr: { ...FR_ARTICLES, greenhouse: GREENHOUSE_FR } };
 for (const art of SEED_ARTICLES) {
   for (const lang of ["es", "en", "de", "fr"] as const) {

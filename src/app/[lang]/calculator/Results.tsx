@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { recommendedKinds, type CalcInput, type CalcOutput, type ScenarioId, type ScenarioResult } from "@/lib/calc/engine";
+import { type CalcInput, type CalcOutput, type ScenarioId, type ScenarioResult } from "@/lib/calc/engine";
 import { COUNTRY_DATA_KEYS, METHOD_PARAM_LABELS, unitLabel, type MethodParams } from "@/lib/calc/params";
 import { L, path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, fmtNum, fmtPct, getDict, t } from "@/lib/i18n";
@@ -33,7 +33,6 @@ export default function Results({
   output,
   resultId,
   country,
-  products,
   onEdit,
   onRestart,
 }: {
@@ -58,16 +57,6 @@ export default function Results({
   const allMissing = new Set<string>(SCENARIOS.flatMap((x) => output.scenarios[x].missing));
   const keyMeta = Object.fromEntries(COUNTRY_DATA_KEYS.map((k) => [k.key, k]));
 
-  const recs = recommendedKinds(s, input);
-  const recProducts = recs
-    .map((r) => ({ r, p: products.find((p) => p.kind === r.kind && (p.markets.length === 0 || p.markets.includes(country.code))) }))
-    .filter((x) => x.p) as { r: (typeof recs)[number]; p: ProductLite }[];
-  const reasonText = (reason: string) =>
-    t(R.reasons[reason as keyof typeof R.reasons] ?? "", {
-      kwp: fmtNum(s.sizing.pvKwpNew, lang),
-      kwh: fmtNum(s.sizing.batteryKwhNew, lang),
-      m2: fmtNum(s.sizing.gardenM2, lang, 0),
-    });
 
   const quoteArea = s.sizing.pvKwpNew > 0 || s.sizing.batteryKwhNew > 0 ? "energy" : s.sizing.tankM3New > 0 ? "water" : "food";
   const quoteHref = `${path(lang, "quote")}?area=${quoteArea}&country=${country.code}${input.region ? `&region=${encodeURIComponent(input.region)}` : ""}${input.energy.monthlyKwh ? `&kwh=${input.energy.monthlyKwh}` : ""}&calc=${resultId}`;
@@ -311,33 +300,6 @@ export default function Results({
           <Link href={path(lang, "methodology")} className="mt-4 inline-block text-sm font-semibold text-forest underline">{d.footer.methodology}</Link>
         </Panel>
       </div>
-
-      {/* Productos */}
-      <section>
-        <h3 className="text-2xl font-bold">{R.productsTitle}</h3>
-        <p className="mt-1 text-ink-muted">{t(R.productsSubtitle, { scenario: R.scenarios[sid] })}</p>
-        {(["energy", "water", "food", "housing"] as const).map((area) => {
-          const items = recProducts.filter((x) => x.p.area === area);
-          if (!items.length) return null;
-          return (
-            <div key={area} className="mt-8">
-              <h4 className="font-display text-[1.3rem] font-bold text-forest">{d.areas[area].short}</h4>
-              <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {items.map(({ r, p }) => (
-                  <Link key={p.id + r.kind} href={path(lang, "products", p.slug)} className="card lift group p-5 hover:border-forest">
-                    <p className="font-display text-[14px] font-semibold text-leaf">{d.products.kinds[p.kind] ?? p.kind}</p>
-                    <p className="mt-1 font-display font-bold text-forest group-hover:text-leaf">{p.name}</p>
-                    <p className="mt-1 text-xs font-semibold text-leaf">{reasonText(r.reason)}</p>
-                    {p.price !== null && p.currency && (
-                      <p className="mt-3 text-xs text-ink-muted">{`${fmtMoney(p.price, p.currency, lang, 2)} · ${t(d.products.priceAt, { date: fmtDate(p.priceUpdatedAt, lang), source: p.priceSource ?? "—" })}`}</p>
-                    )}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </section>
 
       {/* CTA */}
       <div className="no-print flex flex-col items-start justify-between gap-6 rounded-xl bg-forest p-8 text-white sm:flex-row sm:items-center sm:p-10">

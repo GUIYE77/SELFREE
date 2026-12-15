@@ -398,7 +398,7 @@ const de: Dictionary = {
     picksIntro: "Ausgewählt anhand veröffentlichter Tests und Vergleiche. Prüfe vor dem Kauf, ob das Modell zu deiner Anlage passt.",
     picksSource: "Quelle",
     picksCta: "Auf {store} ansehen",
-    amazonNote: "Links zu Suchen auf {store}: Vergleiche dort Preis, Bewertungen und Garantie jedes Modells. Als Amazon-Partner verdient Selfree an qualifizierten Verkäufen.",
+    amazonNote: "Links zu Suchen auf {store}: Vergleiche dort Preis, Bewertungen und Garantie jedes Modells.",
     related: "Ähnliche Produkte",
     kinds: {
       solar_panel: "Solarmodule",
