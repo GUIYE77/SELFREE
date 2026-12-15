@@ -1,0 +1,403 @@
+{
+ "duration": 27.354,
+ "partTimes": [
+  0,
+  3.437,
+  8.533,
+  13.735,
+  16.266,
+  22.361
+ ],
+ "words": [
+  {
+   "w": "¿Cuántas",
+   "start": 0,
+   "end": 0.441,
+   "part": 0
+  },
+  {
+   "w": "gallinas",
+   "start": 0.499,
+   "end": 0.94,
+   "part": 0
+  },
+  {
+   "w": "necesitas",
+   "start": 0.998,
+   "end": 1.521,
+   "part": 0
+  },
+  {
+   "w": "para",
+   "start": 1.579,
+   "end": 1.753,
+   "part": 0
+  },
+  {
+   "w": "tener",
+   "start": 1.8,
+   "end": 2.055,
+   "part": 0
+  },
+  {
+   "w": "huevos",
+   "start": 2.101,
+   "end": 2.403,
+   "part": 0
+  },
+  {
+   "w": "en",
+   "start": 2.473,
+   "end": 2.531,
+   "part": 0
+  },
+  {
+   "w": "casa?",
+   "start": 2.589,
+   "end": 3.111,
+   "part": 0
+  },
+  {
+   "w": "Una",
+   "start": 3.437,
+   "end": 3.657,
+   "part": 1
+  },
+  {
+   "w": "regla",
+   "start": 3.727,
+   "end": 3.982,
+   "part": 1
+  },
+  {
+   "w": "muy",
+   "start": 4.029,
+   "end": 4.226,
+   "part": 1
+  },
+  {
+   "w": "usada:",
+   "start": 4.261,
+   "end": 4.899,
+   "part": 1
+  },
+  {
+   "w": "dos",
+   "start": 5.341,
+   "end": 5.538,
+   "part": 1
+  },
+  {
+   "w": "gallinas",
+   "start": 5.608,
+   "end": 6.06,
+   "part": 1
+  },
+  {
+   "w": "por",
+   "start": 6.13,
+   "end": 6.258,
+   "part": 1
+  },
+  {
+   "w": "cada",
+   "start": 6.316,
+   "end": 6.502,
+   "part": 1
+  },
+  {
+   "w": "persona",
+   "start": 6.548,
+   "end": 6.966,
+   "part": 1
+  },
+  {
+   "w": "que",
+   "start": 7.024,
+   "end": 7.094,
+   "part": 1
+  },
+  {
+   "w": "come",
+   "start": 7.152,
+   "end": 7.372,
+   "part": 1
+  },
+  {
+   "w": "huevos.",
+   "start": 7.396,
+   "end": 8.022,
+   "part": 1
+  },
+  {
+   "w": "Empieza",
+   "start": 8.533,
+   "end": 8.998,
+   "part": 2
+  },
+  {
+   "w": "con",
+   "start": 9.056,
+   "end": 9.195,
+   "part": 2
+  },
+  {
+   "w": "tres",
+   "start": 9.253,
+   "end": 9.497,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 9.59,
+   "end": 9.636,
+   "part": 2
+  },
+  {
+   "w": "seis",
+   "start": 9.706,
+   "end": 9.903,
+   "part": 2
+  },
+  {
+   "w": "pollitas",
+   "start": 9.961,
+   "end": 10.484,
+   "part": 2
+  },
+  {
+   "w": "a",
+   "start": 10.6,
+   "end": 10.67,
+   "part": 2
+  },
+  {
+   "w": "punto",
+   "start": 10.716,
+   "end": 11.018,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 11.064,
+   "end": 11.122,
+   "part": 2
+  },
+  {
+   "w": "poner.",
+   "start": 11.169,
+   "end": 11.68,
+   "part": 2
+  },
+  {
+   "w": "Nunca",
+   "start": 12.121,
+   "end": 12.504,
+   "part": 2
+  },
+  {
+   "w": "una",
+   "start": 12.562,
+   "end": 12.713,
+   "part": 2
+  },
+  {
+   "w": "sola.",
+   "start": 12.771,
+   "end": 13.293,
+   "part": 2
+  },
+  {
+   "w": "Y",
+   "start": 13.735,
+   "end": 13.816,
+   "part": 3
+  },
+  {
+   "w": "no",
+   "start": 13.909,
+   "end": 13.967,
+   "part": 3
+  },
+  {
+   "w": "hace",
+   "start": 13.99,
+   "end": 14.129,
+   "part": 3
+  },
+  {
+   "w": "falta",
+   "start": 14.187,
+   "end": 14.454,
+   "part": 3
+  },
+  {
+   "w": "gallo",
+   "start": 14.512,
+   "end": 14.791,
+   "part": 3
+  },
+  {
+   "w": "para",
+   "start": 14.838,
+   "end": 15,
+   "part": 3
+  },
+  {
+   "w": "tener",
+   "start": 15.047,
+   "end": 15.291,
+   "part": 3
+  },
+  {
+   "w": "huevos.",
+   "start": 15.326,
+   "end": 15.941,
+   "part": 3
+  },
+  {
+   "w": "Lo",
+   "start": 16.266,
+   "end": 16.394,
+   "part": 4
+  },
+  {
+   "w": "importante",
+   "start": 16.44,
+   "end": 17.021,
+   "part": 4
+  },
+  {
+   "w": "es",
+   "start": 17.079,
+   "end": 17.172,
+   "part": 4
+  },
+  {
+   "w": "protegerlas:",
+   "start": 17.23,
+   "end": 18.158,
+   "part": 4
+  },
+  {
+   "w": "malla",
+   "start": 18.484,
+   "end": 18.785,
+   "part": 4
+  },
+  {
+   "w": "fuerte",
+   "start": 18.855,
+   "end": 19.215,
+   "part": 4
+  },
+  {
+   "w": "enterrada",
+   "start": 19.261,
+   "end": 19.842,
+   "part": 4
+  },
+  {
+   "w": "y",
+   "start": 19.958,
+   "end": 20.028,
+   "part": 4
+  },
+  {
+   "w": "el",
+   "start": 20.074,
+   "end": 20.144,
+   "part": 4
+  },
+  {
+   "w": "gallinero",
+   "start": 20.19,
+   "end": 20.631,
+   "part": 4
+  },
+  {
+   "w": "cerrado",
+   "start": 20.678,
+   "end": 21.061,
+   "part": 4
+  },
+  {
+   "w": "cada",
+   "start": 21.107,
+   "end": 21.316,
+   "part": 4
+  },
+  {
+   "w": "noche.",
+   "start": 21.374,
+   "end": 21.92,
+   "part": 4
+  },
+  {
+   "w": "Tienes",
+   "start": 22.361,
+   "end": 22.71,
+   "part": 5
+  },
+  {
+   "w": "la",
+   "start": 22.791,
+   "end": 22.861,
+   "part": 5
+  },
+  {
+   "w": "guía",
+   "start": 22.919,
+   "end": 23.139,
+   "part": 5
+  },
+  {
+   "w": "completa,",
+   "start": 23.197,
+   "end": 23.929,
+   "part": 5
+  },
+  {
+   "w": "gratis,",
+   "start": 24.045,
+   "end": 24.648,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 24.672,
+   "end": 24.823,
+   "part": 5
+  },
+  {
+   "w": "Selfree.",
+   "start": 24.892,
+   "end": 25.473,
+   "part": 5
+  },
+  {
+   "w": "Enlace",
+   "start": 25.717,
+   "end": 26.216,
+   "part": 5
+  },
+  {
+   "w": "en",
+   "start": 26.262,
+   "end": 26.332,
+   "part": 5
+  },
+  {
+   "w": "el",
+   "start": 26.39,
+   "end": 26.46,
+   "part": 5
+  },
+  {
+   "w": "perfil.",
+   "start": 26.518,
+   "end": 27.354,
+   "part": 5
+  }
+ ]
+}
