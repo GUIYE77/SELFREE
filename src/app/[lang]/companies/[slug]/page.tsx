@@ -79,9 +79,6 @@ export default async function CompanyPage({ params }: { params: Promise<{ lang: 
               {c.address && <li className="text-ink-muted">{c.address}</li>}
             </ul>
           </div>
-          {c.acceptsQuotes && c.email && (
-            <Link href={`${path(lang, "quote")}?company=${c.id}`} className="btn-primary w-full">{d.companies.requestQuote}</Link>
-          )}
         </aside>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

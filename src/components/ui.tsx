@@ -108,11 +108,6 @@ export function CompanyCard({ c, lang }: { c: Company; lang: Locale }) {
         <Link href={path(lang, "companies", c.slug)} className="btn-secondary !px-4 !text-[15px]">
           {d.common.learnMore}
         </Link>
-        {c.acceptsQuotes && c.email && (
-          <Link href={`${path(lang, "quote")}?company=${c.id}`} className="btn-primary !px-4 !text-[15px]">
-            {d.companies.requestQuote}
-          </Link>
-        )}
       </div>
     </article>
   );

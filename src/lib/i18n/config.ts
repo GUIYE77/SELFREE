@@ -11,7 +11,6 @@ export const ROUTES = {
   calculator: { es: "calculadora", en: "calculator", de: "rechner", fr: "calculateur" },
   products: { es: "productos", en: "products", de: "produkte", fr: "produits" },
   companies: { es: "empresas", en: "companies", de: "unternehmen", fr: "entreprises" },
-  quote: { es: "presupuesto", en: "quote", de: "angebot", fr: "devis" },
   blog: { es: "blog", en: "blog", de: "blog", fr: "blog" },
   "for-companies": { es: "para-empresas", en: "for-companies", de: "fuer-unternehmen", fr: "pour-entreprises" },
   search: { es: "buscar", en: "search", de: "suche", fr: "recherche" },

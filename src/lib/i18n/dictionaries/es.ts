@@ -133,7 +133,7 @@ const es = {
         { t: "Resultados de la calculadora", d: "Junto al informe de quien acaba de calcular su proyecto." },
       ],
       plans: [
-        { id: "listing", name: "Ficha en el directorio", tag: "", d: "Tu presencia en Selfree.", items: ["Servicios, zonas, web y contacto", "Visible en el directorio y en el área de tu sector", "Los usuarios pueden escribirte desde tu ficha"], cta: "Solicitar mi ficha" },
+        { id: "listing", name: "Ficha en el directorio", tag: "", d: "Tu presencia en Selfree.", items: ["Servicios, zonas, web y contacto", "Visible en el directorio y en el área de tu sector", "Los usuarios pueden contactarte desde tu ficha"], cta: "Solicitar mi ficha" },
         { id: "featured", name: "Patrocinador destacado", tag: "Más visibilidad", d: "Para ser la primera opción de tu sector.", items: ["Todo lo de la ficha", "Primero en el directorio y en el área de tu sector", "En la sección «Empresas destacadas»", "Etiqueta de patrocinador siempre visible"], cta: "Quiero destacar" },
       ],
       secondary: "Ver el directorio",
@@ -501,7 +501,7 @@ const es = {
     title: "Llega a personas que quieren ser autosuficientes",
     subtitle: "Selfree conecta a usuarios que ya han calculado su proyecto con empresas especializadas de su zona.",
     plans: [
-      { id: "listing", name: "Ficha en el directorio", desc: "Perfil con servicios, zonas y contacto. Recibe solicitudes de presupuesto." },
+      { id: "listing", name: "Ficha en el directorio", desc: "Perfil con servicios, zonas y contacto." },
       { id: "featured", name: "Patrocinador destacado", desc: "Posición destacada y distintivo de patrocinador en tu zona." },
     ],
     plansNote: "Condiciones y precios bajo solicitud. Todo contenido patrocinado se identifica claramente.",

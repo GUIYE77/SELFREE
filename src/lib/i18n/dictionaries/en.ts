@@ -134,7 +134,7 @@ const en: Dictionary = {
         { t: "Calculator results", d: "Next to the report of someone who has just worked out their project." },
       ],
       plans: [
-        { id: "listing", name: "Directory listing", tag: "", d: "Your presence on Selfree.", items: ["Services, service areas, website and contact", "Visible in the directory and in your sector's area", "Users can message you from your listing"], cta: "Request my listing" },
+        { id: "listing", name: "Directory listing", tag: "", d: "Your presence on Selfree.", items: ["Services, service areas, website and contact", "Visible in the directory and in your sector's area", "Users can contact you from your listing"], cta: "Request my listing" },
         { id: "featured", name: "Featured sponsor", tag: "More visibility", d: "To be the first choice in your sector.", items: ["Everything in the listing", "First in the directory and in your sector's area", "In the “Featured companies” section", "Sponsor label always visible"], cta: "I want to stand out" },
       ],
       secondary: "View the directory",
@@ -503,7 +503,7 @@ const en: Dictionary = {
     title: "Reach people who want to be self-sufficient",
     subtitle: "Selfree connects people who have already sized their project with specialist companies in their area.",
     plans: [
-      { id: "listing", name: "Directory listing", desc: "Profile with services, areas and contact details. Receive quote requests." },
+      { id: "listing", name: "Directory listing", desc: "Profile with services, areas and contact details." },
       { id: "featured", name: "Featured sponsor", desc: "Prominent placement and sponsor badge in your area." },
     ],
     plansNote: "Terms and pricing on request. All sponsored content is clearly labelled.",

@@ -134,7 +134,7 @@ const de: Dictionary = {
         { t: "Ergebnisse des Rechners", d: "Neben dem Bericht von jemandem, der gerade sein Projekt berechnet hat." },
       ],
       plans: [
-        { id: "listing", name: "Eintrag im Verzeichnis", tag: "", d: "Deine Präsenz auf Selfree.", items: ["Leistungen, Gebiete, Website und Kontakt", "Sichtbar im Verzeichnis und im Bereich deiner Branche", "Nutzer können dir über deinen Eintrag schreiben"], cta: "Eintrag anfragen" },
+        { id: "listing", name: "Eintrag im Verzeichnis", tag: "", d: "Deine Präsenz auf Selfree.", items: ["Leistungen, Gebiete, Website und Kontakt", "Sichtbar im Verzeichnis und im Bereich deiner Branche", "Nutzer können dich über deinen Eintrag kontaktieren"], cta: "Eintrag anfragen" },
         { id: "featured", name: "Hervorgehobener Sponsor", tag: "Mehr Sichtbarkeit", d: "Um die erste Wahl deiner Branche zu sein.", items: ["Alles aus dem Eintrag", "Ganz oben im Verzeichnis und im Bereich deiner Branche", "Im Abschnitt „Hervorgehobene Unternehmen“", "Sponsor-Kennzeichnung immer sichtbar"], cta: "Ich will hervorstechen" },
       ],
       secondary: "Zum Verzeichnis",
@@ -503,7 +503,7 @@ const de: Dictionary = {
     title: "Erreiche Menschen, die sich selbst versorgen wollen",
     subtitle: "Selfree verbindet Menschen, die ihr Projekt bereits durchgerechnet haben, mit Fachbetrieben in ihrer Gegend.",
     plans: [
-      { id: "listing", name: "Eintrag im Verzeichnis", desc: "Profil mit Leistungen, Gebieten und Kontaktdaten. Du erhältst Angebotsanfragen." },
+      { id: "listing", name: "Eintrag im Verzeichnis", desc: "Profil mit Leistungen, Gebieten und Kontaktdaten." },
       { id: "featured", name: "Hervorgehobener Sponsor", desc: "Bevorzugte Platzierung und Sponsor-Kennzeichnung in deiner Gegend." },
     ],
     plansNote: "Bedingungen und Preise auf Anfrage. Alle gesponserten Inhalte sind klar gekennzeichnet.",

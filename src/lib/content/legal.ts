@@ -213,7 +213,6 @@ Les résultats sont indicatifs et ne remplacent ni un devis professionnel ni une
 | Tratamiento | Datos | Base jurídica | Conservación |
 |---|---|---|---|
 | Calculadora | Respuestas del formulario (sin datos identificativos) | Interés legítimo (prestación del servicio) | 24 meses |
-| Solicitudes de presupuesto | Nombre, email, teléfono, descripción del proyecto | Consentimiento explícito | Hasta 24 meses o retirada del consentimiento |
 | Cesión a empresas | Los datos anteriores, solo a las empresas que selecciones | Consentimiento explícito | Según la política de cada empresa |
 | Boletín | Email | Consentimiento | Hasta la baja |
 | Solicitudes de empresas | Datos de contacto profesional | Medidas precontractuales | 24 meses |
@@ -221,7 +220,7 @@ Les résultats sont indicatifs et ne remplacent ni un devis professionnel ni une
 
 ## Destinatarios
 
-Solo compartimos tus datos con las empresas que selecciones expresamente en el formulario de presupuesto. Proveedores técnicos (alojamiento, email) actúan como encargados del tratamiento.
+No compartimos tus datos con otras empresas. Proveedores técnicos (alojamiento, email) actúan como encargados del tratamiento.
 
 ## Tus derechos
 
@@ -241,7 +240,6 @@ Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, l
 | Processing | Data | Legal basis | Retention |
 |---|---|---|---|
 | Calculator | Form answers (no identifying data) | Legitimate interest (service provision) | 24 months |
-| Quote requests | Name, email, phone, project description | Explicit consent | Up to 24 months or until consent is withdrawn |
 | Sharing with companies | The above, only with companies you select | Explicit consent | Per each company's policy |
 | Newsletter | Email | Consent | Until unsubscribed |
 | Business enquiries | Professional contact details | Pre-contractual steps | 24 months |
@@ -249,7 +247,7 @@ Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, l
 
 ## Recipients
 
-We only share your data with the companies you explicitly select in the quote form. Technical providers (hosting, email) act as processors.
+We do not share your data with other companies. Technical providers (hosting, email) act as processors.
 
 ## Your rights
 
@@ -269,7 +267,6 @@ You can exercise your rights of access, rectification, erasure, objection, restr
 | Verarbeitung | Daten | Rechtsgrundlage | Speicherdauer |
 |---|---|---|---|
 | Rechner | Antworten im Formular (keine identifizierenden Daten) | Berechtigtes Interesse (Erbringung des Dienstes) | 24 Monate |
-| Angebotsanfragen | Name, E-Mail, Telefon, Projektbeschreibung | Ausdrückliche Einwilligung | Bis zu 24 Monate oder bis zum Widerruf |
 | Weitergabe an Unternehmen | Die obigen Daten, nur an von dir ausgewählte Unternehmen | Ausdrückliche Einwilligung | Gemäß der Richtlinie jedes Unternehmens |
 | Newsletter | E-Mail | Einwilligung | Bis zur Abmeldung |
 | Unternehmensanfragen | Berufliche Kontaktdaten | Vorvertragliche Maßnahmen | 24 Monate |
@@ -277,7 +274,7 @@ You can exercise your rights of access, rectification, erasure, objection, restr
 
 ## Empfänger
 
-Wir geben deine Daten nur an die Unternehmen weiter, die du im Angebotsformular ausdrücklich auswählst. Technische Dienstleister (Hosting, E-Mail) handeln als Auftragsverarbeiter.
+Wir geben deine Daten nicht an andere Unternehmen weiter. Technische Dienstleister (Hosting, E-Mail) handeln als Auftragsverarbeiter.
 
 ## Deine Rechte
 
@@ -297,7 +294,6 @@ Du kannst deine Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einsc
 | Traitement | Données | Base légale | Conservation |
 |---|---|---|---|
 | Calculateur | Réponses au formulaire (aucune donnée identifiante) | Intérêt légitime (fourniture du service) | 24 mois |
-| Demandes de devis | Nom, e-mail, téléphone, description du projet | Consentement explicite | Jusqu’à 24 mois ou jusqu’au retrait du consentement |
 | Partage avec des entreprises | Les données ci-dessus, uniquement avec les entreprises que vous choisissez | Consentement explicite | Selon la politique de chaque entreprise |
 | Newsletter | E-mail | Consentement | Jusqu’à la désinscription |
 | Demandes des entreprises | Coordonnées professionnelles | Mesures précontractuelles | 24 mois |
@@ -305,7 +301,7 @@ Du kannst deine Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einsc
 
 ## Destinataires
 
-Nous ne partageons vos données qu’avec les entreprises que vous sélectionnez explicitement dans le formulaire de devis. Les prestataires techniques (hébergement, e-mail) agissent en tant que sous-traitants.
+Nous ne partageons pas vos données avec d’autres entreprises. Les prestataires techniques (hébergement, e-mail) agissent en tant que sous-traitants.
 
 ## Vos droits
 

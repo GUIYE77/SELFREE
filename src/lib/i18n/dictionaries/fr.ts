@@ -134,7 +134,7 @@ const fr: Dictionary = {
         { t: "Résultats du calculateur", d: "À côté du rapport de quelqu’un qui vient de calculer son projet." },
       ],
       plans: [
-        { id: "listing", name: "Fiche dans l’annuaire", tag: "", d: "Votre présence sur Selfree.", items: ["Services, zones, site web et contact", "Visible dans l’annuaire et dans la rubrique de votre secteur", "Les utilisateurs peuvent vous écrire depuis votre fiche"], cta: "Demander ma fiche" },
+        { id: "listing", name: "Fiche dans l’annuaire", tag: "", d: "Votre présence sur Selfree.", items: ["Services, zones, site web et contact", "Visible dans l’annuaire et dans la rubrique de votre secteur", "Les utilisateurs peuvent vous contacter depuis votre fiche"], cta: "Demander ma fiche" },
         { id: "featured", name: "Sponsor à la une", tag: "Plus de visibilité", d: "Pour être le premier choix de votre secteur.", items: ["Tout ce qu’offre la fiche", "En tête de l’annuaire et de la rubrique de votre secteur", "Dans la section « Entreprises à la une »", "Mention sponsor toujours visible"], cta: "Je veux être à la une" },
       ],
       secondary: "Voir l’annuaire",
@@ -503,7 +503,7 @@ const fr: Dictionary = {
     title: "Touchez les personnes qui veulent devenir autonomes",
     subtitle: "Selfree met en relation des personnes qui ont déjà dimensionné leur projet avec des entreprises spécialisées de leur zone.",
     plans: [
-      { id: "listing", name: "Fiche dans l'annuaire", desc: "Profil avec services, zones et coordonnées. Recevez des demandes de devis." },
+      { id: "listing", name: "Fiche dans l'annuaire", desc: "Profil avec services, zones et coordonnées." },
       { id: "featured", name: "Sponsor à la une", desc: "Mise en avant et badge de sponsor dans votre zone." },
     ],
     plansNote: "Conditions et tarifs sur demande. Tout contenu sponsorisé est clairement signalé.",
