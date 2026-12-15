@@ -31,7 +31,6 @@ export default function Results({
   lang,
   input,
   output,
-  resultId,
   country,
   onEdit,
   onRestart,
@@ -58,8 +57,6 @@ export default function Results({
   const keyMeta = Object.fromEntries(COUNTRY_DATA_KEYS.map((k) => [k.key, k]));
 
 
-  const quoteArea = s.sizing.pvKwpNew > 0 || s.sizing.batteryKwhNew > 0 ? "energy" : s.sizing.tankM3New > 0 ? "water" : "food";
-  const quoteHref = `${path(lang, "quote")}?area=${quoteArea}&country=${country.code}${input.region ? `&region=${encodeURIComponent(input.region)}` : ""}${input.energy.monthlyKwh ? `&kwh=${input.energy.monthlyKwh}` : ""}&calc=${resultId}`;
 
   return (
     <div className="space-y-10">
@@ -301,14 +298,6 @@ export default function Results({
         </Panel>
       </div>
 
-      {/* CTA */}
-      <div className="no-print flex flex-col items-start justify-between gap-6 rounded-xl bg-forest p-8 text-white sm:flex-row sm:items-center sm:p-10">
-        <div>
-          <p className="font-display text-2xl font-bold">{d.companies.title}</p>
-          <p className="mt-1 text-white/75">{d.companies.subtitle}</p>
-        </div>
-        <Link href={quoteHref} className="btn-light shrink-0">{R.companiesCta}</Link>
-      </div>
     </div>
   );
 }
