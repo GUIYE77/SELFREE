@@ -16,6 +16,8 @@ import { TOOL_PRICES } from "@/lib/tools/prices";
 import SolarTool, { type ElecPrice } from "@/components/tools/SolarTool";
 import EggsTool from "@/components/tools/EggsTool";
 import WaterTool from "@/components/tools/WaterTool";
+import SowingTool from "@/components/tools/SowingTool";
+import { FROST } from "@/lib/tools/frost-data";
 
 export const dynamic = "force-dynamic";
 
@@ -86,6 +88,7 @@ export default async function ToolPage({ params }: { params: Promise<{ lang: str
         {id === "solar" && <SolarTool {...common} elec={elec} />}
         {id === "eggs" && <EggsTool {...common} />}
         {id === "water" && <WaterTool {...common} />}
+        {id === "sowing" && <SowingTool lang={lang} countries={countries} places={PLACES} frost={FROST} initialCountry={initialCountry} guide={guide} />}
       </div>
     </>
   );

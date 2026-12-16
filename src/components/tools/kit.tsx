@@ -232,10 +232,10 @@ export function PriceRow({ label, price, value, onChange, currency, unit, lang, 
   );
 }
 
-export type Loc = { country: ToolCountry; placeId: string; name: string; lat: number; region?: string; climate: Climate };
+export type Loc<C = Climate> = { country: ToolCountry; placeId: string; name: string; lat: number; region?: string; climate: C };
 
 /** País + ciudad de referencia o ubicación del navegador. */
-export function LocationPicker({ T, countries, places, climate, loc, onChange }: { T: ToolText; countries: { code: ToolCountry; name: string }[]; places: Record<string, Place[]>; climate: Record<string, Climate>; loc: Loc; onChange: (l: Loc) => void }) {
+export function LocationPicker<C = Climate>({ T, countries, places, climate, loc, onChange, api = "/api/climate" }: { T: ToolText; countries: { code: ToolCountry; name: string }[]; places: Record<string, Place[]>; climate: Record<string, C>; loc: Loc<C>; onChange: (l: Loc<C>) => void; api?: string }) {
   const [state, setState] = useState<"idle" | "busy" | "error">("idle");
   const pick = (country: ToolCountry, placeId: string) => {
     const p = places[country].find((x) => x.id === placeId) ?? places[country][0];
@@ -248,9 +248,9 @@ export function LocationPicker({ T, countries, places, climate, loc, onChange }:
       async (pos) => {
         try {
           const { latitude: lat, longitude: lon } = pos.coords;
-          const r = await fetch(`/api/climate?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);
+          const r = await fetch(`${api}?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);
           if (!r.ok) throw new Error();
-          const c = (await r.json()) as Climate;
+          const c = (await r.json()) as C;
           // La región de precios es la de la ciudad de referencia más cercana del país elegido.
           const near = [...places[loc.country]].sort((a, b) => Math.hypot(a.lat - lat, a.lon - lon) - Math.hypot(b.lat - lat, b.lon - lon))[0];
           onChange({ country: loc.country, placeId: "here", name: T.located, lat, region: near?.region, climate: c });
@@ -290,7 +290,7 @@ export function LocationPicker({ T, countries, places, climate, loc, onChange }:
   );
 }
 
-export function HowItWorks({ T, items, guide }: { T: ToolText; items: string[]; guide?: { href: string; title: string } | null }) {
+export function HowItWorks({ T, items, guide, disclaimer }: { T: ToolText; items: string[]; guide?: { href: string; title: string } | null; disclaimer?: string }) {
   return (
     <details className="group card mt-8 overflow-hidden">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 hover:bg-sand sm:px-7 [&::-webkit-details-marker]:hidden">
@@ -301,7 +301,7 @@ export function HowItWorks({ T, items, guide }: { T: ToolText; items: string[]; 
         <ul className="space-y-2.5 text-[15px] leading-relaxed">
           {items.map((s) => <li key={s} className="flex gap-2"><span aria-hidden className="text-leaf">•</span>{s}</li>)}
         </ul>
-        <p className="mt-4 text-[14px] text-ink-muted">{T.disclaimer}</p>
+        <p className="mt-4 text-[14px] text-ink-muted">{disclaimer ?? T.disclaimer}</p>
         {guide && <a href={guide.href} className="mt-3 inline-block font-semibold text-forest underline">{T.guideLink}: {guide.title}</a>}
       </div>
     </details>

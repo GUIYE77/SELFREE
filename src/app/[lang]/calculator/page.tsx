@@ -23,7 +23,7 @@ export default async function CalculatorHub({ params }: { params: Promise<{ lang
     <>
       <PageHero unfold title={T.hubTitle} sub={T.hubIntro} />
       <div className="container-x py-12 sm:py-16">
-        <ul className="grid gap-6 md:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {TOOLS.map((id) => {
             const x = T.tools[id];
             return (

@@ -14,7 +14,7 @@ const INTRO: Record<Locale, { title: string; description: string; principles: st
 - **Si falta un dato, lo decimos** y te pedimos que lo escribas.
 - **Todo se puede ajustar.** Los precios y la lluvia se pueden cambiar por los de tu zona.
 - **Son estimaciones para orientarte, no presupuestos.**`,
-    climate: `## Clima\n\n- **Producción solar:** PVGIS 5.3 (Centro Común de Investigación de la Comisión Europea), inclinación y orientación óptimas y 14 % de pérdidas. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Lluvia:** NASA POWER, climatología mensual (PRECTOTCORR). Es una rejilla de unos 50 km: en zonas de montaña o costa puede diferir de la de tu pueblo. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Horas de luz:** fórmula astronómica según la latitud.`,
+    climate: `## Clima\n\n- **Producción solar:** PVGIS 5.3 (Centro Común de Investigación de la Comisión Europea), inclinación y orientación óptimas y 14 % de pérdidas. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Lluvia:** NASA POWER, climatología mensual (PRECTOTCORR). Es una rejilla de unos 50 km: en zonas de montaña o costa puede diferir de la de tu pueblo. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Horas de luz:** fórmula astronómica según la latitud.\n- **Heladas y temperaturas:** NASA POWER, 20 años (2005–2024) de temperaturas mínimas y máximas diarias a 2 m. Junto al mar se combina con la celda vecina de tierra.`,
     prices: "## Precios por país",
     country: "País", item: "Dato", status: "Tipo",
   },
@@ -27,7 +27,7 @@ const INTRO: Record<Locale, { title: string; description: string; principles: st
 - **If a figure is missing, we say so** and ask you to enter it.
 - **Everything can be adjusted.** Prices and rainfall can be changed to match your area.
 - **These are estimates to guide you, not quotes.**`,
-    climate: `## Climate\n\n- **Solar output:** PVGIS 5.3 (European Commission Joint Research Centre), optimal tilt and azimuth, 14% system losses. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Rainfall:** NASA POWER monthly climatology (PRECTOTCORR). It is a grid of about 50 km, so in mountain or coastal areas it may differ from your town. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Daylight:** astronomical formula from latitude.`,
+    climate: `## Climate\n\n- **Solar output:** PVGIS 5.3 (European Commission Joint Research Centre), optimal tilt and azimuth, 14% system losses. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Rainfall:** NASA POWER monthly climatology (PRECTOTCORR). It is a grid of about 50 km, so in mountain or coastal areas it may differ from your town. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Daylight:** astronomical formula from latitude.\n- **Frost and temperatures:** NASA POWER, 20 years (2005–2024) of daily minimum and maximum temperatures at 2 m. By the sea it is blended with the neighbouring land cell.`,
     prices: "## Prices by country",
     country: "Country", item: "Figure", status: "Type",
   },
@@ -40,7 +40,7 @@ const INTRO: Record<Locale, { title: string; description: string; principles: st
 - **Fehlt ein Wert, sagen wir es** und bitten dich, ihn einzugeben.
 - **Alles ist anpassbar.** Preise und Niederschlag kannst du an deine Gegend anpassen.
 - **Es sind Schätzungen zur Orientierung, keine Angebote.**`,
-    climate: `## Klima\n\n- **Solarertrag:** PVGIS 5.3 (Gemeinsame Forschungsstelle der EU-Kommission), optimale Neigung und Ausrichtung, 14 % Systemverluste. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Niederschlag:** NASA POWER, monatliche Klimatologie (PRECTOTCORR). Raster von etwa 50 km: in Berg- oder Küstenlagen kann er von deinem Ort abweichen. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Tageslicht:** astronomische Formel nach Breitengrad.`,
+    climate: `## Klima\n\n- **Solarertrag:** PVGIS 5.3 (Gemeinsame Forschungsstelle der EU-Kommission), optimale Neigung und Ausrichtung, 14 % Systemverluste. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Niederschlag:** NASA POWER, monatliche Klimatologie (PRECTOTCORR). Raster von etwa 50 km: in Berg- oder Küstenlagen kann er von deinem Ort abweichen. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Tageslicht:** astronomische Formel nach Breitengrad.\n- **Frost und Temperaturen:** NASA POWER, 20 Jahre (2005–2024) tägliche Minimum- und Maximumtemperaturen in 2 m Höhe. Am Meer wird mit der benachbarten Landzelle gemittelt.`,
     prices: "## Preise nach Land",
     country: "Land", item: "Wert", status: "Art",
   },
@@ -53,7 +53,7 @@ const INTRO: Record<Locale, { title: string; description: string; principles: st
 - **S'il manque une donnée, nous le disons** et te demandons de la saisir.
 - **Tout est modifiable.** Les prix et la pluie peuvent être adaptés à ta région.
 - **Ce sont des estimations pour t'orienter, pas des devis.**`,
-    climate: `## Climat\n\n- **Production solaire :** PVGIS 5.3 (Centre commun de recherche de la Commission européenne), inclinaison et orientation optimales, 14 % de pertes. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Pluie :** NASA POWER, climatologie mensuelle (PRECTOTCORR). Grille d'environ 50 km : en montagne ou sur la côte, elle peut différer de celle de ta commune. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Durée du jour :** formule astronomique selon la latitude.`,
+    climate: `## Climat\n\n- **Production solaire :** PVGIS 5.3 (Centre commun de recherche de la Commission européenne), inclinaison et orientation optimales, 14 % de pertes. [re.jrc.ec.europa.eu/pvg_tools](https://re.jrc.ec.europa.eu/pvg_tools/en/)\n- **Pluie :** NASA POWER, climatologie mensuelle (PRECTOTCORR). Grille d'environ 50 km : en montagne ou sur la côte, elle peut différer de celle de ta commune. [power.larc.nasa.gov](https://power.larc.nasa.gov/)\n- **Durée du jour :** formule astronomique selon la latitude.\n- **Gel et températures :** NASA POWER, 20 ans (2005–2024) de températures minimales et maximales quotidiennes à 2 m. Près de la mer, combinées avec la maille voisine sur terre.`,
     prices: "## Prix par pays",
     country: "Pays", item: "Donnée", status: "Type",
   },
@@ -73,7 +73,7 @@ const NAMES: Record<string, Record<Locale, string>> = {
 export function methodology(lang: Locale) {
   const I = INTRO[lang];
   const T = TOOL_TEXT[lang];
-  const tools = (["solar", "eggs", "water"] as const)
+  const tools = (["solar", "eggs", "water", "sowing"] as const)
     .map((id) => `## ${T.tools[id].name}\n\n${T[id].how.map((h) => `- ${h}`).join("\n")}`)
     .join("\n\n");
   const label = { pvPerKwp: T.solar.pvCost, batteryPerKwh: T.solar.batCost, eggsDozen: T.eggs.eggPrice, feedKg: T.eggs.feedPrice, waterM3: T.water.waterPrice } as const;
