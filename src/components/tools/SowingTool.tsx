@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { fmtNum, t } from "@/lib/i18n";
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/config";
 import { TOOL_TEXT } from "@/lib/tools/text";
 import type { Frost } from "@/lib/tools/frost-fetch";
 import type { Place, ToolCountry } from "@/lib/tools/places";
-import { CROPS, DEFAULT_CROPS, climateType, inSpans, plan, type CropGroup, type CropPlan, type Span } from "@/lib/tools/sowing";
+import { CROPS, climateType, inSpans, plan, type CropGroup, type CropPlan, type Span } from "@/lib/tools/sowing";
 import { HowItWorks, LocationPicker, Range, Stat, Toggle, type Loc } from "./kit";
 
 type Props = {
@@ -42,7 +42,8 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
   const [lastUser, setLastUser] = useState<number | null>(null);
   const [firstUser, setFirstUser] = useState<number | null>(null);
   const [frostOn, setFrostOn] = useState(false);
-  const [picked, setPicked] = useState<string[]>(DEFAULT_CROPS);
+  const [sel, setSel] = useState("tomato");
+  const detail = useRef<HTMLDivElement>(null);
   const [month, setMonth] = useState<number | null>(null);
   const [group, setGroup] = useState<CropGroup>("summer");
   const [today, setToday] = useState<number | null>(null);
@@ -78,11 +79,16 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
 
   const kind = climateType(F, { last, first: firstF }, south);
   const seasonDays = last != null && firstF != null ? (firstF - last + 365) % 365 : null;
-  const chosenAll = CROPS.filter((c) => picked.includes(c.id));
-  // El mes y el calendario muestran solo el apartado elegido.
-  const chosen = chosenAll.filter((c) => c.group === group);
-  const inGroup = CROPS.filter((c) => c.group === group).map((c) => c.id);
-  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const inGroup = CROPS.filter((c) => c.group === group);
+  const crop = CROPS.find((c) => c.id === sel) ?? inGroup[0];
+  const pickGroup = (g: CropGroup) => {
+    setGroup(g);
+    setSel(CROPS.find((c) => c.group === g)!.id);
+  };
+  const open = (id: string) => {
+    setSel(id);
+    if (window.innerWidth < 1024) requestAnimationFrame(() => detail.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   // Rangos de los deslizadores: la primavera y el otoño de cada hemisferio.
   const lastMin = south ? 182 : 1;
@@ -90,230 +96,159 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
   const firstMin = south ? 1 : 182;
   const firstMax = south ? 181 : 365;
 
-  const todo = month == null ? [] : chosen.flatMap((c) => {
-    const p = plans[c.id];
-    const acts: string[] = [];
-    if (overlapsMonth(p.seedbed, month)) acts.push(S.act.seedbed);
-    if (overlapsMonth(p.outdoor, month)) acts.push(c.method === "transplant" || PLANTED.includes(c.id) ? S.act.plant : S.act.sow);
-    if (overlapsMonth(p.harvest, month)) acts.push(S.act.harvest);
-    return acts.length ? [{ id: c.id, acts }] : [];
-  });
+  /** Qué toca hacer con un cultivo en el mes elegido. */
+  const actsFor = (id: string) => {
+    if (month == null) return [];
+    const c = CROPS.find((x) => x.id === id)!;
+    const p = plans[id];
+    const out: { lane: (typeof LANES)[number]; label: string }[] = [];
+    if (overlapsMonth(p.seedbed, month)) out.push({ lane: LANES[0], label: S.act.seedbed });
+    if (overlapsMonth(p.outdoor, month)) out.push({ lane: LANES[1], label: c.method === "transplant" || PLANTED.includes(c.id) ? S.act.plant : S.act.sow });
+    if (overlapsMonth(p.harvest, month)) out.push({ lane: LANES[2], label: S.act.harvest });
+    return out;
+  };
+  const name = (id: string) => S.names[id as keyof typeof S.names];
+  const P = plans[crop.id];
+  const method = PLANTED.includes(crop.id) ? S.methods.planted : S.methods[crop.method];
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start">
-      <div className="min-w-0 space-y-7">
-        <LocationPicker T={T} countries={countries} places={places} climate={frost} loc={loc} onChange={changeLoc} api="/api/frost" />
-
-        <fieldset className="card space-y-5 p-5">
-          <legend className="sr-only">{S.frostTitle}</legend>
-          <div>
-            <h2 className="font-display text-[15px] font-semibold text-forest">{S.frostTitle}</h2>
-            <p className="help mt-1">{hasData ? S.frostHelp : t(S.noFrost, { n: F.frostYears, y: F.years })}</p>
-          </div>
-          {!hasData && <Toggle label={S.frostToggle} checked={frostOn} onChange={setFrostOn} />}
-          {frosty && last != null && (
-            <>
-              <Range
-                label={S.lastFrost}
-                value={last}
-                onChange={setLastUser}
-                min={lastMin}
-                max={lastMax}
-                format={(v) => day(v)}
-                mark={hasData && F.last != null ? { value: F.last, label: t(S.dataMark, { place: loc.name }) } : undefined}
-              />
-              <Range
-                label={S.firstFrost}
-                value={firstF ?? firstMax}
-                onChange={setFirstUser}
-                min={firstMin}
-                max={firstMax}
-                format={(v) => (firstF == null ? S.noFirst : day(v))}
-                mark={hasData && F.first != null ? { value: F.first, label: t(S.dataMark, { place: loc.name }) } : undefined}
-              />
-            </>
-          )}
-        </fieldset>
-
-        <fieldset className="min-w-0">
-          <legend className="label">{S.crops}</legend>
-          <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label={S.section}>
-            {GROUPS.map((g) => {
-              const n = CROPS.filter((c) => c.group === g && picked.includes(c.id)).length;
-              const on = g === group;
-              return (
-                <button
-                  key={g}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setGroup(g)}
-                  className={`shrink-0 rounded-lg border-2 px-3 py-2 text-left text-[14px] font-semibold leading-tight transition-colors ${on ? "border-forest bg-leaf-100/70 text-forest" : "border-sand-300 bg-white hover:border-leaf"}`}
-                >
-                  {S.groups[g]}
-                  <span className={`ml-1.5 rounded-full px-1.5 text-[12px] tabular-nums ${on ? "bg-forest text-sand" : "bg-sand-200 text-ink-muted"}`}>{n}</span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="mb-3 flex gap-4 text-[14px] font-semibold">
-            <button type="button" className="text-leaf underline underline-offset-4" onClick={() => setPicked((p) => [...new Set([...p, ...inGroup])])}>{S.all}</button>
-            <button type="button" className="text-leaf underline underline-offset-4" onClick={() => setPicked((p) => p.filter((x) => !inGroup.includes(x)))}>{S.none}</button>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {CROPS.filter((c) => c.group === group).map((c) => {
-              const on = picked.includes(c.id);
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => toggle(c.id)}
-                  className={`rounded-full border-2 px-3.5 py-1.5 text-[14px] font-semibold transition-colors ${on ? "border-forest bg-forest text-sand" : "border-sand-300 bg-white text-ink hover:border-leaf"}`}
-                >
-                  {S.names[c.id as keyof typeof S.names]}
-                </button>
-              );
-            })}
-          </div>
-        </fieldset>
-      </div>
-
-      <div className="space-y-5 lg:sticky lg:top-24" aria-live="polite">
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <Stat
-            tone="strong"
-            label={S.lastFrost}
-            value={last != null ? day(last) : "—"}
-            sub={hasData && lastUser == null && F.lastSafe != null ? t(S.safe, { d: day(F.lastSafe) }) : !frosty ? t(S.noFrost, { n: F.frostYears, y: F.years }) : undefined}
-          />
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+        <div className="min-w-0 space-y-5">
+          <LocationPicker T={T} countries={countries} places={places} climate={frost} loc={loc} onChange={changeLoc} api="/api/frost" />
+          <fieldset className="card space-y-5 p-5">
+            <legend className="sr-only">{S.frostTitle}</legend>
+            <div>
+              <h2 className="font-display text-[15px] font-semibold text-forest">{S.frostTitle}</h2>
+              <p className="help mt-1">{hasData ? S.frostHelp : t(S.noFrost, { n: F.frostYears, y: F.years })}</p>
+            </div>
+            {!hasData && <Toggle label={S.frostToggle} checked={frostOn} onChange={setFrostOn} />}
+            {frosty && last != null && (
+              <>
+                <Range label={S.lastFrost} value={last} onChange={setLastUser} min={lastMin} max={lastMax} format={(v) => day(v)} mark={hasData && F.last != null ? { value: F.last, label: t(S.dataMark, { place: loc.name }) } : undefined} />
+                <Range label={S.firstFrost} value={firstF ?? firstMax} onChange={setFirstUser} min={firstMin} max={firstMax} format={(v) => (firstF == null ? S.noFirst : day(v))} mark={hasData && F.first != null ? { value: F.first, label: t(S.dataMark, { place: loc.name }) } : undefined} />
+              </>
+            )}
+          </fieldset>
+        </div>
+        <div className="grid min-w-0 grid-cols-2 gap-3" aria-live="polite">
+          <Stat tone="strong" label={S.lastFrost} value={last != null ? day(last) : "—"} sub={hasData && lastUser == null && F.lastSafe != null ? t(S.safe, { d: day(F.lastSafe) }) : !frosty ? t(S.noFrost, { n: F.frostYears, y: F.years }) : undefined} />
           <Stat label={S.firstFrost} value={firstF != null ? day(firstF) : frosty ? S.noFirst : "—"} />
           <Stat label={S.frostFree} value={seasonDays != null ? fmtNum(seasonDays, lang, 0) : S.frostFreeAll} />
           <Stat label={S.climate} value={S.climates[kind]} sub={S.climateHelp[kind]} />
         </div>
+      </div>
 
-        <div className="card p-5">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="font-display text-lg font-semibold text-forest">{month != null ? t(S.monthTitle, { m: T.monthsLong[month] }) : S.monthTitle.replace("{m}", "…")}</h2>
-            <div className="flex gap-1">
-              <button type="button" aria-label={S.prev} onClick={() => setMonth((m) => ((m ?? 0) + 11) % 12)} className="grid h-9 w-9 place-items-center rounded-full border-2 border-sand-300 hover:border-leaf">
+      <section className="card overflow-hidden">
+        <div className="border-b border-sand-200 p-5 sm:px-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-xl font-semibold text-forest">{S.crops}</h2>
+            <div className="flex items-center gap-2">
+              <span className="text-[14px] font-semibold">{month != null ? t(S.monthTitle, { m: T.monthsLong[month] }) : ""}</span>
+              <button type="button" aria-label={S.prev} onClick={() => setMonth((m) => ((m ?? 0) + 11) % 12)} className="grid h-9 w-9 place-items-center rounded-full border-2 border-sand-300 bg-white hover:border-leaf">
                 <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m12.5 5-5 5 5 5" /></svg>
               </button>
-              <button type="button" aria-label={S.next} onClick={() => setMonth((m) => ((m ?? 0) + 1) % 12)} className="grid h-9 w-9 place-items-center rounded-full border-2 border-sand-300 hover:border-leaf">
+              <button type="button" aria-label={S.next} onClick={() => setMonth((m) => ((m ?? 0) + 1) % 12)} className="grid h-9 w-9 place-items-center rounded-full border-2 border-sand-300 bg-white hover:border-leaf">
                 <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m7.5 5 5 5-5 5" /></svg>
               </button>
             </div>
           </div>
-          {!chosen.length ? (
-            <p className="mt-3 text-[15px] text-ink-muted">{S.pickSome}</p>
-          ) : todo.length ? (
-            <ul className="mt-3 divide-y divide-sand-200">
-              {todo.map((x) => (
-                <li key={x.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                  <span className="font-semibold">{S.names[x.id as keyof typeof S.names]}</span>
-                  <span className="flex flex-wrap gap-1.5">
-                    {x.acts.map((a) => {
-                      const lane = a === S.act.seedbed ? LANES[0] : a === S.act.harvest ? LANES[2] : LANES[1];
-                      return (
-                        <span key={a} className="inline-flex items-center gap-1.5 rounded-full bg-sand px-2.5 py-1 text-[13px] font-semibold">
-                          <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: lane.color }} />
-                          {a}
-                        </span>
-                      );
-                    })}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-3 text-[15px] text-ink-muted">{S.nothing}</p>
-          )}
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={S.section}>
+            {GROUPS.map((g) => (
+              <button key={g} type="button" aria-pressed={g === group} onClick={() => pickGroup(g)} className={`rounded-full border-2 px-4 py-1.5 text-[14px] font-semibold transition-colors ${g === group ? "border-forest bg-forest text-sand" : "border-sand-300 bg-white hover:border-leaf"}`}>
+                {S.groups[g]}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="card p-5">
-          <h2 className="font-display text-lg font-semibold text-forest">{S.calendar}: <span className="text-ink-muted">{S.groups[group]}</span></h2>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13.5px]">
-            {LANES.map((l) => (
-              <li key={l.key} className="inline-flex items-center gap-2">
-                <span aria-hidden className="h-2 w-6 rounded-full" style={{ background: l.color }} />
-                {S.legend[l.key]}
-              </li>
-            ))}
-          </ul>
-          {chosen.length ? (
-            <div className="mt-4" aria-hidden>
-              <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 sm:grid-cols-[8rem_minmax(0,1fr)]">
-                <span />
-                <div className="relative grid grid-cols-12 pb-1 text-center text-[11.5px] font-semibold text-ink-muted">
-                  {T.months.map((m) => <span key={m}>{m.slice(0, 1)}<span className="hidden sm:inline">{m.slice(1)}</span></span>)}
-                </div>
-                {chosen.map((c) => {
-                  const p = plans[c.id];
-                  return (
-                    <div key={c.id} className="contents">
-                      <span className="self-center truncate py-2 text-[13.5px] font-semibold leading-tight">{S.names[c.id as keyof typeof S.names]}</span>
-                      <div className="relative border-t border-sand-200 py-2">
-                        <div className="pointer-events-none absolute inset-0 grid grid-cols-12">
-                          {T.months.map((m, i) => <span key={m} className={i ? "border-l border-sand-200" : ""} />)}
-                        </div>
-                        {today != null && <span className="absolute inset-y-0 w-0.5 bg-sun/80" style={{ left: `${((today - 1) / 365) * 100}%` }} />}
-                        {p.issue ? (
-                          <p className="relative rounded-md bg-sand/90 px-2 py-1 text-[12.5px] leading-snug text-ink-muted">{S.issue[p.issue]}</p>
-                        ) : (
-                          <div className="relative space-y-[3px]">
-                            {LANES.map((l) => (
-                              <div key={l.key} className="relative h-1.5">
-                                {p[l.key].flatMap(pieces).map(([a, b]) => (
-                                  <span
-                                    key={`${a}-${b}`}
-                                    title={`${S.legend[l.key]}: ${range([a, b])}`}
-                                    className="absolute inset-y-0 rounded-full"
-                                    style={{ left: `${((a - 1) / 365) * 100}%`, width: `${Math.max(((b - a + 1) / 365) * 100, 0.8)}%`, background: l.color }}
-                                  />
-                                ))}
-                              </div>
-                            ))}
-                          </div>
-                        )}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="min-w-0 p-5 sm:px-7">
+            <p className="mb-3 text-[14px] text-ink-muted">{S.tapHint}</p>
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              {inGroup.map((c) => {
+                const acts = actsFor(c.id);
+                const issue = plans[c.id].issue;
+                const on = c.id === crop.id;
+                return (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => open(c.id)}
+                      className={`flex h-full min-h-[5.25rem] w-full flex-col items-start gap-2 rounded-xl border-2 p-3 text-left transition-colors ${on ? "border-forest bg-leaf-100/70" : "border-sand-300 bg-white hover:border-leaf"}`}
+                    >
+                      <span className="font-display text-[16px] font-semibold leading-tight text-forest">{name(c.id)}</span>
+                      {issue ? (
+                        <span className="text-[12.5px] leading-snug text-ink-muted">{S.issue[issue].split(":")[0]}</span>
+                      ) : acts.length ? (
+                        <span className="flex flex-wrap gap-x-2.5 gap-y-1">
+                          {acts.map((a) => (
+                            <span key={a.label} className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold">
+                              <span aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: a.lane.color }} />
+                              {a.label}
+                            </span>
+                          ))}
+                        </span>
+                      ) : (
+                        <span className="text-[12.5px] text-ink-muted">{S.idle}</span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div ref={detail} className="min-w-0 scroll-mt-24 border-t border-sand-200 bg-sand/50 p-5 sm:px-7 lg:border-l lg:border-t-0" aria-live="polite">
+            <h3 className="font-display text-2xl font-semibold text-forest">{name(crop.id)}</h3>
+            <p className="mt-1 text-[14px] text-ink-muted">{method}</p>
+            {P.issue ? (
+              <p className="mt-5 rounded-lg bg-white p-4 text-[15px] leading-relaxed">{S.issue[P.issue]}</p>
+            ) : (
+              <>
+                <dl className="mt-5 space-y-3">
+                  {LANES.filter((l) => P[l.key].length).map((l) => (
+                    <div key={l.key} className="flex items-start gap-3">
+                      <span aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: l.color }} />
+                      <div>
+                        <dt className="text-[13.5px] font-semibold text-ink-muted">{S.legend[l.key]}</dt>
+                        <dd className="text-[15.5px] font-semibold">{P[l.key].map(range).join(" · ")}</dd>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-              {today != null && (
-                <p className="mt-2 flex items-center gap-2 text-[12.5px] text-ink-muted">
-                  <span className="h-3 w-0.5 bg-sun" />
-                  {S.today}
-                </p>
-              )}
-            </div>
-          ) : (
-            <p className="mt-3 text-[15px] text-ink-muted">{S.pickSome}</p>
-          )}
-          {chosen.length > 0 && (
-            <div className="sr-only">
-            <table>
-              <caption>{S.tableCaption}</caption>
-              <thead>
-                <tr><th scope="col">{S.crops}</th>{LANES.map((l) => <th key={l.key} scope="col">{S.legend[l.key]}</th>)}</tr>
-              </thead>
-              <tbody>
-                {chosen.map((c) => {
-                  const p = plans[c.id];
-                  return (
-                    <tr key={c.id}>
-                      <th scope="row">{S.names[c.id as keyof typeof S.names]}</th>
-                      {p.issue ? <td colSpan={3}>{S.issue[p.issue]}</td> : LANES.map((l) => <td key={l.key}>{p[l.key].map(range).join("; ") || "—"}</td>)}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-            </div>
-          )}
+                  ))}
+                </dl>
+                <div className="mt-6" aria-hidden>
+                  <p className="mb-2 text-[13.5px] font-semibold text-ink-muted">{S.yearTitle}</p>
+                  <div className="grid grid-cols-12 text-center text-[11px] font-semibold text-ink-muted">
+                    {T.months.map((m, i) => <span key={m} className={i === month ? "text-forest" : ""}>{m.slice(0, 1)}</span>)}
+                  </div>
+                  <div className="relative mt-1 rounded-lg bg-white py-2.5">
+                    <div className="pointer-events-none absolute inset-0 grid grid-cols-12">
+                      {T.months.map((m, i) => <span key={m} className={`${i ? "border-l border-sand-200" : ""} ${i === month ? "bg-leaf-100/70" : ""}`} />)}
+                    </div>
+                    {today != null && <span className="absolute inset-y-0 w-0.5 bg-sun" style={{ left: `${((today - 1) / 365) * 100}%` }} />}
+                    <div className="relative space-y-1.5 px-0.5">
+                      {LANES.map((l) => (
+                        <div key={l.key} className="relative h-2.5">
+                          {P[l.key].flatMap(pieces).map(([a, b]) => (
+                            <span key={`${a}-${b}`} className="absolute inset-y-0 rounded-full" style={{ left: `${((a - 1) / 365) * 100}%`, width: `${Math.max(((b - a + 1) / 365) * 100, 1)}%`, background: l.color }} />
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  {today != null && (
+                    <p className="mt-2 flex items-center gap-2 text-[12.5px] text-ink-muted"><span className="h-3 w-0.5 bg-sun" />{S.today}</p>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
         </div>
+      </section>
 
-        <HowItWorks T={T} items={S.how} guide={guide} disclaimer={S.disclaimer} />
-      </div>
+      <HowItWorks T={T} items={S.how} guide={guide} disclaimer={S.disclaimer} />
     </div>
   );
 }
