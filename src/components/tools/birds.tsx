@@ -56,3 +56,51 @@ export function DuckIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** Huevo con brillo: los de gallina, marrón claro; los de pato, blanco verdoso y algo más grandes. */
+function Egg({ x, y, r = 9, fill, rot = 0, line }: { x: number; y: number; r?: number; fill: string; rot?: number; line?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <path d={`M0 ${-r * 1.32} C${r * 0.95} ${-r * 1.32} ${r * 1.05} ${r * 0.2} ${r} ${r * 0.45} C${r * 0.85} ${r * 1.05} ${-r * 0.85} ${r * 1.05} ${-r} ${r * 0.45} C${-r * 1.05} ${r * 0.2} ${-r * 0.95} ${-r * 1.32} 0 ${-r * 1.32}Z`} fill={fill} stroke={line} strokeWidth={line ? 1.2 : 0} />
+      <ellipse cx={-r * 0.38} cy={-r * 0.55} rx={r * 0.22} ry={r * 0.38} fill="#fff" opacity="0.55" transform="rotate(18)" />
+    </g>
+  );
+}
+
+const HEN_EGG = "#d9a46c";
+const HEN_EGG_2 = "#e7bd8c";
+const DUCK_EGG = "#e3eedf";
+const DUCK_LINE = "#b9c9b4";
+
+/** Escena de la tarjeta: gallina, pato y una cesta llena de huevos de los dos. */
+export function EggsScene({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 320 170" className={className} aria-hidden="true">
+      <svg x="4" y="18" width="132" height="121"><HenIcon /></svg>
+      <svg x="208" y="44" width="104" height="95"><DuckIcon /></svg>
+      {/* huevos sueltos junto a cada ave */}
+      <Egg x={98} y={135} r={7} fill={HEN_EGG} rot={-24} />
+      <Egg x={84} y={139} r={6.5} fill={HEN_EGG_2} rot={14} />
+      <Egg x={228} y={137} r={7.5} fill={DUCK_EGG} line={DUCK_LINE} rot={18} />
+      {/* cesta */}
+      <ellipse cx="160" cy="160" rx="58" ry="6" fill="#183D32" opacity="0.12" />
+      <path d="M122 112 C126 64 194 64 198 112" fill="none" stroke="#8a5a2b" strokeWidth="5" strokeLinecap="round" />
+      {/* montón de huevos que asoma por encima de la cesta */}
+      <Egg x={132} y={106} r={10} fill={HEN_EGG} rot={-24} />
+      <Egg x={188} y={106} r={10.5} fill={DUCK_EGG} line={DUCK_LINE} rot={24} />
+      <Egg x={150} y={100} r={11} fill={DUCK_EGG} line={DUCK_LINE} rot={-8} />
+      <Egg x={170} y={99} r={10.5} fill={HEN_EGG_2} rot={10} />
+      <Egg x={160} y={86} r={11} fill={HEN_EGG} rot={2} />
+      <Egg x={142} y={109} r={9} fill={HEN_EGG_2} rot={-6} />
+      <Egg x={178} y={110} r={9.5} fill={HEN_EGG} rot={8} />
+      <path d="M112 114 H208 L198 156 C196 160 124 160 122 156Z" fill="#b7814a" />
+      {[0, 1, 2].map((i) => (
+        <path key={i} d={`M${114 + i * 2.6} ${125 + i * 11} H${206 - i * 2.6}`} stroke="#8a5a2b" strokeWidth="2.4" strokeLinecap="round" />
+      ))}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <path key={`v${i}`} d={`M${128 + i * 13} 115 L${131 + i * 11.6} 157`} stroke="#9c6a37" strokeWidth="1.6" />
+      ))}
+      <path d="M110 114 H210" stroke="#8a5a2b" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  );
+}

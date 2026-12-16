@@ -4,7 +4,7 @@ import { isLocale, path } from "@/lib/i18n/config";
 import { pageMeta } from "@/lib/seo";
 import { PageHero } from "@/components/ui";
 import { ProductArt } from "@/components/product-art";
-import { DuckIcon, HenIcon } from "@/components/tools/birds";
+import { EggsScene } from "@/components/tools/birds";
 import { TOOL_TEXT } from "@/lib/tools/text";
 import { TOOLS, TOOL_ART, TOOL_SLUGS } from "@/lib/tools/routes";
 
@@ -31,10 +31,7 @@ export default async function CalculatorHub({ params }: { params: Promise<{ lang
                 <Link href={path(lang, "calculator", TOOL_SLUGS[id][lang])} className="group card flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:-translate-y-1">
                   <div className="bg-leaf-100/60 px-8 pt-6">
                     {id === "eggs" ? (
-                      <div className="mx-auto flex h-40 max-w-[16rem] items-end justify-center gap-1 transition-transform duration-300 group-hover:scale-[1.04]">
-                        <HenIcon className="h-36 w-auto" />
-                        <DuckIcon className="h-28 w-auto" />
-                      </div>
+                      <EggsScene className="mx-auto h-40 w-full max-w-[18rem] transition-transform duration-300 group-hover:scale-[1.04]" />
                     ) : (
                       <ProductArt kind={TOOL_ART[id]} className="mx-auto h-40 w-full max-w-[16rem] transition-transform duration-300 group-hover:scale-[1.04]" />
                     )}
