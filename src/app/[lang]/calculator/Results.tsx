@@ -252,8 +252,8 @@ export default function Results({
       </div>
 
       {/* Fuentes y supuestos */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Panel title={R.sourcesTitle}>
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <FoldPanel title={R.sourcesTitle}>
           <ul className="divide-y divide-sand-200 text-sm">
             {Object.values(output.data).map((r) =>
               r ? (
@@ -284,8 +284,8 @@ export default function Results({
               </li>
             )}
           </ul>
-        </Panel>
-        <Panel title={R.assumptionsTitle}>
+        </FoldPanel>
+        <FoldPanel title={R.assumptionsTitle}>
           <ul className="divide-y divide-sand-200 text-sm">
             {(Object.keys(METHOD_PARAM_LABELS) as (keyof MethodParams)[]).map((k) => (
               <li key={k} className="flex items-center justify-between gap-3 py-2">
@@ -295,7 +295,7 @@ export default function Results({
             ))}
           </ul>
           <Link href={path(lang, "methodology")} className="mt-4 inline-block text-sm font-semibold text-forest underline">{d.footer.methodology}</Link>
-        </Panel>
+        </FoldPanel>
       </div>
 
     </div>
@@ -309,6 +309,19 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
       <h3 className="text-lg font-bold">{title}</h3>
       <div className="mt-5">{children}</div>
     </section>
+  );
+}
+
+/** Panel plegable: solo muestra el título hasta que el usuario lo abre. */
+function FoldPanel({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="group card overflow-hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 transition-colors hover:bg-sand sm:px-8 [&::-webkit-details-marker]:hidden">
+        <h3 className="text-lg font-bold">{title}</h3>
+        <svg viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-forest transition-transform duration-300 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m5 7.5 5 5 5-5" /></svg>
+      </summary>
+      <div className="border-t border-sand-200 px-6 pb-6 pt-4 sm:px-8 sm:pb-8">{children}</div>
+    </details>
   );
 }
 
