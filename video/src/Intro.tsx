@@ -21,7 +21,7 @@ type L = "es" | "en";
 const TXT = {
   es: {
     mission: ["Energía", "Agua", "Comida"], freedom: "Menos facturas, más libertad",
-    calc: "Calculadoras", tools: ["Placas y batería", "Huevos", "Agua de lluvia"], prices: "Precios de tu país",
+    calc: "Calculadoras", tools: ["Placas y batería", "Huevos", "Agua de lluvia", "Qué sembrar y cuándo"], prices: "Precios de tu país",
     guides: "Guías prácticas", areas: ["Energía", "Agua", "Alimentación", "Vivienda"], all: "Para cada paso",
     products: ["Placas solares", "Filtro de agua", "Apicultura"], buy: "Ver en Amazon",
     companies: ["Instaladores solares", "Filtración de agua", "Agricultura y herramientas"], featured: "Destacada",
@@ -29,7 +29,7 @@ const TXT = {
   },
   en: {
     mission: ["Energy", "Water", "Food"], freedom: "Fewer bills, more freedom",
-    calc: "Calculators", tools: ["Solar and batteries", "Eggs", "Rainwater"], prices: "Your country's prices",
+    calc: "Calculators", tools: ["Solar and batteries", "Eggs", "Rainwater", "What to plant and when"], prices: "Your country's prices",
     guides: "Practical guides", areas: ["Energy", "Water", "Food", "Home"], all: "For every step",
     products: ["Solar panels", "Water filter", "Beekeeping"], buy: "View on Amazon",
     companies: ["Solar installers", "Water filtration", "Farming & tools"], featured: "Featured",
@@ -80,12 +80,13 @@ const Mission: React.FC<PanelProps> = ({ t, cue, k, start, lang }) => {
 /** Calculadoras: cada una aparece al nombrarla, con su control moviéndose y su resultado creciendo. */
 const Calc: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
   const T = TXT[lang];
-  const at = ["placas", "gallinas", "deposito"].map((w) => cue(k, w));
+  const at = ["placas", "gallinas", "deposito", "sembrar"].map((w) => cue(k, w));
   const pr = cue(k, "precios");
   const art = [
     <div key="s" style={{ position: "relative", width: 150, height: 112 }}><ProductArt kind="solar_panel" className="art-fill" /></div>,
     <div key="h" style={{ width: 150, height: 112, display: "grid", placeItems: "center", background: "#eef2df" }}><HenIcon className="hen-icon" /></div>,
     <div key="w" style={{ position: "relative", width: 150, height: 112 }}><ProductArt kind="rain_kit" className="art-fill" /></div>,
+    <div key="g" style={{ position: "relative", width: 150, height: 112 }}><ProductArt kind="seeds" className="art-fill" /></div>,
   ];
   const cur = ["€", "$", "£", "€", "$"];
   const ci = t < pr ? 0 : Math.min(cur.length - 1, Math.floor((t - pr) / 0.22));
@@ -95,10 +96,10 @@ const Calc: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
       <div style={{ fontFamily: serif, fontSize: 58, color: C.forest, marginBottom: 26 }}>{T.calc}</div>
       {at.map((a, i) => {
         const p = ramp(t, a - 0.15, 0.45, pop);
-        const knob = ramp(t, a + 0.1, 1.1) * [0.62, 0.4, 0.75][i];
-        const bar = ramp(t, a + 0.4, 1) * [0.78, 0.55, 0.66][i];
+        const knob = ramp(t, a + 0.1, 1.1) * [0.62, 0.4, 0.75, 0.5][i];
+        const bar = ramp(t, a + 0.4, 1) * [0.78, 0.55, 0.66, 0.7][i];
         return (
-          <Card key={i} style={{ marginBottom: 24, overflow: "hidden", display: "flex", alignItems: "center", gap: 26, opacity: Math.min(1, p * 2), translate: `${(1 - p) * 260}px 0` }}>
+          <Card key={i} style={{ marginBottom: 18, overflow: "hidden", display: "flex", alignItems: "center", gap: 26, opacity: Math.min(1, p * 2), translate: `${(1 - p) * 260}px 0` }}>
             <div style={{ flex: "none", overflow: "hidden" }}>{art[i]}</div>
             <div style={{ flex: 1, paddingRight: 34 }}>
               <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 34, color: C.forest }}>{T.tools[i]}</div>

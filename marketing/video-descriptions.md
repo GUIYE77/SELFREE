@@ -10,7 +10,7 @@ Para YouTube Shorts, Instagram Reels y TikTok. El título sirve para YouTube; en
 **Título:** ¿Dependes demasiado del sistema? Esto es Selfree
 **Descripción:**
 Selfree te ayuda a producir tu propia energía, tu agua y tu comida para vivir con más libertad.
-☀️ Calculadoras de placas solares, huevos y agua de lluvia con los precios de tu país
+☀️ Calculadoras de placas solares, huevos y agua de lluvia, y qué sembrar y cuándo, con el clima y los precios de tu país
 📘 Guías prácticas para cada área de la autosuficiencia
 🛒 Productos recomendados y empresas especializadas cerca de ti
 Empieza gratis hoy: enlace en el perfil.
@@ -101,7 +101,7 @@ Guía completa y gratis en Selfree: enlace en el perfil.
 **Title:** Too dependent on the system? This is Selfree
 **Description:**
 Selfree helps you produce your own energy, water and food so you can live with more freedom.
-☀️ Solar, egg and rainwater calculators with your country's prices
+☀️ Solar, egg and rainwater calculators, plus what to plant and when, for your climate and prices
 📘 Practical guides for every area of self-sufficiency
 🛒 Recommended products and specialist companies near you
 Start free today: link in bio.

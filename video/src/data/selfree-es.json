@@ -1,554 +1,602 @@
 {
- "duration": 38.267,
+ "duration": 41.146,
  "partTimes": [
   0,
-  3.251,
-  10.124,
-  18.425,
-  22.709,
-  26.599,
-  30.418,
-  34.122
+  3.309,
+  9.973,
+  20.968,
+  25.287,
+  29.072,
+  32.764,
+  36.514
  ],
  "words": [
   {
    "w": "¿Sientes",
    "start": 0,
-   "end": 0.534,
+   "end": 0.569,
    "part": 0
   },
   {
    "w": "que",
-   "start": 0.604,
-   "end": 0.697,
+   "start": 0.639,
+   "end": 0.743,
    "part": 0
   },
   {
    "w": "dependes",
-   "start": 0.755,
-   "end": 1.242,
+   "start": 0.813,
+   "end": 1.324,
    "part": 0
   },
   {
    "w": "demasiado",
-   "start": 1.289,
-   "end": 1.846,
+   "start": 1.358,
+   "end": 1.927,
    "part": 0
   },
   {
    "w": "del",
-   "start": 1.904,
-   "end": 2.043,
+   "start": 1.974,
+   "end": 2.125,
    "part": 0
   },
   {
    "w": "sistema?",
-   "start": 2.101,
-   "end": 2.81,
+   "start": 2.183,
+   "end": 2.868,
    "part": 0
   },
   {
    "w": "Selfree",
-   "start": 3.251,
-   "end": 3.773,
+   "start": 3.309,
+   "end": 3.855,
    "part": 1
   },
   {
    "w": "te",
-   "start": 3.866,
-   "end": 3.959,
+   "start": 3.936,
+   "end": 4.04,
    "part": 1
   },
   {
    "w": "ayuda",
-   "start": 3.994,
-   "end": 4.331,
+   "start": 4.087,
+   "end": 4.447,
    "part": 1
   },
   {
    "w": "a",
-   "start": 4.365,
-   "end": 4.389,
+   "start": 4.47,
+   "end": 4.493,
    "part": 1
   },
   {
    "w": "producir",
-   "start": 4.447,
-   "end": 4.946,
+   "start": 4.551,
+   "end": 5.039,
    "part": 1
   },
   {
    "w": "tu",
-   "start": 5.016,
-   "end": 5.12,
+   "start": 5.108,
+   "end": 5.201,
    "part": 1
   },
   {
    "w": "propia",
-   "start": 5.178,
-   "end": 5.503,
+   "start": 5.259,
+   "end": 5.55,
    "part": 1
   },
   {
    "w": "energía,",
-   "start": 5.55,
-   "end": 6.258,
+   "start": 5.584,
+   "end": 6.223,
    "part": 1
   },
   {
    "w": "tu",
-   "start": 6.432,
-   "end": 6.571,
+   "start": 6.339,
+   "end": 6.49,
    "part": 1
   },
   {
    "w": "agua",
-   "start": 6.664,
-   "end": 6.92,
+   "start": 6.583,
+   "end": 6.838,
    "part": 1
   },
   {
    "w": "y",
-   "start": 6.954,
-   "end": 6.989,
+   "start": 6.873,
+   "end": 6.908,
    "part": 1
   },
   {
    "w": "tu",
-   "start": 7.059,
-   "end": 7.14,
+   "start": 6.989,
+   "end": 7.059,
    "part": 1
   },
   {
    "w": "comida,",
-   "start": 7.198,
-   "end": 7.721,
+   "start": 7.117,
+   "end": 7.639,
    "part": 1
   },
   {
    "w": "para",
-   "start": 7.872,
-   "end": 8.139,
+   "start": 7.755,
+   "end": 8.022,
    "part": 1
   },
   {
    "w": "vivir",
-   "start": 8.197,
-   "end": 8.522,
+   "start": 8.092,
+   "end": 8.406,
    "part": 1
   },
   {
    "w": "con",
-   "start": 8.58,
-   "end": 8.754,
+   "start": 8.464,
+   "end": 8.638,
    "part": 1
   },
   {
    "w": "más",
-   "start": 8.812,
-   "end": 8.986,
+   "start": 8.707,
+   "end": 8.882,
    "part": 1
   },
   {
    "w": "libertad.",
-   "start": 9.067,
-   "end": 9.799,
+   "start": 8.951,
+   "end": 9.648,
    "part": 1
   },
   {
    "w": "Calcula",
-   "start": 10.124,
-   "end": 10.6,
+   "start": 9.973,
+   "end": 10.461,
    "part": 2
   },
   {
    "w": "en",
-   "start": 10.635,
-   "end": 10.681,
+   "start": 10.495,
+   "end": 10.542,
    "part": 2
   },
   {
    "w": "un",
-   "start": 10.762,
-   "end": 10.809,
+   "start": 10.623,
+   "end": 10.67,
    "part": 2
   },
   {
    "w": "minuto",
-   "start": 10.832,
-   "end": 11.204,
+   "start": 10.693,
+   "end": 11.053,
    "part": 2
   },
   {
    "w": "cuántas",
-   "start": 11.262,
-   "end": 11.691,
+   "start": 11.111,
+   "end": 11.505,
    "part": 2
   },
   {
    "w": "placas,",
-   "start": 11.738,
-   "end": 12.295,
+   "start": 11.552,
+   "end": 12.121,
    "part": 2
   },
   {
    "w": "gallinas",
-   "start": 12.411,
-   "end": 12.968,
+   "start": 12.237,
+   "end": 12.794,
    "part": 2
   },
   {
    "w": "o",
-   "start": 13.119,
-   "end": 13.27,
+   "start": 12.968,
+   "end": 13.119,
    "part": 2
   },
   {
    "w": "depósito",
-   "start": 13.328,
+   "start": 13.177,
+   "end": 13.711,
+   "part": 2
+  },
+  {
+   "w": "de",
+   "start": 13.769,
    "end": 13.851,
    "part": 2
   },
   {
-   "w": "de",
-   "start": 13.909,
-   "end": 13.99,
-   "part": 2
-  },
-  {
    "w": "agua",
-   "start": 14.036,
-   "end": 14.269,
+   "start": 13.886,
+   "end": 14.129,
    "part": 2
   },
   {
    "w": "necesitas,",
-   "start": 14.362,
-   "end": 15.232,
+   "start": 14.222,
+   "end": 15.058,
    "part": 2
   },
   {
-   "w": "con",
-   "start": 15.383,
-   "end": 15.569,
+   "w": "y",
+   "start": 15.186,
+   "end": 15.267,
    "part": 2
   },
   {
-   "w": "los",
-   "start": 15.615,
-   "end": 15.72,
+   "w": "qué",
+   "start": 15.36,
+   "end": 15.581,
    "part": 2
   },
   {
-   "w": "precios",
-   "start": 15.778,
+   "w": "sembrar",
+   "start": 15.697,
    "end": 16.219,
    "part": 2
   },
   {
+   "w": "y",
+   "start": 16.428,
+   "end": 16.521,
+   "part": 2
+  },
+  {
+   "w": "cuándo,",
+   "start": 16.603,
+   "end": 17.102,
+   "part": 2
+  },
+  {
+   "w": "con",
+   "start": 17.195,
+   "end": 17.369,
+   "part": 2
+  },
+  {
+   "w": "el",
+   "start": 17.427,
+   "end": 17.485,
+   "part": 2
+  },
+  {
+   "w": "clima",
+   "start": 17.531,
+   "end": 17.915,
+   "part": 2
+  },
+  {
+   "w": "y",
+   "start": 18.124,
+   "end": 18.24,
+   "part": 2
+  },
+  {
+   "w": "los",
+   "start": 18.332,
+   "end": 18.472,
+   "part": 2
+  },
+  {
+   "w": "precios",
+   "start": 18.553,
+   "end": 18.994,
+   "part": 2
+  },
+  {
    "w": "de",
-   "start": 16.266,
-   "end": 16.347,
+   "start": 19.052,
+   "end": 19.122,
    "part": 2
   },
   {
    "w": "tu",
-   "start": 16.405,
-   "end": 16.498,
+   "start": 19.168,
+   "end": 19.261,
    "part": 2
   },
   {
    "w": "país.",
-   "start": 16.545,
-   "end": 17.125,
+   "start": 19.308,
+   "end": 19.853,
    "part": 2
   },
   {
    "w": "Aprende",
-   "start": 18.425,
-   "end": 18.901,
+   "start": 20.968,
+   "end": 21.456,
    "part": 3
   },
   {
    "w": "con",
-   "start": 18.948,
-   "end": 19.087,
+   "start": 21.514,
+   "end": 21.641,
    "part": 3
   },
   {
    "w": "guías",
-   "start": 19.145,
-   "end": 19.412,
+   "start": 21.699,
+   "end": 21.978,
    "part": 3
   },
   {
    "w": "prácticas",
-   "start": 19.482,
-   "end": 19.969,
+   "start": 22.048,
+   "end": 22.57,
    "part": 3
   },
   {
    "w": "para",
-   "start": 20.028,
-   "end": 20.225,
+   "start": 22.628,
+   "end": 22.814,
    "part": 3
   },
   {
    "w": "todas",
-   "start": 20.283,
-   "end": 20.596,
+   "start": 22.872,
+   "end": 23.162,
    "part": 3
   },
   {
    "w": "las",
-   "start": 20.666,
-   "end": 20.805,
+   "start": 23.232,
+   "end": 23.36,
    "part": 3
   },
   {
    "w": "áreas",
-   "start": 20.887,
-   "end": 21.154,
+   "start": 23.441,
+   "end": 23.708,
    "part": 3
   },
   {
    "w": "de",
-   "start": 21.2,
-   "end": 21.27,
+   "start": 23.754,
+   "end": 23.812,
    "part": 3
   },
   {
    "w": "la",
-   "start": 21.316,
-   "end": 21.374,
+   "start": 23.87,
+   "end": 23.928,
    "part": 3
   },
   {
    "w": "autosuficiencia.",
-   "start": 21.397,
-   "end": 22.535,
+   "start": 23.963,
+   "end": 25.078,
    "part": 3
   },
   {
    "w": "Encuentra",
-   "start": 22.709,
-   "end": 23.197,
+   "start": 25.287,
+   "end": 25.844,
    "part": 4
   },
   {
    "w": "los",
-   "start": 23.243,
-   "end": 23.383,
+   "start": 25.891,
+   "end": 26.018,
    "part": 4
   },
   {
    "w": "productos",
-   "start": 23.441,
-   "end": 23.987,
+   "start": 26.076,
+   "end": 26.576,
    "part": 4
   },
   {
    "w": "recomendados",
-   "start": 24.137,
-   "end": 24.927,
+   "start": 26.668,
+   "end": 27.423,
    "part": 4
   },
   {
    "w": "en",
-   "start": 25.02,
-   "end": 25.066,
+   "start": 27.539,
+   "end": 27.586,
    "part": 4
   },
   {
    "w": "la",
-   "start": 25.113,
-   "end": 25.194,
+   "start": 27.62,
+   "end": 27.713,
    "part": 4
   },
   {
    "w": "tienda",
-   "start": 25.252,
-   "end": 25.6,
+   "start": 27.76,
+   "end": 28.085,
    "part": 4
   },
   {
    "w": "de",
-   "start": 25.67,
-   "end": 25.751,
+   "start": 28.143,
+   "end": 28.224,
    "part": 4
   },
   {
    "w": "tu",
-   "start": 25.798,
-   "end": 25.891,
+   "start": 28.271,
+   "end": 28.352,
    "part": 4
   },
   {
    "w": "país.",
-   "start": 25.937,
-   "end": 26.425,
+   "start": 28.398,
+   "end": 28.863,
    "part": 4
   },
   {
    "w": "Y",
-   "start": 26.599,
-   "end": 26.692,
+   "start": 29.072,
+   "end": 29.153,
    "part": 5
   },
   {
    "w": "contacta",
-   "start": 26.785,
-   "end": 27.249,
+   "start": 29.246,
+   "end": 29.687,
    "part": 5
   },
   {
    "w": "con",
-   "start": 27.295,
-   "end": 27.435,
+   "start": 29.733,
+   "end": 29.873,
    "part": 5
   },
   {
    "w": "empresas",
-   "start": 27.481,
-   "end": 27.911,
+   "start": 29.919,
+   "end": 30.337,
    "part": 5
   },
   {
    "w": "especializadas",
-   "start": 27.98,
-   "end": 28.886,
+   "start": 30.395,
+   "end": 31.347,
    "part": 5
   },
   {
    "w": "cerca",
-   "start": 28.944,
-   "end": 29.466,
+   "start": 31.405,
+   "end": 31.881,
    "part": 5
   },
   {
    "w": "de",
-   "start": 29.524,
-   "end": 29.617,
+   "start": 31.928,
+   "end": 32.021,
    "part": 5
   },
   {
    "w": "ti.",
-   "start": 29.675,
-   "end": 30.035,
+   "start": 32.079,
+   "end": 32.439,
    "part": 5
   },
   {
    "w": "Úsala",
-   "start": 30.418,
-   "end": 30.825,
+   "start": 32.764,
+   "end": 33.182,
    "part": 6
   },
   {
    "w": "desde",
-   "start": 30.894,
-   "end": 31.115,
+   "start": 33.251,
+   "end": 33.472,
    "part": 6
   },
   {
    "w": "muchos",
-   "start": 31.161,
-   "end": 31.463,
+   "start": 33.518,
+   "end": 33.809,
    "part": 6
   },
   {
    "w": "países,",
-   "start": 31.521,
-   "end": 32.02,
+   "start": 33.878,
+   "end": 34.377,
    "part": 6
   },
   {
    "w": "con",
-   "start": 32.055,
-   "end": 32.218,
+   "start": 34.412,
+   "end": 34.54,
    "part": 6
   },
   {
    "w": "sus",
-   "start": 32.276,
-   "end": 32.427,
+   "start": 34.575,
+   "end": 34.726,
    "part": 6
   },
   {
    "w": "precios",
-   "start": 32.485,
-   "end": 32.973,
+   "start": 34.784,
+   "end": 35.283,
    "part": 6
   },
   {
    "w": "y",
-   "start": 33.089,
-   "end": 33.181,
+   "start": 35.399,
+   "end": 35.469,
    "part": 6
   },
   {
    "w": "su",
-   "start": 33.263,
-   "end": 33.39,
+   "start": 35.55,
+   "end": 35.689,
    "part": 6
   },
   {
    "w": "tienda.",
-   "start": 33.449,
-   "end": 33.948,
+   "start": 35.759,
+   "end": 36.305,
    "part": 6
   },
   {
    "w": "Empieza",
-   "start": 34.122,
-   "end": 34.586,
+   "start": 36.514,
+   "end": 36.955,
    "part": 7
   },
   {
    "w": "hoy,",
-   "start": 34.621,
-   "end": 34.935,
+   "start": 36.978,
+   "end": 37.384,
    "part": 7
   },
   {
    "w": "gratis,",
-   "start": 35.051,
-   "end": 35.654,
+   "start": 37.501,
+   "end": 38.128,
    "part": 7
   },
   {
    "w": "en",
-   "start": 35.771,
-   "end": 35.921,
+   "start": 38.302,
+   "end": 38.453,
    "part": 7
   },
   {
    "w": "Selfree.",
-   "start": 35.991,
-   "end": 36.502,
+   "start": 38.534,
+   "end": 39.172,
    "part": 7
   },
   {
    "w": "Enlace",
-   "start": 36.746,
-   "end": 37.315,
+   "start": 39.451,
+   "end": 40.02,
    "part": 7
   },
   {
    "w": "en",
-   "start": 37.373,
-   "end": 37.442,
+   "start": 40.113,
+   "end": 40.194,
    "part": 7
   },
   {
    "w": "el",
-   "start": 37.512,
-   "end": 37.582,
+   "start": 40.264,
+   "end": 40.345,
    "part": 7
   },
   {
    "w": "perfil.",
-   "start": 37.64,
-   "end": 38.267,
+   "start": 40.403,
+   "end": 41.146,
    "part": 7
   }
  ]

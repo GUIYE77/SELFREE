@@ -22,7 +22,7 @@ const LANES = [
   { key: "outdoor", color: "#5B8C65" },
   { key: "harvest", color: "#183D32" },
 ] as const;
-const GROUPS: CropGroup[] = ["summer", "cool", "staple", "herb"];
+const GROUPS: CropGroup[] = ["summer", "cool", "staple", "fruit", "herb"];
 /** Se plantan (tubérculo o diente), aunque no lleven semillero. */
 const PLANTED = ["potato", "garlic"];
 const MONTH_START = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366];
@@ -44,6 +44,7 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
   const [frostOn, setFrostOn] = useState(false);
   const [picked, setPicked] = useState<string[]>(DEFAULT_CROPS);
   const [month, setMonth] = useState<number | null>(null);
+  const [group, setGroup] = useState<CropGroup>("summer");
   const [today, setToday] = useState<number | null>(null);
 
   useEffect(() => {
@@ -77,7 +78,10 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
 
   const kind = climateType(F, { last, first: firstF }, south);
   const seasonDays = last != null && firstF != null ? (firstF - last + 365) % 365 : null;
-  const chosen = CROPS.filter((c) => picked.includes(c.id));
+  const chosenAll = CROPS.filter((c) => picked.includes(c.id));
+  // El mes y el calendario muestran solo el apartado elegido.
+  const chosen = chosenAll.filter((c) => c.group === group);
+  const inGroup = CROPS.filter((c) => c.group === group).map((c) => c.id);
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   // Rangos de los deslizadores: la primavera y el otoño de cada hemisferio.
@@ -96,8 +100,8 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
   });
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start">
-      <div className="space-y-7">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-start">
+      <div className="min-w-0 space-y-7">
         <LocationPicker T={T} countries={countries} places={places} climate={frost} loc={loc} onChange={changeLoc} api="/api/frost" />
 
         <fieldset className="card space-y-5 p-5">
@@ -131,34 +135,45 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
           )}
         </fieldset>
 
-        <fieldset>
+        <fieldset className="min-w-0">
           <legend className="label">{S.crops}</legend>
-          <div className="mb-3 flex gap-4 text-[14px] font-semibold">
-            <button type="button" className="text-leaf underline underline-offset-4" onClick={() => setPicked(CROPS.map((c) => c.id))}>{S.all}</button>
-            <button type="button" className="text-leaf underline underline-offset-4" onClick={() => setPicked([])}>{S.none}</button>
+          <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label={S.section}>
+            {GROUPS.map((g) => {
+              const n = CROPS.filter((c) => c.group === g && picked.includes(c.id)).length;
+              const on = g === group;
+              return (
+                <button
+                  key={g}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setGroup(g)}
+                  className={`shrink-0 rounded-lg border-2 px-3 py-2 text-left text-[14px] font-semibold leading-tight transition-colors ${on ? "border-forest bg-leaf-100/70 text-forest" : "border-sand-300 bg-white hover:border-leaf"}`}
+                >
+                  {S.groups[g]}
+                  <span className={`ml-1.5 rounded-full px-1.5 text-[12px] tabular-nums ${on ? "bg-forest text-sand" : "bg-sand-200 text-ink-muted"}`}>{n}</span>
+                </button>
+              );
+            })}
           </div>
-          <div className="space-y-4">
-            {GROUPS.map((g) => (
-              <div key={g}>
-                <p className="mb-2 text-[13.5px] font-semibold text-ink-muted">{S.groups[g]}</p>
-                <div className="flex flex-wrap gap-2">
-                  {CROPS.filter((c) => c.group === g).map((c) => {
-                    const on = picked.includes(c.id);
-                    return (
-                      <button
-                        key={c.id}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => toggle(c.id)}
-                        className={`rounded-full border-2 px-3.5 py-1.5 text-[14px] font-semibold transition-colors ${on ? "border-forest bg-forest text-sand" : "border-sand-300 bg-white text-ink hover:border-leaf"}`}
-                      >
-                        {S.names[c.id as keyof typeof S.names]}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
+          <div className="mb-3 flex gap-4 text-[14px] font-semibold">
+            <button type="button" className="text-leaf underline underline-offset-4" onClick={() => setPicked((p) => [...new Set([...p, ...inGroup])])}>{S.all}</button>
+            <button type="button" className="text-leaf underline underline-offset-4" onClick={() => setPicked((p) => p.filter((x) => !inGroup.includes(x)))}>{S.none}</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {CROPS.filter((c) => c.group === group).map((c) => {
+              const on = picked.includes(c.id);
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggle(c.id)}
+                  className={`rounded-full border-2 px-3.5 py-1.5 text-[14px] font-semibold transition-colors ${on ? "border-forest bg-forest text-sand" : "border-sand-300 bg-white text-ink hover:border-leaf"}`}
+                >
+                  {S.names[c.id as keyof typeof S.names]}
+                </button>
+              );
+            })}
           </div>
         </fieldset>
       </div>
@@ -215,7 +230,7 @@ export default function SowingTool({ lang, countries, places, frost, initialCoun
         </div>
 
         <div className="card p-5">
-          <h2 className="font-display text-lg font-semibold text-forest">{S.calendar}</h2>
+          <h2 className="font-display text-lg font-semibold text-forest">{S.calendar}: <span className="text-ink-muted">{S.groups[group]}</span></h2>
           <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13.5px]">
             {LANES.map((l) => (
               <li key={l.key} className="inline-flex items-center gap-2">

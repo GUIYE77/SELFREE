@@ -14,7 +14,7 @@
  */
 import type { Frost } from "./frost-fetch";
 
-export type CropGroup = "summer" | "cool" | "staple" | "herb";
+export type CropGroup = "summer" | "cool" | "staple" | "fruit" | "herb";
 export type FrostClass = "tender" | "half" | "hardy";
 
 export type Crop = {
@@ -40,6 +40,8 @@ export type Crop = {
   /** Días desde la siembra/plantación hasta la primera cosecha y días que dura la cosecha. */
   dtm: number;
   harvest: number;
+  /** Se puede sembrar en otoño para pasar el invierno donde este es suave (habas): días hasta cosecha en ese caso. */
+  overwinter?: number;
 };
 
 export const CROPS: Crop[] = [
@@ -50,9 +52,14 @@ export const CROPS: Crop[] = [
   { id: "zucchini", group: "summer", method: "direct", lfFrom: 1, frost: "tender", minT: 13, heatMax: 35, nightMax: 24, ripenT: 14, dtm: 50, harvest: 60 },
   { id: "cucumber", group: "summer", method: "direct", lfFrom: 1, frost: "tender", minT: 15, heatMax: 34, nightMax: 24, ripenT: 16, dtm: 55, harvest: 45 },
   { id: "squash", group: "summer", method: "direct", lfFrom: 1, frost: "tender", minT: 13, heatMax: 35, nightMax: 24, ripenT: 15, dtm: 100, harvest: 21 },
-  { id: "melon", group: "summer", method: "transplant", indoor: [3, 4], lfFrom: 2, frost: "tender", minT: 17, heatMax: 38, nightMax: 25, ripenT: 20, dtm: 85, harvest: 30 },
+  { id: "okra", group: "summer", method: "direct", lfFrom: 3, frost: "tender", minT: 20, heatMax: 38, ripenT: 22, dtm: 60, harvest: 60 },
+  { id: "melon", group: "fruit", method: "transplant", indoor: [3, 4], lfFrom: 2, frost: "tender", minT: 17, heatMax: 38, nightMax: 25, ripenT: 20, dtm: 85, harvest: 30 },
   { id: "bean", group: "summer", method: "direct", lfFrom: 1, frost: "tender", minT: 12, heatMax: 34, nightMax: 23, ripenT: 14, dtm: 55, harvest: 30 },
   { id: "corn", group: "summer", method: "direct", lfFrom: 1, frost: "tender", minT: 13, heatMax: 35, nightMax: 24, ripenT: 16.5, dtm: 85, harvest: 14 },
+  // Frutas de huerto
+  { id: "strawberry", group: "fruit", method: "transplant", lfFrom: -4, frost: "hardy", minT: 5, dtm: 0, harvest: 45 },
+  { id: "watermelon", group: "fruit", method: "transplant", indoor: [3, 4], lfFrom: 2, frost: "tender", minT: 18, heatMax: 38, nightMax: 26, ripenT: 21, dtm: 85, harvest: 30 },
+  { id: "physalis", group: "fruit", method: "transplant", indoor: [6, 8], lfFrom: 2, frost: "tender", minT: 16, heatMax: 34, nightMax: 23, ripenT: 17, dtm: 75, harvest: 60 },
   // Temporada fresca (aguantan algo o bastante de helada)
   { id: "lettuce", group: "cool", method: "direct", lfFrom: -4, frost: "half", minT: 5, heatMax: 26, nightMax: 18, dtm: 50, harvest: 21 },
   { id: "spinach", group: "cool", method: "direct", lfFrom: -6, frost: "hardy", minT: 3, heatMax: 24, nightMax: 16, dtm: 45, harvest: 30 },
@@ -64,17 +71,28 @@ export const CROPS: Crop[] = [
   { id: "broccoli", group: "cool", method: "transplant", indoor: [5, 7], lfFrom: -2, frost: "hardy", minT: 7, heatMax: 27, nightMax: 20, dtm: 70, harvest: 21 },
   { id: "cabbage", group: "cool", method: "transplant", indoor: [5, 7], lfFrom: -4, frost: "hardy", minT: 5, heatMax: 28, nightMax: 21, dtm: 80, harvest: 30 },
   { id: "kale", group: "cool", method: "transplant", indoor: [4, 6], lfFrom: -4, frost: "hardy", minT: 4, heatMax: 30, nightMax: 22, dtm: 60, harvest: 120 },
+  { id: "cauliflower", group: "cool", method: "transplant", indoor: [5, 7], lfFrom: -2, frost: "half", minT: 7, heatMax: 26, nightMax: 19, dtm: 75, harvest: 14 },
+  { id: "brussels", group: "cool", method: "transplant", indoor: [5, 7], lfFrom: -2, frost: "hardy", minT: 7, heatMax: 30, nightMax: 21, dtm: 100, harvest: 60 },
+  { id: "leek", group: "cool", method: "transplant", indoor: [8, 10], lfFrom: -2, frost: "hardy", minT: 7, heatMax: 32, dtm: 110, harvest: 90 },
+  { id: "celery", group: "cool", method: "transplant", indoor: [10, 12], lfFrom: 1, frost: "half", minT: 12, heatMax: 30, nightMax: 21, dtm: 100, harvest: 30 },
+  { id: "turnip", group: "cool", method: "direct", lfFrom: -4, frost: "half", minT: 5, heatMax: 28, nightMax: 20, dtm: 50, harvest: 21 },
+  { id: "kohlrabi", group: "cool", method: "direct", lfFrom: -4, frost: "half", minT: 6, heatMax: 28, nightMax: 20, dtm: 55, harvest: 14 },
+  { id: "arugula", group: "cool", method: "direct", lfFrom: -4, frost: "half", minT: 5, heatMax: 26, nightMax: 18, dtm: 35, harvest: 21 },
+  { id: "fava", group: "cool", method: "direct", lfFrom: -8, frost: "hardy", minT: 4, heatMax: 26, nightMax: 16, dtm: 90, harvest: 21, overwinter: 175 },
   { id: "onion", group: "cool", method: "transplant", indoor: [8, 10], lfFrom: -4, lfTo: 6, frost: "half", minT: 6, heatMax: 35, dtm: 100, harvest: 21 },
   // Cultivos que dan calorías
   { id: "potato", group: "staple", method: "direct", lfFrom: -2, frost: "tender", minT: 8, heatMax: 32, nightMax: 20, dtm: 100, harvest: 30 },
   { id: "sweetpotato", group: "staple", method: "transplant", indoor: [6, 8], lfFrom: 3, frost: "tender", minT: 19, heatMax: 38, ripenT: 21, dtm: 110, harvest: 21 },
+  { id: "drybean", group: "staple", method: "direct", lfFrom: 1, frost: "tender", minT: 13, heatMax: 34, nightMax: 23, ripenT: 16, dtm: 95, harvest: 14 },
   { id: "garlic", group: "staple", method: "direct", lfFrom: 0, frost: "hardy", minT: 0, dtm: 240, harvest: 30 },
   // Aromáticas
   { id: "basil", group: "herb", method: "transplant", indoor: [4, 6], lfFrom: 2, frost: "tender", minT: 15, heatMax: 36, dtm: 30, harvest: 90 },
+  { id: "cilantro", group: "herb", method: "direct", lfFrom: -3, frost: "half", minT: 6, heatMax: 26, nightMax: 18, dtm: 50, harvest: 30 },
+  { id: "dill", group: "herb", method: "direct", lfFrom: -1, frost: "half", minT: 8, heatMax: 30, dtm: 55, harvest: 30 },
   { id: "parsley", group: "herb", method: "direct", lfFrom: -3, frost: "hardy", minT: 7, heatMax: 30, dtm: 75, harvest: 150 },
 ];
 
-export const DEFAULT_CROPS = ["tomato", "pepper", "zucchini", "bean", "lettuce", "carrot", "onion", "potato", "garlic"];
+export const DEFAULT_CROPS = ["tomato", "pepper", "zucchini", "bean", "lettuce", "carrot", "onion", "fava", "potato", "garlic", "strawberry", "watermelon", "basil", "parsley"];
 
 export type ClimateType = "cold" | "temperate" | "dry" | "warm";
 
@@ -197,6 +215,8 @@ export function plan(crop: Crop, x: PlanInput): CropPlan {
     onionDays = new Set(Array.from({ length: 101 }, (_, k) => wrap(warm ? cold - 120 + k : cold - 14 + k)));
   }
 
+  if (crop.id === "strawberry") return strawberry(crop.id, tm, tx, hasFrost ? x.last : null, hasFrost ? x.first : null, lf, ff);
+
   for (let s = 1; s <= N; s++) {
     const d = wrap(s + off); // día real del año
     const end = d + crop.dtm;
@@ -221,6 +241,16 @@ export function plan(crop: Crop, x: PlanInput): CropPlan {
     ok[d] = true;
   }
 
+  // Siembra de otoño para pasar el invierno (habas): con inviernos suaves, cuando la media baja de 15 °C.
+  const winterOk = new Array<boolean>(N + 1).fill(false);
+  if (crop.overwinter && Math.min(...tm.slice(1)) >= 3) {
+    let warm = 1;
+    for (let d = 1; d <= N; d++) if (tm[d] > tm[warm]) warm = d;
+    let start = -1;
+    for (let k = 0; k < N; k++) { const d = wrap(warm + k); if (tm[d] < 15) { start = d; break; } }
+    if (start > 0) for (let k = 0; k <= 49; k++) { const d = wrap(start + k); if (tm[d] >= crop.minT + 2) { ok[d] = true; winterOk[d] = true; } }
+  }
+
   const outdoor = spans(ok);
   if (!outdoor.length) return { id: crop.id, seedbed: [], outdoor: [], harvest: [], issue: fail ?? "cold" };
 
@@ -228,17 +258,18 @@ export function plan(crop: Crop, x: PlanInput): CropPlan {
   const sb = new Array<boolean>(N + 1).fill(false);
   for (let d = 1; d <= N; d++) {
     if (!ok[d]) continue;
-    let stop = crop.dtm + crop.harvest;
+    const dtm = winterOk[d] ? crop.overwinter! : crop.dtm;
+    let stop = dtm + crop.harvest;
     if (hasFrost && crop.frost === "tender") {
       // La cosecha de los que no aguantan helada acaba con la primera helada.
       const sd = toSeason(d);
-      stop = Math.min(stop, Math.max(crop.dtm, ff - sd));
+      stop = Math.min(stop, Math.max(dtm, ff - sd));
     }
     // Los que aguantan helada siguen cosechándose mientras la media no baje del umbral.
     const coldStop = crop.frost === "hardy" ? 0 : crop.frost === "half" ? 4 : -99;
-    for (let k = crop.dtm; k <= stop; k++) {
+    for (let k = dtm; k <= stop; k++) {
       const h = wrap(d + k);
-      if (k > crop.dtm && tm[h] < coldStop) break;
+      if (k > dtm && tm[h] < coldStop) break;
       hv[h] = true;
     }
     if (crop.indoor) for (let k = crop.indoor[0] * 7; k <= crop.indoor[1] * 7; k++) sb[wrap(d - k)] = true;
@@ -249,4 +280,32 @@ export function plan(crop: Crop, x: PlanInput): CropPlan {
 /** ¿Cae el día d dentro de alguno de los rangos? */
 export function inSpans(list: Span[], d: number) {
   return list.some(([a, b]) => (a <= b ? d >= a && d <= b : d >= a || d <= b));
+}
+
+/**
+ * Fresa: planta perenne. Con heladas se planta a finales de invierno o, donde el verano es largo, a
+ * finales de verano (da fruto la primavera siguiente). Sin heladas se planta en otoño y da fruto de
+ * invierno a primavera, hasta que aprieta el calor.
+ */
+function strawberry(id: string, tm: number[], tx: number[], last: number | null, first: number | null, lf: number, ff: number): CropPlan {
+  const ok = new Array<boolean>(N + 1).fill(false);
+  const hv = new Array<boolean>(N + 1).fill(false);
+  if (last != null) {
+    for (let k = -28; k <= 14; k++) ok[wrap(last + k)] = true;
+    if (first != null && ff - lf >= 150) for (let k = -75; k <= -40; k++) ok[wrap(first + k)] = true;
+    let h = last;
+    for (let k = 0; k < 200; k++) { const d = wrap(last + k); if (tm[d] >= 13) { h = d; break; } }
+    for (let k = 0; k <= 45; k++) hv[wrap(h + k)] = true;
+    return { id, seedbed: [], outdoor: spans(ok), harvest: spans(hv) };
+  }
+  // Sin heladas: se planta cuando la media de otoño baja de 21 °C.
+  let warm = 1;
+  for (let d = 1; d <= N; d++) if (tm[d] > tm[warm]) warm = d;
+  let start = -1;
+  const trigger = Math.min(24, Math.min(...tm.slice(1)) + 6);
+  for (let k = 0; k < N; k++) { const d = wrap(warm + k); if (tm[d] < trigger) { start = d; break; } }
+  if (start < 0) return { id, seedbed: [], outdoor: [], harvest: [], issue: "heat" };
+  for (let k = 0; k <= 42; k++) ok[wrap(start + k)] = true;
+  for (let k = 70; k <= 190; k++) { const d = wrap(start + k); if (tx[d] > 31) break; hv[d] = true; }
+  return { id, seedbed: [], outdoor: spans(ok), harvest: spans(hv) };
 }
