@@ -243,7 +243,7 @@ const INTRO_ES: VideoScript = {
   cta: { say: "Empieza hoy, gratis, en Selfree. Enlace en el perfil.", sign: "Empieza gratis hoy", sub: "Enlace en el perfil" },
 };
 const INTRO_EN: VideoScript = {
-  id: "selfree-en", lang: "en", art: "intro", voice: VOZ_EN, gain: 0.67,
+  id: "selfree-en", lang: "en", art: "intro", voice: VOZ_EN, gain: 1.75,
   scenes: [
     { panel: "logo", say: "Feel like you depend too much on the system?", sign: "Too dependent on the system?", focus: F },
     { panel: "mission", say: "Selfree helps you produce your own energy, water and food, so you can live with more freedom.", sign: "Live with more freedom", focus: F },
