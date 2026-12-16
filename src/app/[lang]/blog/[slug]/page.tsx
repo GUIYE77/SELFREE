@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
           <div className="aspect-[20/13] w-full max-w-xl overflow-hidden rounded-xl"><ProductVisual area={area} kind={GUIDE_ART[a.translationKey] || undefined} imageUrl={a.coverImage} alt={a.title} /></div>
         </div>
         <div className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
-          <div className="max-w-3xl">
+          <div className="min-w-0 max-w-3xl">
             <div className="prose-selfora" dangerouslySetInnerHTML={{ __html: html }} />
             {a.sources.length > 0 && (
               <details className="group mt-12 rounded-xl border border-sand-300">

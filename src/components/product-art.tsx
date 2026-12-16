@@ -37,6 +37,229 @@ const sun = (cx = 330, cy = 62, r = 30) => (
 );
 
 const ART: Record<string, Art> = {
+  tomato: {
+    area: "food",
+    body: (
+      <>
+        {sun(336, 56, 26)}
+        {ground(C.leaf, 214)}
+        <path d="M120 222 V60 M280 222 V60" stroke={C.wood} strokeWidth="7" strokeLinecap="round" />
+        {[120, 280].map((x) => (
+          <g key={x}>
+            <path d={`M${x} 214 C${x - 30} 170 ${x + 30} 130 ${x} 86`} stroke={C.forest} strokeWidth="6" fill="none" strokeLinecap="round" />
+            {[[-34, 180, -1], [30, 150, 1], [-30, 118, -1], [26, 96, 1]].map(([dx, y, f], i) => (
+              <path key={i} d={`M${x} ${y} c${18 * f} -6 ${30 * f} -2 ${36 * f + (dx as number) * 0} 10 c${-14 * f} 8 ${-28 * f} 6 ${-36 * f} -10Z`} fill={i % 2 ? C.leafLight : C.leaf} />
+            ))}
+          </g>
+        ))}
+        {[[102, 160, 17], [138, 134, 15], [110, 110, 13], [262, 172, 18], [298, 140, 15], [268, 112, 12]].map(([x, y, r], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r={r} fill={i === 5 ? "#e9a23b" : C.red} />
+            <circle cx={x - r * 0.35} cy={y - r * 0.35} r={r * 0.28} fill="#fff" opacity="0.35" />
+            <path d={`M${x - 6} ${y - r + 2} l6 4 6-4`} stroke={C.forest} strokeWidth="3" fill="none" strokeLinecap="round" />
+          </g>
+        ))}
+        <g transform="translate(176 150)">
+          <ellipse cx="24" cy="58" rx="34" ry="8" fill={C.forest} opacity="0.18" />
+          <path d="M-8 20 h64 l-8 38 h-48Z" fill={C.woodLight} stroke={C.wood} strokeWidth="3" />
+          <circle cx="10" cy="16" r="11" fill={C.red} />
+          <circle cx="32" cy="12" r="12" fill={C.red} />
+          <path d="M44 18 c8 -10 18 -8 20 -2 c-6 8 -14 8 -20 2Z" fill={C.leafLight} />
+          <path d="M30 14 c-2 -10 6 -14 10 -10" stroke={C.forest} strokeWidth="3" fill="none" />
+        </g>
+      </>
+    ),
+  },
+  cabbage: {
+    area: "food",
+    body: (
+      <>
+        <circle cx="330" cy="60" r="22" fill={C.sunLight} opacity="0.7" />
+        {[[70, 40], [150, 70], [250, 36], [360, 110], [40, 120]].map(([x, y], i) => (
+          <path key={i} d={`M${x} ${y} l4 8 8 -2 -6 6 6 6 -8 -2 -4 8 -4 -8 -8 2 6 -6 -6 -6 8 2Z`} fill="#dfeef5" />
+        ))}
+        <rect x="0" y="200" width="400" height="60" fill="#7a5a3a" />
+        <g transform="translate(118 196)">
+          <ellipse cx="0" cy="0" rx="74" ry="14" fill={C.forest} opacity="0.2" />
+          {[-60, -30, 30, 60].map((dx, i) => (
+            <path key={i} d={`M0 -10 C${dx} -20 ${dx * 1.25} -70 ${dx * 0.4} -86 C${dx * 0.1} -60 0 -30 0 -10Z`} fill={i % 2 ? "#6f9e78" : C.leaf} />
+          ))}
+          <circle cx="0" cy="-44" r="38" fill="#9cc79a" />
+          <path d="M-30 -60 C-10 -78 14 -78 30 -58 C16 -68 -14 -70 -30 -60Z" fill="#b8dcb0" />
+          <path d="M0 -82 V-10" stroke="#7fb07c" strokeWidth="3" />
+          <path d="M-26 -38 C-10 -52 10 -52 26 -38" stroke="#7fb07c" strokeWidth="3" fill="none" />
+        </g>
+        <g transform="translate(252 200)">
+          {[-26, -8, 10, 28].map((dx, i) => (
+            <path key={i} d={`M${dx} 0 C${dx - 18} -34 ${dx - 4} -64 ${dx + 4} -70 C${dx + 12} -54 ${dx + 10} -24 ${dx} 0Z`} fill={i % 2 ? C.leafLight : C.leaf} />
+          ))}
+        </g>
+        <g transform="translate(324 202)">
+          {[0, 22, 44].map((dx) => (
+            <g key={dx}>
+              <ellipse cx={dx} cy="-6" rx="9" ry="10" fill="#f3ead9" stroke="#d8c6a6" strokeWidth="2" />
+              <path d={`M${dx} -16 V-56`} stroke={C.leaf} strokeWidth="4" strokeLinecap="round" />
+            </g>
+          ))}
+        </g>
+      </>
+    ),
+  },
+  potato: {
+    area: "food",
+    body: (
+      <>
+        {sun(64, 58, 24)}
+        <path d="M0 138 C120 124 280 146 400 132 L400 260 L0 260Z" fill="#7a5a3a" />
+        <path d="M0 138 C120 124 280 146 400 132 L400 150 C280 162 120 142 0 156Z" fill="#8d6a46" />
+        {[110, 290].map((x) => (
+          <g key={x}>
+            {[[-34, 112, -30], [34, 112, 30], [-22, 94, -20], [22, 94, 20], [-8, 84, -6], [10, 86, 8], [-44, 128, -50], [44, 128, 50], [-12, 106, -35], [14, 108, 35]].map(([dx, y, r], i) => (
+              <g key={i}>
+                <path d={`M${x} 136 L${x + dx} ${y}`} stroke={C.forest} strokeWidth="3" />
+                <ellipse cx={x + dx} cy={y} rx="15" ry="9" transform={`rotate(${r} ${x + dx} ${y})`} fill={i % 2 ? C.leaf : C.leafLight} />
+              </g>
+            ))}
+            {[[-6, 84], [26, 96], [-30, 100]].map(([dx, y], i) => (
+              <g key={`f${i}`} transform={`translate(${x + dx} ${y})`}>
+                {[0, 72, 144, 216, 288].map((a) => (
+                  <ellipse key={a} cx="0" cy="-4.5" rx="3" ry="4.5" fill="#fbf8f0" transform={`rotate(${a})`} />
+                ))}
+                <circle r="2.4" fill="#e8a530" />
+              </g>
+            ))}
+            <path d={`M${x} 138 C${x - 10} 160 ${x - 40} 170 ${x - 56} 196 M${x} 138 C${x + 6} 168 ${x + 36} 178 ${x + 52} 206 M${x} 138 V210`} stroke="#c9b28c" strokeWidth="3" fill="none" />
+            {[[-58, 200, 20, 15], [52, 210, 22, 16], [0, 220, 18, 13], [-24, 178, 13, 10]].map(([dx, y, rx, ry], i) => (
+              <g key={i}>
+                <ellipse cx={x + dx} cy={y} rx={rx} ry={ry} fill="#d8b07a" />
+                <circle cx={x + dx - rx * 0.3} cy={y - 3} r="2" fill="#a9824f" />
+                <circle cx={x + dx + rx * 0.35} cy={y + 3} r="2" fill="#a9824f" />
+              </g>
+            ))}
+          </g>
+        ))}
+      </>
+    ),
+  },
+  fruit_tree: {
+    area: "food",
+    body: (
+      <>
+        {sun(340, 56, 24)}
+        {ground(C.leaf, 212)}
+        <path d="M196 214 C192 180 198 160 200 140 M200 168 C182 156 168 140 160 126 M200 158 C220 146 234 132 242 118" stroke={C.wood} strokeWidth="12" fill="none" strokeLinecap="round" />
+        <circle cx="200" cy="92" r="66" fill={C.leaf} />
+        <circle cx="150" cy="112" r="40" fill="#6f9e78" />
+        <circle cx="252" cy="110" r="42" fill="#6f9e78" />
+        <circle cx="200" cy="66" r="40" fill={C.leafLight} opacity="0.8" />
+        {[[160, 100], [196, 76], [236, 96], [176, 132], [222, 128], [256, 124], [146, 128], [210, 104]].map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r="9" fill={i % 3 === 0 ? "#e8a530" : C.red} />
+            <circle cx={x - 3} cy={y - 3} r="2.5" fill="#fff" opacity="0.4" />
+          </g>
+        ))}
+        <g transform="translate(288 184)">
+          <path d="M0 6 h52 l-6 30 h-40Z" fill={C.woodLight} stroke={C.wood} strokeWidth="3" />
+          <circle cx="14" cy="6" r="9" fill={C.red} /><circle cx="30" cy="2" r="9" fill="#e8a530" /><circle cx="42" cy="8" r="8" fill={C.red} />
+        </g>
+        <path d="M96 214 l-6 -60 M90 154 l-14 6" stroke={C.metalDark} strokeWidth="4" strokeLinecap="round" />
+      </>
+    ),
+  },
+  berries: {
+    area: "food",
+    body: (
+      <>
+        {sun(340, 52, 22)}
+        {ground(C.leaf, 218)}
+        <g transform="translate(96 214)">
+          {[-40, -14, 12, 38].map((dx, i) => (
+            <path key={i} d={`M${dx} 0 C${dx - 4} -50 ${dx + 6} -100 ${dx + 2} -130`} stroke="#7a4a35" strokeWidth="5" fill="none" strokeLinecap="round" />
+          ))}
+          {[[-44, -60], [-16, -90], [10, -50], [36, -96], [-30, -110], [24, -76]].map(([x, y], i) => (
+            <g key={i}>
+              <path d={`M${x} ${y} c14 -10 26 -4 26 4 c-10 8 -22 8 -26 -4Z`} fill={C.leaf} />
+              <g transform={`translate(${x + 6} ${y + 12})`}>
+                {[[0, 0], [5, 0], [2.5, 4], [-2.5, 4], [7.5, 4], [2.5, 8], [5, 8]].map(([a, b], j) => <circle key={j} cx={a} cy={b} r="3" fill="#c8344f" />)}
+              </g>
+            </g>
+          ))}
+        </g>
+        <g transform="translate(220 214)">
+          <ellipse cx="0" cy="-36" rx="46" ry="40" fill="#4f7d5a" />
+          <ellipse cx="-14" cy="-50" rx="26" ry="22" fill={C.leaf} />
+          {[[-20, -30], [-6, -24], [10, -40], [22, -22], [-26, -52], [6, -58], [26, -48]].map(([x, y], i) => (
+            <g key={i}>
+              <circle cx={x} cy={y} r="6" fill="#3a4f8a" />
+              <circle cx={x - 2} cy={y - 2} r="1.8" fill="#a8b6dc" />
+            </g>
+          ))}
+        </g>
+        <g transform="translate(318 218)">
+          {[[-26, 0], [0, -4], [24, 2]].map(([x, y], i) => (
+            <g key={i}>
+              <path d={`M${x - 14} ${y} c4 -12 24 -12 28 0`} fill={C.leaf} />
+              <path d={`M${x} ${y - 2} c-9 0 -12 10 -8 16 c3 5 13 5 16 0 c4 -6 1 -16 -8 -16Z`} fill={C.red} />
+              <path d={`M${x - 5} ${y - 2} l5 -5 5 5`} stroke={C.forest} strokeWidth="2.5" fill="none" />
+            </g>
+          ))}
+        </g>
+        <g transform="translate(300 64)">
+          <path d="M-40 0 H60" stroke={C.wood} strokeWidth="5" />
+          <path d="M10 0 c-4 16 4 22 0 30" stroke={C.forest} strokeWidth="3" fill="none" />
+          {[[0, 30], [10, 30], [20, 30], [5, 40], [15, 40], [10, 50], [-5, 40]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" fill="#7a3b6b" />)}
+          <path d="M24 6 c14 -8 26 0 24 10 c-12 4 -22 0 -24 -10Z" fill={C.leaf} />
+        </g>
+      </>
+    ),
+  },
+  herbs: {
+    area: "food",
+    body: (
+      <>
+        {sun(336, 54, 24)}
+        <rect x="0" y="206" width="400" height="54" fill="#c9b48d" />
+        <g transform="translate(92 206)">
+          <path d="M-32 -46 h64 l-7 46 h-50Z" fill="#c8693f" />
+          <rect x="-36" y="-54" width="72" height="10" rx="3" fill="#b45c35" />
+          {[-24, -12, 0, 12, 24].map((dx, i) => (
+            <g key={i}>
+              <path d={`M${dx} -54 C${dx - 6} -90 ${dx + 6} -120 ${dx - 2} -140`} stroke="#5d7a5f" strokeWidth="3" fill="none" />
+              {[-70, -86, -102, -118, -132].map((y, j) => (
+                <path key={j} d={`M${dx} ${y} l${j % 2 ? 9 : -9} -4`} stroke="#7fa184" strokeWidth="3" strokeLinecap="round" />
+              ))}
+            </g>
+          ))}
+          {[-16, 8].map((dx) => <circle key={dx} cx={dx} cy={-128} r="3" fill="#8f86c9" />)}
+        </g>
+        <g transform="translate(206 206)">
+          <rect x="-34" y="-46" width="68" height="46" rx="4" fill="#b45c35" />
+          <rect x="-38" y="-52" width="76" height="10" rx="3" fill="#c8693f" />
+          {[-24, -8, 8, 24].map((dx, i) => (
+            <g key={i}>
+              <path d={`M${dx} -52 V-84`} stroke={C.forest} strokeWidth="3" />
+              {[-62, -74, -86].map((y) => (
+                <g key={y}>
+                  <ellipse cx={dx - 7} cy={y} rx="8" ry="5" fill={i % 2 ? C.leafLight : "#7cc08a"} />
+                  <ellipse cx={dx + 7} cy={y - 4} rx="8" ry="5" fill={i % 2 ? "#7cc08a" : C.leafLight} />
+                </g>
+              ))}
+            </g>
+          ))}
+        </g>
+        <g transform="translate(310 206)">
+          <path d="M-30 0 C-30 -20 30 -20 30 0Z" fill="#8a9c86" />
+          {[-24, -12, 0, 12, 24].map((dx, i) => (
+            <path key={i} d={`M${dx} -8 C${dx - 8} -30 ${dx + 4} -40 ${dx} -52`} stroke="#6b8a6e" strokeWidth="3" fill="none" />
+          ))}
+          {[-20, -6, 8, 20, -12, 14].map((dx, i) => <circle key={i} cx={dx} cy={-30 - (i % 3) * 8} r="3.5" fill={i % 2 ? "#e3b7d8" : "#c99ad0"} />)}
+        </g>
+        <g transform="translate(330 120)">
+          <path d="M-36 -6 C-28 -24 -8 -26 0 -14 C10 -28 30 -22 34 -6" stroke={C.forest} strokeWidth="0" fill="none" />
+        </g>
+      </>
+    ),
+  },
   solar_panel: {
     area: "energy",
     body: (
