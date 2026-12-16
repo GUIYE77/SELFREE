@@ -7,7 +7,7 @@ import type { CountryPrices } from "@/lib/tools/prices";
 import type { Climate } from "@/lib/tools/climate-fetch";
 import type { Place, ToolCountry } from "@/lib/tools/places";
 import { BREEDS, birdsNeeded, eggs, type Bird } from "@/lib/tools/eggs";
-import { ProductArt } from "@/components/product-art";
+import { DuckIcon, HenIcon } from "./birds";
 import { HowItWorks, LocationPicker, MonthChart, PriceRow, Range, Seg, Stat, type Loc } from "./kit";
 
 type Props = {
@@ -59,7 +59,6 @@ export default function EggsTool({ lang, countries, places, climate, prices, ini
   const money = (n: number | null) => fmtMoney(n, cur, lang, n !== null && Math.abs(n) < 20 ? 2 : 0);
   const n0 = (v: number) => fmtNum(v, lang, 0);
   const n1 = (v: number) => fmtNum(v, lang, 1);
-  const shown = Math.min(birds, 12);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
@@ -70,8 +69,8 @@ export default function EggsTool({ lang, countries, places, climate, prices, ini
           value={bird}
           onChange={changeBird}
           options={[
-            { v: "hen", label: E.hens, icon: <ProductArt kind="chicken_coop" className="h-10 w-14" /> },
-            { v: "duck", label: E.ducks, icon: <ProductArt kind="duck" className="h-10 w-14" /> },
+            { v: "hen", label: E.hens, icon: <HenIcon className="h-16 w-[4.5rem] shrink-0" /> },
+            { v: "duck", label: E.ducks, icon: <DuckIcon className="h-16 w-[4.5rem] shrink-0" /> },
           ]}
         />
         <div>
@@ -93,11 +92,11 @@ export default function EggsTool({ lang, countries, places, climate, prices, ini
         </div>
         <div className="grid gap-6 sm:grid-cols-2">
           <Range label={E.people} value={people} onChange={(v) => { setPeople(v); setBirdsUser(null); }} min={1} max={10} format={(v) => `${v}`} />
-          <Range label={E.perPerson} value={perPerson} onChange={(v) => { setPerPerson(v); setBirdsUser(null); }} min={1} max={14} format={(v) => `${v}`} />
+          <Range label={E.perPerson} value={perPerson} onChange={(v) => { setPerPerson(v); setBirdsUser(null); }} min={1} max={28} format={(v) => `${v}`} />
         </div>
         <p className="-mt-3 rounded-lg bg-leaf-100/60 px-4 py-2.5 text-[14.5px] text-forest">{E.weekly}: <strong className="tabular-nums">{weekly}</strong></p>
         <Seg label={E.year} value={String(year) as "0" | "1" | "2"} onChange={(v) => { setYear(Number(v) as 0 | 1 | 2); setBirdsUser(null); }} options={E.years.map((l, i) => ({ v: String(i) as "0" | "1" | "2", label: l }))} />
-        <Range label={E.birds} value={birds} onChange={setBirdsUser} min={1} max={30} format={(v) => `${v}`} mark={{ value: rec, label: t(E.recommended, { n: rec }) }} />
+        <Range label={E.birds} value={birds} onChange={setBirdsUser} min={1} max={Math.max(30, rec + 10)} format={(v) => `${v}`} mark={{ value: rec, label: t(E.recommended, { n: rec }) }} />
 
         <div className="card px-5 py-2">
           <h2 className="pt-3 font-display text-[15px] font-semibold text-forest">{T.sources}</h2>
@@ -110,15 +109,7 @@ export default function EggsTool({ lang, countries, places, climate, prices, ini
       <div className="space-y-5 lg:sticky lg:top-24" aria-live="polite">
         <div className="rounded-xl bg-forest p-5 text-sand">
           <p className="text-[13.5px] font-semibold text-sand/80">{E.birds}</p>
-          <div className="mt-2 flex flex-wrap items-end gap-1" aria-hidden="true">
-            {Array.from({ length: shown }, (_, i) => (
-              <span key={`${bird}-${i}`} className="tool-bird block rounded-md bg-sand" style={{ animationDelay: `${i * 45}ms` }}>
-                <ProductArt kind={bird === "hen" ? "chicken_coop" : "duck"} className="h-11 w-14" />
-              </span>
-            ))}
-            {birds > shown && <span className="ml-1 font-display text-lg font-bold">+{birds - shown}</span>}
-          </div>
-          <p className="mt-3 font-display text-[1.65rem] font-bold leading-tight">
+          <p className="mt-1 font-display text-[1.65rem] font-bold leading-tight">
             {birds} {bird === "hen" ? E.hens.toLowerCase() : E.ducks.toLowerCase()} · {E.breeds[breed.id as keyof typeof E.breeds]}
           </p>
         </div>
