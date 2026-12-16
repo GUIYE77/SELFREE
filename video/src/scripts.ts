@@ -232,27 +232,29 @@ const F: [number, number, number] = [0, 0, 1];
 const INTRO_ES: VideoScript = {
   id: "selfree-es", lang: "es", art: "intro", voice: VOZ_ES,
   scenes: [
-    { panel: "hook", say: "¿Quieres depender menos de los demás? Esto es Selfree.", sign: "Esto es Selfree", focus: F },
-    { panel: "calc", say: "Calcula en tres pasos cuánto te costaría ser autosuficiente: energía, agua y comida.", sign: "Calcula tu autosuficiencia", focus: F },
-    { panel: "guides", say: "Aprende con guías prácticas: huerto, gallinas, abejas, agua de lluvia y energía solar.", sign: "Guías prácticas", focus: F },
+    { panel: "logo", say: "¿Sientes que dependes demasiado del sistema?", sign: "¿Dependes del sistema?", focus: F },
+    { panel: "mission", say: "Selfree te ayuda a producir tu propia energía, tu agua y tu comida, para vivir con más libertad.", sign: "Vive con más libertad", focus: F },
+    { panel: "calc", say: "Calcula en un minuto cuántas placas, gallinas o depósito de agua necesitas, con los precios de tu país.", sign: "Calculadoras prácticas", focus: F },
+    { panel: "guides", say: "Aprende con guías prácticas para todas las áreas de la autosuficiencia.", sign: "Guías para cada área", focus: F },
     { panel: "products", say: "Encuentra los productos recomendados en la tienda de tu país.", sign: "Productos recomendados", focus: F },
-    { panel: "companies", say: "Y contacta con empresas especializadas en autosuficiencia.", sign: "Empresas especializadas", focus: F },
-    { panel: "langs", say: "En español, inglés, alemán y francés.", sign: "En 4 idiomas", focus: F },
+    { panel: "companies", say: "Y contacta con empresas especializadas cerca de ti.", sign: "Empresas especializadas", focus: F },
+    { panel: "countries", say: "Úsala desde muchos países, con sus precios y su tienda.", sign: "Desde muchos países", focus: F },
   ],
-  cta: { say: "Empieza gratis en Selfree. Enlace en el perfil.", sign: "Empieza gratis en Selfree", sub: "Enlace en el perfil" },
+  cta: { say: "Empieza hoy, gratis, en Selfree. Enlace en el perfil.", sign: "Empieza gratis hoy", sub: "Enlace en el perfil" },
 };
 const INTRO_EN: VideoScript = {
   id: "selfree-en", lang: "en", art: "intro", voice: VOZ_EN, gain: 0.67,
   scenes: [
-    { panel: "hook", say: "Want to depend less on others? This is Selfree.", sign: "This is Selfree", focus: F },
-    { panel: "calc", say: "Work out in three steps what it would cost you to be self-sufficient: energy, water and food.", sign: "Plan your self-sufficiency", focus: F },
-    { panel: "guides", say: "Learn with practical guides: gardening, chickens, bees, rainwater and solar power.", sign: "Practical guides", focus: F },
+    { panel: "logo", say: "Feel like you depend too much on the system?", sign: "Too dependent on the system?", focus: F },
+    { panel: "mission", say: "Selfree helps you produce your own energy, water and food, so you can live with more freedom.", sign: "Live with more freedom", focus: F },
+    { panel: "calc", say: "Work out in a minute how many solar panels, hens or how big a water tank you need, with your country's prices.", sign: "Practical calculators", focus: F },
+    { panel: "guides", say: "Learn with practical guides for every area of self-sufficiency.", sign: "Guides for every area", focus: F },
     { panel: "products", say: "Find recommended products in your country's store.", sign: "Recommended products", focus: F },
-    { panel: "companies", say: "And reach companies that specialize in self-sufficiency.", sign: "Specialist companies", focus: F },
-    { panel: "langs", say: "In English, Spanish, German and French.", sign: "In 4 languages", focus: F },
+    { panel: "companies", say: "And reach specialist companies near you.", sign: "Specialist companies", focus: F },
+    { panel: "countries", say: "Use it from many countries, with their own prices and store.", sign: "From many countries", focus: F },
   ],
-  cta: { say: "Start free on Selfree. Link in bio.", sign: "Start free on Selfree", sub: "Link in bio" },
-  cues: { tres: "three", energia: "energy", agua: "water", comida: "food", huerto: "gardening", gallinas: "chickens", abejas: "bees", lluvia: "rainwater", solar: "solar", productos: "products", pais: "country", empresas: "companies" },
+  cta: { say: "Start free today on Selfree. Link in bio.", sign: "Start free today", sub: "Link in bio" },
+  cues: { energia: "energy", agua: "water", comida: "food", libertad: "freedom", placas: "panels", gallinas: "hens", deposito: "tank", precios: "prices", guias: "guides", areas: "area", productos: "products", pais: "country", empresas: "companies", paises: "countries" },
 };
 
 export const SCRIPTS: VideoScript[] = [...ES_SCRIPTS, ...ES_SCRIPTS.map(toEn), INTRO_ES, INTRO_EN];

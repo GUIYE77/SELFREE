@@ -7,6 +7,7 @@ import { Audio } from "@remotion/media";
 import { ProductArt } from "./product-art";
 import { HeroScene } from "./illustrations";
 import { C, Captions, CtaSub, Leaves, Progress, Sign, type ShortProps } from "./Short";
+import { HenIcon } from "./birds";
 
 const serif = "Young Serif";
 const sans = "Barlow";
@@ -19,18 +20,20 @@ const RED = "#c8553d";
 type L = "es" | "en";
 const TXT = {
   es: {
-    calc: "Calculadora", steps: ["Tu hogar", "Tu consumo", "Tu objetivo"], report: "Tu informe", rows: ["Energía", "Agua", "Alimentación"],
-    guides: ["Huerto", "Gallinas", "Abejas", "Agua de lluvia", "Solar", "+ 6 guías"],
+    mission: ["Energía", "Agua", "Comida"], freedom: "Menos facturas, más libertad",
+    calc: "Calculadoras", tools: ["Placas y batería", "Huevos", "Agua de lluvia"], prices: "Precios de tu país",
+    guides: "Guías prácticas", areas: ["Energía", "Agua", "Alimentación", "Vivienda"], all: "Para cada paso",
     products: ["Placas solares", "Filtro de agua", "Apicultura"], buy: "Ver en Amazon",
     companies: ["Instaladores solares", "Filtración de agua", "Agricultura y herramientas"], featured: "Destacada",
-    langs: { es: "Español", en: "Inglés", de: "Alemán", fr: "Francés" },
+    countries: "Tu país, tus precios",
   },
   en: {
-    calc: "Calculator", steps: ["Your home", "Your usage", "Your goal"], report: "Your report", rows: ["Energy", "Water", "Food"],
-    guides: ["Gardening", "Chickens", "Bees", "Rainwater", "Solar", "+ 6 guides"],
+    mission: ["Energy", "Water", "Food"], freedom: "Fewer bills, more freedom",
+    calc: "Calculators", tools: ["Solar and batteries", "Eggs", "Rainwater"], prices: "Your country's prices",
+    guides: "Practical guides", areas: ["Energy", "Water", "Food", "Home"], all: "For every step",
     products: ["Solar panels", "Water filter", "Beekeeping"], buy: "View on Amazon",
     companies: ["Solar installers", "Water filtration", "Farming & tools"], featured: "Featured",
-    langs: { es: "Spanish", en: "English", de: "German", fr: "French" },
+    countries: "Your country, your prices",
   },
 };
 
@@ -40,66 +43,109 @@ const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }>
   <div style={{ background: C.white, borderRadius: 34, boxShadow: "0 18px 40px rgba(24,61,50,.14)", ...style }}>{children}</div>
 );
 
-/** Inicio: el paisaje de la web, con un acercamiento lento. */
-const Hook: React.FC<PanelProps> = ({ t }) => (
-  <div style={{ position: "absolute", left: "50%", top: 0, width: 1147, height: 860, translate: "-50% 0", scale: String(1 + t * 0.012), transformOrigin: "50% 60%" }}>
-    <HeroScene />
-  </div>
-);
-
-/** Calculadora: los tres pasos se encienden y luego crece cada fila del informe. */
-const Calc: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
+/** Idea de Selfree: el paisaje de la web y, al nombrarlos, el sol, el agua y la comida. */
+const Mission: React.FC<PanelProps> = ({ t, cue, k, start, lang }) => {
   const T = TXT[lang];
-  const s0 = cue(k, "tres");
-  const rows = ["energia", "agua", "comida"].map((w) => cue(k, w));
+  const at = ["energia", "agua", "comida"].map((w) => cue(k, w));
+  const free = cue(k, "libertad");
+  const icons = [
+    <g key="e"><circle cx="0" cy="0" r="30" fill={C.sun} />{Array.from({ length: 8 }, (_, i) => <line key={i} x1={0} y1={-40} x2={0} y2={-52} stroke={C.sun} strokeWidth={7} strokeLinecap="round" transform={`rotate(${i * 45 + t * 30})`} />)}</g>,
+    <path key="w" d="M0 -46 C20 -18 30 -2 30 12 A30 30 0 0 1 -30 12 C-30 -2 -20 -18 0 -46Z" fill="#2f8fc4" />,
+    <g key="f"><path d="M0 40 V-6" stroke={C.forest} strokeWidth={7} strokeLinecap="round" /><path d="M0 -4 C-34 -8 -40 -40 -12 -44 C-2 -30 -2 -16 0 -4Z" fill={C.leaf} /><path d="M0 8 C30 4 40 -26 14 -32 C4 -18 2 -4 0 8Z" fill="#8fbf7a" /></g>,
+  ];
+  const fp = ramp(t, free - 0.15, 0.5, pop);
   return (
-    <Card style={{ position: "absolute", left: 70, top: 60, width: 780, height: 740, padding: "48px 56px" }}>
-      <div style={{ fontFamily: serif, fontSize: 58, color: C.forest }}>{T.calc}</div>
-      <div style={{ position: "relative", display: "flex", justifyContent: "space-between", marginTop: 44 }}>
-        <div style={{ position: "absolute", left: 50, right: 50, top: 38, height: 8, borderRadius: 4, background: "#e6e2d6" }} />
-        <div style={{ position: "absolute", left: 50, top: 38, height: 8, borderRadius: 4, background: C.leaf, width: `${ramp(t, s0 + 0.1, 0.8) * 568}px` }} />
-        {T.steps.map((label, i) => {
-          const on = ramp(t, s0 + i * 0.35, 0.35, pop);
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div style={{ position: "absolute", left: "50%", top: 0, width: 1147, height: 860, translate: "-50% 0", scale: String(1 + (t - start) * 0.012), transformOrigin: "50% 60%" }}>
+        <HeroScene />
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 70, display: "flex", justifyContent: "center", gap: 40 }}>
+        {at.map((a, i) => {
+          const p = ramp(t, a - 0.1, 0.45, pop);
           return (
-            <div key={i} style={{ position: "relative", width: 200, display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-              <div style={{ width: 84, height: 84, borderRadius: 42, display: "grid", placeItems: "center", fontFamily: serif, fontSize: 40, background: on > 0.5 ? C.forest : "#e6e2d6", color: on > 0.5 ? C.sand : C.ink, scale: String(0.8 + 0.2 * on) }}>{i + 1}</div>
-              <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 30, color: C.ink, opacity: 0.4 + 0.6 * on, textAlign: "center" }}>{label}</div>
+            <div key={i} style={{ width: 230, padding: "26px 0 22px", borderRadius: 34, background: C.white, boxShadow: "0 16px 34px rgba(24,61,50,.16)", textAlign: "center", opacity: Math.min(1, p * 2), scale: String(0.4 + 0.6 * p), translate: `0 ${Math.sin(t * 2.2 + i) * 6}px` }}>
+              <svg viewBox="-60 -60 120 120" style={{ width: 120, height: 120 }}>{icons[i]}</svg>
+              <div style={{ marginTop: 6, fontFamily: sans, fontWeight: 700, fontSize: 38, color: C.forest }}>{T.mission[i]}</div>
             </div>
           );
         })}
       </div>
-      <div style={{ marginTop: 56, fontFamily: serif, fontSize: 40, color: C.forest, opacity: ramp(t, rows[0] - 0.3, 0.3) }}>{T.report}</div>
-      {T.rows.map((label, i) => {
-        const p = ramp(t, rows[i] - 0.1, 0.3, pop);
-        const w = ramp(t, rows[i], 0.9) * [0.82, 0.6, 0.7][i];
-        return (
-          <div key={i} style={{ marginTop: 26, display: "flex", alignItems: "center", gap: 22, opacity: p, translate: `${(1 - p) * -40}px 0` }}>
-            <div style={{ width: 22, height: 22, borderRadius: 11, background: [C.sun, "#2f8fc4", C.leaf][i] }} />
-            <div style={{ width: 230, fontFamily: sans, fontWeight: 600, fontSize: 34, color: C.ink }}>{label}</div>
-            <div style={{ flex: 1, height: 26, borderRadius: 13, background: "#efece3" }}>
-              <div style={{ width: `${w * 100}%`, height: "100%", borderRadius: 13, background: [C.sun, "#2f8fc4", C.leaf][i] }} />
-            </div>
-          </div>
-        );
-      })}
-    </Card>
+      <div style={{ position: "absolute", left: "50%", top: 640, translate: "-50% 0", whiteSpace: "nowrap", padding: "22px 40px", borderRadius: 44, background: C.forest, color: C.sand, fontFamily: serif, fontSize: 48, opacity: Math.min(1, fp * 2), scale: String(0.6 + 0.4 * fp) }}>
+        {T.freedom}
+      </div>
+    </div>
   );
 };
 
-/** Guías: cada tema aparece cuando la voz lo nombra. */
+/** Calculadoras: cada una aparece al nombrarla, con su control moviéndose y su resultado creciendo. */
+const Calc: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
+  const T = TXT[lang];
+  const at = ["placas", "gallinas", "deposito"].map((w) => cue(k, w));
+  const pr = cue(k, "precios");
+  const art = [
+    <div key="s" style={{ position: "relative", width: 150, height: 112 }}><ProductArt kind="solar_panel" className="art-fill" /></div>,
+    <div key="h" style={{ width: 150, height: 112, display: "grid", placeItems: "center", background: "#eef2df" }}><HenIcon className="hen-icon" /></div>,
+    <div key="w" style={{ position: "relative", width: 150, height: 112 }}><ProductArt kind="rain_kit" className="art-fill" /></div>,
+  ];
+  const cur = ["€", "$", "£", "€", "$"];
+  const ci = t < pr ? 0 : Math.min(cur.length - 1, Math.floor((t - pr) / 0.22));
+  const pp = ramp(t, pr - 0.2, 0.4, pop);
+  return (
+    <div style={{ position: "absolute", left: 60, top: 50, width: 800 }}>
+      <div style={{ fontFamily: serif, fontSize: 58, color: C.forest, marginBottom: 26 }}>{T.calc}</div>
+      {at.map((a, i) => {
+        const p = ramp(t, a - 0.15, 0.45, pop);
+        const knob = ramp(t, a + 0.1, 1.1) * [0.62, 0.4, 0.75][i];
+        const bar = ramp(t, a + 0.4, 1) * [0.78, 0.55, 0.66][i];
+        return (
+          <Card key={i} style={{ marginBottom: 24, overflow: "hidden", display: "flex", alignItems: "center", gap: 26, opacity: Math.min(1, p * 2), translate: `${(1 - p) * 260}px 0` }}>
+            <div style={{ flex: "none", overflow: "hidden" }}>{art[i]}</div>
+            <div style={{ flex: 1, paddingRight: 34 }}>
+              <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 34, color: C.forest }}>{T.tools[i]}</div>
+              <div style={{ position: "relative", marginTop: 16, height: 10, borderRadius: 5, background: "#e6e2d6" }}>
+                <div style={{ width: `${knob * 100}%`, height: "100%", borderRadius: 5, background: C.leaf }} />
+                <div style={{ position: "absolute", left: `${knob * 100}%`, top: "50%", width: 30, height: 30, translate: "-50% -50%", borderRadius: 15, background: C.white, border: `5px solid ${C.forest}` }} />
+              </div>
+              <div style={{ marginTop: 18, height: 18, borderRadius: 9, background: "#efece3" }}>
+                <div style={{ width: `${bar * 100}%`, height: "100%", borderRadius: 9, background: C.forest }} />
+              </div>
+            </div>
+          </Card>
+        );
+      })}
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 16, marginTop: 6, padding: "14px 26px", borderRadius: 40, background: C.forest, color: C.sand, fontFamily: sans, fontWeight: 600, fontSize: 32, opacity: Math.min(1, pp * 2), scale: String(0.6 + 0.4 * pp) }}>
+        <span style={{ width: 52, height: 52, borderRadius: 26, display: "grid", placeItems: "center", background: C.sun, color: C.forest, fontFamily: serif, fontSize: 32 }}>{cur[ci]}</span>
+        {T.prices}
+      </div>
+    </div>
+  );
+};
+
+/** Guías: una guía por área, sin temas concretos, que se abren en abanico. */
 const Guides: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
   const T = TXT[lang];
-  const kinds = ["seeds", "chicken_coop", "beehive", "rain_kit", "solar_panel", "greenhouse"];
-  const at = [...["huerto", "gallinas", "abejas", "lluvia", "solar"].map((w) => cue(k, w))];
-  at.push(at[4] + 0.45);
+  const g = cue(k, "guias");
+  const ar = cue(k, "areas");
+  const kinds = ["solar_panel", "rain_kit", "seeds", "insulation"];
+  const tint = ["#f6efdc", "#e6f1ec", "#eef2df", "#f1ece0"];
+  const tp = ramp(t, g - 0.2, 0.4);
   return (
-    <div style={{ position: "absolute", left: 50, top: 40, width: 820, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div style={{ position: "absolute", left: 60, top: 50, fontFamily: serif, fontSize: 58, color: C.forest, opacity: tp }}>{T.guides}</div>
       {kinds.map((kind, i) => {
-        const p = ramp(t, at[i] - 0.15, 0.45, pop);
-        return (
-          <div key={kind} style={{ background: C.white, borderRadius: 26, overflow: "hidden", boxShadow: "0 10px 26px rgba(24,61,50,.12)", opacity: Math.min(1, p * 2), scale: String(0.6 + 0.4 * p), rotate: `${(1 - p) * (i % 2 ? 6 : -6) + Math.sin(t * 2 + i) * 0.6}deg` }}>
-            <div style={{ height: 168, position: "relative", opacity: i === 5 ? 0.45 : 1 }}><ProductArt kind={kind} className="art-fill" /></div>
-            <div style={{ padding: "14px 22px 18px", fontFamily: sans, fontWeight: 600, fontSize: 32, color: C.forest }}>{T.guides[i]}</div>
+        const p = ramp(t, g + i * 0.2, 0.5, pop);
+        const spread = ramp(t, Math.min(ar - 0.2, g + 1.1), 0.7, out);
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = 90 + col * 390;
+        const y = 170 + row * 320;
+                return (
+          <div key={kind} style={{ position: "absolute", left: x * spread + 280 * (1 - spread), top: y * spread + 230 * (1 - spread), width: 350, borderRadius: 26, overflow: "hidden", background: C.white, boxShadow: "0 14px 30px rgba(24,61,50,.15)", opacity: Math.min(1, p * 2), scale: String(0.55 + 0.45 * p), rotate: `${(1 - spread) * (i - 1.5) * 7 + Math.sin(t * 2 + i) * 0.6}deg`, zIndex: i }}>
+            <div style={{ height: 180, position: "relative", background: tint[i] }}><ProductArt kind={kind} className="art-fill" /></div>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 22px 20px" }}>
+              <svg viewBox="0 0 24 24" style={{ width: 34, height: 34, flex: "none" }}><path d="M4 4 H11 C12.5 4 12 5 12 6 V20 C12 19 11 18 10 18 H4Z M20 4 H13 C12 4 12 5 12 6 V20 C12 19 13 18 14 18 H20Z" fill={C.leaf} /></svg>
+              <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 34, color: C.forest }}>{T.areas[i]}</span>
+            </div>
           </div>
         );
       })}
@@ -170,34 +216,38 @@ const Companies: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
   );
 };
 
-/** Idiomas: un globo que gira y cada idioma aparece cuando se nombra. */
-const Langs: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
+/** Países: el globo gira y van apareciendo los países con su moneda. */
+const Countries: React.FC<PanelProps> = ({ t, cue, k, lang }) => {
   const T = TXT[lang];
-  const words = lang === "es" ? { es: "espanol", en: "ingles", de: "aleman", fr: "frances" } : { es: "spanish", en: "english", de: "german", fr: "french" };
-  const codes = ["es", "en", "de", "fr"] as const;
+  const a = cue(k, "paises");
+  const list: [string, string][] = [["US", "$"], ["ES", "€"], ["UK", "£"], ["DE", "€"], ["FR", "€"], ["CA", "$"], ["IE", "€"], ["AU", "$"]];
+  const gp = ramp(t, a - 0.6, 0.5, pop);
+  const tp = ramp(t, a + 1.6, 0.5, pop);
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <svg viewBox="-100 -100 200 200" style={{ position: "absolute", left: 260, top: 210, width: 400, height: 400 }}>
+      <svg viewBox="-100 -100 200 200" style={{ position: "absolute", left: 300, top: 220, width: 320, height: 320, scale: String(0.6 + 0.4 * gp), opacity: gp }}>
         <circle r={92} fill="#cfe6ef" stroke={C.forest} strokeWidth={4} />
         {[-60, -30, 0, 30, 60].map((d, i) => { const x = Math.sin(((d + t * 40) * Math.PI) / 180) * 92; return <ellipse key={i} rx={Math.abs(x)} ry={92} fill="none" stroke={C.forest} strokeWidth={2} opacity={0.35} />; })}
         {[-50, 0, 50].map((y) => <line key={y} x1={-Math.sqrt(92 * 92 - y * y)} x2={Math.sqrt(92 * 92 - y * y)} y1={y} y2={y} stroke={C.forest} strokeWidth={2} opacity={0.35} />)}
-        <path d={`M${-40 + ((t * 30) % 60) - 30} -30 c20 -14 40 -4 46 10 c4 14 -10 24 -26 22 c-14 -2 -28 -18 -20 -32Z`} fill={C.leaf} opacity={0.8} />
       </svg>
-      {codes.map((c, i) => {
-        const p = ramp(t, cue(k, words[c]) - 0.12, 0.4, pop);
-        const pos = [[70, 90], [520, 90], [70, 640], [520, 640]][i];
+      {list.map(([code, sym], i) => {
+        const p = ramp(t, a - 0.2 + i * 0.14, 0.4, pop);
+        const ang = (i / list.length) * Math.PI * 2 - Math.PI / 2;
+        const x = 460 + Math.cos(ang) * 330 - 85;
+        const y = 380 + Math.sin(ang) * 300 - 38;
         return (
-          <div key={c} style={{ position: "absolute", left: pos[0], top: pos[1], display: "flex", alignItems: "center", gap: 18, padding: "18px 28px", borderRadius: 30, background: C.white, boxShadow: "0 10px 26px rgba(24,61,50,.12)", opacity: Math.min(1, p * 2), scale: String(0.5 + 0.5 * p) }}>
-            <span style={{ padding: "6px 14px", borderRadius: 14, background: C.forest, color: C.sand, fontFamily: serif, fontSize: 32 }}>{c.toUpperCase()}</span>
-            <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 36, color: C.ink }}>{T.langs[c]}</span>
+          <div key={code} style={{ position: "absolute", left: x, top: y, width: 170, display: "flex", alignItems: "center", justifyContent: "center", gap: 12, padding: "14px 0", borderRadius: 26, background: C.white, boxShadow: "0 10px 24px rgba(24,61,50,.14)", opacity: Math.min(1, p * 2), scale: String(0.4 + 0.6 * p), translate: `0 ${Math.sin(t * 2 + i) * 5}px` }}>
+            <span style={{ padding: "4px 12px", borderRadius: 12, background: C.forest, color: C.sand, fontFamily: serif, fontSize: 30 }}>{code}</span>
+            <span style={{ fontFamily: serif, fontSize: 34, color: C.sun }}>{sym}</span>
           </div>
         );
       })}
+      <div style={{ position: "absolute", left: "50%", bottom: 40, translate: "-50% 0", whiteSpace: "nowrap", padding: "16px 34px", borderRadius: 40, background: C.forest, color: C.sand, fontFamily: sans, fontWeight: 600, fontSize: 36, opacity: Math.min(1, tp * 2), scale: String(0.6 + 0.4 * tp) }}>{T.countries}</div>
     </div>
   );
 };
 
-const PANELS: Record<string, React.FC<PanelProps>> = { hook: Hook, calc: Calc, guides: Guides, products: Products, companies: Companies, langs: Langs };
+const PANELS: Record<string, React.FC<PanelProps>> = { mission: Mission, calc: Calc, guides: Guides, products: Products, companies: Companies, countries: Countries };
 
 export const Intro: React.FC<ShortProps> = ({ script, timing }) => {
   const { fps, durationInFrames } = useVideoConfig();
@@ -215,22 +265,33 @@ export const Intro: React.FC<ShortProps> = ({ script, timing }) => {
   };
   const ctaFrom = f(timing.partTimes[n]) - 6;
   const wipe = interpolate(frame, [ctaFrom, ctaFrom + 0.6 * fps], [0, 1], { ...clamp, easing: out });
-  const enter = interpolate(frame, [0, 0.7 * fps], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.35, 0.64, 1) });
+  // Apertura: el logo grande en el centro; al acabar la pregunta vuela a su esquina y entra el marco.
+  const s1 = timing.partTimes[1];
+  const enter = interpolate(t, [s1 - 0.15, s1 + 0.55], [0, 1], { ...clamp, easing: Easing.bezier(0.34, 1.35, 0.64, 1) });
+  const logoIn = interpolate(t, [0.05, 0.8], [0, 1], { ...clamp, easing: pop });
+  const fly = interpolate(t, [s1 - 0.35, s1 + 0.35], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const bigW = 900;
+  const logoW = bigW + (245 - bigW) * fly;
+  const logoX = (1080 - bigW) / 2 + (80 - (1080 - bigW) / 2) * fly;
+  const logoY = 560 + (100 - 560) * fly;
+  const glow = (1 - fly) * logoIn;
   return (
     <AbsoluteFill style={{ background: C.sand }}>
-      <style>{".art-fill{position:absolute;inset:0;width:100%;height:100%;display:block}"}</style>
+      <style>{".art-fill{position:absolute;inset:0;width:100%;height:100%;display:block}.hen-icon{width:124px;height:112px;display:block}"}</style>
       {/* La voz inglesa sale unos 4 dB más baja que la española: se iguala. */}
       <Audio src={staticFile(`audio/${script.id}.mp3`)} volume={script.gain ?? (script.lang === "en" ? 1.58 : 1)} />
       <Leaves color={C.leaf} />
-      <Img src={staticFile("brand/selfree-wordmark.png")} style={{ position: "absolute", left: 80, top: 100, height: 70 }} />
+      <div style={{ position: "absolute", left: 540, top: 690, width: 760, height: 760, translate: "-50% -50%", borderRadius: "50%", background: `radial-gradient(circle, rgba(217,154,43,${0.32 * glow}) 0%, rgba(217,154,43,0) 65%)`, scale: String(0.8 + 0.08 * Math.sin(t * 3)) }} />
+      <Img src={staticFile("brand/selfree-wordmark.png")} style={{ position: "absolute", left: logoX, top: logoY, width: logoW, opacity: Math.min(1, logoIn * 1.4), scale: String(0.7 + 0.3 * logoIn), transformOrigin: "50% 50%" }} />
       <div style={{ position: "absolute", left: 80, top: 230, width: 920, height: 860, borderRadius: 44, overflow: "hidden", background: "#EEF2E2", boxShadow: `0 0 0 12px ${C.white}, 0 30px 60px rgba(24,61,50,.18)`, opacity: Math.min(1, enter * 1.5), translate: `0 ${(1 - enter) * 120}px`, scale: String(0.85 + 0.15 * enter) }}>
         {script.scenes.map((s, k) => {
           const start = timing.partTimes[k];
           const end = timing.partTimes[k + 1];
           if (t < start - 0.05 || t > end + 0.4) return null;
-          const Panel = PANELS[s.panel ?? "hook"];
+          const Panel = PANELS[s.panel ?? ""];
+          if (!Panel) return null;
           // Cambio de escena: la nueva entra deslizándose desde la derecha.
-          const inP = k === 0 ? 1 : ramp(t, start - 0.05, 0.45);
+          const inP = k <= 1 ? 1 : ramp(t, start - 0.05, 0.45);
           const outP = ramp(t, end - 0.05, 0.4, Easing.in(Easing.cubic));
           return (
             <div key={k} style={{ position: "absolute", inset: 0, translate: `${(1 - inP) * 920 - outP * 920}px 0`, opacity: 1 - outP * 0.6 }}>
