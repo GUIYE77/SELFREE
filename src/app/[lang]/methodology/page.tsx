@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { pageMeta } from "@/lib/seo";
-import { LEGAL } from "@/lib/content/legal";
+import { methodology } from "@/lib/content/methodology";
 import { renderMarkdown } from "@/lib/markdown";
 import { PageHero } from "@/components/ui";
 
@@ -10,14 +10,14 @@ const KEY = "methodology" as const;
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const p = LEGAL[KEY][lang];
+  const p = methodology(lang);
   return pageMeta({ lang, route: KEY, title: p.title, description: p.description });
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  const p = LEGAL[KEY][lang];
+  const p = methodology(lang);
   const { html } = renderMarkdown(p.body);
   return (
     <>

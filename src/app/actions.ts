@@ -3,32 +3,11 @@
 import { z } from "zod";
 import { after } from "next/server";
 import { db, schema } from "@/lib/db";
-import { calculate, type CalcInput, type CalcOutput } from "@/lib/calc/engine";
-import { calcInputSchema } from "@/lib/calc/schema";
-import { getCountry, getMethodParams, trackEvent } from "@/lib/data";
+import { getCountry, trackEvent } from "@/lib/data";
 import { clientIp, newId, rateLimit, spamCheck } from "@/lib/security";
 import { notifyCompanyApplication } from "@/lib/notifications";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
-
-// ── Calculadora ──────────────────────────────────────────────────────
-export async function runCalculation(raw: unknown, lang: string): Promise<{ ok: true; id: string; output: CalcOutput } | { ok: false; error: string }> {
-  const parsed = calcInputSchema.safeParse(raw);
-  if (!parsed.success) return { ok: false, error: "invalid_input" };
-  const input = parsed.data as CalcInput;
-  const ip = await clientIp();
-  if (!rateLimit(`calc:${ip}`, 60, 60_000)) return { ok: false, error: "rate" };
-
-  const country = getCountry(input.country);
-  if (!country) return { ok: false, error: "unknown_country" };
-  const region = input.region ? country.regions.find((r) => r.code === input.region) : undefined;
-  const output = calculate({ ...input, currency: country.currency }, country.data, region?.data, getMethodParams());
-
-  const id = newId(8);
-  db.insert(schema.calcResults).values({ id, lang: isLocale(lang) ? lang : "en", country: input.country, input, output }).run();
-  trackEvent("calc_complete", { lang, country: input.country, meta: { goal: input.goal } });
-  return { ok: true, id, output };
-}
 
 // ── Solicitud de presupuesto ─────────────────────────────────────────
 export type FormState = { ok: boolean; message?: string; ref?: string } | null;

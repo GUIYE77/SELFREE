@@ -1,0 +1,105 @@
+/**
+ * Ubicaciones de referencia por país para las calculadoras. Cada una tiene sus datos de clima
+ * (producción solar y lluvia) precalculados en climate-data.ts con scripts/fetch-climate.ts.
+ * `region` enlaza con la región del país en la base de datos (precio regional de la luz en EE. UU. y Australia).
+ */
+export type Place = { id: string; name: string; lat: number; lon: number; region?: string };
+
+export const TOOL_COUNTRIES = ["US", "ES", "DE", "FR", "CA", "GB", "IE", "AU"] as const;
+export type ToolCountry = (typeof TOOL_COUNTRIES)[number];
+
+export const PLACES: Record<ToolCountry, Place[]> = {
+  ES: [
+    { id: "madrid", name: "Madrid", lat: 40.42, lon: -3.7 },
+    { id: "barcelona", name: "Barcelona", lat: 41.39, lon: 2.17 },
+    { id: "valencia", name: "Valencia", lat: 39.47, lon: -0.38 },
+    { id: "sevilla", name: "Sevilla", lat: 37.39, lon: -5.98 },
+    { id: "zaragoza", name: "Zaragoza", lat: 41.65, lon: -0.88 },
+    { id: "bilbao", name: "Bilbao", lat: 43.26, lon: -2.93 },
+    { id: "a-coruna", name: "A Coruña", lat: 43.36, lon: -8.41 },
+    { id: "valladolid", name: "Valladolid", lat: 41.65, lon: -4.72 },
+    { id: "murcia", name: "Murcia", lat: 37.99, lon: -1.13 },
+    { id: "palma", name: "Palma", lat: 39.57, lon: 2.65 },
+    { id: "las-palmas", name: "Las Palmas de Gran Canaria", lat: 28.12, lon: -15.43 },
+  ],
+  DE: [
+    { id: "berlin", name: "Berlin", lat: 52.52, lon: 13.4 },
+    { id: "hamburg", name: "Hamburg", lat: 53.55, lon: 9.99 },
+    { id: "muenchen", name: "München", lat: 48.14, lon: 11.58 },
+    { id: "koeln", name: "Köln", lat: 50.94, lon: 6.96 },
+    { id: "frankfurt", name: "Frankfurt am Main", lat: 50.11, lon: 8.68 },
+    { id: "stuttgart", name: "Stuttgart", lat: 48.78, lon: 9.18 },
+    { id: "leipzig", name: "Leipzig", lat: 51.34, lon: 12.37 },
+    { id: "hannover", name: "Hannover", lat: 52.38, lon: 9.73 },
+  ],
+  FR: [
+    { id: "paris", name: "Paris", lat: 48.86, lon: 2.35 },
+    { id: "lyon", name: "Lyon", lat: 45.76, lon: 4.84 },
+    { id: "marseille", name: "Marseille", lat: 43.3, lon: 5.37 },
+    { id: "toulouse", name: "Toulouse", lat: 43.6, lon: 1.44 },
+    { id: "bordeaux", name: "Bordeaux", lat: 44.84, lon: -0.58 },
+    { id: "nantes", name: "Nantes", lat: 47.22, lon: -1.55 },
+    { id: "strasbourg", name: "Strasbourg", lat: 48.57, lon: 7.75 },
+    { id: "lille", name: "Lille", lat: 50.63, lon: 3.06 },
+    { id: "rennes", name: "Rennes", lat: 48.11, lon: -1.68 },
+  ],
+  GB: [
+    { id: "london", name: "London", lat: 51.51, lon: -0.13, region: "England" },
+    { id: "birmingham", name: "Birmingham", lat: 52.49, lon: -1.89, region: "England" },
+    { id: "manchester", name: "Manchester", lat: 53.48, lon: -2.24, region: "England" },
+    { id: "bristol", name: "Bristol", lat: 51.45, lon: -2.59, region: "England" },
+    { id: "newcastle", name: "Newcastle", lat: 54.98, lon: -1.61, region: "England" },
+    { id: "glasgow", name: "Glasgow", lat: 55.86, lon: -4.25, region: "Scotland" },
+    { id: "edinburgh", name: "Edinburgh", lat: 55.95, lon: -3.19, region: "Scotland" },
+    { id: "cardiff", name: "Cardiff", lat: 51.48, lon: -3.18, region: "Wales" },
+    { id: "belfast", name: "Belfast", lat: 54.6, lon: -5.93, region: "Northern Ireland" },
+  ],
+  IE: [
+    { id: "dublin", name: "Dublin", lat: 53.35, lon: -6.26 },
+    { id: "cork", name: "Cork", lat: 51.9, lon: -8.47 },
+    { id: "galway", name: "Galway", lat: 53.27, lon: -9.05 },
+    { id: "limerick", name: "Limerick", lat: 52.66, lon: -8.63 },
+    { id: "waterford", name: "Waterford", lat: 52.26, lon: -7.11 },
+    { id: "donegal", name: "Donegal", lat: 54.65, lon: -8.11 },
+  ],
+  US: [
+    { id: "new-york", name: "New York, NY", lat: 40.71, lon: -74.01, region: "New York" },
+    { id: "los-angeles", name: "Los Angeles, CA", lat: 34.05, lon: -118.24, region: "California" },
+    { id: "chicago", name: "Chicago, IL", lat: 41.88, lon: -87.63, region: "Illinois" },
+    { id: "houston", name: "Houston, TX", lat: 29.76, lon: -95.37, region: "Texas" },
+    { id: "phoenix", name: "Phoenix, AZ", lat: 33.45, lon: -112.07, region: "Arizona" },
+    { id: "miami", name: "Miami, FL", lat: 25.76, lon: -80.19, region: "Florida" },
+    { id: "atlanta", name: "Atlanta, GA", lat: 33.75, lon: -84.39, region: "Georgia" },
+    { id: "denver", name: "Denver, CO", lat: 39.74, lon: -104.99, region: "Colorado" },
+    { id: "seattle", name: "Seattle, WA", lat: 47.61, lon: -122.33, region: "Washington" },
+    { id: "portland", name: "Portland, OR", lat: 45.52, lon: -122.68, region: "Oregon" },
+    { id: "boston", name: "Boston, MA", lat: 42.36, lon: -71.06, region: "Massachusetts" },
+    { id: "minneapolis", name: "Minneapolis, MN", lat: 44.98, lon: -93.27, region: "Minnesota" },
+    { id: "nashville", name: "Nashville, TN", lat: 36.16, lon: -86.78, region: "Tennessee" },
+    { id: "raleigh", name: "Raleigh, NC", lat: 35.78, lon: -78.64, region: "North Carolina" },
+    { id: "kansas-city", name: "Kansas City, MO", lat: 39.1, lon: -94.58, region: "Missouri" },
+    { id: "salt-lake-city", name: "Salt Lake City, UT", lat: 40.76, lon: -111.89, region: "Utah" },
+    { id: "albuquerque", name: "Albuquerque, NM", lat: 35.08, lon: -106.65, region: "New Mexico" },
+    { id: "anchorage", name: "Anchorage, AK", lat: 61.22, lon: -149.9, region: "Alaska" },
+  ],
+  CA: [
+    { id: "toronto", name: "Toronto, ON", lat: 43.65, lon: -79.38 },
+    { id: "ottawa", name: "Ottawa, ON", lat: 45.42, lon: -75.7 },
+    { id: "montreal", name: "Montréal, QC", lat: 45.5, lon: -73.57 },
+    { id: "vancouver", name: "Vancouver, BC", lat: 49.28, lon: -123.12 },
+    { id: "calgary", name: "Calgary, AB", lat: 51.05, lon: -114.07 },
+    { id: "edmonton", name: "Edmonton, AB", lat: 53.55, lon: -113.49 },
+    { id: "winnipeg", name: "Winnipeg, MB", lat: 49.9, lon: -97.14 },
+    { id: "halifax", name: "Halifax, NS", lat: 44.65, lon: -63.58 },
+  ],
+  AU: [
+    { id: "sydney", name: "Sydney, NSW", lat: -33.87, lon: 151.21, region: "New South Wales" },
+    { id: "melbourne", name: "Melbourne, VIC", lat: -37.81, lon: 144.96, region: "Victoria" },
+    { id: "brisbane", name: "Brisbane, QLD", lat: -27.47, lon: 153.03, region: "Queensland" },
+    { id: "perth", name: "Perth, WA", lat: -31.95, lon: 115.86, region: "Western Australia" },
+    { id: "adelaide", name: "Adelaide, SA", lat: -34.93, lon: 138.6, region: "South Australia" },
+    { id: "hobart", name: "Hobart, TAS", lat: -42.88, lon: 147.33, region: "Tasmania" },
+    { id: "canberra", name: "Canberra, ACT", lat: -35.28, lon: 149.13, region: "Australian Capital Territory" },
+    { id: "darwin", name: "Darwin, NT", lat: -12.46, lon: 130.84, region: "Northern Territory" },
+  ],
+};
