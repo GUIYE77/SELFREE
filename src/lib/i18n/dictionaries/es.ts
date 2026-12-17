@@ -65,7 +65,7 @@ const es = {
   },
   home: {
     startTitle: "Empieza tu ruta",
-    startText: "Elige país y hogar. El resto lo completas en la calculadora.",
+    startText: "Elige qué quieres calcular. Usa los datos de tu zona y los precios de tu país.",
     startCountry: "País",
     routeTitle: "Lo que cubre tu informe",
     signsTitle: "Cada cifra lleva su señal",

@@ -67,7 +67,7 @@ const fr: Dictionary = {
   },
   home: {
     startTitle: "Commencez votre parcours",
-    startText: "Choisissez votre pays et votre foyer. Vous compléterez le reste dans le calculateur.",
+    startText: "Choisissez ce que vous voulez calculer. Avec les données de votre région et les prix de votre pays.",
     startCountry: "Pays",
     routeTitle: "Ce que couvre votre rapport",
     signsTitle: "Chaque chiffre porte son signe",

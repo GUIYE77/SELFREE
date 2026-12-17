@@ -67,7 +67,7 @@ const en: Dictionary = {
   },
   home: {
     startTitle: "Start your route",
-    startText: "Pick your country and household. You'll fill in the rest in the calculator.",
+    startText: "Pick what you want to work out. It uses your area's data and your country's prices.",
     startCountry: "Country",
     routeTitle: "What your report covers",
     signsTitle: "Every figure carries its sign",

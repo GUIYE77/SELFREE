@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LOCALE_META, isLocale, path } from "@/lib/i18n/config";
-import { countryName, getDict, t } from "@/lib/i18n";
-import { getCountries, listCompanies } from "@/lib/data";
+import { isLocale, path } from "@/lib/i18n/config";
+import { getDict, t } from "@/lib/i18n";
+import { listCompanies } from "@/lib/data";
+import { ProductArt } from "@/components/product-art";
+import { EggsScene } from "@/components/tools/birds";
+import { TOOL_TEXT } from "@/lib/tools/text";
+import { TOOLS, TOOL_ART, TOOL_SLUGS } from "@/lib/tools/routes";
 import { getMedia } from "@/lib/media";
 import { AreaIcon, TrailLandscape } from "@/components/illustrations";
 import { NewsletterForm } from "@/components/forms";
@@ -18,10 +22,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const h = d.home;
   const media = getMedia();
   const companies = listCompanies();
-  const countries = getCountries()
-    .map((c) => ({ code: c.code, name: countryName(c, lang) }))
-    .sort((a, b) => a.name.localeCompare(b.name, lang));
-  const defaultCountry = LOCALE_META[lang].defaultCountry;
+  const T = TOOL_TEXT[lang];
 
   return (
     <>
@@ -35,9 +36,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <p className="mt-7 max-w-xl text-[1.2rem] leading-8 text-sand/80">{h.heroSubtitle}</p>
           </div>
 
-          <form
-            action={path(lang, "calculator")}
-            method="get"
+          <div
             className="rounded-[var(--radius-sign)] bg-white p-6 text-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.55)] sm:p-7"
             aria-labelledby="start-title"
           >
@@ -45,36 +44,38 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               {h.startTitle}
             </h2>
             <p className="mt-1 text-[15px] text-ink-muted">{h.startText}</p>
-            <label className="mt-5 block">
-              <span className="label">{h.startCountry}</span>
-              <select name="country" className="input" defaultValue={defaultCountry}>
-                {countries.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <label className="block">
-                <span className="label">{d.calc.household.adults}</span>
-                <input name="adults" type="number" inputMode="numeric" min={1} max={12} defaultValue={2} className="input" />
-              </label>
-              <label className="block">
-                <span className="label">{d.calc.household.children}</span>
-                <input name="children" type="number" inputMode="numeric" min={0} max={12} defaultValue={0} className="input" />
-              </label>
-            </div>
-            <button type="submit" className="btn-primary mt-6 w-full !min-h-13 !text-[18px]">
-              {h.ctaCalc}
-            </button>
+            <ul className="mt-5 grid gap-2.5">
+              {TOOLS.map((id) => (
+                <li key={id}>
+                  <Link
+                    href={path(lang, "calculator", TOOL_SLUGS[id][lang])}
+                    className="group flex items-center gap-4 rounded-xl border-2 border-sand-200 px-3 py-2.5 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-leaf hover:bg-leaf-100/40 focus-visible:border-leaf"
+                  >
+                    <span className="grid h-14 w-16 shrink-0 place-items-center rounded-lg bg-leaf-100/60">
+                      {id === "eggs" ? (
+                        <EggsScene className="h-12 w-14 transition-transform duration-300 group-hover:scale-110" />
+                      ) : (
+                        <ProductArt kind={TOOL_ART[id]} className="h-12 w-14 transition-transform duration-300 group-hover:scale-110" />
+                      )}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-[17px] leading-snug font-semibold text-forest">{T.tools[id].name}</span>
+                      <span className="mt-0.5 block text-[13.5px] leading-snug text-ink-muted">{T.tools[id].short}</span>
+                    </span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 text-leaf transition-transform duration-200 group-hover:translate-x-1">
+                      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <Link
               href={path(lang, "products")}
-              className="lift-sm mx-auto mt-4 block w-fit text-center font-display text-[16px] font-semibold text-forest underline decoration-leaf decoration-2 hover:decoration-forest"
+              className="lift-sm mx-auto mt-5 block w-fit text-center font-display text-[16px] font-semibold text-forest underline decoration-leaf decoration-2 hover:decoration-forest"
             >
               {h.ctaProducts}
             </Link>
-          </form>
+          </div>
         </div>
 
         {/* Pie del tablero: paisaje */}
