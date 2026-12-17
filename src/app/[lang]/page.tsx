@@ -3,10 +3,6 @@ import { notFound } from "next/navigation";
 import { isLocale, path } from "@/lib/i18n/config";
 import { getDict, t } from "@/lib/i18n";
 import { listCompanies } from "@/lib/data";
-import { ProductArt } from "@/components/product-art";
-import { EggsScene } from "@/components/tools/birds";
-import { TOOL_TEXT } from "@/lib/tools/text";
-import { TOOLS, TOOL_ART, TOOL_SLUGS } from "@/lib/tools/routes";
 import { getMedia } from "@/lib/media";
 import { AreaIcon, TrailLandscape } from "@/components/illustrations";
 import { NewsletterForm } from "@/components/forms";
@@ -22,59 +18,17 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const h = d.home;
   const media = getMedia();
   const companies = listCompanies();
-  const T = TOOL_TEXT[lang];
 
   return (
     <>
       {/* TABLERO DE INICIO DE RUTA */}
       <section className="relative overflow-hidden bg-forest text-sand" aria-labelledby="hero-title">
-        <div className="container-x relative grid gap-10 pt-14 pb-4 sm:pt-20 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-16 lg:pt-24">
-          <div className="pb-2">
-            <h1 id="hero-title" className="max-w-[15ch] text-[2.6rem] leading-[1.04] !text-sand sm:text-[3.7rem] lg:text-[4.3rem]">
+        <div className="container-x relative pt-16 pb-6 text-center sm:pt-24 lg:pt-28">
+          <div className="mx-auto max-w-5xl">
+            <h1 id="hero-title" className="mx-auto max-w-[18ch] text-balance text-[2.7rem] leading-[1.04] !text-sand sm:text-[4rem] lg:text-[5.1rem]">
               {h.heroTitle}
             </h1>
-            <p className="mt-7 max-w-xl text-[1.2rem] leading-8 text-sand/80">{h.heroSubtitle}</p>
-          </div>
-
-          <div
-            className="rounded-[var(--radius-sign)] bg-white p-6 text-ink shadow-[0_24px_48px_-24px_rgb(0_0_0/0.55)] sm:p-7"
-            aria-labelledby="start-title"
-          >
-            <h2 id="start-title" className="text-[1.55rem] leading-tight font-bold">
-              {h.startTitle}
-            </h2>
-            <p className="mt-1 text-[15px] text-ink-muted">{h.startText}</p>
-            <ul className="mt-5 grid gap-2.5">
-              {TOOLS.map((id) => (
-                <li key={id}>
-                  <Link
-                    href={path(lang, "calculator", TOOL_SLUGS[id][lang])}
-                    className="group flex items-center gap-4 rounded-xl border-2 border-sand-200 px-3 py-2.5 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-leaf hover:bg-leaf-100/40 focus-visible:border-leaf"
-                  >
-                    <span className="grid h-14 w-16 shrink-0 place-items-center rounded-lg bg-leaf-100/60">
-                      {id === "eggs" ? (
-                        <EggsScene className="h-12 w-14 transition-transform duration-300 group-hover:scale-110" />
-                      ) : (
-                        <ProductArt kind={TOOL_ART[id]} className="h-12 w-14 transition-transform duration-300 group-hover:scale-110" />
-                      )}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-display text-[17px] leading-snug font-semibold text-forest">{T.tools[id].name}</span>
-                      <span className="mt-0.5 block text-[13.5px] leading-snug text-ink-muted">{T.tools[id].short}</span>
-                    </span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 text-leaf transition-transform duration-200 group-hover:translate-x-1">
-                      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href={path(lang, "products")}
-              className="lift-sm mx-auto mt-5 block w-fit text-center font-display text-[16px] font-semibold text-forest underline decoration-leaf decoration-2 hover:decoration-forest"
-            >
-              {h.ctaProducts}
-            </Link>
+            <p className="mx-auto mt-7 max-w-2xl text-pretty text-[1.2rem] leading-8 text-sand/80 sm:text-[1.3rem]">{h.heroSubtitle}</p>
           </div>
         </div>
 
