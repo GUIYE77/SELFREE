@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { pageMeta } from "@/lib/seo";
-import { LEGAL } from "@/lib/content/legal";
+import { LEGAL, fillLegal } from "@/lib/content/legal";
 import { renderMarkdown } from "@/lib/markdown";
 import { PageHero } from "@/components/ui";
 
@@ -18,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const p = LEGAL[KEY][lang];
-  const { html } = renderMarkdown(p.body);
+  const { html } = renderMarkdown(fillLegal(p.body, lang));
   return (
     <>
       <PageHero title={p.title} sub={p.description} />

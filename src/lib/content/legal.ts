@@ -1,9 +1,10 @@
 /**
- * Textos legales base. Los campos entre [corchetes] DEBEN completarse con los
- * datos reales del titular antes de publicar, y conviene revisarlos con un
- * asesor legal para cada mercado.
+ * Metodología y textos legales. El aviso legal, la privacidad y las cookies
+ * están en legal-texts.ts. Los datos del titular no se escriben en el código:
+ * se configuran con variables de entorno (ver legalOwner()).
  */
-import type { Locale } from "../i18n/config";
+import { path, type Locale } from "../i18n/config";
+import { COOKIES, LEGAL_NOTICE, PRIVACY } from "./legal-texts";
 
 type Page = { title: string; description: string; body: string };
 
@@ -198,286 +199,48 @@ Die Ergebnisse sind Richtwerte und ersetzen kein Fachangebot und keine technisch
 Les résultats sont indicatifs et ne remplacent ni un devis professionnel ni une étude technique.`,
     },
   },
-  privacy: {
-    es: {
-      title: "Política de privacidad",
-      description: "Cómo trata Selfree tus datos personales conforme al RGPD.",
-      body: `> Plantilla base: completa los datos entre corchetes y revísala con tu asesor legal antes de publicar.
-
-## Responsable del tratamiento
-
-[Nombre o razón social] · [NIF] · [Dirección] · [Email de contacto de privacidad]
-
-## Qué datos tratamos y para qué
-
-| Tratamiento | Datos | Base jurídica | Conservación |
-|---|---|---|---|
-| Calculadora | Respuestas del formulario (sin datos identificativos) | Interés legítimo (prestación del servicio) | 24 meses |
-| Cesión a empresas | Los datos anteriores, solo a las empresas que selecciones | Consentimiento explícito | Según la política de cada empresa |
-| Boletín | Email | Consentimiento | Hasta la baja |
-| Solicitudes de empresas | Datos de contacto profesional | Medidas precontractuales | 24 meses |
-| Seguridad y antifraude | Hash irreversible de la IP | Interés legítimo | 12 meses |
-
-## Destinatarios
-
-No compartimos tus datos con otras empresas. Proveedores técnicos (alojamiento, email) actúan como encargados del tratamiento.
-
-## Tus derechos
-
-Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar tu consentimiento, escribiendo a [email]. También puedes reclamar ante la autoridad de control (en España, la AEPD).`,
-    },
-    en: {
-      title: "Privacy policy",
-      description: "How Selfree processes your personal data under the GDPR.",
-      body: `> Base template: complete the bracketed details and review with legal counsel before publishing.
-
-## Controller
-
-[Name or company name] · [Tax ID] · [Address] · [Privacy contact email]
-
-## What we process and why
-
-| Processing | Data | Legal basis | Retention |
-|---|---|---|---|
-| Calculator | Form answers (no identifying data) | Legitimate interest (service provision) | 24 months |
-| Sharing with companies | The above, only with companies you select | Explicit consent | Per each company's policy |
-| Newsletter | Email | Consent | Until unsubscribed |
-| Business enquiries | Professional contact details | Pre-contractual steps | 24 months |
-| Security and anti-fraud | Irreversible IP hash | Legitimate interest | 12 months |
-
-## Recipients
-
-We do not share your data with other companies. Technical providers (hosting, email) act as processors.
-
-## Your rights
-
-You can exercise your rights of access, rectification, erasure, objection, restriction and portability, and withdraw consent, by writing to [email]. You can also complain to your data protection authority.`,
-    },
-    de: {
-      title: "Datenschutzerklärung",
-      description: "Wie Selfree deine personenbezogenen Daten gemäß DSGVO verarbeitet.",
-      body: `> Basisvorlage: Angaben in eckigen Klammern ergänzen und vor der Veröffentlichung rechtlich prüfen lassen.
-
-## Verantwortlicher
-
-[Name oder Firma] · [Steuernummer] · [Anschrift] · [E-Mail für Datenschutz]
-
-## Was wir verarbeiten und warum
-
-| Verarbeitung | Daten | Rechtsgrundlage | Speicherdauer |
-|---|---|---|---|
-| Rechner | Antworten im Formular (keine identifizierenden Daten) | Berechtigtes Interesse (Erbringung des Dienstes) | 24 Monate |
-| Weitergabe an Unternehmen | Die obigen Daten, nur an von dir ausgewählte Unternehmen | Ausdrückliche Einwilligung | Gemäß der Richtlinie jedes Unternehmens |
-| Newsletter | E-Mail | Einwilligung | Bis zur Abmeldung |
-| Unternehmensanfragen | Berufliche Kontaktdaten | Vorvertragliche Maßnahmen | 24 Monate |
-| Sicherheit und Betrugsschutz | Nicht umkehrbarer IP-Hash | Berechtigtes Interesse | 12 Monate |
-
-## Empfänger
-
-Wir geben deine Daten nicht an andere Unternehmen weiter. Technische Dienstleister (Hosting, E-Mail) handeln als Auftragsverarbeiter.
-
-## Deine Rechte
-
-Du kannst deine Rechte auf Auskunft, Berichtigung, Löschung, Widerspruch, Einschränkung und Datenübertragbarkeit ausüben und deine Einwilligung widerrufen, indem du an [E-Mail] schreibst. Du kannst dich auch bei deiner Datenschutzbehörde beschweren.`,
-    },
-    fr: {
-      title: "Politique de confidentialité",
-      description: "Comment Selfree traite vos données personnelles conformément au RGPD.",
-      body: `> Modèle de base : complétez les informations entre crochets et faites-le relire par un conseiller juridique avant publication.
-
-## Responsable du traitement
-
-[Nom ou raison sociale] · [Numéro d’identification fiscale] · [Adresse] · [E-mail de contact confidentialité]
-
-## Ce que nous traitons et pourquoi
-
-| Traitement | Données | Base légale | Conservation |
-|---|---|---|---|
-| Calculateur | Réponses au formulaire (aucune donnée identifiante) | Intérêt légitime (fourniture du service) | 24 mois |
-| Partage avec des entreprises | Les données ci-dessus, uniquement avec les entreprises que vous choisissez | Consentement explicite | Selon la politique de chaque entreprise |
-| Newsletter | E-mail | Consentement | Jusqu’à la désinscription |
-| Demandes des entreprises | Coordonnées professionnelles | Mesures précontractuelles | 24 mois |
-| Sécurité et lutte contre la fraude | Empreinte irréversible de l’IP | Intérêt légitime | 12 mois |
-
-## Destinataires
-
-Nous ne partageons pas vos données avec d’autres entreprises. Les prestataires techniques (hébergement, e-mail) agissent en tant que sous-traitants.
-
-## Vos droits
-
-Vous pouvez exercer vos droits d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité, et retirer votre consentement, en écrivant à [e-mail]. Vous pouvez aussi introduire une réclamation auprès de votre autorité de protection des données.`,
-    },
-  },
-  cookies: {
-    es: {
-      title: "Política de cookies",
-      description: "Qué cookies utiliza Selfree y cómo gestionarlas.",
-      body: `## Cookies técnicas (siempre activas)
-
-| Cookie | Finalidad | Duración |
-|---|---|---|
-| selfora_lang | Recordar tu idioma | 1 año |
-| selfree_market | Recordar el país de compra que eliges (tiendas y productos) | 1 año |
-| selfora_consent | Recordar tu elección de cookies | 6 meses |
-| selfora_admin | Sesión del panel de administración (solo personal autorizado) | 8 horas |
-
-## Cookies opcionales (solo con tu consentimiento)
-
-- **Analítica** (Google Analytics 4 o Plausible, si están activados): medir el uso de la web de forma agregada.
-- **Publicidad** (Google AdSense, si está activado): mostrar anuncios.
-
-Los clics en enlaces de afiliado y las visitas se registran en nuestro servidor sin cookies: guardamos la página, el idioma, el país de compra, la web de procedencia y el tipo de dispositivo, con un identificador diario irreversible que no permite reconocerte de un día para otro. No guardamos tu IP.
-
-Puedes cambiar tu elección en cualquier momento borrando las cookies del navegador o desde el aviso de cookies.`,
-    },
-    en: {
-      title: "Cookie policy",
-      description: "Which cookies Selfree uses and how to manage them.",
-      body: `## Necessary cookies (always on)
-
-| Cookie | Purpose | Duration |
-|---|---|---|
-| selfora_lang | Remember your language | 1 year |
-| selfree_market | Remember the shopping country you choose (stores and products) | 1 year |
-| selfora_consent | Remember your cookie choice | 6 months |
-| selfora_admin | Admin panel session (authorised staff only) | 8 hours |
-
-## Optional cookies (only with your consent)
-
-- **Analytics** (Google Analytics 4 or Plausible, if enabled): aggregate usage measurement.
-- **Advertising** (Google AdSense, if enabled): displaying ads.
-
-Affiliate link clicks and page views are logged on our server without cookies: we store the page, language, shopping country, referring site and device type, with a non-reversible daily identifier that cannot recognise you from one day to the next. We do not store your IP.
-
-You can change your choice at any time by clearing your browser cookies or from the cookie notice.`,
-    },
-    de: {
-      title: "Cookie-Richtlinie",
-      description: "Welche Cookies Selfree verwendet und wie du sie verwaltest.",
-      body: `## Notwendige Cookies (immer aktiv)
-
-| Cookie | Zweck | Dauer |
-|---|---|---|
-| selfora_lang | Deine Sprache speichern | 1 Jahr |
-| selfree_market | Das gewählte Einkaufsland speichern (Shops und Produkte) | 1 Jahr |
-| selfora_consent | Deine Cookie-Auswahl speichern | 6 Monate |
-| selfora_admin | Sitzung im Verwaltungsbereich (nur autorisiertes Personal) | 8 Stunden |
-
-## Optionale Cookies (nur mit deiner Einwilligung)
-
-- **Analyse** (Google Analytics 4 oder Plausible, falls aktiviert): zusammengefasste Nutzungsmessung.
-- **Werbung** (Google AdSense, falls aktiviert): Anzeige von Werbung.
-
-Klicks auf Affiliate-Links und Seitenaufrufe werden ohne Cookies auf unserem Server erfasst: Wir speichern Seite, Sprache, Einkaufsland, verweisende Website und Gerätetyp mit einer nicht umkehrbaren Tageskennung, die dich von einem Tag zum nächsten nicht wiedererkennen kann. Deine IP speichern wir nicht.
-
-Du kannst deine Wahl jederzeit ändern, indem du die Cookies deines Browsers löschst oder über den Cookie-Hinweis.`,
-    },
-    fr: {
-      title: "Politique de cookies",
-      description: "Quels cookies Selfree utilise et comment les gérer.",
-      body: `## Cookies nécessaires (toujours actifs)
-
-| Cookie | Finalité | Durée |
-|---|---|---|
-| selfora_lang | Mémoriser votre langue | 1 an |
-| selfree_market | Mémoriser le pays d’achat choisi (boutiques et produits) | 1 an |
-| selfora_consent | Mémoriser votre choix sur les cookies | 6 mois |
-| selfora_admin | Session du panneau d’administration (personnel autorisé uniquement) | 8 heures |
-
-## Cookies optionnels (uniquement avec votre consentement)
-
-- **Mesure d’audience** (Google Analytics 4 ou Plausible, si activé) : mesure agrégée de l’utilisation.
-- **Publicité** (Google AdSense, si activé) : affichage d’annonces.
-
-Les clics sur les liens d’affiliation et les pages vues sont enregistrés sur notre serveur sans cookies : nous conservons la page, la langue, le pays d’achat, le site d’origine et le type d’appareil, avec un identifiant journalier irréversible qui ne permet pas de vous reconnaître d’un jour à l’autre. Nous ne conservons pas votre IP.
-
-Vous pouvez modifier votre choix à tout moment en supprimant les cookies de votre navigateur ou depuis le bandeau cookies.`,
-    },
-  },
-  "legal-notice": {
-    es: {
-      title: "Aviso legal",
-      description: "Información legal sobre el titular de Selfree y condiciones de uso.",
-      body: `> Plantilla base: completa los datos entre corchetes antes de publicar.
-
-## Titular
-
-[Nombre o razón social] · [NIF] · [Dirección] · [Email] · [Datos registrales, si aplica]
-
-## Condiciones de uso
-
-La información y los cálculos de Selfree son orientativos y no constituyen asesoramiento técnico, financiero ni legal. Antes de realizar cualquier inversión, solicita presupuestos y asesoramiento profesional.
-
-## Afiliación y patrocinio
-
-Algunos enlaces son de afiliado: si compras a través de ellos podemos recibir una comisión sin coste adicional para ti. En calidad de Afiliado de Amazon, Selfree obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables. Las empresas patrocinadoras se identifican siempre con la etiqueta «Patrocinado». El patrocinio no altera los cálculos de la calculadora.
-
-## Propiedad intelectual
-
-Los contenidos, el diseño y la marca Selfree pertenecen a su titular o se usan con licencia.`,
-    },
-    en: {
-      title: "Legal notice",
-      description: "Legal information about the owner of Selfree and terms of use.",
-      body: `> Base template: complete the bracketed details before publishing.
-
-## Owner
-
-[Name or company name] · [Tax ID] · [Address] · [Email] · [Registry details, if applicable]
-
-## Terms of use
-
-Selfree's information and calculations are indicative and do not constitute technical, financial or legal advice. Get quotes and professional advice before making any investment.
-
-## Affiliates and sponsorship
-
-Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you. As an Amazon Associate, Selfree earns from qualifying purchases. Sponsored companies are always labelled "Sponsored". Sponsorship does not affect the calculator's results.
-
-## Intellectual property
-
-The content, design and Selfree brand belong to their owner or are used under licence.`,
-    },
-    de: {
-      title: "Impressum",
-      description: "Rechtliche Angaben zum Betreiber von Selfree und Nutzungsbedingungen.",
-      body: `> Basisvorlage: Angaben in eckigen Klammern vor der Veröffentlichung ergänzen.
-
-## Betreiber
-
-[Name oder Firma] · [Steuernummer] · [Anschrift] · [E-Mail] · [Registerangaben, falls zutreffend]
-
-## Nutzungsbedingungen
-
-Die Informationen und Berechnungen von Selfree sind Richtwerte und stellen keine technische, finanzielle oder rechtliche Beratung dar. Hol dir vor jeder Investition Angebote und fachlichen Rat ein.
-
-## Affiliate-Links und Sponsoring
-
-Einige Links sind Affiliate-Links: Wenn du darüber kaufst, erhalten wir möglicherweise eine Provision, ohne Mehrkosten für dich. Als Amazon-Partner verdient Selfree an qualifizierten Verkäufen. Gesponserte Unternehmen sind immer als „Gesponsert“ gekennzeichnet. Sponsoring beeinflusst die Ergebnisse des Rechners nicht.
-
-## Geistiges Eigentum
-
-Inhalte, Design und die Marke Selfree gehören ihrem Inhaber oder werden unter Lizenz verwendet.`,
-    },
-    fr: {
-      title: "Mentions légales",
-      description: "Informations légales sur l’éditeur de Selfree et conditions d’utilisation.",
-      body: `> Modèle de base : complétez les informations entre crochets avant publication.
-
-## Éditeur
-
-[Nom ou raison sociale] · [Numéro d’identification fiscale] · [Adresse] · [E-mail] · [Immatriculation, le cas échéant]
-
-## Conditions d’utilisation
-
-Les informations et calculs de Selfree sont indicatifs et ne constituent pas un conseil technique, financier ou juridique. Demandez des devis et l’avis d’un professionnel avant tout investissement.
-
-## Affiliation et parrainage
-
-Certains liens sont des liens d’affiliation : si vous achetez par leur intermédiaire, nous pouvons percevoir une commission, sans surcoût pour vous. En tant que Partenaire Amazon, Selfree réalise un bénéfice sur les achats remplissant les conditions requises. Les entreprises sponsorisées sont toujours signalées « Sponsorisé ». Le parrainage n’influence pas les résultats du calculateur.
-
-## Propriété intellectuelle
-
-Les contenus, le design et la marque Selfree appartiennent à leur titulaire ou sont utilisés sous licence.`,
-    },
-  },
+  privacy: PRIVACY,
+  cookies: COOKIES,
+  "legal-notice": LEGAL_NOTICE,
 };
+
+/** Email de contacto público para temas legales y de privacidad. */
+export const LEGAL_EMAIL = process.env.LEGAL_EMAIL || "selfreelife@gmail.com";
+
+/** Variables de entorno con los datos del titular (LSSI-CE art. 10 y RGPD art. 13). */
+export const LEGAL_OWNER_VARS = ["LEGAL_OWNER_NAME", "LEGAL_OWNER_ID", "LEGAL_OWNER_ADDRESS"] as const;
+
+export function legalOwnerMissing(): string[] {
+  return LEGAL_OWNER_VARS.filter((k) => !process.env[k]?.trim());
+}
+
+const OWNER_LABELS: Record<Locale, { name: string; id: string; address: string; email: string; site: string }> = {
+  es: { name: "Titular", id: "NIF/NIE", address: "Domicilio", email: "Email de contacto", site: "Sitio web" },
+  en: { name: "Owner", id: "Tax ID", address: "Address", email: "Contact email", site: "Website" },
+  de: { name: "Betreiber", id: "Steuer-ID", address: "Anschrift", email: "Kontakt-E-Mail", site: "Website" },
+  fr: { name: "Titulaire", id: "Identifiant fiscal", address: "Adresse", email: "E-mail de contact", site: "Site web" },
+};
+
+function siteHost(): string {
+  try {
+    const h = new URL(process.env.SITE_URL ?? "").host;
+    return h && !h.startsWith("localhost") ? h : "www.selfreelife.com";
+  } catch {
+    return "www.selfreelife.com";
+  }
+}
+
+/** Sustituye {{OWNER}} y {{EMAIL}} por los datos configurados. */
+export function fillLegal(body: string, lang: Locale): string {
+  const L = OWNER_LABELS[lang];
+  const env = (k: string) => process.env[k]?.trim();
+  const lines = [
+    `- **${L.site}:** Selfree (${siteHost()})`,
+    env("LEGAL_OWNER_NAME") && `- **${L.name}:** ${env("LEGAL_OWNER_NAME")}`,
+    env("LEGAL_OWNER_ID") && `- **${L.id}:** ${env("LEGAL_OWNER_ID")}`,
+    env("LEGAL_OWNER_ADDRESS") && `- **${L.address}:** ${env("LEGAL_OWNER_ADDRESS")}`,
+    `- **${L.email}:** ${LEGAL_EMAIL}`,
+  ].filter(Boolean);
+  return body.replaceAll("{{OWNER}}", lines.join("\n")).replaceAll("{{EMAIL}}", LEGAL_EMAIL)
+    .replaceAll("](methodology)", `](${path(lang, "methodology")})`);
+}

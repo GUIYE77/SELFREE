@@ -6,7 +6,7 @@ import { AdminPage, Badge, Box, Table } from "@/components/admin";
 import { DailyBars } from "@/components/admin-charts";
 import { MARKET_LIST, MARKETS, type Market } from "@/lib/amazon";
 import { emailConfigured } from "@/lib/email";
-import { LEGAL } from "@/lib/content/legal";
+import { legalOwnerMissing } from "@/lib/content/legal";
 
 export const dynamic = "force-dynamic";
 
@@ -105,7 +105,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const productsWithImage = products.filter((p) => !!p.img).length;
   const companiesActive = n1(db.select({ n: sql<number>`count(*)` }).from(schema.companies).where(eq(schema.companies.active, true)).get());
   const articlesByLang = db.select({ l: schema.articles.lang, n: sql<number>`count(*)` }).from(schema.articles).where(eq(schema.articles.status, "published")).groupBy(schema.articles.lang).all();
-  const legalPending = Object.values(LEGAL).flatMap((p) => Object.values(p)).reduce((a, p) => a + (p.body.match(/\[[A-ZÁÉÍÓÚÑ][^\]\n]{2,60}\]/g)?.length ?? 0), 0);
+  const legalPending = legalOwnerMissing();
   const siteUrl = process.env.SITE_URL ?? "";
   const tags = MARKET_LIST.map((m) => ({ m, ok: !!process.env[MARKETS[m].tagEnv] }));
   const lastPageview = db.select({ t: pv.createdAt }).from(pv).orderBy(desc(pv.createdAt)).limit(1).get()?.t;
@@ -114,7 +114,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     { label: "Dirección pública (SITE_URL)", ok: !!siteUrl && !siteUrl.includes("localhost"), detail: siteUrl || "Sin configurar: Google y los enlaces canónicos la necesitan", href: "/admin/settings" },
     { label: "Afiliación de Amazon", ok: tags.every((t) => t.ok), detail: tags.map((t) => `${MARKET_NAMES[t.m]} ${t.ok ? "✓" : "✗"}`).join(" · "), href: "/admin/settings" },
     { label: "Correo saliente", ok: emailConfigured(), detail: emailConfigured() ? "Configurado: las solicitudes se envían a las empresas" : "Sin configurar: las solicitudes quedan pendientes de envío", href: "/admin/settings" },
-    { label: "Textos legales completos", ok: legalPending === 0, detail: legalPending ? `${legalPending} datos del titular entre [corchetes] sin rellenar` : "Sin datos pendientes" },
+    { label: "Textos legales completos", ok: legalPending.length === 0, detail: legalPending.length ? `Faltan los datos del titular en Railway → Variables: ${legalPending.join(", ")}` : "Datos del titular configurados" },
     { label: "Datos de referencia por país", ok: countriesWithData > 0, detail: `${countriesWithData} de ${allCountries.length} países con datos; el resto pide los valores al usuario`, href: "/admin/countries" },
     { label: "Fotografías de producto", ok: productsWithImage === products.length, detail: `${productsWithImage} de ${products.length} productos con foto propia`, href: "/admin/products" },
     { label: "Directorio de empresas", ok: companiesActive > 0, detail: `${companiesActive} empresas publicadas`, href: "/admin/companies" },
