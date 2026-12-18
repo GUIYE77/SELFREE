@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const d = getDict(lang);
-  return { metadataBase: new URL(SITE_URL), title: { default: d.meta.defaultTitle, template: "%s · Selfree" }, ...pageMeta({ lang }) };
+  return { metadataBase: new URL(SITE_URL), title: { default: d.meta.defaultTitle, template: "%s · Selfree" }, ...pageMeta({ lang }), other: { "mitgo-verification": "0a771a5e-cd98-4144-a780-5a36a44ee15c" } };
 }
 
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
