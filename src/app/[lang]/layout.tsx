@@ -37,7 +37,7 @@ export default async function LangLayout({ children, params }: { children: React
     "@type": "Organization",
     name: "Selfree",
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/selfora-logo.webp`,
+    logo: `${SITE_URL}/brand/selfree-wordmark.png`,
     slogan: d.meta.tagline,
   };
   return (

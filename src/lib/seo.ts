@@ -27,7 +27,7 @@ export function pageMeta(opts: {
   if (available.includes("en")) languages["x-default"] = SITE_URL + pathFor("en");
   const title = opts.title ?? d.meta.defaultTitle;
   const description = opts.description ?? d.meta.defaultDescription;
-  const image = opts.image ?? "/brand/selfora-logo.webp";
+  const image = opts.image ?? "/brand/selfree-og.png";
   return {
     title,
     description,
@@ -39,7 +39,7 @@ export function pageMeta(opts: {
       siteName: d.meta.siteName,
       locale: LOCALE_META[opts.lang].ogLocale,
       type: opts.type ?? "website",
-      images: [{ url: image }],
+      images: [image === "/brand/selfree-og.png" ? { url: image, width: 1200, height: 630, alt: d.meta.siteName } : { url: image }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
     robots: opts.noindex ? { index: false, follow: true } : undefined,

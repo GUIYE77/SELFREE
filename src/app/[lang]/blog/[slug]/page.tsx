@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
     dateModified: a.updatedAt.toISOString(),
     inLanguage: lang,
     mainEntityOfPage: url,
-    publisher: { "@type": "Organization", name: "Selfree", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/selfora-logo.webp` } },
+    publisher: { "@type": "Organization", name: "Selfree", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/selfree-wordmark.png` } },
   };
 
   return (
