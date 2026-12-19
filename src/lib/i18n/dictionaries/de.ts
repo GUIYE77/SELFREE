@@ -584,6 +584,7 @@ const de: Dictionary = {
     legalNotice: "Impressum",
     affiliate: "Einige Links sind Affiliate-Links: Wenn du kaufst, erhalten wir eventuell eine Provision, ohne Mehrkosten für dich. Gesponserte Inhalte sind immer gekennzeichnet.",
     rights: "Alle Rechte vorbehalten.",
+    follow: "Folge uns",
   },
   search: {
     title: "Selfree durchsuchen",

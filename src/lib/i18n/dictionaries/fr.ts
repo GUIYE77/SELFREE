@@ -584,6 +584,7 @@ const fr: Dictionary = {
     legalNotice: "Mentions légales",
     affiliate: "Certains liens sont des liens d'affiliation : si vous achetez, nous pouvons toucher une commission sans surcoût pour vous. Le contenu sponsorisé est toujours signalé.",
     rights: "Tous droits réservés.",
+    follow: "Suis-nous",
   },
   search: {
     title: "Rechercher sur Selfree",

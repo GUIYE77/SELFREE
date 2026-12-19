@@ -584,6 +584,7 @@ const en: Dictionary = {
     legalNotice: "Legal notice",
     affiliate: "Some links are affiliate links: if you buy, we may earn a commission at no extra cost to you. Sponsored content is always labelled.",
     rights: "All rights reserved.",
+    follow: "Follow us",
   },
   search: {
     title: "Search Selfree",

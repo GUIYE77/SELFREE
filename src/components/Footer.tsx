@@ -5,6 +5,7 @@ import type { Dictionary } from "@/lib/i18n";
 import { RidgeEdge } from "./illustrations";
 import { DataBadge } from "./badges";
 import OnlyOnPath from "./OnlyOnPath";
+import SocialIcons from "./SocialIcons";
 
 const SIGNS = ["verified", "estimate", "user", "missing"] as const;
 
@@ -58,6 +59,7 @@ export default function Footer({ lang, d }: { lang: Locale; d: Dictionary }) {
           </div>
           <p className="mt-4 max-w-sm text-[15px] leading-6 text-sand/70">{f.about}</p>
           <p className="mt-4 font-display text-[17px] font-semibold text-leaf-300">{d.meta.tagline}</p>
+          <SocialIcons lang={lang} label={f.follow} />
         </div>
         {col(f.platform, [
           { href: path(lang, "calculator"), label: d.nav.calculator },

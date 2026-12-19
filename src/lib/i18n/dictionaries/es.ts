@@ -582,6 +582,7 @@ const es = {
     legalNotice: "Aviso legal",
     affiliate: "Algunos enlaces son de afiliado: si compras, podemos recibir una comisión sin coste adicional para ti. El contenido patrocinado se identifica siempre.",
     rights: "Todos los derechos reservados.",
+    follow: "Síguenos",
   },
   search: {
     title: "Buscar en Selfree",
