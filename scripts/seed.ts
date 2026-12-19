@@ -16,8 +16,9 @@ import { DE_ARTICLES } from "./seed-data/articles-de";
 import { FR_ARTICLES } from "./seed-data/articles-fr";
 import { GREENHOUSE_ARTICLE, GREENHOUSE_DE, GREENHOUSE_FR } from "./seed-data/articles-greenhouse";
 import { CROP_ARTICLES, CROP_DE, CROP_FR } from "./seed-data/crops";
+import { PRACTICAL_ARTICLES, PRACTICAL_DE, PRACTICAL_FR } from "./seed-data/guides2";
 import type { Body } from "./seed-data/articles";
-const SEED_ARTICLES = [...BASE_ARTICLES, ...FUNDAMENTAL_ARTICLES, GREENHOUSE_ARTICLE, ...CROP_ARTICLES];
+const SEED_ARTICLES = [...BASE_ARTICLES, ...FUNDAMENTAL_ARTICLES, GREENHOUSE_ARTICLE, ...CROP_ARTICLES, ...PRACTICAL_ARTICLES];
 import { createHash } from "node:crypto";
 
 const slugify = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -58,7 +59,7 @@ for (const ep of ENERGY_PRICES) {
 // Guías retiradas definitivamente: se borran de la base de datos en cada arranque.
 const REMOVED_GUIDES = ["home-heating"];
 for (const key of REMOVED_GUIDES) db.delete(schema.articles).where(sql`${schema.articles.translationKey} = ${key}`).run();
-const EXTRA: Record<"de" | "fr", Record<string, Body>> = { de: { ...DE_ARTICLES, greenhouse: GREENHOUSE_DE, ...CROP_DE }, fr: { ...FR_ARTICLES, greenhouse: GREENHOUSE_FR, ...CROP_FR } };
+const EXTRA: Record<"de" | "fr", Record<string, Body>> = { de: { ...DE_ARTICLES, greenhouse: GREENHOUSE_DE, ...CROP_DE, ...PRACTICAL_DE }, fr: { ...FR_ARTICLES, greenhouse: GREENHOUSE_FR, ...CROP_FR, ...PRACTICAL_FR } };
 for (const art of SEED_ARTICLES) {
   for (const lang of ["es", "en", "de", "fr"] as const) {
     const b = lang === "es" || lang === "en" ? art[lang] : EXTRA[lang][art.key];
