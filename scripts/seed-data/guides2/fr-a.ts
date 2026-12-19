@@ -34,6 +34,8 @@ Le calcul est simple : **heures ≈ capacité utile (Wh) ÷ consommation moyenne
 - **Puissance de sortie :** vérifie aussi les **watts** qu'elle délivre. Un compresseur de frigo ou une pompe démarre avec un pic de 2 à 3 fois sa consommation normale.
 - **Teste-la avant d'en avoir besoin :** les utilisateurs conseillent un essai d'une nuit avec le frigo branché.
 
+- **Garde-la prête :** stocke-la entre **50 et 80 %** de charge et vérifie-la tous les quelques mois ; elle perd quelques pour cent par mois même sans servir. Si tu veux que le frigo continue tout seul quand le courant saute, vérifie que le modèle a une **fonction onduleur (UPS)** avec un temps de basculement indiqué : charger en alimentant des appareils (pass-through) n'est pas la même chose.
+
 ## 3. Recharger avec le soleil
 
 - Un **panneau pliable de 200 W** donne, par temps clair, environ **600–1 000 Wh** par jour ; beaucoup moins par temps couvert.
@@ -240,6 +242,9 @@ export const SANITATION_FR: Body = {
 - **Matière de couverture :** après chaque usage, couvre avec de la sciure fine, de la fibre de coco ou équivalent. **Si ça sent, ajoute-en.** Les copeaux grossiers couvrent mal.
 - **Ventilation :** un petit ventilateur ou un tuyau d'aération vers le toit évite les odeurs.
 - **L'urine :** diluée (1 volume pour 10 d'eau), c'est un bon engrais pour les plantes qui ne se mangent pas crues ; sinon, vers une zone d'infiltration.
+
+- **Les mouches :** c'est la plainte la plus fréquente des propriétaires, surtout avec la chaleur de l'été. Elles viennent presque toujours d'un **excès d'humidité** ou de matières **mal couvertes** : couvre avec une matière fine (les gros copeaux ou les feuilles entières laissent des trous), sépare l'urine et pose une moustiquaire sur la sortie d'aération. Un piège collant à proximité aide à casser le cycle.
+- **Le séparateur d'urine** s'encrasse peu à peu avec les dépôts de l'urine : un peu de vinaigre ou d'acide citrique de temps en temps le garde propre.
 
 ## 3. C'est le temps qui assainit
 

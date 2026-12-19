@@ -19,6 +19,8 @@ export const COOKING_DE: Body = {
 | Tempo | Wie ein normaler Herd, wenn er heiß ist | Langsam: Stunden |
 | Aufwand | Oft Holz nachlegen | Alle 1–2 Stunden zur Sonne drehen |
 
+- **Im Sommer heizt der Holzherd das Haus viel zu stark auf.** Viele Besitzer kochen in diesen Monaten in einer **Sommerküche** (einer überdachten, luftigen Veranda oder einem Schuppen) oder steigen auf den Solarkocher um. Musst du ihn anheizen, mach ein **kleines, lebhaftes Feuer** mit dünnem Holz: Es wärmt vor allem über dem Feuerraum und ist schnell wieder aus.
+
 ## 2. Holzherd: das Feuer steuern
 
 - **Die heißeste Stelle** der Herdplatte liegt **über dem Feuerraum**; je weiter weg, desto sanfter. Man kocht, indem man die Töpfe verschiebt, nicht an einem Knopf dreht.

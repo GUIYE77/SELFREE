@@ -26,6 +26,9 @@ export const SANITATION_ES: Body = {
 - **Ventilación:** un pequeño ventilador o un tubo de ventilación hacia el tejado evita olores en el baño.
 - **La orina:** diluida con agua (de 1 a 10 partes de agua) es un buen abono para plantas que no se comen crudas; o se lleva a una zona de infiltración.
 
+- **Moscas:** es la queja más repetida entre los propietarios, sobre todo con el calor del verano. Casi siempre se deben a **exceso de humedad** o a restos **mal tapados**: cubre con material fino (el serrín grueso o las hojas enteras dejan huecos), separa la orina y pon una tela mosquitera en la salida de ventilación. Una trampa adhesiva cerca ayuda a cortar el ciclo.
+- **El separador de orina** se va obstruyendo con los depósitos que deja la orina: un chorro de vinagre o de ácido cítrico de vez en cuando lo mantiene limpio.
+
 ## 3. El tiempo es lo que limpia
 
 - Los patógenos mueren con el **tiempo**, el **calor**, la **sequedad** y un **pH alto**.
@@ -100,6 +103,9 @@ export const SANITATION_EN: Body = {
 - **Cover material:** after each use, cover with fine sawdust, coir or similar. **If it smells, add more.** Coarse shavings cover poorly.
 - **Ventilation:** a small fan or a vent pipe to the roof keeps the bathroom odour-free.
 - **Urine:** diluted with water (1 part to 10) it's a good fertiliser for plants not eaten raw; otherwise send it to an infiltration area.
+
+- **Flies:** the most common complaint among owners, especially in summer heat. They almost always come from **too much moisture** or **poorly covered** waste: cover with fine material (coarse shavings or whole leaves leave gaps), divert the urine and put insect screen on the vent outlet. A sticky trap nearby helps break the cycle.
+- **The urine diverter** slowly clogs with the deposits urine leaves behind: a splash of vinegar or citric acid now and then keeps it clear.
 
 ## 3. Time is what makes it safe
 

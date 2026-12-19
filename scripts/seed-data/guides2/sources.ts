@@ -128,3 +128,20 @@ export const BRAMBLE_CP = s("Bramble Berry — Beginner's guide to cold process 
 export const SOAPQUEEN_LYE = s("Soap Queen — Lye safety guide", "https://www.soapqueen.com/bath-and-body-tutorials/tips-and-tricks/back-to-basics-lye-safety-guide/");
 export const USU_BEESWAX = s("Utah State University Extension — Processing and using beeswax", "https://extension.usu.edu/beekeeping/research/processing-and-using-beeswax");
 export const CANDLESCIENCE_MELT = s("CandleScience — How to melt wax using a double boiler", "https://support.candlescience.com/en_us/how-to-melt-wax-using-a-double-boiler-r1JeMXG0Zx.md");
+
+// Ampliación con experiencia de usuarios (foros y servicios de extensión)
+export const SLASHGEAR_PS = s("SlashGear — The right (and wrong) ways to care for a portable power station", "https://www.slashgear.com/1893284/portable-power-station-care-lifespan/");
+export const PERMIES_ODORS = s("Permies community — Preventing odors in composting toilets", "https://permies.com/t/48250/Preventing-odors");
+export const SUSANA_FLIES = s("SuSanA forum — How to get rid of flies in a dual-chamber UDDT", "https://forum.susana.org/uddts-for-particular-situations-urine-diverting-dry-toilets/22443-how-to-get-rid-of-flies-in-dual-chamber-uddt");
+export const MSSTATE_VERMI = s("Mississippi State University Extension — Vermicomposting for the Mississippi gardener", "https://extension.msstate.edu/publications/vermicomposting-for-the-mississippi-gardener");
+export const GREENACTION_VERMI = s("Green Action Centre — Vermicompost troubleshooting", "https://greenactioncentre.ca/all-content/vermicompost-troubleshooting");
+export const UCIPM_GNATS = s("UC IPM — Gnats in your houseplants", "https://ucanr.edu/blog/pests-urban-landscape/article/gnats-your-houseplants");
+export const OKSTATE_GNATS = s("Oklahoma State Extension — Get control of fungus gnats", "https://extension.okstate.edu/programs/gardening/grow-gardening-columns/grow-columns-2022/jan-23-2022-fungus-gnats.html");
+export const GG_HOTROOTS = s("Greenhouse Grower — Hot weather: check plant roots and scout for disease", "https://www.greenhousegrower.com/production/hot-weather-means-its-time-to-check-plant-roots-and-scout-for-disease/");
+export const BRINSEA_POWER = s("Brinsea — What happens if the power goes off?", "https://www.brinsea.com/t-PowerOff.aspx");
+export const BYC_POWER = s("BackYardChickens community — I'm incubating: what do I do if the power goes out?", "https://www.backyardchickens.com/threads/im-incubating-what-do-i-do-if-the-power-goes-out.689897/page-2");
+export const PREMIER_NETFAQ = s("Premier1 Supplies — Electrified netting FAQ", "https://www.premier1supplies.com/img/product/pdf/NettingFAQsIT.pdf");
+export const OSU_MINERALS = s("Oregon State University Extension — Meeting mineral needs of livestock in mixed pastures", "https://extension.oregonstate.edu/animals-livestock/beef/how-meet-mineral-needs-livestock-mixed-pastures");
+export const MSSTATE_GOATMIN = s("Mississippi State University Extension — Mineral requirements in dairy and meat goat production", "https://extension.msstate.edu/publications/mineral-requirements-and-impact-dairy-and-meat-goat-production");
+export const HEARTH_SUMMER = s("Hearth.com community — Summer cooking stove", "https://www.hearth.com/talk/threads/summer-cooking-stove.198935");
+export const PERMIES_SUMMERCOOK = s("Permies community — Summer cooking with cookstoves", "https://permies.com/t/51010/Curious-Summer-cooking-rocket-cookstoves");

@@ -19,6 +19,8 @@ export const COOKING_FR: Body = {
 | Rapidité | Comme une cuisinière normale, une fois chaude | Lent : des heures |
 | Attention | Alimenter souvent le feu | Réorienter le four vers le soleil toutes les 1–2 heures |
 
+- **En été, la cuisinière à bois chauffe beaucoup trop la maison.** Beaucoup de propriétaires cuisinent ces mois-là dans une **cuisine d'été** (un porche ou un abri couvert et aéré) ou passent au four solaire. Si tu dois l'allumer, fais un **petit feu vif** avec du bois fin : il chauffe surtout au-dessus du foyer et retombe vite.
+
 ## 2. Cuisinière à bois : maîtriser le feu
 
 - **La zone la plus chaude** de la plaque est **au-dessus du foyer** ; plus on s'en éloigne, plus c'est doux. On cuisine en déplaçant les casseroles, pas en tournant un bouton.

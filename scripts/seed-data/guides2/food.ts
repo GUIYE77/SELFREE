@@ -207,6 +207,8 @@ export const INCUBATION_ES: Body = {
 - **Primero picotean** un agujero y pueden pasar **12–24 horas** hasta que salen. **No los ayudes** salvo casos claros: casi siempre se hace más daño que bien.
 - **Déjalos secar** en la incubadora unas horas; no necesitan comer ni beber las primeras 24 horas.
 
+- **Si se va la luz:** no abras la incubadora y tápala con mantas para que pierda calor despacio. En cortes de **un par de horas** los huevos casi siempre aguantan; muchos usuarios cuentan eclosiones normales, solo algo retrasadas. Pasarse de calor es más peligroso que quedarse corto. Tras un corte largo, sigue incubando y haz un miraje a los 4–6 días antes de descartar nada. Una [estación de energía portátil](/es/blog/energia-de-respaldo-para-cortes-de-luz) mantiene una incubadora pequeña durante horas.
+
 ## 6. Incubación seca
 
 Muchos usuarios incuban con **poca humedad (30–40 %)** hasta los últimos días y suben a unos 65 % al final. Funciona bien en climas húmedos. En climas muy secos puede quedarse corta: **la cámara de aire te dice si vas bien**; si crece demasiado, sube la humedad, y si crece poco, bájala.
@@ -276,6 +278,8 @@ export const INCUBATION_EN: Body = {
 - **Raise the humidity** and **don't open the lid** from day 18 (chickens) or 25 (ducks) until they hatch. Opening drops the humidity and the membranes dry and stick to the chick.
 - **First they pip** a hole, and it can take **12–24 hours** before they're out. **Don't help them** except in clear cases: it nearly always does more harm than good.
 - **Let them dry** in the incubator for a few hours; they need no food or water for the first 24 hours.
+
+- **If the power goes out:** don't open the incubator and cover it with blankets so it loses heat slowly. Through outages of **a couple of hours** the eggs almost always survive; many users report normal hatches, just a little late. Overheating is more dangerous than cooling. After a long outage, keep incubating and candle 4–6 days later before throwing anything away. A [portable power station](/en/blog/backup-power-for-outages) runs a small incubator for hours.
 
 ## 6. Dry incubation
 
@@ -354,6 +358,8 @@ Los técnicos coinciden: **una mala toma de tierra es la causa número uno de lo
 - **Revisa aislantes, empalmes y picas** después de tormentas y cada pocas semanas.
 - **Señaliza** el cercado si hay paso de personas.
 
+- **Malla eléctrica:** el fallo que más se repite es que el hilo más bajo se engancha en la pica metálica de algún poste y hace cortocircuito. Mantén la malla a **5 cm o más** de cualquier metal y revísala cada vez que la muevas. Y las cabras aprenden a saltarla: para ellas hace falta una valla más alta o varios hilos.
+
 ## 7. Comederos y bebederos
 
 - **El pienso atrae ratas,** y las ratas atraen depredadores. Usa **comederos con tapa** o de pedal y recógelos de noche si puedes.
@@ -425,6 +431,8 @@ Specialists agree: **poor grounding is the number-one cause of fences that don't
 - **Check insulators, joins and rods** after storms and every few weeks.
 - **Put up warning signs** if people walk past.
 
+- **Electric netting:** the most repeated fault is the bottom strand catching on a post's metal spike and shorting out. Keep the netting at least **5 cm** from anything metal and check it every time you move it. Goats also learn to jump it: they need a taller fence or several wires.
+
 ## 7. Feeders and drinkers
 
 - **Feed attracts rats,** and rats attract predators. Use **lidded or treadle feeders** and bring them in at night if you can.
@@ -473,6 +481,8 @@ export const GOATS_ES: Body = {
 | Agua | Limpia, siempre |
 | Pezuñas | Recortarlas cada pocas semanas o meses |
 | Veterinario | Uno que conozca cabras, antes de necesitarlo |
+
+- **Minerales de cabra, no de oveja:** las ovejas se intoxican con el cobre, así que los minerales para ovejas o «para todo el ganado» llevan poco o ninguno, y las cabras necesitan bastante más. Es de los errores que más citan los propietarios. Usa **minerales sueltos específicos para cabras** (les cuesta lamer los bloques) y, si tienes ovejas en el mismo sitio, pregunta al veterinario cómo dar cobre a cada especie.
 
 ## 4. El ordeño, con higiene
 
@@ -552,6 +562,8 @@ export const GOATS_EN: Body = {
 | Water | Clean, always |
 | Hooves | Trim every few weeks to months |
 | Vet | One who knows goats, before you need one |
+
+- **Goat minerals, not sheep minerals:** sheep are poisoned by copper, so sheep or "all livestock" minerals contain little or none, while goats need quite a lot more. It is one of the mistakes owners mention most. Use **loose minerals made for goats** (they struggle to lick blocks) and, if sheep share the space, ask your vet how to give each species its copper.
 
 ## 4. Milking hygienically
 

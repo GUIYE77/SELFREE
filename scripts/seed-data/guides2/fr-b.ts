@@ -51,6 +51,8 @@ Beaucoup de propriétaires ont les deux : le compost pour le volume, le lombrico
 - **Température :** ils se plaisent entre environ **15 et 25 °C**. Protège-les du soleil direct, du gel et des fortes chaleurs.
 - **À ne pas leur donner :** agrumes et oignon en quantité, viande, laitages, graisses et aliments salés.
 
+- **Moucherons et acariens :** utilisateurs et services de vulgarisation s'accordent à dire qu'ils viennent presque toujours d'une **suralimentation** ou de restes laissés à découvert. **Enfouis** les restes sous quelques centimètres de litière, couvre la surface d'une feuille de papier humide et **congèle** les épluchures de fruits deux jours avant de les ajouter : cela tue les œufs de moucherons et d'acariens qu'elles apportent.
+
 ## 6. Quand il est prêt et comment l'utiliser
 
 - **Prêt :** sombre, meuble, avec une **odeur de sous-bois** et sans restes reconnaissables.
@@ -97,6 +99,8 @@ export const SEEDS_FR: Body = {
 - **Chaleur par le dessous :** un **tapis chauffant** accélère la germination et aide à éviter la **fonte des semis**. Il sèche aussi le terreau plus vite : surveille l'arrosage.
 - **Lumière :** une fenêtre suffit rarement en hiver. Un **tube fluorescent ou une LED à quelques centimètres** des feuilles, 12–16 heures, avec quelques heures de nuit.
 - **Arrosage par le dessous :** pose la plaque dans une soucoupe d'eau et laisse remonter ; tu mouilles moins les feuilles et le collet.
+
+- **Sciarides (mouches du terreau) :** de minuscules mouches noires qui volettent au-dessus des plaques ; leurs larves vivent dans le terreau humide. Laisse sécher la surface entre deux arrosages, arrose par le dessous sans laisser d'eau dans la soucoupe et utilise des **pièges collants jaunes** pour les adultes. Beaucoup d'utilisateurs essaient la cannelle et d'autres remèdes maison, mais les techniciens insistent : ce qui marche vraiment, c'est d'arroser moins.
 
 ## 2. Quand semer
 
@@ -217,6 +221,9 @@ export const HYDRO_FR: Body = {
 - **Récipients opaques :** la lumière fait pousser des algues dans l'eau.
 - **Nettoie et désinfecte** le bac entre deux cultures.
 - **Racines saines :** blanches ou crème. Si elles brunissent et deviennent visqueuses, l'oxygène manque ou l'eau est trop chaude.
+
+- **La chaleur de l'été est le pire ennemi :** au-delà d'environ **22 °C** dans l'eau, l'oxygène baisse et des champignons racinaires (*Pythium*) apparaissent et font pourrir une laitue en quelques jours. Place le bac à l'ombre, utilise des récipients clairs mais opaques et, en plein été, choisis des variétés résistantes à la chaleur ou garde l'hydroponie pour l'automne.
+- **Couvre bien le bac :** en plus de freiner les algues, cela empêche les moustiques de pondre dans l'eau.
 
 ## 7. Erreurs les plus courantes
 
@@ -356,6 +363,8 @@ export const INCUBATION_FR: Body = {
 - **Ils percent d'abord un trou** et il peut se passer **12–24 heures** avant qu'ils sortent. **Ne les aide pas,** sauf cas évident : on fait presque toujours plus de mal que de bien.
 - **Laisse-les sécher** quelques heures dans la couveuse ; ils n'ont besoin ni de manger ni de boire les premières 24 heures.
 
+- **En cas de coupure de courant :** n'ouvre pas la couveuse et couvre-la de couvertures pour qu'elle perde sa chaleur lentement. Lors de coupures de **quelques heures,** les œufs tiennent presque toujours ; beaucoup d'utilisateurs rapportent des éclosions normales, juste un peu retardées. La surchauffe est plus dangereuse que le refroidissement. Après une longue coupure, continue l'incubation et mire les œufs 4–6 jours plus tard avant de jeter quoi que ce soit. Une [station d'énergie portable](/fr/blog/energie-de-secours-coupure-de-courant) alimente une petite couveuse pendant des heures.
+
 ## 6. Incubation sèche
 
 Beaucoup d'utilisateurs incubent avec **peu d'humidité (30–40 %)** jusqu'aux derniers jours et montent à environ 65 % à la fin. Cela marche bien en climat humide. En climat très sec, ce peut être insuffisant : **la chambre à air te dit si tu es dans le bon** ; si elle grandit trop, monte l'humidité, si elle grandit trop peu, baisse-la.
@@ -433,6 +442,8 @@ Les techniciens sont unanimes : **une mauvaise prise de terre est la cause numé
 - **Contrôle isolateurs, raccords et piquets** après les orages et toutes les quelques semaines.
 - **Signale** la clôture s'il y a passage de personnes.
 
+- **Filet électrifié :** le défaut le plus fréquent est le fil du bas qui s'accroche à la pointe métallique d'un piquet et fait court-circuit. Garde le filet à **5 cm ou plus** de tout métal et vérifie-le à chaque déplacement. Et les chèvres apprennent à le sauter : pour elles, il faut une clôture plus haute ou plusieurs fils.
+
 ## 7. Mangeoires et abreuvoirs
 
 - **L'aliment attire les rats,** et les rats attirent les prédateurs. Utilise des **mangeoires à couvercle** ou à pédale et rentre-les la nuit si possible.
@@ -481,6 +492,8 @@ export const GOATS_FR: Body = {
 | Eau | Propre, en permanence |
 | Onglons | À parer toutes les quelques semaines ou mois |
 | Vétérinaire | Un qui connaît les chèvres, avant d'en avoir besoin |
+
+- **Minéraux pour chèvres, pas pour moutons :** le cuivre est toxique pour les moutons, donc les minéraux pour ovins ou « toutes espèces » en contiennent peu ou pas, alors que les chèvres en ont besoin de bien plus. C'est l'une des erreurs que les propriétaires citent le plus. Utilise des **minéraux en vrac spécifiques aux chèvres** (elles ont du mal à lécher les blocs) et, si des moutons partagent l'espace, demande au vétérinaire comment donner le cuivre à chaque espèce.
 
 ## 4. La traite, en toute hygiène
 

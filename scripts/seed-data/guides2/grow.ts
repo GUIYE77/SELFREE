@@ -51,6 +51,8 @@ Muchos propietarios tienen los dos: compost para el volumen y vermicompost para 
 - **Temperatura:** les va bien entre unos **15 y 25 °C**. Protégelas del sol directo, de las heladas y del calor fuerte.
 - **Qué no darles:** cítricos y cebolla en cantidad, carne, lácteos, grasas y comida salada.
 
+- **Mosquitas de la fruta y ácaros:** los usuarios y los servicios de extensión coinciden en que casi siempre vienen de **sobrealimentar** o de dejar la comida a la vista. **Entierra** los restos bajo unos centímetros de lecho, cubre la superficie con una hoja de papel húmedo y **congela** las pieles de fruta un par de días antes de echarlas: así mueren los huevos de mosquitas y ácaros que traen.
+
 ## 6. Cuándo está listo y cómo usarlo
 
 - **Listo:** oscuro, suelto, con **olor a tierra de bosque** y sin restos reconocibles.
@@ -125,6 +127,8 @@ Many owners keep both: compost for volume and vermicompost for the most delicate
 - **Temperature:** they do well between about **59 and 77 °F (15–25 °C)**. Keep them out of direct sun, frost and strong heat.
 - **What not to feed:** lots of citrus and onion, meat, dairy, fat and salty food.
 
+- **Fruit flies and mites:** users and extension services agree they almost always come from **overfeeding** or leaving food exposed. **Bury** scraps under a few centimetres of bedding, lay a sheet of damp paper over the surface and **freeze** fruit peels for a couple of days before adding them: that kills the fly and mite eggs they carry.
+
 ## 6. When it's ready and how to use it
 
 - **Ready:** dark, crumbly, **smelling of forest soil**, with no recognisable scraps.
@@ -171,6 +175,8 @@ export const SEEDS_ES: Body = {
 - **Calor desde abajo:** una **manta térmica** acelera la germinación y ayuda a evitar la **podredumbre de las plántulas** (*damping off*). Seca el sustrato más rápido: vigila el riego.
 - **Luz:** una ventana casi nunca basta en invierno. Un **fluorescente o LED a pocos centímetros** de las hojas, 12–16 horas, con algunas horas de oscuridad por la noche.
 - **Riego desde abajo:** pon la bandeja en un plato con agua y deja que suba; mojas menos las hojas y el cuello de la planta.
+
+- **Mosquitas del sustrato:** moscas negras diminutas que revolotean sobre las bandejas; sus larvas viven en el sustrato húmedo. Deja que la superficie se seque entre riegos, riega desde abajo sin dejar agua en el plato y pon **trampas adhesivas amarillas** para los adultos. Muchos usuarios prueban canela y otros remedios caseros, pero los técnicos insisten en que lo que de verdad funciona es regar menos.
 
 ## 2. Cuándo sembrar
 
@@ -256,6 +262,8 @@ export const SEEDS_EN: Body = {
 - **Bottom heat:** a **heat mat** speeds germination and helps prevent **damping off**. It dries the mix faster: watch watering.
 - **Light:** a window is rarely enough in winter. A **fluorescent or LED light a few inches** above the leaves, 12–16 hours, with some hours of darkness at night.
 - **Water from below:** set the tray in a dish of water and let it wick up; leaves and stems stay drier.
+
+- **Fungus gnats:** tiny black flies hovering over the trays; their larvae live in wet mix. Let the surface dry between waterings, water from below without leaving water in the saucer and use **yellow sticky traps** for the adults. Many users try cinnamon and other home remedies, but extension specialists insist that what really works is watering less.
 
 ## 2. When to sow
 
@@ -377,6 +385,9 @@ export const HYDRO_ES: Body = {
 - **Limpia y desinfecta** el depósito entre cultivos.
 - **Raíces sanas:** blancas o crema. Si se ponen marrones y viscosas, falta oxígeno o el agua está demasiado caliente.
 
+- **El calor del verano es el mayor enemigo:** con el agua por encima de unos **22 °C** baja el oxígeno y aparecen hongos de raíz (*Pythium*) que pudren una lechuga en pocos días. Pon el depósito a la sombra, usa recipientes de color claro pero opacos y, en pleno verano, elige variedades resistentes al calor o deja la hidroponía para otoño.
+- **Tapa bien el depósito:** además de frenar las algas, impide que los mosquitos pongan huevos en el agua.
+
 ## 7. Errores más comunes
 
 - **Rellenar el Kratky hasta arriba** y ahogar las raíces.
@@ -445,6 +456,9 @@ export const HYDRO_EN: Body = {
 - **Opaque containers:** light makes algae grow in the water.
 - **Clean and disinfect** the tank between crops.
 - **Healthy roots** are white or cream. If they turn brown and slimy, they lack oxygen or the water is too warm.
+
+- **Summer heat is the biggest enemy:** once the water goes above about **22 °C**, oxygen drops and root fungi (*Pythium*) appear that can rot a lettuce in a few days. Keep the reservoir in the shade, use light-coloured but opaque containers and, in midsummer, choose heat-tolerant varieties or save hydroponics for autumn.
+- **Cover the reservoir well:** besides slowing algae, it stops mosquitoes laying eggs in the water.
 
 ## 7. Most common mistakes
 

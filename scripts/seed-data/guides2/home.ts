@@ -19,6 +19,8 @@ export const COOKING_ES: Body = {
 | Velocidad | Como una cocina normal, una vez caliente | Lento: horas |
 | Atención | Alimentar el fuego a menudo | Mover el horno hacia el sol cada 1–2 horas |
 
+- **En verano, la cocina de leña da demasiado calor dentro de casa.** Muchos propietarios cocinan esos meses en una **cocina de verano** (un porche o un cobertizo cubierto y ventilado) o pasan al horno solar. Si tienes que encenderla, haz un fuego **pequeño y vivo** con leña fina: calienta sobre todo encima del hogar y se apaga pronto.
+
 ## 2. Cocina de leña: controlar el fuego
 
 - **La zona más caliente** de la placa está **encima del hogar**; cuanto más lejos, más suave. Se cocina moviendo las ollas, no girando un mando.
@@ -90,6 +92,8 @@ export const COOKING_EN: Body = {
 | Heats the house | Yes (too much in summer) | No |
 | Speed | Like a normal cooker, once hot | Slow: hours |
 | Attention | Feed the fire often | Turn the oven to the sun every 1–2 hours |
+
+- **In summer, a wood cookstove makes the house far too hot.** Many owners cook those months in a **summer kitchen** (a covered, ventilated porch or shed) or switch to the solar oven. If you must light it, make a **small, lively fire** with thin wood: it heats mainly above the firebox and dies down quickly.
 
 ## 2. Wood cookstove: controlling the fire
 

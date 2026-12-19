@@ -51,6 +51,8 @@ Viele Besitzer haben beides: Kompost für die Menge und Wurmkompost für das Fei
 - **Temperatur:** am wohlsten zwischen etwa **15 und 25 °C**. Vor direkter Sonne, Frost und Hitze schützen.
 - **Nicht füttern:** viel Zitrus und Zwiebel, Fleisch, Milchprodukte, Fett und Salziges.
 
+- **Fruchtfliegen und Milben:** Nutzer und Beratungsdienste sind sich einig, dass sie fast immer von **Überfütterung** oder offen liegenden Resten kommen. Reste ein paar Zentimeter tief in die Einstreu **eingraben**, die Oberfläche mit einem feuchten Blatt Papier abdecken und Obstschalen vorher ein paar Tage **einfrieren**: so sterben die Fliegen- und Milbeneier, die sie mitbringen.
+
 ## 6. Wann er fertig ist und wie man ihn nutzt
 
 - **Fertig:** dunkel, krümelig, **riecht nach Waldboden**, keine erkennbaren Reste.
@@ -97,6 +99,8 @@ export const SEEDS_DE: Body = {
 - **Wärme von unten:** Eine **Heizmatte** beschleunigt die Keimung und hilft gegen die **Umfallkrankheit**. Sie trocknet das Substrat schneller aus: aufs Gießen achten.
 - **Licht:** Ein Fenster reicht im Winter selten. Eine **Leuchtstoff- oder LED-Lampe wenige Zentimeter** über den Blättern, 12–16 Stunden, mit einigen Stunden Dunkelheit nachts.
 - **Von unten gießen:** Die Schale in eine Wasserschale stellen und aufsaugen lassen.
+
+- **Trauermücken:** winzige schwarze Fliegen über den Anzuchtschalen; ihre Larven leben im nassen Substrat. Lass die Oberfläche zwischen den Wassergaben abtrocknen, gieße von unten, ohne Wasser im Untersetzer stehen zu lassen, und hänge **gelbe Klebetafeln** für die erwachsenen Mücken auf. Viele Nutzer probieren Zimt und andere Hausmittel, doch Fachleute betonen: Was wirklich hilft, ist weniger gießen.
 
 ## 2. Wann säen
 
@@ -217,6 +221,9 @@ export const HYDRO_DE: Body = {
 - **Lichtdichte Behälter:** Licht lässt Algen im Wasser wachsen.
 - **Tank zwischen den Kulturen** reinigen und desinfizieren.
 - **Gesunde Wurzeln** sind weiß oder cremefarben. Werden sie braun und schleimig, fehlt Sauerstoff oder das Wasser ist zu warm.
+
+- **Sommerhitze ist der größte Feind:** Steigt das Wasser über etwa **22 °C**, sinkt der Sauerstoff und Wurzelpilze (*Pythium*) tauchen auf, die einen Salat in wenigen Tagen faulen lassen. Stell den Behälter in den Schatten, nimm helle, aber lichtdichte Gefäße und wähle im Hochsommer hitzetolerante Sorten oder verschiebe die Hydroponik auf den Herbst.
+- **Behälter gut abdecken:** Das bremst Algen und verhindert, dass Mücken ihre Eier ins Wasser legen.
 
 ## 7. Häufigste Fehler
 
@@ -356,6 +363,8 @@ export const INCUBATION_DE: Body = {
 - **Erst picken sie ein Loch,** und es kann **12–24 Stunden** dauern, bis sie draußen sind. **Nicht helfen** außer in klaren Fällen: Es schadet fast immer mehr.
 - **Abtrocknen lassen** im Brüter für ein paar Stunden; in den ersten 24 Stunden brauchen sie weder Futter noch Wasser.
 
+- **Bei Stromausfall:** den Brutapparat nicht öffnen und mit Decken abdecken, damit er langsam auskühlt. Ausfälle von **ein paar Stunden** überstehen die Eier fast immer; viele Nutzer berichten von normalen, nur etwas verspäteten Schlupfen. Überhitzung ist gefährlicher als Abkühlung. Nach einem langen Ausfall weiterbrüten und nach 4–6 Tagen schieren, bevor du etwas aussortierst. Eine [Powerstation](/de/blog/notstrom-bei-stromausfall) betreibt einen kleinen Brutapparat stundenlang.
+
 ## 6. Trockenbrut
 
 Viele Nutzer brüten mit **niedriger Feuchte (30–40 %)** bis kurz vor dem Schlupf und erhöhen dann auf etwa 65 %. In feuchtem Klima klappt das gut. In sehr trockenem kann es zu wenig sein: **Die Luftblase zeigt, ob du richtig liegst**; wird sie zu groß, Feuchte erhöhen, bleibt sie klein, senken.
@@ -433,6 +442,8 @@ Fachleute sind sich einig: **Schlechte Erdung ist die Ursache Nummer eins für Z
 - **Isolatoren, Verbindungen und Erdstäbe** nach Unwettern und alle paar Wochen prüfen.
 - **Warnschilder** anbringen, wenn Menschen vorbeigehen.
 
+- **Elektronetz:** Der häufigste Fehler ist, dass sich die unterste Litze am Metalldorn eines Pfahls verfängt und einen Kurzschluss macht. Halte das Netz mindestens **5 cm** von allem Metallischen fern und kontrolliere es nach jedem Umsetzen. Ziegen lernen zudem, darüberzuspringen: Für sie braucht es einen höheren Zaun oder mehrere Drähte.
+
 ## 7. Futter- und Wasserspender
 
 - **Futter lockt Ratten an,** und Ratten locken Raubtiere an. **Futterautomaten mit Deckel** oder Trittplatte verwenden und nachts möglichst hereinholen.
@@ -481,6 +492,8 @@ export const GOATS_DE: Body = {
 | Wasser | Sauber, immer |
 | Klauen | Alle paar Wochen bis Monate schneiden |
 | Tierarzt | Einer, der Ziegen kennt, bevor du ihn brauchst |
+
+- **Ziegenmineral, kein Schafmineral:** Schafe vertragen Kupfer schlecht, deshalb enthält Mineralfutter für Schafe oder „für alle Wiederkäuer“ wenig oder keins, während Ziegen deutlich mehr brauchen. Halter nennen das als einen der häufigsten Fehler. Nimm **loses Mineralfutter speziell für Ziegen** (Lecksteine fallen ihnen schwer) und frag bei gemeinsamer Haltung mit Schafen den Tierarzt, wie jede Art ihr Kupfer bekommt.
 
 ## 4. Hygienisch melken
 

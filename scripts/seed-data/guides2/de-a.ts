@@ -34,6 +34,8 @@ Die Rechnung ist einfach: **Stunden ≈ nutzbare Kapazität (Wh) ÷ durchschnitt
 - **Ausgangsleistung:** Achte auch auf die **Watt**, die sie liefert. Ein Kühlschrankkompressor oder eine Pumpe läuft mit dem 2- bis 3-Fachen des normalen Verbrauchs an.
 - **Teste sie, bevor du sie brauchst:** Nutzer empfehlen einen Probelauf über eine Nacht mit angeschlossenem Kühlschrank.
 
+- **Einsatzbereit halten:** bei **50–80 %** Ladung lagern und alle paar Monate prüfen; sie verliert auch ungenutzt jeden Monat ein paar Prozent. Soll der Kühlschrank bei Stromausfall von selbst weiterlaufen, achte auf eine **USV-Funktion** mit angegebener Umschaltzeit: Laden während des Betriebs (Pass-Through) ist nicht dasselbe.
+
 ## 3. Mit der Sonne nachladen
 
 - Ein **faltbares 200-W-Modul** liefert an einem klaren Tag etwa **600–1.000 Wh**; bei Wolken deutlich weniger.
@@ -240,6 +242,9 @@ export const SANITATION_DE: Body = {
 - **Streumaterial:** Nach jeder Benutzung mit feinem Sägemehl, Kokosfaser o. Ä. abdecken. **Riecht es, mehr nehmen.** Grobe Späne decken schlecht ab.
 - **Belüftung:** Ein kleiner Lüfter oder ein Entlüftungsrohr bis übers Dach hält das Bad geruchsfrei.
 - **Urin:** Verdünnt (1 Teil auf 10 Teile Wasser) ist er ein guter Dünger für Pflanzen, die nicht roh gegessen werden; sonst in eine Versickerung.
+
+- **Fliegen:** die häufigste Klage von Besitzern, vor allem bei Sommerhitze. Fast immer stecken **zu viel Feuchtigkeit** oder **schlecht abgedeckte** Hinterlassenschaften dahinter: mit feinem Material abdecken (grobe Späne oder ganze Blätter lassen Lücken), Urin trennen und ein Insektengitter an den Lüftungsauslass setzen. Eine Klebefalle in der Nähe hilft, den Kreislauf zu unterbrechen.
+- **Der Urinabscheider** setzt sich mit der Zeit durch Urinablagerungen zu: ab und zu ein Schuss Essig oder Zitronensäure hält ihn frei.
 
 ## 3. Zeit macht es sicher
 

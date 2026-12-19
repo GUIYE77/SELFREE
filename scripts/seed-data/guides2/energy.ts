@@ -34,6 +34,8 @@ La cuenta es sencilla: **horas ≈ capacidad útil (Wh) ÷ consumo medio (W)**.
 - **Potencia de salida:** fíjate también en los **vatios** que entrega. Un compresor de nevera o una bomba arrancan con un pico de 2 a 3 veces su consumo normal.
 - **Pruébala antes de necesitarla:** los usuarios recomiendan hacer un simulacro de una noche con la nevera conectada para saber de verdad cuánto dura.
 
+- **Mantenla lista:** guárdala con un **50–80 %** de carga y revísala cada pocos meses; pierde unos puntos al mes aunque no la uses. Si quieres que la nevera siga funcionando sola cuando se va la luz, comprueba que el modelo tiene **función SAI (UPS)** con un tiempo de conmutación indicado: cargar mientras alimenta aparatos («carga pasante») no es lo mismo.
+
 ## 3. Recargar con el sol
 
 - Un **panel plegable de 200 W** da, en un día despejado, del orden de **600–1.000 Wh**; con nubes, bastante menos.
@@ -116,6 +118,8 @@ The sum is simple: **hours ≈ usable capacity (Wh) ÷ average draw (W)**.
 - **Example:** a 1,024 Wh unit runs a standard fridge for about **7 hours** continuously. Because the fridge cycles on and off, in practice it covers quite a bit more if you keep the door shut.
 - **Output power:** check the **watts** it can deliver too. A fridge compressor or a pump starts with a surge of 2–3 times its running draw.
 - **Test it before you need it:** owners recommend a one-night trial with the fridge plugged in to learn how long it really lasts.
+
+- **Keep it ready:** store it at **50–80 %** charge and check it every few months; it loses a few percent a month even when unused. If you want the fridge to keep running on its own when the power goes, check that the model has a **UPS function** with a stated switchover time: charging while powering devices (pass-through) is not the same thing.
 
 ## 3. Recharging from the sun
 
