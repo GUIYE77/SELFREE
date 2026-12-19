@@ -7,12 +7,12 @@ const SOCIAL: Record<"es" | "en", Partial<Record<SocialNetwork, string>>> = {
   es: {
     instagram: "https://www.instagram.com/selfree.es/",
     tiktok: "https://www.tiktok.com/@selfree.esp",
-    youtube: "https://www.youtube.com/channel/UCQcU9OGaNtKprgY7ba1La4Q",
+    youtube: "https://www.youtube.com/@selfree_espa%C3%B1ol",
   },
   en: {
     instagram: "https://www.instagram.com/selfreelife/",
     tiktok: "https://www.tiktok.com/@selfreelife",
-    youtube: process.env.SOCIAL_YOUTUBE_EN || undefined,
+    youtube: "https://www.youtube.com/@Selfreelife",
   },
 };
 
