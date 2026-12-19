@@ -9,6 +9,7 @@
  */
 import type { Locale } from "./i18n/config";
 
+import { EXTRA_PICKS, EXTRA_SEARCHES, SHARED_PICKS, US_ONLY_PICKS } from "./amazon-extra";
 export type Market = "ES" | "US" | "CA" | "UK" | "AU" | "IE" | "DE" | "FR";
 export const MARKETS: Record<Market, { host: string; tagEnv: string }> = {
   ES: { host: "www.amazon.es", tagEnv: "AMAZON_ASSOCIATE_TAG_ES" },
@@ -314,6 +315,14 @@ for (const [slug, rows] of Object.entries(DE_FR_PICKS)) {
   q: { FR: "bocaux Le Parfait Super" },
 });
 
+/** Extended catalogue: searches, sourced models and existing models that fit the new products. */
+Object.assign(AMAZON_SEARCHES, EXTRA_SEARCHES);
+for (const [slug, picks] of Object.entries(EXTRA_PICKS)) (AMAZON_PICKS[slug] ??= []).push(...picks);
+for (const [slug, from, needle] of SHARED_PICKS) {
+  const m = AMAZON_PICKS[from]?.find((x) => x.name.en.includes(needle));
+  if (m) (AMAZON_PICKS[slug] ??= []).push(m);
+}
+
 /**
  * Ireland: same plugs, voltage and everyday English as the UK, so it uses the UK search terms
  * and the UK selection of models (amazon.ie's catalogue is smaller: the search shows what's there).
@@ -364,6 +373,7 @@ const CANADA_PICKS: Record<string, ModelPick[]> = {
   ],
 };
 for (const [slug, picks] of Object.entries(CANADA_PICKS)) (AMAZON_PICKS[slug] ??= []).push(...picks);
+for (const slug of US_ONLY_PICKS) for (const m of AMAZON_PICKS[slug] ?? []) delete m.q.CA;
 
 export const searchesFor = (slug: string, market: Market) =>
   (AMAZON_SEARCHES[slug] ?? []).map((s, i) => ({ ...s, i })).filter((s) => s.q[market]);

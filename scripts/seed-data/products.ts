@@ -3,6 +3,8 @@
  * precio, valoraciones ni disponibilidad: esos datos se añaden desde el panel o
  * mediante integraciones de afiliación (ver docs/INTEGRATIONS.md).
  */
+import { EXTRA_PRODUCTS } from "./products-extra";
+
 type Seed = {
   slug: string; area: "energy" | "water" | "food" | "housing"; kind: string; featured?: boolean;
   es: { name: string; desc: string; features: string[]; pros: string[]; cons: string[] };
@@ -115,4 +117,5 @@ export const SEED_PRODUCTS: Seed[] = [
     es: { name: "Kit de herramientas de mantenimiento", desc: "Taladro, multímetro, llaves, sierra y material de fontanería para resolver reparaciones por tu cuenta.", features: ["Herramientas manuales y eléctricas", "Multímetro para instalaciones solares", "Organización y almacenamiento"], pros: ["Menos dependencia de servicios externos", "Reparaciones rápidas"], cons: ["Ciertas instalaciones requieren profesional habilitado"] },
     en: { name: "Maintenance toolkit", desc: "Drill, multimeter, spanners, saw and plumbing supplies to handle repairs yourself.", features: ["Hand and power tools", "Multimeter for solar systems", "Organised storage"], pros: ["Less reliance on outside services", "Quick repairs"], cons: ["Some installations legally require a licensed professional"] },
   },
+  ...EXTRA_PRODUCTS,
 ];

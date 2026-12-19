@@ -2,6 +2,8 @@
  * German and French texts for the generic product sheets (the database keeps Spanish and English,
  * editable from the admin panel). A product missing here is shown in English.
  */
+import { PRODUCT_I18N_EXTRA } from "./products-i18n-extra";
+
 type T = { name: string; desc: string; features: string[]; pros: string[]; cons: string[] };
 
 export const PRODUCT_I18N: Record<string, { de: T; fr: T }> = {
@@ -90,3 +92,5 @@ export const PRODUCT_I18N: Record<string, { de: T; fr: T }> = {
     fr: { name: "Trousse d’outils d’entretien", desc: "Perceuse, multimètre, clés, scie et fournitures de plomberie pour faire vos réparations vous-même.", features: ["Outils à main et électroportatifs", "Multimètre pour les installations solaires", "Rangement organisé"], pros: ["Moins de dépendance aux services extérieurs", "Réparations rapides"], cons: ["Certaines installations doivent être réalisées par un professionnel agréé"] },
   },
 };
+
+Object.assign(PRODUCT_I18N, PRODUCT_I18N_EXTRA);

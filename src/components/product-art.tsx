@@ -2,6 +2,8 @@
  * One illustration per product type, in the brand's flat style (same 400×260 frame as the area art).
  * These are drawings, not photos of a specific model: a licensed photo set in the admin panel replaces them.
  */
+import { makeExtraArt } from "./product-art-extra";
+
 const C = {
   forest: "#183d32",
   leaf: "#5b8c65",
@@ -764,6 +766,7 @@ const ART: Record<string, Art> = {
 };
 
 ART.beekeeping = ART.beehive;
+Object.assign(ART, makeExtraArt({ C, ground, sun }));
 
 export function hasProductArt(kind: string) {
   return kind in ART;
