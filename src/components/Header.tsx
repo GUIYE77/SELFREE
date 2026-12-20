@@ -7,9 +7,17 @@ import { LOCALE_META, path, translatePath, type Locale } from "@/lib/i18n/config
 import type { Dictionary } from "@/lib/i18n";
 import { AreaIcon } from "./illustrations";
 import CountrySwitch from "./CountrySwitch";
+import SocialIcons from "./SocialIcons";
 import type { Market } from "@/lib/amazon";
 
 const AREAS = ["energy", "water", "food", "housing"] as const;
+// Color de cada área en el menú móvil, con los tonos de la marca.
+const AREA_TONE: Record<(typeof AREAS)[number], string> = {
+  energy: "bg-sun/25 text-sun",
+  water: "bg-water/25 text-[#8cc8ea]",
+  food: "bg-leaf/35 text-leaf-300",
+  housing: "bg-sand/15 text-sand",
+};
 
 export default function Header({ lang, nav, areas, markets }: { lang: Locale; nav: Dictionary["nav"]; areas: Dictionary["areas"]; markets: Market[] }) {
   const pathname = usePathname() ?? `/${lang}`;
@@ -26,10 +34,10 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
     }
   };
   const links = [
-    { href: path(lang, "calculator"), label: nav.calculator },
-    { href: path(lang, "products"), label: nav.products },
-    { href: path(lang, "companies"), label: nav.companies },
-    { href: path(lang, "blog"), label: nav.blog },
+    { href: path(lang, "calculator"), label: nav.calculator, icon: "calculator" as const },
+    { href: path(lang, "products"), label: nav.products, icon: "products" as const },
+    { href: path(lang, "companies"), label: nav.companies, icon: "companies" as const },
+    { href: path(lang, "blog"), label: nav.blog, icon: "guides" as const },
   ];
   const areaLinks = AREAS.map((a) => ({ area: a, href: path(lang, `hub/${a}`), label: areas[a].short }));
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
@@ -91,20 +99,77 @@ export default function Header({ lang, nav, areas, markets }: { lang: Locale; na
       </div>
 
       {open && (
-        <div className="border-t border-sand/15 bg-forest lg:hidden">
-          <nav className="container-x flex flex-col gap-1 py-4" onClick={() => setOpen(false)} aria-label={nav.menu}>
-            {[...links, ...areaLinks, { href: path(lang, "for-companies"), label: nav.forCompanies }].map((l) => (
-              <Link key={l.href} href={l.href} className="lift-sm rounded-md px-3 py-3 font-display text-[18px] font-semibold text-sand hover:bg-sand/10">
-                {l.label}
-              </Link>
-            ))}
-            <div className="mt-3 flex flex-col items-start gap-3">
+        <div className="menu-drop max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-sand/15 bg-forest lg:hidden">
+          <nav className="container-x flex flex-col gap-6 pb-7 pt-5" onClick={() => setOpen(false)} aria-label={nav.menu}>
+            {/* Las cuatro áreas, como fichas con su icono */}
+            <section>
+              <h2 className="font-display text-[15px] text-sand/60">{nav.areas}</h2>
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
+                {areaLinks.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    aria-current={isActive(l.href) ? "page" : undefined}
+                    className={`lift-sm flex items-center gap-3 rounded-2xl p-3 ring-1 transition-colors ${isActive(l.href) ? "bg-sand text-forest ring-sand" : "bg-sand/[0.06] text-sand ring-sand/15 hover:bg-sand/10"}`}
+                  >
+                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${isActive(l.href) ? "bg-forest text-sand" : AREA_TONE[l.area]}`}>
+                      <AreaIcon area={l.area} className="h-[22px] w-[22px]" />
+                    </span>
+                    <span className="font-display text-[17px] leading-tight">{l.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* Secciones principales */}
+            <ul className="overflow-hidden rounded-2xl bg-sand/[0.06] ring-1 ring-sand/15">
+              {links.map((l) => (
+                <li key={l.href} className="border-b border-sand/10 last:border-b-0">
+                  <Link
+                    href={l.href}
+                    aria-current={isActive(l.href) ? "page" : undefined}
+                    className={`flex min-h-14 items-center gap-3.5 px-4 py-3 font-display text-[18px] transition-colors ${isActive(l.href) ? "bg-sand/15 text-sand" : "text-sand/90 hover:bg-sand/10 hover:text-sand"}`}
+                  >
+                    <MenuGlyph name={l.icon} />
+                    <span className="flex-1">{l.label}</span>
+                    {isActive(l.href) ? (
+                      <span className="h-2 w-2 rounded-full bg-leaf-300" aria-hidden />
+                    ) : (
+                      <svg viewBox="0 0 12 12" className="h-3.5 w-3.5 text-sand/40" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                        <path d="M4.5 2.5 8 6l-3.5 3.5" />
+                      </svg>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {/* Para empresas, con el dorado de la marca */}
+            <Link
+              href={path(lang, "for-companies")}
+              className="lift-sm flex items-center gap-3.5 rounded-2xl bg-sun/15 px-4 py-3.5 ring-1 ring-sun/40 transition-colors hover:bg-sun/20"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-sun text-forest">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+                </svg>
+              </span>
+              <span className="flex-1 font-display text-[18px] text-sand">{nav.forCompanies}</span>
+              <svg viewBox="0 0 12 12" className="h-3.5 w-3.5 text-sun" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                <path d="M4.5 2.5 8 6l-3.5 3.5" />
+              </svg>
+            </Link>
+
+            <Link href={path(lang, "calculator")} className="btn-light w-full justify-center">
+              {nav.cta}
+            </Link>
+
+            <div className="flex items-center justify-between gap-4 border-t border-sand/15 pt-5">
               <div onClick={(e) => e.stopPropagation()}>
                 <LangSwitch lang={lang} pathname={pathname} label={nav.language} />
               </div>
-              <Link href={path(lang, "calculator")} className="btn-light w-full justify-center">
-                {nav.cta}
-              </Link>
+              <SocialIcons lang={lang} className="" />
             </div>
           </nav>
         </div>
@@ -150,5 +215,36 @@ function LangSwitch({ lang, pathname, label }: { lang: Locale; pathname: string;
         </a>
       ))}
     </div>
+  );
+}
+
+function MenuGlyph({ name }: { name: "calculator" | "products" | "companies" | "guides" }) {
+  const common = { viewBox: "0 0 24 24", className: "h-[22px] w-[22px] shrink-0 text-leaf-300", fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "calculator")
+    return (
+      <svg {...common}>
+        <rect x="5" y="3" width="14" height="18" rx="2.5" />
+        <path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15v2.5" />
+      </svg>
+    );
+  if (name === "products")
+    return (
+      <svg {...common}>
+        <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" />
+        <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+      </svg>
+    );
+  if (name === "companies")
+    return (
+      <svg {...common}>
+        <path d="M4 21V8l6-3v16M10 21V3l10 4v14M3 21h18" />
+        <path d="M13.5 9h3M13.5 13h3M13.5 17h3" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22.5v-17Z" />
+      <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2.5v-17Z" />
+    </svg>
   );
 }

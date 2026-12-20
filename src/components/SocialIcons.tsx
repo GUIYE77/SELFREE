@@ -24,13 +24,13 @@ function Glyph({ network }: { network: SocialNetwork }) {
 }
 
 /** Iconos de Instagram, TikTok y YouTube; llevan a las cuentas del idioma de la página. */
-export default function SocialIcons({ lang, label }: { lang: Locale; label: string }) {
+export default function SocialIcons({ lang, label, className = "mt-6" }: { lang: Locale; label?: string; className?: string }) {
   const links = socialLinks(lang);
   if (!links.length) return null;
   return (
-    <div className="mt-6">
-      <p className="text-[13px] font-semibold text-sand/60">{label}</p>
-      <ul className="mt-2.5 flex gap-2.5">
+    <div className={className}>
+      {label && <p className="text-[13px] font-semibold text-sand/60">{label}</p>}
+      <ul className={`flex gap-2.5 ${label ? "mt-2.5" : ""}`}>
         {links.map(({ network, href }) => (
           <li key={network}>
             <a
