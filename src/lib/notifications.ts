@@ -146,3 +146,90 @@ export async function notifyCompanyApplication(a: ApplicationSummary) {
   });
   return sendEmail(NOTIFY_EMAIL, `Selfree · Empresa: ${a.companyName} (${plan})`, text, a.email, html);
 }
+
+// ── Boletín ─────────────────────────────────────────────────────────────
+export type SubscriberSummary = { email: string; lang: string; interest?: string | null; token: string };
+
+const LANG_NAME: Record<string, string> = { es: "Español", en: "Inglés", de: "Alemán", fr: "Francés" };
+
+/** Aviso al buzón de Selfree con cada nueva suscripción. */
+export async function notifyNewSubscriber(s: SubscriberSummary) {
+  const { html, text } = renderEmail({
+    preheader: `${s.email} · ${LANG_NAME[s.lang] ?? s.lang}`,
+    kicker: "Nuevo suscriptor",
+    title: "Alguien se ha suscrito al boletín",
+    intro: `Recibido el ${when()}.`,
+    sections: [{ title: "Suscriptor", rows: [["Email", s.email], ["Idioma", LANG_NAME[s.lang] ?? s.lang], ["Desde", s.interest && s.interest !== "newsletter" ? s.interest : "Formulario del boletín"]] }],
+    note: "Dio su consentimiento expreso para recibir el boletín. Ya le hemos enviado el correo de bienvenida.",
+  });
+  return sendEmail(NOTIFY_EMAIL, `Selfree · Nuevo suscriptor: ${s.email}`, text, s.email, html);
+}
+
+const WELCOME: Record<string, { subject: string; kicker: string; title: string; intro: string; items: [string, string][]; cta: string; footer: string; unsub: string; listTitle: string; tagline: string }> = {
+  es: {
+    subject: "Bienvenido a Selfree",
+    kicker: "Boletín de Selfree",
+    title: "Ya estás suscrito",
+    intro: "Gracias por apuntarte. Una vez al mes te enviaremos guías prácticas para depender menos del sistema: energía, agua, huerto, animales y casa. Sin spam.",
+    listTitle: "Para empezar",
+    items: [["Guías", "Paso a paso, sin teoría de relleno"], ["Calculadoras", "Placas y baterías, huevos, agua y siembra"], ["Productos", "Qué mirar antes de comprar"]],
+    cta: "Ver las guías",
+    footer: "Recibes este correo porque te suscribiste al boletín en selfreelife.com.",
+    unsub: "Darme de baja",
+    tagline: "Vive libre. Sé autosuficiente.",
+  },
+  en: {
+    subject: "Welcome to Selfree",
+    kicker: "Selfree newsletter",
+    title: "You're subscribed",
+    intro: "Thanks for signing up. Once a month we'll send you practical guides to rely less on the system: energy, water, gardening, animals and home. No spam.",
+    listTitle: "To get started",
+    items: [["Guides", "Step by step, no filler"], ["Calculators", "Solar and batteries, eggs, water and planting"], ["Products", "What to check before you buy"]],
+    cta: "Read the guides",
+    footer: "You're receiving this because you subscribed to the newsletter at selfreelife.com.",
+    unsub: "Unsubscribe",
+    tagline: "Live freely. Be self-sufficient.",
+  },
+  de: {
+    subject: "Willkommen bei Selfree",
+    kicker: "Selfree-Newsletter",
+    title: "Du bist angemeldet",
+    intro: "Danke für deine Anmeldung. Einmal im Monat schicken wir dir praktische Ratgeber, um unabhängiger zu leben: Energie, Wasser, Garten, Tiere und Haus. Kein Spam.",
+    listTitle: "Zum Einstieg",
+    items: [["Ratgeber", "Schritt für Schritt, ohne Füllstoff"], ["Rechner", "Solar und Batterien, Eier, Wasser und Aussaat"], ["Produkte", "Worauf du vor dem Kauf achten solltest"]],
+    cta: "Zu den Ratgebern",
+    footer: "Du erhältst diese E-Mail, weil du den Newsletter auf selfreelife.com abonniert hast.",
+    unsub: "Abmelden",
+    tagline: "Frei leben. Selbst versorgen.",
+  },
+  fr: {
+    subject: "Bienvenue chez Selfree",
+    kicker: "Newsletter Selfree",
+    title: "Vous êtes inscrit",
+    intro: "Merci de votre inscription. Une fois par mois, nous vous enverrons des guides pratiques pour moins dépendre du système : énergie, eau, potager, animaux et maison. Sans spam.",
+    listTitle: "Pour commencer",
+    items: [["Guides", "Pas à pas, sans remplissage"], ["Calculateurs", "Solaire et batteries, œufs, eau et semis"], ["Produits", "Ce qu'il faut vérifier avant d'acheter"]],
+    cta: "Voir les guides",
+    footer: "Vous recevez cet e-mail car vous vous êtes inscrit à la newsletter sur selfreelife.com.",
+    unsub: "Se désinscrire",
+    tagline: "Vivre libre. Être autonome.",
+  },
+};
+
+/** Correo de bienvenida al suscriptor, en su idioma, con enlace de baja. */
+export async function sendWelcome(s: SubscriberSummary, guidesPath: string) {
+  const w = WELCOME[s.lang] ?? WELCOME.en;
+  const { html, text } = renderEmail({
+    lang: s.lang,
+    preheader: w.intro.slice(0, 90),
+    kicker: w.kicker,
+    title: w.title,
+    intro: w.intro,
+    sections: [{ title: w.listTitle, rows: w.items }],
+    action: { label: w.cta, href: `${SITE_URL}${guidesPath}` },
+    footer: w.footer,
+    tagline: w.tagline,
+    unsubscribe: { label: w.unsub, href: `${SITE_URL}/api/unsubscribe?t=${encodeURIComponent(s.token)}` },
+  });
+  return sendEmail(s.email, w.subject, text, NOTIFY_EMAIL, html);
+}

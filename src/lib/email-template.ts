@@ -21,6 +21,14 @@ export type EmailContent = {
   /** Botón principal. */
   action?: { label: string; href: string };
   note?: string;
+  /** Idioma del correo (por defecto, español). */
+  lang?: string;
+  /** Lema de la marca en el idioma del correo. */
+  tagline?: string;
+  /** Texto del pie en lugar del aviso de formulario. */
+  footer?: string;
+  /** Enlace para darse de baja (boletín). */
+  unsubscribe?: { label: string; href: string };
 };
 
 const C = { forest: "#183D32", forest900: "#0f2a21", leaf: "#5B8C65", leaf300: "#a9c7ae", leaf100: "#e2ece2", sand: "#F4F1E8", sand300: "#ddd5c2", ink: "#292E2B", muted: "#5f665f", sun: "#d99a2b" };
@@ -75,7 +83,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
     : "";
 
   const html = `<!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(c.title)}</title></head>
+<html lang="${esc(c.lang ?? "es")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(c.title)}</title></head>
 <body style="margin:0;padding:0;background:${C.sand};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${esc(c.preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.sand};"><tr><td align="center" style="padding:28px 12px;">
@@ -94,7 +102,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
     ${c.note ? `<tr><td style="padding:24px 32px 0;font-family:${FONT};font-size:13px;line-height:1.5;color:${C.muted};">${esc(c.note)}</td></tr>` : ""}
     <tr><td style="padding:32px 32px 28px;">
       <div style="border-top:1px solid ${C.sand300};padding-top:16px;font-family:${FONT};font-size:12px;line-height:1.5;color:${C.muted};">
-        <strong style="color:${C.forest};">Selfree</strong> · Vive libre. Sé autosuficiente.<br>Mensaje generado automáticamente desde el formulario de la web.
+        <strong style="color:${C.forest};">Selfree</strong> · ${esc(c.tagline ?? "Vive libre. Sé autosuficiente.")}<br>${esc(c.footer ?? "Mensaje generado automáticamente desde el formulario de la web.")}${c.unsubscribe ? `<br><a href="${esc(c.unsubscribe.href)}" style="color:${C.muted};text-decoration:underline;">${esc(c.unsubscribe.label)}</a>` : ""}
       </div>
     </td></tr>
   </table>
@@ -112,6 +120,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
     c.message?.text ? `\n${c.message.title.toUpperCase()}\n${c.message.text}` : "",
     c.action ? `\n${c.action.label}: ${c.action.href}` : "",
     c.note ? `\n${c.note}` : "",
+    c.unsubscribe ? `\n${c.unsubscribe.label}: ${c.unsubscribe.href}` : "",
     "\n— Selfree",
   ]
     .filter((l) => l !== "")
