@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { submitCompanyApplication } from "@/app/actions";
 import { FormMessage, SpamGuard } from "@/components/forms";
 import { LOCALE_META, type Locale } from "@/lib/i18n/config";
@@ -9,6 +9,7 @@ export default function CompanyApplicationForm({ lang, plan = "listing", countri
   const d = getDict(lang);
   const f = d.forCompanies;
   const [state, action, pending] = useActionState(submitCompanyApplication, null);
+  const [picked, setPicked] = useState<string[]>([]);
   if (state?.ok) return <div className="mt-6"><FormMessage state={state} /></div>;
   return (
     <form action={action} className="card relative mt-6 grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
@@ -23,14 +24,25 @@ export default function CompanyApplicationForm({ lang, plan = "listing", countri
         <select name="country" className="input" defaultValue={LOCALE_META[lang].defaultCountry}>{countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select>
       </label>
       <fieldset className="sm:col-span-2"><legend className="label">{f.categories}</legend>
-        <div className="mt-1 grid gap-5">{groups.map((g) => (
-          <div key={g.title}>
-            <p className="mb-2 font-display text-[15px] font-semibold text-forest">{g.title}</p>
-            <div className="grid gap-2 sm:grid-cols-2">{g.items.map((c) => (
-              <label key={c.id} className="option !p-3"><input type="checkbox" name="categories" value={c.id} className="mt-0.5 accent-forest" /><span className="text-sm">{c.label}</span></label>
-            ))}</div>
-          </div>
-        ))}</div>
+        <div className="grid items-start gap-2 sm:grid-cols-2">{groups.map((g) => {
+          const n = g.items.filter((c) => picked.includes(c.id)).length;
+          return (
+            <details key={g.title} className="group rounded-xl border-2 border-sand-300 bg-white open:border-leaf">
+              <summary className="flex cursor-pointer list-none items-center gap-3 p-3 text-sm marker:hidden [&::-webkit-details-marker]:hidden">
+                <span className="flex-1 font-semibold text-forest">{g.title}</span>
+                {n > 0 && <span className="rounded-full bg-forest px-2 py-0.5 text-xs font-semibold text-white">{n}</span>}
+                <svg viewBox="0 0 12 12" aria-hidden className="size-3 text-forest transition-transform group-open:rotate-180"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </summary>
+              <div className="grid gap-1 border-t border-sand-200 p-2">{g.items.map((c) => (
+                <label key={c.id} className="flex cursor-pointer items-start gap-2 rounded-lg p-2 text-sm hover:bg-leaf-100">
+                  <input type="checkbox" name="categories" value={c.id} className="mt-0.5 accent-forest"
+                    onChange={(e) => setPicked((p) => (e.target.checked ? [...p, c.id] : p.filter((x) => x !== c.id)))} />
+                  <span>{c.label}</span>
+                </label>
+              ))}</div>
+            </details>
+          );
+        })}</div>
       </fieldset>
       <fieldset className="sm:col-span-2"><legend className="label">{f.interest}</legend>
         <div className="grid gap-3 sm:grid-cols-2">{f.plans.map((p, i) => (
