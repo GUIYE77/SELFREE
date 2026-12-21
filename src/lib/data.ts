@@ -88,10 +88,10 @@ export function getCompany(slug: string) {
 
 /** Áreas de la calculadora → categorías del directorio. */
 export const AREA_TO_COMPANY_CATEGORIES: Record<string, string[]> = {
-  energy: ["solar_installers", "battery_manufacturers", "generators", "storage_systems"],
-  water: ["water_filtration", "storage_systems"],
-  food: ["agriculture_tools"],
-  housing: ["sustainable_building"],
+  energy: ["solar_installers", "battery_manufacturers", "generators", "wind_hydro", "solar_thermal"],
+  water: ["water_filtration", "water_harvesting", "storage_systems", "sanitation"],
+  food: ["agriculture_tools", "greenhouses", "livestock", "beekeeping", "food_preservation"],
+  housing: ["sustainable_building", "heating_cooking", "workshop_tools", "safety_emergency", "crafts_repair"],
 };
 
 // ── Artículos ────────────────────────────────────────────────────────

@@ -26,7 +26,7 @@ const appSchema = z.object({
   phone: z.string().trim().max(40).optional(),
   website: z.string().trim().url().max(300).optional(),
   country: z.string().length(2),
-  categories: z.array(z.string().max(40)).max(10),
+  categories: z.array(z.string().max(40)).max(25),
   interest: z.enum(["listing", "featured"]),
   message: z.string().trim().max(3000).optional(),
 });

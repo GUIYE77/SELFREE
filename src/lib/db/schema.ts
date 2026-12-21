@@ -106,11 +106,23 @@ export const products = sqliteTable(
 export const COMPANY_CATEGORIES = [
   "solar_installers",
   "battery_manufacturers",
-  "water_filtration",
   "generators",
-  "agriculture_tools",
-  "sustainable_building",
+  "wind_hydro",
+  "solar_thermal",
+  "water_filtration",
+  "water_harvesting",
   "storage_systems",
+  "sanitation",
+  "agriculture_tools",
+  "greenhouses",
+  "livestock",
+  "beekeeping",
+  "food_preservation",
+  "sustainable_building",
+  "heating_cooking",
+  "workshop_tools",
+  "safety_emergency",
+  "crafts_repair",
 ] as const;
 export type CompanyCategory = (typeof COMPANY_CATEGORIES)[number];
 

@@ -3,7 +3,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { countryName, getDict } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
 import { getCountries } from "@/lib/data";
-import { COMPANY_CATEGORIES } from "@/lib/db/schema";
+import { AREA_TO_COMPANY_CATEGORIES } from "@/lib/data";
 import { PageHero } from "@/components/ui";
 import CompanyApplicationForm from "./ApplicationForm";
 
@@ -29,7 +29,7 @@ export default async function ForCompanies({ params, searchParams }: { params: P
       <div className="container-x py-14">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl font-bold">{f.formTitle}</h2>
-          <CompanyApplicationForm lang={lang} plan={plan === "featured" ? "featured" : "listing"} countries={countries} categories={COMPANY_CATEGORIES.map((c) => ({ id: c, label: d.companies.categories[c] }))} />
+          <CompanyApplicationForm lang={lang} plan={plan === "featured" ? "featured" : "listing"} countries={countries} groups={Object.entries(AREA_TO_COMPANY_CATEGORIES).map(([area, ids]) => ({ title: d.areas[area as keyof typeof d.areas].short, items: ids.map((c) => ({ id: c, label: d.companies.categories[c] })) }))} />
         </div>
       </div>
     </>

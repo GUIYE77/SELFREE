@@ -5,7 +5,7 @@ import { FormMessage, SpamGuard } from "@/components/forms";
 import { LOCALE_META, type Locale } from "@/lib/i18n/config";
 import { getDict } from "@/lib/i18n";
 
-export default function CompanyApplicationForm({ lang, plan = "listing", countries, categories }: { lang: Locale; plan?: string; countries: { code: string; name: string }[]; categories: { id: string; label: string }[] }) {
+export default function CompanyApplicationForm({ lang, plan = "listing", countries, groups }: { lang: Locale; plan?: string; countries: { code: string; name: string }[]; groups: { title: string; items: { id: string; label: string }[] }[] }) {
   const d = getDict(lang);
   const f = d.forCompanies;
   const [state, action, pending] = useActionState(submitCompanyApplication, null);
@@ -23,8 +23,13 @@ export default function CompanyApplicationForm({ lang, plan = "listing", countri
         <select name="country" className="input" defaultValue={LOCALE_META[lang].defaultCountry}>{countries.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}</select>
       </label>
       <fieldset className="sm:col-span-2"><legend className="label">{f.categories}</legend>
-        <div className="grid gap-2 sm:grid-cols-2">{categories.map((c) => (
-          <label key={c.id} className="option !p-3"><input type="checkbox" name="categories" value={c.id} className="mt-0.5 accent-forest" /><span className="text-sm">{c.label}</span></label>
+        <div className="mt-1 grid gap-5">{groups.map((g) => (
+          <div key={g.title}>
+            <p className="mb-2 font-display text-[15px] font-semibold text-forest">{g.title}</p>
+            <div className="grid gap-2 sm:grid-cols-2">{g.items.map((c) => (
+              <label key={c.id} className="option !p-3"><input type="checkbox" name="categories" value={c.id} className="mt-0.5 accent-forest" /><span className="text-sm">{c.label}</span></label>
+            ))}</div>
+          </div>
         ))}</div>
       </fieldset>
       <fieldset className="sm:col-span-2"><legend className="label">{f.interest}</legend>
