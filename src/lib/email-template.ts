@@ -23,6 +23,8 @@ export type EmailContent = {
   note?: string;
   /** Idioma del correo (por defecto, español). */
   lang?: string;
+  /** Tarjetas con enlace (p. ej. guías del boletín). */
+  cards?: { title: string; text: string; href: string; cta: string }[];
   /** Lema de la marca en el idioma del correo. */
   tagline?: string;
   /** Texto del pie en lugar del aviso de formulario. */
@@ -76,6 +78,20 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
       </td></tr>`
     : "";
 
+  const cards = (c.cards ?? [])
+    .map(
+      (k) => `<tr><td style="padding:18px 32px 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border:1px solid ${C.sand300};border-left:4px solid ${C.leaf};border-radius:10px;">
+          <tr><td style="padding:16px 18px;">
+            <a href="${esc(k.href)}" style="font-family:${DISPLAY};font-size:19px;line-height:1.3;color:${C.forest};text-decoration:none;">${esc(k.title)}</a>
+            <div style="font-family:${FONT};font-size:15px;line-height:1.55;color:${C.ink};padding-top:6px;">${esc(k.text)}</div>
+            <div style="padding-top:10px;"><a href="${esc(k.href)}" style="font-family:${FONT};font-size:14px;font-weight:700;color:${C.leaf};text-decoration:underline;">${esc(k.cta)}</a></div>
+          </td></tr>
+        </table>
+      </td></tr>`,
+    )
+    .join("");
+
   const action = c.action
     ? `<tr><td style="padding:28px 32px 0;">
         <a href="${esc(c.action.href)}" style="display:inline-block;font-family:${FONT};font-size:15px;font-weight:700;color:${C.sand};background:${C.forest};text-decoration:none;padding:13px 22px;border-radius:10px;">${esc(c.action.label)}</a>
@@ -97,6 +113,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
     <tr><td style="height:6px;background:${C.leaf};line-height:6px;font-size:0;">&nbsp;</td></tr>
     ${c.intro ? `<tr><td style="padding:26px 32px 0;font-family:${FONT};font-size:16px;line-height:1.55;color:${C.ink};">${esc(c.intro)}</td></tr>` : ""}
     ${sections}
+    ${cards}
     ${message}
     ${action}
     ${c.note ? `<tr><td style="padding:24px 32px 0;font-family:${FONT};font-size:13px;line-height:1.5;color:${C.muted};">${esc(c.note)}</td></tr>` : ""}
@@ -117,6 +134,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
       const rows = filled(s.rows);
       return rows.length ? ["", s.title.toUpperCase(), ...rows.map(([k, v]) => `${k}: ${v}`)] : [];
     }),
+    ...(c.cards ?? []).map((k) => `\n${k.title}\n${k.text}\n${k.href}`),
     c.message?.text ? `\n${c.message.title.toUpperCase()}\n${c.message.text}` : "",
     c.action ? `\n${c.action.label}: ${c.action.href}` : "",
     c.note ? `\n${c.note}` : "",

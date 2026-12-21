@@ -46,7 +46,7 @@ async function post(url: string, headers: Record<string, string>, body: unknown)
   if (!r.ok) throw new Error(`${r.status} ${(await r.text()).slice(0, 300)}`);
 }
 
-export async function sendEmail(to: string, subject: string, text: string, replyTo?: string, html?: string): Promise<boolean> {
+export async function sendEmail(to: string, subject: string, text: string, replyTo?: string, html?: string, headers?: Record<string, string>): Promise<boolean> {
   const provider = emailProvider();
   if (!provider) {
     console.info(`[email:not-configured] to=${to} subject="${subject}"`);
@@ -62,6 +62,7 @@ export async function sendEmail(to: string, subject: string, text: string, reply
         textContent: text,
         ...(html ? { htmlContent: html } : {}),
         ...(replyTo ? { replyTo: { email: replyTo } } : {}),
+        ...(headers ? { headers } : {}),
       });
     } else if (provider === "resend") {
       await post("https://api.resend.com/emails", { authorization: `Bearer ${process.env.RESEND_API_KEY}` }, {
@@ -71,9 +72,10 @@ export async function sendEmail(to: string, subject: string, text: string, reply
         text,
         ...(html ? { html } : {}),
         ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(headers ? { headers } : {}),
       });
     } else {
-      await getTransport()!.sendMail({ from: `${from.name} <${from.email}>`, to, subject, text, html, replyTo });
+      await getTransport()!.sendMail({ from: `${from.name} <${from.email}>`, to, subject, text, html, replyTo, headers });
     }
     return true;
   } catch (e) {

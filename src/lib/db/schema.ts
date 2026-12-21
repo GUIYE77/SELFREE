@@ -331,3 +331,16 @@ export const subscribers = sqliteTable("subscribers", {
   token: text("token").notNull(),
   createdAt: ts("created_at").notNull().default(now),
 });
+
+/** Boletín mensual: un registro por suscriptor y mes enviado, para no repetir ni pasarse del límite diario. */
+export const newsletterDeliveries = sqliteTable(
+  "newsletter_deliveries",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    period: text("period").notNull(), // AAAA-MM
+    subscriberId: integer("subscriber_id").notNull(),
+    ok: integer("ok", { mode: "boolean" }).notNull(),
+    sentAt: ts("sent_at").notNull().default(now),
+  },
+  (t) => [uniqueIndex("newsletter_deliveries_period_sub_idx").on(t.period, t.subscriberId)],
+);
