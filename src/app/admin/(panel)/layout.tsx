@@ -8,7 +8,8 @@ export const dynamic = "force-dynamic";
 
 const NAV: { href: string; label: string; perm: Permission }[] = [
   { href: "/admin", label: "Panel", perm: "dashboard.view" },
-  { href: "/admin/quotes", label: "Solicitudes", perm: "quotes.manage" },
+  { href: "/admin/applications", label: "Solicitudes de empresas", perm: "companies.manage" },
+  { href: "/admin/newsletter", label: "Boletín", perm: "companies.manage" },
   { href: "/admin/companies", label: "Empresas y patrocinios", perm: "companies.manage" },
   { href: "/admin/products", label: "Productos y afiliación", perm: "products.manage" },
   { href: "/admin/articles", label: "Artículos", perm: "articles.manage" },

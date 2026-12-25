@@ -1,5 +1,6 @@
 "use server";
 
+import { removeFromNewsletterList } from "@/lib/newsletter";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -237,6 +238,28 @@ export async function setApplicationStatus(form: FormData) {
     redirect(`/admin/companies/${c.id}`);
   }
   revalidatePath("/admin/companies");
+  revalidatePath("/admin/applications");
+}
+
+export async function deleteApplication(form: FormData) {
+  const s = await requirePermission("companies.manage");
+  const id = Number(form.get("id"));
+  db.delete(schema.companyApplications).where(eq(schema.companyApplications.id, id)).run();
+  audit(s, "application:delete", "company_application", id);
+  redirect("/admin/applications?deleted=1");
+}
+
+export async function deleteSubscriber(form: FormData) {
+  const s = await requirePermission("companies.manage");
+  const id = Number(form.get("id"));
+  const sub = db.select().from(schema.subscribers).where(eq(schema.subscribers.id, id)).get();
+  if (sub) {
+    db.delete(schema.newsletterDeliveries).where(eq(schema.newsletterDeliveries.subscriberId, id)).run();
+    db.delete(schema.subscribers).where(eq(schema.subscribers.id, id)).run();
+    await removeFromNewsletterList(sub.email, sub.lang).catch(() => {});
+    audit(s, "subscriber:delete", "subscriber", id);
+  }
+  redirect("/admin/newsletter?deleted=1");
 }
 
 // ── Solicitudes de presupuesto ───────────────────────────────────────

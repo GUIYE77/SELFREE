@@ -21,7 +21,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const now = Date.now();
   const since = new Date(now - days * DAY);
   const prevSince = new Date(now - 2 * days * DAY);
-  const { pageviews: pv, clicks, events, quoteRequests: qr, subscribers: subs, conversions: conv } = schema;
+  const { pageviews: pv, clicks, events, subscribers: subs, conversions: conv } = schema;
 
   // ── Totales del periodo y del periodo anterior ──
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -41,7 +41,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     visitors: [visitors(since), visitors(prevSince, since)],
     calcs: [ev("calc_complete", since), ev("calc_complete", prevSince, since)],
     clicks: [count(clicks, clicks.createdAt, since), count(clicks, clicks.createdAt, prevSince, since)],
-    quotes: [count(qr, qr.createdAt, since), count(qr, qr.createdAt, prevSince, since)],
+    apps: [count(schema.companyApplications, schema.companyApplications.createdAt, since), count(schema.companyApplications, schema.companyApplications.createdAt, prevSince, since)],
     subs: [count(subs, subs.createdAt, since), count(subs, subs.createdAt, prevSince, since)],
   };
   const com = [commission(since), commission(prevSince, since)];
@@ -88,13 +88,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     { label: "Visitas a la calculadora", n: calcViews },
     { label: "Cálculos completados", n: k.calcs[0] },
     { label: "Clics a tiendas", n: k.clicks[0] },
-    { label: "Solicitudes de presupuesto", n: k.quotes[0] },
   ];
 
   // ── Pendiente de atender ──
   const n1 = (q: { n: number } | undefined) => q?.n ?? 0;
-  const newQuotes = n1(db.select({ n: sql<number>`count(*)` }).from(qr).where(eq(qr.status, "new")).get());
-  const pendingRecipients = n1(db.select({ n: sql<number>`count(*)` }).from(schema.quoteRecipients).where(eq(schema.quoteRecipients.status, "pending")).get());
   const newApps = n1(db.select({ n: sql<number>`count(*)` }).from(schema.companyApplications).where(eq(schema.companyApplications.status, "new")).get());
   const totalSubs = n1(db.select({ n: sql<number>`count(*)` }).from(subs).get());
 
@@ -113,7 +110,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const checks: { label: string; ok: boolean; detail: string; href?: string }[] = [
     { label: "Dirección pública (SITE_URL)", ok: !!siteUrl && !siteUrl.includes("localhost"), detail: siteUrl || "Sin configurar: Google y los enlaces canónicos la necesitan", href: "/admin/settings" },
     { label: "Afiliación de Amazon", ok: tags.every((t) => t.ok), detail: tags.map((t) => `${MARKET_NAMES[t.m]} ${t.ok ? "✓" : "✗"}`).join(" · "), href: "/admin/settings" },
-    { label: "Correo saliente", ok: emailConfigured(), detail: emailConfigured() ? "Configurado: las solicitudes se envían a las empresas" : "Sin configurar: las solicitudes quedan pendientes de envío", href: "/admin/settings" },
+    { label: "Correo saliente", ok: emailConfigured(), detail: emailConfigured() ? "Configurado: te llegan las solicitudes y se envían los boletines" : "Sin configurar: no llegan avisos ni boletines por correo", href: "/admin/settings" },
+    { label: "Boletín mensual automático", ok: !!process.env.CRON_SECRET, detail: process.env.CRON_SECRET ? `Activado · ${totalSubs} ${totalSubs === 1 ? "suscriptor" : "suscriptores"}` : "Falta CRON_SECRET en Railway y en GitHub", href: "/admin/newsletter" },
     { label: "Textos legales completos", ok: legalPending.length === 0, detail: legalPending.length ? `Faltan los datos del titular en Railway → Variables: ${legalPending.join(", ")}` : "Datos del titular configurados" },
     { label: "Datos de referencia por país", ok: countriesWithData > 0, detail: `${countriesWithData} de ${allCountries.length} países con datos; el resto pide los valores al usuario`, href: "/admin/countries" },
     { label: "Fotografías de producto", ok: productsWithImage === products.length, detail: `${productsWithImage} de ${products.length} productos con foto propia`, href: "/admin/products" },
@@ -123,7 +121,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   ];
   const checksOk = checks.filter((c) => c.ok).length;
 
-  const recent = db.select().from(qr).orderBy(desc(qr.createdAt)).limit(6).all();
+  const recent = db.select().from(schema.companyApplications).orderBy(desc(schema.companyApplications.createdAt)).limit(6).all();
   const rate = (a: number, b: number) => (b ? `${((a / b) * 100).toLocaleString("es-ES", { maximumFractionDigits: 1 })} %` : "—");
 
   return (
@@ -147,17 +145,15 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <Kpi label="Visitantes" value={k.visitors[0]} prev={k.visitors[1]} hint="Únicos por día, sumados" href="#trafico" />
         <Kpi label="Cálculos completados" value={k.calcs[0]} prev={k.calcs[1]} hint={`${rate(k.calcs[0], k.views[0])} de las visitas`} href="/admin/stats" />
         <Kpi label="Clics a tiendas" value={k.clicks[0]} prev={k.clicks[1]} hint={`${rate(k.clicks[0], k.views[0])} de las visitas`} href="#afiliacion" />
-        <Kpi label="Solicitudes de presupuesto" value={k.quotes[0]} prev={k.quotes[1]} href="/admin/quotes" />
-        <Kpi label="Suscriptores nuevos" value={k.subs[0]} prev={k.subs[1]} hint={`${totalSubs} en total`} />
+        <Kpi label="Solicitudes de empresas" value={k.apps[0]} prev={k.apps[1]} href="/admin/applications" />
+        <Kpi label="Suscriptores nuevos" value={k.subs[0]} prev={k.subs[1]} hint={`${totalSubs} en total`} href="/admin/newsletter" />
         <Kpi label="Conversiones" value={com[0].n} prev={com[1].n} hint="Ventas notificadas por redes con postback" />
         <Kpi label="Comisión registrada" value={Number(com[0].c.toFixed(2))} prev={Number(com[1].c.toFixed(2))} hint="Amazon no notifica ventas: consulta su panel" />
       </div>
 
-      {(newQuotes > 0 || pendingRecipients > 0 || newApps > 0) && (
+      {newApps > 0 && (
         <div className="mt-6 flex flex-wrap gap-3">
-          {newQuotes > 0 && <Link href="/admin/quotes" className="rounded-lg bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 hover:underline">{newQuotes} solicitudes nuevas por revisar</Link>}
-          {pendingRecipients > 0 && <Link href="/admin/quotes" className="rounded-lg bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 hover:underline">{pendingRecipients} envíos a empresas pendientes</Link>}
-          {newApps > 0 && <Link href="/admin/companies" className="rounded-lg bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 hover:underline">{newApps} empresas quieren aparecer</Link>}
+          {newApps > 0 && <Link href="/admin/applications" className="rounded-lg bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-900 hover:underline">{newApps === 1 ? "1 empresa quiere aparecer" : `${newApps} empresas quieren aparecer`}</Link>}
         </div>
       )}
 
@@ -217,16 +213,16 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         </ul>
       </Box>
 
-      <Box title="Últimas solicitudes de presupuesto" className="mt-6">
+      <Box title="Últimas solicitudes de empresas" className="mt-6">
         <Table
-          head={["Ref.", "Fecha", "Área", "País", "Contacto", "Estado"]}
-          rows={recent.map((q) => [
-            <Link key="r" href={`/admin/quotes/${q.id}`} className="font-semibold text-forest underline">{q.publicId}</Link>,
-            q.createdAt.toLocaleString("es-ES"),
-            q.area,
-            `${q.country}${q.region ? " · " + q.region : ""}`,
-            q.name,
-            <Badge key="s" tone={q.status === "new" ? "amber" : q.status === "forwarded" ? "green" : "sand"}>{q.status}</Badge>,
+          head={["Fecha", "Empresa", "Contacto", "País", "Estado"]}
+          empty="Aún no hay solicitudes de empresas."
+          rows={recent.map((a) => [
+            a.createdAt.toLocaleString("es-ES"),
+            <Link key="n" href="/admin/applications" className="font-semibold text-forest underline">{a.companyName}</Link>,
+            a.contactName,
+            a.country,
+            <Badge key="s" tone={a.status === "new" ? "amber" : a.status === "approved" ? "green" : a.status === "rejected" ? "rose" : "sky"}>{({ new: "Nueva", contacted: "Contactada", approved: "Aprobada", rejected: "Rechazada" } as const)[a.status]}</Badge>,
           ])}
         />
       </Box>
