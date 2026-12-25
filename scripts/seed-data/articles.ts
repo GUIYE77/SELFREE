@@ -13,12 +13,12 @@ export type Body = { slug: string; title: string; seoTitle: string; meta: string
  */
 export const PREVIOUS_SEED_HASHES: Record<string, string[]> = {
   "start-self-sufficiency:es": ["2708b3d511329cbb", "0d0f3365d02f0343", "0ffb008fb7803ef4", "389d5a375f14885a", "e90eb78709e3dc05"],
-  "start-self-sufficiency:en": ["0acb42666e06b280", "99dc88b43eddbdad", "a35f89d1d202fdff", "593b10153217b93f", "6b4540dc4b3be431"],
+  "start-self-sufficiency:en": ["0acb42666e06b280", "99dc88b43eddbdad", "a35f89d1d202fdff", "593b10153217b93f", "6b4540dc4b3be431", "81ad155567d10ced"],
   "size-solar:es": ["814e4537624d7470", "292b7436027fcf06", "8dd3e0964f864e8d", "fcccce1624798a3a"],
   "size-solar:en": ["ded5ec9c53c38f00", "348d97d69d02eb5b", "1a75f474ded1796a", "e68ecbb320dc34a0"],
   "rainwater:es": ["f8cbdd99bf50cb50", "1e76812147081141", "2677d5a2fcb8f50f", "406c4651d64224cf"],
   "rainwater:en": ["a35798d4ce41db0e", "4003ef456539c638", "a31fa0d3357ced62", "65d3a4c36cd0ef79"],
-  "home-garden:es": ["5fa35622ca73a752", "c6458df1a53fe842"],
+  "home-garden:es": ["5fa35622ca73a752", "c6458df1a53fe842", "0c05789d89329157"],
   "home-garden:en": ["b2335438835b0842", "7e25fbc7768913af"],
   "backyard-chickens:es": ["75aa8e1f444b0c0e", "af6bf74cbd206b08", "5f9b8149d04cedeb", "82511c2f4b0a0e92"],
   "backyard-chickens:en": ["5827c666bf0aff7b", "576f05a58ce2be28", "5fc23cba05457a9c", "1c3aee34f867b4fc"],
@@ -32,8 +32,8 @@ export const PREVIOUS_SEED_HASHES: Record<string, string[]> = {
   "food-preservation:en": ["0f384205ff723692"],
   "home-heating:es": ["a947051f9ea46ce1"],
   "home-heating:en": ["cfdc2c93529e5c51", "811929155a157add"],
-  "biomass-heating:es": ["1e05ea4e533c1990"],
-  "biomass-heating:en": ["82e73db31a81d994"],
+  "biomass-heating:es": ["1e05ea4e533c1990", "6b61e24f2fe03db6"],
+  "biomass-heating:en": ["82e73db31a81d994", "701bc56dce985d8e"],
   "biomass-heating:de": ["efd2af1256a64ad4"],
   "biomass-heating:fr": ["5d70fc3bdbb913e8"],
   // Guías prácticas: versión publicada antes de añadir la experiencia de los usuarios.
@@ -182,7 +182,7 @@ Antes de invertir, pide varios presupuestos y compara qué incluye cada uno. Pue
     en: {
       slug: "how-to-start-being-self-sufficient",
       title: "How to start becoming self-sufficient: lessons from people who've done it",
-      seoTitle: "How to start becoming self-sufficient: real-world advice | Selfree",
+      seoTitle: "Homesteading for beginners: how to start being self-sufficient | Selfree",
       meta: "What experienced homesteaders keep repeating: observe for a year, measure your usage, start near the house, over-budget and avoid debt.",
       excerpt: "We gathered the experience of hundreds of people already living self-sufficiently. These are the tips that come up again and again, and the mistakes that cost the most.",
       content: `People who have already built a self-sufficient home keep sharing the same lesson: almost nobody fails for lack of enthusiasm. They fail by doing too much, too soon, without measuring. This guide sums up the advice that comes up most.

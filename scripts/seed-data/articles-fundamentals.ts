@@ -126,7 +126,7 @@ export const FUNDAMENTAL_ARTICLES: A[] = [
     es: {
       slug: "huerto-de-autoconsumo-cuanto-plantar",
       title: "Huerto de autoconsumo: cuánto plantar y cómo empezar sin frustrarte",
-      seoTitle: "Huerto de autoconsumo: cuántos m² por persona y cómo empezar | Selfree",
+      seoTitle: "Huerto en casa: cuántos m² por persona y cómo empezar | Selfree",
       meta: "Cuánto huerto necesitas por persona, dónde ponerlo, qué plantar el primer año y los errores que más repiten los principiantes.",
       excerpt: "Entre 15 y 20 m² por persona dan verdura casi todo el año. Te contamos cómo dimensionarlo, qué plantar primero y los errores que más se repiten.",
       content: `El huerto es, junto con el agua, la base de casi cualquier proyecto autosuficiente. También es donde más gente abandona el primer año, casi siempre por empezar demasiado grande. Esta guía resume lo que recomiendan los manuales de horticultura y lo que cuentan los usuarios con varias temporadas a sus espaldas.
@@ -1168,7 +1168,7 @@ It gives the most independence, and it's the only method with a serious risk if 
     es: {
       slug: "calefaccion-con-biomasa-lena-pellet-astilla",
       title: "Calefacción con biomasa: leña, pellet o astilla, y cómo producir tu propio combustible",
-      seoTitle: "Calefacción con biomasa: leña, pellet o astilla | Selfree",
+      seoTitle: "Estufa de pellets o de leña: cómo elegir tu calefacción de biomasa | Selfree",
       meta: "Estufa o caldera, leña, pellet o astilla: qué conviene a cada casa, cuánto monte hace falta para autoabastecerse de leña y cómo evitar los errores más comunes.",
       excerpt: "La leña es la opción más independiente; el pellet, la más cómoda. Cómo elegir combustible y equipo, y cuánto monte necesitas para producir tu propia leña.",
       content: `Con biomasa nos referimos a calentar la casa (y, a veces, el agua) quemando materia vegetal: **leña, pellets, astilla** o restos agrícolas como el hueso de aceituna o la cáscara de almendra. Es la forma de calefacción más autosuficiente que existe si tienes monte o acceso a él, pero cada combustible pide un aparato, un almacén y una rutina distintos. Esta guía te ayuda a elegir.
@@ -1264,7 +1264,7 @@ Son un buen complemento en una casa con huerto y animales, no un sustituto de la
     en: {
       slug: "biomass-heating-firewood-pellets-wood-chips",
       title: "Biomass heating: firewood, pellets or wood chips, and how to grow your own fuel",
-      seoTitle: "Biomass heating: firewood, pellets or wood chips | Selfree",
+      seoTitle: "Wood stove or pellet stove? Firewood, pellets and wood chips compared | Selfree",
       meta: "Stove or boiler; firewood, pellets or chips: what suits each home, how much woodland you need to supply your own firewood and the most common mistakes.",
       excerpt: "Firewood is the most independent option; pellets the most convenient. How to choose fuel and appliance, and how much woodland you need to grow your own firewood.",
       content: `By biomass we mean heating the house (and sometimes the water) by burning plant material: **firewood, pellets, wood chips** or farm residues such as olive pits or nut shells. It's the most self-sufficient kind of heating there is if you have woodland or access to it, but each fuel calls for its own appliance, storage and routine. This guide helps you choose.
