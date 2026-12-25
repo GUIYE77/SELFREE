@@ -36,7 +36,7 @@ export const COOKING_ES: Body = {
 - **Creosota:** se forma con **leña húmeda, combustión incompleta y humos fríos**. Si se acumula y prende, provoca un fuego de chimenea.
 - **No ahogues el fuego** cerrando el aire para que dure más ni llenes el hogar de golpe: los humos se enfrían y se forma más creosota.
 - **Limpia y revisa la chimenea** al menos una vez al año, o más si la usas mucho. Un buen deshollinador revisa también la instalación.
-- **Detector de monóxido** en la cocina y en los dormitorios: mira la guía de [seguridad en una casa autosuficiente](/es/blog/seguridad-en-una-casa-autosuficiente).
+- **Detector de monóxido** en la cocina y en los dormitorios: mira la guía de [seguridad en una casa autosuficiente](/es/guias/seguridad-en-una-casa-autosuficiente).
 
 ## 4. Horno solar: cómo funciona
 
@@ -61,7 +61,7 @@ export const COOKING_ES: Body = {
 
 ## 7. Hervir agua y pasteurizar
 
-- **La cocina de leña** hierve agua de sobra para hacerla potable. Mira la guía de [agua segura sin electricidad](/es/blog/agua-segura-sin-electricidad).
+- **La cocina de leña** hierve agua de sobra para hacerla potable. Mira la guía de [agua segura sin electricidad](/es/guias/agua-segura-sin-electricidad).
 - **El horno solar** puede pasteurizar agua si llega a la temperatura necesaria el tiempo suficiente; para hervirla, mejor un fuego.
 
 ## 8. Errores más comunes
@@ -72,7 +72,7 @@ export const COOKING_ES: Body = {
 - **Empezar a cocinar con el sol tarde,** a media tarde.
 - **Dejar la comida templada** en el horno solar al nublarse.
 
-Si la cocina de leña también va a calentar la casa, mira la guía de [calefacción con biomasa](/es/blog/calefaccion-con-biomasa-lena-pellet-astilla). Y para lo que guardas en la despensa, la de [despensa de larga duración](/es/blog/despensa-de-larga-duracion-grano-y-raices).`,
+Si la cocina de leña también va a calentar la casa, mira la guía de [calefacción con biomasa](/es/guias/calefaccion-con-biomasa-lena-pellet-astilla). Y para lo que guardas en la despensa, la de [despensa de larga duración](/es/guias/despensa-de-larga-duracion-grano-y-raices).`,
 };
 
 export const COOKING_EN: Body = {
@@ -110,7 +110,7 @@ export const COOKING_EN: Body = {
 - **Creosote:** forms with **wet wood, incomplete combustion and cool flue gases**. If it builds up and ignites, it causes a chimney fire.
 - **Don't choke the fire** by shutting the air for a longer burn, or overload the firebox: the smoke cools and more creosote forms.
 - **Clean and inspect the chimney** at least once a year, or more with heavy use. A good sweep also checks the installation.
-- **Carbon monoxide alarms** in the kitchen and bedrooms: see the guide to [home safety in a self-sufficient house](/en/blog/home-safety-self-sufficient-house).
+- **Carbon monoxide alarms** in the kitchen and bedrooms: see the guide to [home safety in a self-sufficient house](/en/guides/home-safety-self-sufficient-house).
 
 ## 4. Solar oven: how it works
 
@@ -135,7 +135,7 @@ export const COOKING_EN: Body = {
 
 ## 7. Boiling water and pasteurising
 
-- **A wood cookstove** boils plenty of water to make it safe. See the guide to [safe drinking water without power](/en/blog/safe-drinking-water-without-power).
+- **A wood cookstove** boils plenty of water to make it safe. See the guide to [safe drinking water without power](/en/guides/safe-drinking-water-without-power).
 - **A solar oven** can pasteurise water if it reaches the right temperature for long enough; to boil it, a fire is better.
 
 ## 8. Most common mistakes
@@ -146,7 +146,7 @@ export const COOKING_EN: Body = {
 - **Starting to cook with the sun late** in the afternoon.
 - **Leaving food lukewarm** in the solar oven when it clouds over.
 
-If the cookstove will also heat the house, see the guide to [biomass heating](/en/blog/biomass-heating-firewood-pellets-wood-chips). And for what you store, the one on the [long-term pantry](/en/blog/long-term-pantry-grain-and-root-storage).`,
+If the cookstove will also heat the house, see the guide to [biomass heating](/en/guides/biomass-heating-firewood-pellets-wood-chips). And for what you store, the one on the [long-term pantry](/en/guides/long-term-pantry-grain-and-root-storage).`,
 };
 
 export const SAFETY_ES: Body = {
@@ -181,7 +181,7 @@ export const SAFETY_ES: Body = {
 - **Dónde:** **en un sitio central fuera de cada zona de dormitorios** y **en cada planta**. Y cerca, pero no pegado, de la estufa o la caldera (a **más de 1,5 m** de la fuente).
 - **Síntomas:** dolor de cabeza, mareo, náuseas, cansancio; si varias personas (o los animales) los tienen a la vez y mejoran fuera de casa, sospecha del monóxido.
 - **Si suena:** sal de casa, ventila desde fuera y llama a emergencias.
-- **Generador:** nunca dentro de casa, el garaje ni el cobertizo. Lo explica la guía de [energía de respaldo](/es/blog/energia-de-respaldo-para-cortes-de-luz).
+- **Generador:** nunca dentro de casa, el garaje ni el cobertizo. Lo explica la guía de [energía de respaldo](/es/guias/energia-de-respaldo-para-cortes-de-luz).
 
 ## 4. Extintores
 
@@ -226,7 +226,7 @@ export const SAFETY_ES: Body = {
 - **Echar agua** a un fuego de aceite.
 - **Extintor guardado** donde nadie lo encuentra, o caducado.
 
-Para usar la leña con seguridad, mira las guías de [calefacción con biomasa](/es/blog/calefaccion-con-biomasa-lena-pellet-astilla) y de [cocinar sin red](/es/blog/cocinar-sin-red-cocina-de-lena-y-horno-solar).`,
+Para usar la leña con seguridad, mira las guías de [calefacción con biomasa](/es/guias/calefaccion-con-biomasa-lena-pellet-astilla) y de [cocinar sin red](/es/guias/cocinar-sin-red-cocina-de-lena-y-horno-solar).`,
 };
 
 export const SAFETY_EN: Body = {
@@ -261,7 +261,7 @@ export const SAFETY_EN: Body = {
 - **Where:** **in a central spot outside each sleeping area** and **on every level**. And near, but not right next to, the stove or boiler (**at least 5 ft / 1.5 m** from the source).
 - **Symptoms:** headache, dizziness, nausea, tiredness; if several people (or pets) have them at once and feel better outdoors, suspect CO.
 - **If it sounds:** get out, ventilate from outside and call emergency services.
-- **Generator:** never in the house, garage or shed. See the guide to [backup power](/en/blog/backup-power-for-outages).
+- **Generator:** never in the house, garage or shed. See the guide to [backup power](/en/guides/backup-power-for-outages).
 
 ## 4. Fire extinguishers
 
@@ -306,7 +306,7 @@ export const SAFETY_EN: Body = {
 - **Throwing water** on a grease fire.
 - **An extinguisher** stored where nobody can find it, or out of date.
 
-To burn wood safely, see the guides to [biomass heating](/en/blog/biomass-heating-firewood-pellets-wood-chips) and [off-grid cooking](/en/blog/off-grid-cooking-wood-cookstove-solar-oven).`,
+To burn wood safely, see the guides to [biomass heating](/en/guides/biomass-heating-firewood-pellets-wood-chips) and [off-grid cooking](/en/guides/off-grid-cooking-wood-cookstove-solar-oven).`,
 };
 
 export const WORKSHOP_ES: Body = {
@@ -374,7 +374,7 @@ Soldar permite reparar rejas, remolques y aperos, pero tiene riesgos que hay que
 - **Gafas de protección** siempre que cortes, amoles o taladres.
 - **Protección auditiva** con amoladora y compresor.
 - **Nada suelto:** ni ropa holgada, ni pelo largo suelto, ni guantes con herramientas que giran (taladro, torno).
-- **Extintor** en el taller: mira la guía de [seguridad en una casa autosuficiente](/es/blog/seguridad-en-una-casa-autosuficiente).
+- **Extintor** en el taller: mira la guía de [seguridad en una casa autosuficiente](/es/guias/seguridad-en-una-casa-autosuficiente).
 
 ## 8. Errores más comunes
 
@@ -384,7 +384,7 @@ Soldar permite reparar rejas, remolques y aperos, pero tiene riesgos que hay que
 - **Soldar en un garaje lleno de cosas** inflamables.
 - **Irse justo después de soldar** sin vigilar.
 
-Para lo que se hace con las manos en casa, como el jabón, las velas o las reparaciones de ropa y calzado, mira la guía de [oficios caseros](/es/blog/jabon-velas-ropa-y-calzado-oficios-caseros).`,
+Para lo que se hace con las manos en casa, como el jabón, las velas o las reparaciones de ropa y calzado, mira la guía de [oficios caseros](/es/guias/jabon-velas-ropa-y-calzado-oficios-caseros).`,
 };
 
 export const WORKSHOP_EN: Body = {
@@ -452,7 +452,7 @@ Welding lets you repair gates, trailers and implements, but it has risks you nee
 - **Safety glasses** whenever you cut, grind or drill.
 - **Hearing protection** with grinders and compressors.
 - **Nothing loose:** no baggy clothes, loose long hair or gloves near rotating tools (drill, lathe).
-- **An extinguisher** in the workshop: see the guide to [home safety in a self-sufficient house](/en/blog/home-safety-self-sufficient-house).
+- **An extinguisher** in the workshop: see the guide to [home safety in a self-sufficient house](/en/guides/home-safety-self-sufficient-house).
 
 ## 8. Most common mistakes
 
@@ -462,7 +462,7 @@ Welding lets you repair gates, trailers and implements, but it has risks you nee
 - **Welding in a garage full** of flammables.
 - **Leaving straight after welding** without keeping watch.
 
-For hand crafts at home, such as soap, candles and mending clothes and shoes, see the guide to [soap, candles, laundry and mending](/en/blog/soap-candles-laundry-and-mending).`,
+For hand crafts at home, such as soap, candles and mending clothes and shoes, see the guide to [soap, candles, laundry and mending](/en/guides/soap-candles-laundry-and-mending).`,
 };
 
 export const CRAFTS_ES: Body = {
@@ -498,7 +498,7 @@ export const CRAFTS_ES: Body = {
 
 ## 4. Velas de cera de abeja
 
-- **Si tienes colmenas,** la cera de los opérculos es perfecta. Mira la guía de [apicultura](/es/blog/apicultura-para-empezar-colmenas-en-casa).
+- **Si tienes colmenas,** la cera de los opérculos es perfecta. Mira la guía de [apicultura](/es/guias/apicultura-para-empezar-colmenas-en-casa).
 - **Funde al baño María,** nunca a fuego directo: la cera es inflamable y así no puede pasar de unos 100 °C.
 - **No la dejes sola** mientras se funde y que no caiga agua dentro.
 - **Mecha de algodón trenzado** del grosor adecuado para el diámetro de la vela: si es fina, se ahoga; si es gruesa, humea. Prueba y ajusta.
@@ -511,7 +511,7 @@ export const CRAFTS_ES: Body = {
 - **Remojo primero:** una o dos horas en agua con jabón ahorra mucho esfuerzo.
 - **Escurrir:** un **escurridor de rodillos** saca mucha más agua que retorcer a mano y la ropa se seca antes.
 - **Aclarar bien:** el jabón que queda pone la ropa rígida.
-- **Aguas grises:** el agua del lavado puede regar los árboles si usas un jabón sin sal ni boro. Lo cuenta la guía de [saneamiento sin red](/es/blog/saneamiento-sin-red-bano-seco-aguas-grises-depuracion).
+- **Aguas grises:** el agua del lavado puede regar los árboles si usas un jabón sin sal ni boro. Lo cuenta la guía de [saneamiento sin red](/es/guias/saneamiento-sin-red-bano-seco-aguas-grises-depuracion).
 
 ## 6. Secar con el sol
 
@@ -541,7 +541,7 @@ export const CRAFTS_ES: Body = {
 - **Fundir cera a fuego directo.**
 - **Tirar ropa o zapatos** que se arreglan en diez minutos.
 
-Para las herramientas más grandes, mira la guía del [taller doméstico](/es/blog/taller-domestico-reparar-en-vez-de-comprar).`,
+Para las herramientas más grandes, mira la guía del [taller doméstico](/es/guias/taller-domestico-reparar-en-vez-de-comprar).`,
 };
 
 export const CRAFTS_EN: Body = {
@@ -577,7 +577,7 @@ export const CRAFTS_EN: Body = {
 
 ## 4. Beeswax candles
 
-- **If you keep bees,** cappings wax is perfect. See the guide to [beekeeping](/en/blog/beekeeping-for-beginners-backyard-hives).
+- **If you keep bees,** cappings wax is perfect. See the guide to [beekeeping](/en/guides/beekeeping-for-beginners-backyard-hives).
 - **Melt in a double boiler,** never over direct heat: wax is flammable, and this way it can't go much above about 212 °F (100 °C).
 - **Don't leave it** while it melts, and keep water out of the wax.
 - **Braided cotton wick** sized for the candle's diameter: too thin and it drowns; too thick and it smokes. Test and adjust.
@@ -590,7 +590,7 @@ export const CRAFTS_EN: Body = {
 - **Soak first:** an hour or two in soapy water saves a lot of effort.
 - **Wringing:** a **roller wringer** removes far more water than twisting by hand, and clothes dry sooner.
 - **Rinse well:** leftover soap makes clothes stiff.
-- **Greywater:** wash water can irrigate trees if you use a soap without salt or boron. See the guide to [off-grid sanitation](/en/blog/off-grid-sanitation-composting-toilet-greywater-septic).
+- **Greywater:** wash water can irrigate trees if you use a soap without salt or boron. See the guide to [off-grid sanitation](/en/guides/off-grid-sanitation-composting-toilet-greywater-septic).
 
 ## 6. Drying with the sun
 
@@ -620,5 +620,5 @@ export const CRAFTS_EN: Body = {
 - **Melting wax over direct heat.**
 - **Throwing away clothes or shoes** that take ten minutes to fix.
 
-For bigger tools, see the guide to the [home workshop](/en/blog/home-workshop-repair-instead-of-buying).`,
+For bigger tools, see the guide to the [home workshop](/en/guides/home-workshop-repair-instead-of-buying).`,
 };

@@ -145,11 +145,11 @@ La regla que más repiten es empezar por lo que ves cada día: un huerto pequeñ
 
 ## 5. Agua antes que comida, y vallas antes que animales
 
-- Sin agua asegurada no hay huerto en verano. Monta primero la [recogida de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar) y el riego.
+- Sin agua asegurada no hay huerto en verano. Monta primero la [recogida de lluvia](/es/guias/recogida-agua-de-lluvia-cuanta-puedes-captar) y el riego.
 - Los usuarios con más experiencia coinciden: **haz las vallas al principio**. Los animales que se escapan y los depredadores que entran son la causa más común de disgustos.
-- Empieza con **gallinas**: son el animal más indulgente para aprender. No te llenes de animales el primer año; es uno de los errores más repetidos. Te lo contamos en [Gallinas en casa](/es/blog/gallinas-en-casa-guia-para-empezar).
-- Si tienes pozo, [analiza el agua](/es/blog/agua-de-pozo-potable-analisis-y-tratamiento) antes de beberla.
-- Para el huerto, mira [cuánto plantar](/es/blog/huerto-de-autoconsumo-cuanto-plantar) y, cuando sobre cosecha, cómo [conservarla de forma segura](/es/blog/conservar-alimentos-en-casa-de-forma-segura).
+- Empieza con **gallinas**: son el animal más indulgente para aprender. No te llenes de animales el primer año; es uno de los errores más repetidos. Te lo contamos en [Gallinas en casa](/es/guias/gallinas-en-casa-guia-para-empezar).
+- Si tienes pozo, [analiza el agua](/es/guias/agua-de-pozo-potable-analisis-y-tratamiento) antes de beberla.
+- Para el huerto, mira [cuánto plantar](/es/guias/huerto-de-autoconsumo-cuanto-plantar) y, cuando sobre cosecha, cómo [conservarla de forma segura](/es/guias/conservar-alimentos-en-casa-de-forma-segura).
 
 ## 6. Ten paciencia con la tierra
 
@@ -218,11 +218,11 @@ The most repeated rule is to start with what you see every day: a small garden b
 
 ## 5. Water before food, fences before animals
 
-- Without reliable water there's no summer garden. Set up [rain catchment](/en/blog/rainwater-harvesting-how-much-can-you-collect) and irrigation first.
+- Without reliable water there's no summer garden. Set up [rain catchment](/en/guides/rainwater-harvesting-how-much-can-you-collect) and irrigation first.
 - Experienced homesteaders agree: **fence first**. Escaping animals and predators getting in cause the most heartbreak.
-- Start with **chickens**: they're the most forgiving animal to learn with. Don't overstock in year one; it's one of the most repeated mistakes. See [Backyard chickens](/en/blog/backyard-chickens-beginners-guide).
-- If you have a well, [test the water](/en/blog/private-well-water-testing-and-treatment) before drinking it.
-- For the garden, see [how much to plant](/en/blog/home-vegetable-garden-how-much-to-plant) and, once there's surplus, how to [preserve it safely](/en/blog/home-food-preservation-safely).
+- Start with **chickens**: they're the most forgiving animal to learn with. Don't overstock in year one; it's one of the most repeated mistakes. See [Backyard chickens](/en/guides/backyard-chickens-beginners-guide).
+- If you have a well, [test the water](/en/guides/private-well-water-testing-and-treatment) before drinking it.
+- For the garden, see [how much to plant](/en/guides/home-vegetable-garden-how-much-to-plant) and, once there's surplus, how to [preserve it safely](/en/guides/home-food-preservation-safely).
 
 ## 6. Be patient with the soil
 

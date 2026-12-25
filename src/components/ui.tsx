@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_URL } from "@/lib/seo";
 import { GUIDE_ART } from "@/lib/guides";
 import { path, type Locale } from "@/lib/i18n/config";
 import { fmtDate, fmtMoney, getDict, t } from "@/lib/i18n";
@@ -159,9 +160,16 @@ export function SponsorSlot({ lang, category, country }: { lang: Locale; categor
   );
 }
 
-export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
+export function Breadcrumbs({ items, current }: { items: { href?: string; label: string }[]; current?: string }) {
+  // Migas de pan también para Google (BreadcrumbList). La última, sin enlace, es la página actual.
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((i, idx) => ({ "@type": "ListItem", position: idx + 1, name: i.label, ...(i.href ? { item: SITE_URL + i.href } : current ? { item: SITE_URL + current } : {}) })),
+  };
   return (
     <nav aria-label="Breadcrumb" className="text-[14px] text-ink-muted">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((i, idx) => (
           <li key={idx} className="flex items-center gap-1.5">

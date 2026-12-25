@@ -44,11 +44,11 @@ La règle la plus répétée : commencez par ce que vous voyez chaque jour, un p
 
 ## 5. L’eau avant la nourriture, les clôtures avant les animaux
 
-- Sans eau fiable, pas de potager d’été. Installez d’abord la [récupération d’eau de pluie](/fr/blog/recuperer-eau-de-pluie-combien) et l’arrosage.
+- Sans eau fiable, pas de potager d’été. Installez d’abord la [récupération d’eau de pluie](/fr/guides/recuperer-eau-de-pluie-combien) et l’arrosage.
 - Les personnes expérimentées sont unanimes : **la clôture d’abord**. Les animaux qui s’échappent et les prédateurs qui entrent causent le plus de chagrin.
-- Commencez par les **poules** : c’est l’animal le plus indulgent pour apprendre. N’en prenez pas trop la première année, c’est l’une des erreurs les plus fréquentes. Voir [Des poules au jardin](/fr/blog/poules-au-jardin-debutants).
-- Si vous avez un puits, [faites analyser l’eau](/fr/blog/eau-de-puits-analyse-traitement) avant de la boire.
-- Pour le potager, voir [combien planter](/fr/blog/potager-autosuffisant-combien-planter) et, dès qu’il y a des surplus, comment [les conserver en sécurité](/fr/blog/conserves-maison-en-securite).
+- Commencez par les **poules** : c’est l’animal le plus indulgent pour apprendre. N’en prenez pas trop la première année, c’est l’une des erreurs les plus fréquentes. Voir [Des poules au jardin](/fr/guides/poules-au-jardin-debutants).
+- Si vous avez un puits, [faites analyser l’eau](/fr/guides/eau-de-puits-analyse-traitement) avant de la boire.
+- Pour le potager, voir [combien planter](/fr/guides/potager-autosuffisant-combien-planter) et, dès qu’il y a des surplus, comment [les conserver en sécurité](/fr/guides/conserves-maison-en-securite).
 
 ## 6. Être patient avec le sol
 
@@ -263,7 +263,7 @@ L’erreur que les jardiniers répètent le plus est de démarrer avec une immen
 ## 3. Où l’installer
 
 - **Soleil** : au moins 6 à 8 heures de soleil direct en saison. Le manque de lumière est l’une des causes d’échec les plus fréquentes.
-- **Près de la maison et de l’eau** : ce qui est loin finit négligé. Si vous arrosez avec [l’eau de pluie récupérée](/fr/blog/recuperer-eau-de-pluie-combien), placez la cuve à côté.
+- **Près de la maison et de l’eau** : ce qui est loin finit négligé. Si vous arrosez avec [l’eau de pluie récupérée](/fr/guides/recuperer-eau-de-pluie-combien), placez la cuve à côté.
 - **Protection** : clôturez s’il y a des lapins, des chevreuils ou vos propres poules.
 
 ## 4. Le sol se construit avec patience
@@ -304,7 +304,7 @@ Avec le manque de lumière, l’excès et le manque d’eau sont les causes de p
 - Arroser à l’œil et de façon irrégulière.
 - Vouloir éliminer tous les « nuisibles » : un potager équilibré vit avec quelques insectes, et beaucoup sont des alliés.
 
-Quand le potager produit plus que vous ne mangez, l’étape suivante est de [conserver la récolte en sécurité](/fr/blog/conserves-maison-en-securite).`,
+Quand le potager produit plus que vous ne mangez, l’étape suivante est de [conserver la récolte en sécurité](/fr/guides/conserves-maison-en-securite).`,
   },
   "backyard-chickens": {
     slug: "poules-au-jardin-debutants",
@@ -374,7 +374,7 @@ C’est l’erreur la plus répétée : sous-estimer renards, fouines, belettes,
 
 ## 7. Propreté et santé
 
-- Litière sèche (copeaux ou paille) et nettoyage régulier. Le fumier composté est excellent pour le [potager](/fr/blog/potager-autosuffisant-combien-planter).
+- Litière sèche (copeaux ou paille) et nettoyage régulier. Le fumier composté est excellent pour le [potager](/fr/guides/potager-autosuffisant-combien-planter).
 - **Isolez les nouvelles poules** quelques semaines avant de les mêler au groupe.
 - Placez le poulailler **loin de votre puits** et de la récupération d’eau de pluie.
 
@@ -400,7 +400,7 @@ Sous un climat très froid, choisissez des races lourdes à petite crête ; sous
 - Attendre en hiver la ponte du printemps.
 - Ne nourrir qu’avec des restes de cuisine.
 
-Une fois vos poules bien installées, vous pourrez envisager d’autres animaux, comme les [canards](/fr/blog/canards-au-jardin-debutants) ou les [abeilles](/fr/blog/apiculture-debutants). Avant cela, assurez-vous d’avoir assez d’eau, de clôtures et de pâture pour eux.`,
+Une fois vos poules bien installées, vous pourrez envisager d’autres animaux, comme les [canards](/fr/guides/canards-au-jardin-debutants) ou les [abeilles](/fr/guides/apiculture-debutants). Avant cela, assurez-vous d’avoir assez d’eau, de clôtures et de pâture pour eux.`,
   },
   "backyard-ducks": {
     slug: "canards-au-jardin-debutants",
@@ -428,7 +428,7 @@ Voici ce que rapportent ceux qui élèvent les deux :
 | **Clôture** | Les races domestiques volent à peine : une clôture basse suffit | Certaines races sautent les clôtures |
 
 **Ce qu’en concluent les éleveurs :**
-- Choisissez des **poules** si vous avez peu de place ou d’eau, ou si vous voulez l’installation la plus propre et la plus simple. Voir le guide [Des poules au jardin](/fr/blog/poules-au-jardin-debutants).
+- Choisissez des **poules** si vous avez peu de place ou d’eau, ou si vous voulez l’installation la plus propre et la plus simple. Voir le guide [Des poules au jardin](/fr/guides/poules-au-jardin-debutants).
 - Choisissez des **canards** si vous vivez sous un climat humide, avez un problème de limaces ou un grand potager ou jardin-forêt à entretenir.
 - Avec les deux, beaucoup utilisent les poules pour préparer un nouveau terrain et les canards pour entretenir les zones plantées.
 - Pas mal de gens essaient les canards et reviennent aux poules uniquement à cause de l’eau et de la boue : commencez avec quelques-uns.
@@ -467,7 +467,7 @@ Ces chiffres sont approximatifs : ils varient beaucoup selon la souche, l’alim
 - Chaque canard boit environ **1 litre par jour**, plus par forte chaleur.
 - **Pas besoin de mare**, mais d’un récipient assez profond pour **plonger toute la tête**, afin de nettoyer yeux et narines.
 - Posez l’eau sur du **gravier ou un sol bien drainant** et déplacez-la souvent pour éviter un bourbier.
-- L’eau sale des canards est un bon engrais pour le [potager](/fr/blog/potager-autosuffisant-combien-planter).
+- L’eau sale des canards est un bon engrais pour le [potager](/fr/guides/potager-autosuffisant-combien-planter).
 
 ## 6. Alimentation
 
@@ -600,7 +600,7 @@ Certaines universités conseillent d’être plus strict et de rester **sous 1 p
 - Placer les ruches à l’ombre, dans l’humidité ou en plein passage.
 - Acheter des abeilles ou du matériel d’occasion sans en connaître l’origine.
 
-Quelques ruches près du [potager](/fr/blog/potager-autosuffisant-combien-planter) et des arbres fruitiers améliorent la pollinisation. Et le miel, bien stocké, est l’un des aliments qui se conservent le mieux ; voir le guide pour [conserver les aliments](/fr/blog/conserves-maison-en-securite).`,
+Quelques ruches près du [potager](/fr/guides/potager-autosuffisant-combien-planter) et des arbres fruitiers améliorent la pollinisation. Et le miel, bien stocké, est l’un des aliments qui se conservent le mieux ; voir le guide pour [conserver les aliments](/fr/guides/conserves-maison-en-securite).`,
   },
   "well-water": {
     slug: "eau-de-puits-analyse-traitement",
@@ -661,7 +661,7 @@ Les UV **n’éliminent ni les nitrates, ni l’arsenic, ni le plomb**. Il faut 
 - Faire une chloration choc sans corriger la source.
 - Oublier l’entretien : filtres et lampes jamais changés.
 
-Si vous récupérez aussi la pluie, voir le guide sur la [récupération d’eau de pluie](/fr/blog/recuperer-eau-de-pluie-combien).`,
+Si vous récupérez aussi la pluie, voir le guide sur la [récupération d’eau de pluie](/fr/guides/recuperer-eau-de-pluie-combien).`,
   },
   "food-preservation": {
     slug: "conserves-maison-en-securite",
@@ -677,7 +677,7 @@ Les guides de conservation la décrivent comme la méthode **la plus simple et l
 
 - La plupart des **légumes** doivent être **blanchis** (ébouillantés brièvement puis refroidis dans l’eau glacée) avant congélation pour garder couleur, texture et goût.
 - Emballez sans air et **étiquetez avec la date**.
-- Inconvénient : elle dépend de l’électricité. Si vous êtes en site isolé, comptez le congélateur quand vous [dimensionnez votre installation solaire](/fr/blog/dimensionner-installation-solaire).
+- Inconvénient : elle dépend de l’électricité. Si vous êtes en site isolé, comptez le congélateur quand vous [dimensionnez votre installation solaire](/fr/guides/dimensionner-installation-solaire).
 
 ## 2. Le séchage
 

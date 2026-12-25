@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const d = getDict(lang);
-  return pageMeta({ lang, route: "companies", title: d.companies.title, description: d.companies.subtitle });
+  return pageMeta({ lang, route: "companies", title: d.seo.companies.title, description: d.seo.companies.description });
 }
 
 export default async function CompaniesPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ country?: string; region?: string; category?: string }> }) {

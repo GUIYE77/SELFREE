@@ -3,10 +3,23 @@ import type { Dictionary } from "./es";
 const fr: Dictionary = {
   meta: {
     siteName: "Selfree",
-    defaultTitle: "Selfree — Planifiez et construisez une vie autonome",
+    defaultTitle: "Selfree : calculateurs et guides pour vivre en autonomie",
     defaultDescription:
-      "Découvrez ce que coûte une vie autonome là où vous vivez, combien d'énergie, d'eau et de nourriture vous pourriez produire, et ce dont vous avez besoin pour commencer.",
+      "Calcule combien de panneaux solaires ou de poules il te faut, quelle cuve de récupération d'eau de pluie choisir, quoi semer chaque mois et comment devenir autonome.",
     tagline: "Vivre libre. Être autonome.",
+  },
+  seo: {
+    calculator: { title: "Calculateurs gratuits pour l'autonomie", description: "Calculateurs gratuits : panneaux solaires et batteries, poules et canards, récupération d'eau de pluie et calendrier de semis, avec le climat et les prix de ta région." },
+    blog: { title: "Guides d'autonomie : potager, solaire et animaux", description: "Guides pratiques pour vivre en autonomie : solaire en site isolé, eau de pluie, potager, poules, canards, chèvres, abeilles, conserves et plus." },
+    products: { title: "Matériel pour l'autonomie : quoi vérifier", description: "Ce qu'il faut vérifier avant d'acheter panneaux solaires, batteries, filtres à eau, cuves, serres, couveuses et outils, avec des modèles recommandés." },
+    companies: { title: "Entreprises solaire, eau et potager", description: "Installateurs solaires, systèmes d'eau, potager, élevage et construction durable près de chez toi. Les sponsors sont toujours signalés." },
+    forCompanies: { title: "Publicité auprès des adeptes de l'autonomie", description: "Touchez des personnes qui ont déjà calculé leur installation solaire, leur poulailler ou leur cuve. Fiche dans l'annuaire ou sponsoring en vue dans votre région." },
+    areas: {
+      energy: { title: "Solaire en site isolé et énergie maison", description: "Guides, calculateur et matériel pour produire ta propre énergie : panneaux solaires, batteries, onduleurs, éolien, groupes électrogènes et bois." },
+      water: { title: "Eau de pluie, puits et filtration", description: "Comment récupérer l'eau de pluie, dimensionner une cuve, utiliser un puits et filtrer ou potabiliser l'eau chez soi, avec calculateur, guides et matériel." },
+      food: { title: "Potager, poules et conserves maison", description: "Calendrier de semis, potager, arbres fruitiers, poules, canards, chèvres, abeilles et conserves : guides, calculateurs et matériel pour produire ta nourriture." },
+      housing: { title: "Maison autonome : chauffage, atelier, sécurité", description: "Poêles à bois et à granulés, isolation, cuisine sans réseau, atelier, sécurité et savoir-faire pour une maison plus autonome." },
+    },
   },
   nav: {
     calculator: "Calculateur",

@@ -74,7 +74,7 @@ Beaucoup de propriétaires ont les deux : le compost pour le volume, le lombrico
 - **Utiliser un compost pas fini** au contact des semis.
 - **Suralimenter les vers :** la nourriture pourrit avant qu'ils la mangent.
 
-Le compost est la base d'un [potager autosuffisant](/fr/blog/potager-autosuffisant-combien-planter) et de bons [semis](/fr/blog/semis-et-semences-maison). Si tu as des [poules](/fr/blog/poules-au-jardin-debutants), leur fumier est l'un des meilleurs verts.`,
+Le compost est la base d'un [potager autosuffisant](/fr/guides/potager-autosuffisant-combien-planter) et de bons [semis](/fr/guides/semis-et-semences-maison). Si tu as des [poules](/fr/guides/poules-au-jardin-debutants), leur fumier est l'un des meilleurs verts.`,
 };
 
 export const SEEDS_FR: Body = {
@@ -161,7 +161,7 @@ Ce sont des **moyennes, pas des garanties**. Avant de semer une vieille graine, 
 - **Garder des graines d'hybrides** ou de courges croisées.
 - **Les conserver dans un endroit chaud et humide.**
 
-Pour savoir quoi planter et combien, consulte le guide du [potager autosuffisant](/fr/blog/potager-autosuffisant-combien-planter) et celui des [légumes d'été](/fr/blog/legumes-d-ete-tomates-poivrons-courgettes). Un bon [compost](/fr/blog/compost-et-lombricompost) améliore beaucoup les semis.`,
+Pour savoir quoi planter et combien, consulte le guide du [potager autosuffisant](/fr/guides/potager-autosuffisant-combien-planter) et celui des [légumes d'été](/fr/guides/legumes-d-ete-tomates-poivrons-courgettes). Un bon [compost](/fr/guides/compost-et-lombricompost) améliore beaucoup les semis.`,
 };
 
 export const HYDRO_FR: Body = {
@@ -214,7 +214,7 @@ export const HYDRO_FR: Body = {
 
 - **À l'intérieur,** il faut presque toujours une **lampe LED horticole** : les feuilles demandent beaucoup d'heures de lumière intense.
 - **Près d'une fenêtre ensoleillée,** au printemps et en automne, cela peut suffire pour des laitues.
-- **Compte la consommation :** une lampe allumée 14–16 heures par jour consomme. Si tu as des [panneaux solaires](/fr/blog/dimensionner-installation-solaire), profite des heures de soleil.
+- **Compte la consommation :** une lampe allumée 14–16 heures par jour consomme. Si tu as des [panneaux solaires](/fr/guides/dimensionner-installation-solaire), profite des heures de soleil.
 
 ## 6. Entretien et nettoyage
 
@@ -233,7 +233,7 @@ export const HYDRO_FR: Body = {
 - **Récipients transparents :** algues.
 - **Attendre de la vraie nourriture :** l'hydroponie donne des feuilles, pas la base de l'alimentation.
 
-Pour ce qui apporte des calories, consulte le guide des [cultures caloriques](/fr/blog/cultures-caloriques-pommes-de-terre-courges-haricots). Si tu as une [serre](/fr/blog/serre-au-jardin-choisir-et-cultiver), c'est un bon endroit pour un système hydroponique.`,
+Pour ce qui apporte des calories, consulte le guide des [cultures caloriques](/fr/guides/cultures-caloriques-pommes-de-terre-courges-haricots). Si tu as une [serre](/fr/guides/serre-au-jardin-choisir-et-cultiver), c'est un bon endroit pour un système hydroponique.`,
 };
 
 export const PANTRY_FR: Body = {
@@ -242,7 +242,7 @@ export const PANTRY_FR: Body = {
   seoTitle: "Garde-manger longue durée : conserver grains et racines | Selfree",
   meta: "Comment conserver grains, légumineuses et riz pendant des années (seaux hermétiques, absorbeurs d'oxygène, température) et stocker pommes de terre, carottes, oignons, courges et pommes sans réfrigérateur.",
   excerpt: "Un garde-manger bien pensé te donne des mois de nourriture sans réfrigérateur. Comment conserver grains et légumineuses pendant des années, comment les moudre et comment garder les racines de la récolte jusqu'au printemps.",
-  content: `Les bocaux et le congélateur ne sont qu'une partie de l'histoire (voir le guide des [conserves maison en sécurité](/fr/blog/conserves-maison-en-securite)). L'autre, c'est le **garde-manger sec** : grains, légumineuses et riz qui se gardent des **années**, et les **racines et courges** de la récolte, qui tiennent des mois sans réfrigérateur si on leur donne le bon endroit. Ce guide réunit les recommandations des services de vulgarisation spécialisés dans le stockage et l'expérience des utilisateurs.
+  content: `Les bocaux et le congélateur ne sont qu'une partie de l'histoire (voir le guide des [conserves maison en sécurité](/fr/guides/conserves-maison-en-securite)). L'autre, c'est le **garde-manger sec** : grains, légumineuses et riz qui se gardent des **années**, et les **racines et courges** de la récolte, qui tiennent des mois sans réfrigérateur si on leur donne le bon endroit. Ce guide réunit les recommandations des services de vulgarisation spécialisés dans le stockage et l'expérience des utilisateurs.
 
 ## 1. Les ennemis des aliments stockés
 
@@ -289,7 +289,7 @@ Tout ne se garde pas de la même façon. Les services de vulgarisation classent 
 | Tempéré et sec | 10–15 °C | 50–70 % | Courge d'hiver, patate douce |
 
 - **Cave ou cellier** frais, **caisse isolée** au garage, **silo enterré** avec de la paille ou bac de sable humide pour les carottes : tout convient si tu respectes leur groupe.
-- **Fais-les sécher d'abord :** courges, oignons et pommes de terre se gardent bien plus longtemps après quelques jours ou semaines de **ressuyage** (voir le guide des [cultures caloriques](/fr/blog/cultures-caloriques-pommes-de-terre-courges-haricots)).
+- **Fais-les sécher d'abord :** courges, oignons et pommes de terre se gardent bien plus longtemps après quelques jours ou semaines de **ressuyage** (voir le guide des [cultures caloriques](/fr/guides/cultures-caloriques-pommes-de-terre-courges-haricots)).
 - **Uniquement le sain :** un choc ou une blessure fait pourrir le reste. Contrôle toutes les deux semaines et retire ce qui commence à s'abîmer.
 
 ## 6. Attention à l'éthylène
@@ -302,7 +302,7 @@ Tout ne se garde pas de la même façon. Les services de vulgarisation classent 
 
 - **Commence par ce que tu manges déjà :** un garde-manger qu'on ne fait pas tourner finit à la poubelle.
 - **Calcule en semaines :** note combien de riz, de légumineuses et de farine vous consommez en une semaine, puis multiplie.
-- **L'eau :** un garde-manger sec ne sert à rien sans eau pour cuisiner. Voir le guide de l'[eau potable sans électricité](/fr/blog/eau-potable-sans-electricite).
+- **L'eau :** un garde-manger sec ne sert à rien sans eau pour cuisiner. Voir le guide de l'[eau potable sans électricité](/fr/guides/eau-potable-sans-electricite).
 
 ## 8. Erreurs les plus courantes
 
@@ -312,7 +312,7 @@ Tout ne se garde pas de la même façon. Les services de vulgarisation classent 
 - **Pommes de terre à côté des pommes** ou à la lumière.
 - **Ne jamais faire tourner.**
 
-Pour cuisiner sans réseau ce que tu stockes, consulte le guide [cuisiner sans réseau](/fr/blog/cuisiner-sans-reseau-cuisiniere-a-bois-four-solaire).`,
+Pour cuisiner sans réseau ce que tu stockes, consulte le guide [cuisiner sans réseau](/fr/guides/cuisiner-sans-reseau-cuisiniere-a-bois-four-solaire).`,
 };
 
 export const INCUBATION_FR: Body = {
@@ -321,7 +321,7 @@ export const INCUBATION_FR: Body = {
   seoTitle: "Incuber des œufs : température, humidité et retournement | Selfree",
   meta: "Comment incuber des œufs de poule et de cane à la maison : température, humidité, retournement, mirage, les derniers jours avant l'éclosion, étalonner la couveuse et élever les poussins.",
   excerpt: "Incuber tes propres œufs te rend indépendant pour renouveler le poulailler. Température, humidité, retournement et mirage jour par jour, et les erreurs qui gâchent le plus d'éclosions.",
-  content: `Renouveler ses poules ou ses canards sans acheter d'animaux est un grand pas vers l'autonomie. Tu peux le faire avec une **poule couveuse** (qui fait tout elle-même) ou avec une **couveuse**, qui te laisse choisir quand et combien. Ce guide réunit les recommandations des services de vulgarisation avicole et l'expérience d'utilisateurs qui incubent chaque année. Si tu n'as pas encore d'animaux, commence par les guides sur les [poules](/fr/blog/poules-au-jardin-debutants) et les [canards](/fr/blog/canards-au-jardin-debutants).
+  content: `Renouveler ses poules ou ses canards sans acheter d'animaux est un grand pas vers l'autonomie. Tu peux le faire avec une **poule couveuse** (qui fait tout elle-même) ou avec une **couveuse**, qui te laisse choisir quand et combien. Ce guide réunit les recommandations des services de vulgarisation avicole et l'expérience d'utilisateurs qui incubent chaque année. Si tu n'as pas encore d'animaux, commence par les guides sur les [poules](/fr/guides/poules-au-jardin-debutants) et les [canards](/fr/guides/canards-au-jardin-debutants).
 
 ## 1. Les œufs
 
@@ -363,7 +363,7 @@ export const INCUBATION_FR: Body = {
 - **Ils percent d'abord un trou** et il peut se passer **12–24 heures** avant qu'ils sortent. **Ne les aide pas,** sauf cas évident : on fait presque toujours plus de mal que de bien.
 - **Laisse-les sécher** quelques heures dans la couveuse ; ils n'ont besoin ni de manger ni de boire les premières 24 heures.
 
-- **En cas de coupure de courant :** n'ouvre pas la couveuse et couvre-la de couvertures pour qu'elle perde sa chaleur lentement. Lors de coupures de **quelques heures,** les œufs tiennent presque toujours ; beaucoup d'utilisateurs rapportent des éclosions normales, juste un peu retardées. La surchauffe est plus dangereuse que le refroidissement. Après une longue coupure, continue l'incubation et mire les œufs 4–6 jours plus tard avant de jeter quoi que ce soit. Une [station d'énergie portable](/fr/blog/energie-de-secours-coupure-de-courant) alimente une petite couveuse pendant des heures.
+- **En cas de coupure de courant :** n'ouvre pas la couveuse et couvre-la de couvertures pour qu'elle perde sa chaleur lentement. Lors de coupures de **quelques heures,** les œufs tiennent presque toujours ; beaucoup d'utilisateurs rapportent des éclosions normales, juste un peu retardées. La surchauffe est plus dangereuse que le refroidissement. Après une longue coupure, continue l'incubation et mire les œufs 4–6 jours plus tard avant de jeter quoi que ce soit. Une [station d'énergie portable](/fr/guides/energie-de-secours-coupure-de-courant) alimente une petite couveuse pendant des heures.
 
 ## 6. Incubation sèche
 
@@ -384,7 +384,7 @@ Beaucoup d'utilisateurs incubent avec **peu d'humidité (30–40 %)** jusqu'aux 
 - **Garder les œufs** trop longtemps avant l'incubation.
 - **Oublier qu'il naîtra des mâles :** environ la moitié. Décide avant ce que tu en feras.
 
-Pour les protéger des renards et autres prédateurs quand ils sortiront, consulte le guide pour [protéger animaux et potager des prédateurs](/fr/blog/proteger-animaux-et-potager-des-predateurs).`,
+Pour les protéger des renards et autres prédateurs quand ils sortiront, consulte le guide pour [protéger animaux et potager des prédateurs](/fr/guides/proteger-animaux-et-potager-des-predateurs).`,
 };
 
 export const FENCE_FR: Body = {
@@ -457,7 +457,7 @@ Les techniciens sont unanimes : **une mauvaise prise de terre est la cause numé
 - **De l'herbe haute** qui touche la clôture.
 - **Électrifier après coup,** quand le prédateur a déjà appris à sauter : installe-la avant les problèmes.
 
-Si tu fais éclore tes propres volailles, consulte le guide pour [incuber des œufs à la maison](/fr/blog/incuber-des-oeufs-a-la-maison). Et pour le potager, celui du [potager autosuffisant](/fr/blog/potager-autosuffisant-combien-planter).`,
+Si tu fais éclore tes propres volailles, consulte le guide pour [incuber des œufs à la maison](/fr/guides/incuber-des-oeufs-a-la-maison). Et pour le potager, celui du [potager autosuffisant](/fr/guides/potager-autosuffisant-combien-planter).`,
 };
 
 export const GOATS_FR: Body = {
@@ -538,5 +538,5 @@ export const GOATS_FR: Body = {
 - **Oublier que sans mise bas, il n'y a pas de lait.**
 - **Faire des fromages affinés** au lait cru sans expérience.
 
-Si tu veux aussi des œufs, consulte le guide sur les [poules](/fr/blog/poules-au-jardin-debutants). Pour protéger les animaux, celui sur les [prédateurs et la clôture électrique](/fr/blog/proteger-animaux-et-potager-des-predateurs).`,
+Si tu veux aussi des œufs, consulte le guide sur les [poules](/fr/guides/poules-au-jardin-debutants). Pour protéger les animaux, celui sur les [prédateurs et la clôture électrique](/fr/guides/proteger-animaux-et-potager-des-predateurs).`,
 };

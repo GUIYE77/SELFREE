@@ -75,7 +75,7 @@ Para las fechas de tu zona, usa la [calculadora de siembra](/es/calculadora/siem
 - **Esperar a que llueva** para recoger las judías secas.
 - **Dedicar todo el huerto a verdura** y nada a cultivos que alimenten en invierno.
 
-Para conservar el resto de la cosecha, mira la guía de [conservar alimentos en casa](/es/blog/conservar-alimentos-en-casa-de-forma-segura), y para calcular la superficie, la del [huerto de autoconsumo](/es/blog/huerto-de-autoconsumo-cuanto-plantar).`,
+Para conservar el resto de la cosecha, mira la guía de [conservar alimentos en casa](/es/guias/conservar-alimentos-en-casa-de-forma-segura), y para calcular la superficie, la del [huerto de autoconsumo](/es/guias/huerto-de-autoconsumo-cuanto-plantar).`,
 };
 
 export const STAPLE_EN: Body = {
@@ -152,7 +152,7 @@ For your local dates, use the [planting calculator](/en/calculator/planting), in
 - **Waiting for rain** before picking dry beans.
 - **Giving the whole garden to vegetables** and nothing to crops that feed you in winter.
 
-To preserve the rest of the harvest, see [preserving food at home](/en/blog/home-food-preservation-safely), and to work out the area, the [home vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) guide.`,
+To preserve the rest of the harvest, see [preserving food at home](/en/guides/home-food-preservation-safely), and to work out the area, the [home vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) guide.`,
 };
 
 export const STAPLE_DE: Body = {
@@ -229,7 +229,7 @@ Die Termine für Ihren Ort liefert der [Aussaatrechner](/de/rechner/aussaat) im 
 - **Mit der Bohnenernte auf den Regen warten.**
 - **Den ganzen Garten mit Gemüse füllen** und nichts für den Winter anbauen.
 
-Für den Rest der Ernte: [Lebensmittel sicher haltbar machen](/de/blog/lebensmittel-sicher-haltbar-machen). Und für die Fläche: der Ratgeber zum [Selbstversorger-Gemüsegarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen).`,
+Für den Rest der Ernte: [Lebensmittel sicher haltbar machen](/de/ratgeber/lebensmittel-sicher-haltbar-machen). Und für die Fläche: der Ratgeber zum [Selbstversorger-Gemüsegarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen).`,
 };
 
 export const STAPLE_FR: Body = {
@@ -306,5 +306,5 @@ Pour les dates chez vous, utilisez le [calculateur de semis](/fr/calculateur/sem
 - **Attendre la pluie** pour ramasser les haricots secs.
 - **Consacrer tout le potager aux légumes** et rien aux cultures qui nourrissent l’hiver.
 
-Pour conserver le reste de la récolte, voir [faire ses conserves en sécurité](/fr/blog/conserves-maison-en-securite), et pour la surface, le guide du [potager autosuffisant](/fr/blog/potager-autosuffisant-combien-planter).`,
+Pour conserver le reste de la récolte, voir [faire ses conserves en sécurité](/fr/guides/conserves-maison-en-securite), et pour la surface, le guide du [potager autosuffisant](/fr/guides/potager-autosuffisant-combien-planter).`,
 };

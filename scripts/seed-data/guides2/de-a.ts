@@ -64,14 +64,14 @@ Lebensmittelsicherheitsbehörden geben diese Richtwerte:
 
 - **Betreibe einen Generator nie im Haus,** in der Garage, im Keller oder im Schuppen, **auch nicht bei offenen Türen und Fenstern.**
 - **Mindestens 6 Meter** Abstand zu Türen, Fenstern und Lüftungsöffnungen, Auspuff nach außen.
-- **Installiere CO-Melder** im Haus: siehe den Ratgeber [Sicherheit im Selbstversorgerhaus](/de/blog/sicherheit-im-selbstversorgerhaus).
+- **Installiere CO-Melder** im Haus: siehe den Ratgeber [Sicherheit im Selbstversorgerhaus](/de/ratgeber/sicherheit-im-selbstversorgerhaus).
 - **Eine Powerstation gibt keine Abgase ab:** Sie kann drinnen benutzt werden, was sie so praktisch macht.
 
 ## 7. Ein einfacher Plan in Stufen
 
 | Stufe | Was sie abdeckt | Ausrüstung |
 |---|---|---|
-| Basis | Licht, Handy und Radio für Tage | Taschenlampen, Batterien, Powerbank und ein [Kurbelradio](/de/blog/sicherheit-im-selbstversorgerhaus) |
+| Basis | Licht, Handy und Radio für Tage | Taschenlampen, Batterien, Powerbank und ein [Kurbelradio](/de/ratgeber/sicherheit-im-selbstversorgerhaus) |
 | Mittel | Zusätzlich der Kühlschrank | Powerstation mit 1–2 kWh und faltbares 200-W-Modul |
 | Komplett | Zusätzlich Pumpe und Heizung | Große Powerstation oder Inverter-Generator, vom Elektriker angeschlossen |
 
@@ -83,7 +83,7 @@ Lebensmittelsicherheitsbehörden geben diese Richtwerte:
 - **Den Generator mit einem selbstgebauten Kabel ans Hausnetz anschließen:** Das kann Arbeiter an der Leitung töten. Es braucht einen vom Fachmann installierten Umschalter.
 - **Nichts testen bis zum Tag des Ausfalls.**
 
-Wenn du vom Notstrom zur eigenen Energie das ganze Jahr übergehen willst, lies weiter mit dem Ratgeber [Solaranlage richtig dimensionieren](/de/blog/solaranlage-richtig-dimensionieren).`,
+Wenn du vom Notstrom zur eigenen Energie das ganze Jahr übergehen willst, lies weiter mit dem Ratgeber [Solaranlage richtig dimensionieren](/de/ratgeber/solaranlage-richtig-dimensionieren).`,
 };
 
 export const WIND_DE: Body = {
@@ -149,7 +149,7 @@ An einem Bach, der das ganze Jahr fließt, kann eine Kleinwasserkraftanlage die 
 - **Ein zu dünnes Rohr** für die Wasserturbine verwenden.
 - **Die Dump-Load vergessen.**
 
-Für den Rest deiner Energie siehe den Ratgeber [Solaranlage richtig dimensionieren](/de/blog/solaranlage-richtig-dimensionieren) und den zu [Notstrom bei Stromausfall](/de/blog/notstrom-bei-stromausfall).`,
+Für den Rest deiner Energie siehe den Ratgeber [Solaranlage richtig dimensionieren](/de/ratgeber/solaranlage-richtig-dimensionieren) und den zu [Notstrom bei Stromausfall](/de/ratgeber/notstrom-bei-stromausfall).`,
 };
 
 export const SOLARHW_DE: Body = {
@@ -215,7 +215,7 @@ Darüber reden Techniker und Besitzer am meisten:
 - **Kollektoren im Winterschatten.**
 - **Aus Gewohnheit Solarthermie wählen,** wenn PV-Module mit Boiler für dich einfacher wären.
 
-Zur Dimensionierung der Module siehe den Ratgeber [Solaranlage richtig dimensionieren](/de/blog/solaranlage-richtig-dimensionieren). Wenn du mit Holz heizt, erklärt der Ratgeber zur [Biomasseheizung](/de/blog/biomasseheizung-scheitholz-pellets-hackschnitzel), wie man sie mit dem Warmwasser kombiniert.`,
+Zur Dimensionierung der Module siehe den Ratgeber [Solaranlage richtig dimensionieren](/de/ratgeber/solaranlage-richtig-dimensionieren). Wenn du mit Holz heizt, erklärt der Ratgeber zur [Biomasseheizung](/de/ratgeber/biomasseheizung-scheitholz-pellets-hackschnitzel), wie man sie mit dem Warmwasser kombiniert.`,
 };
 
 export const SANITATION_DE: Body = {
@@ -283,7 +283,7 @@ Mit Spültoilette und ohne Kanal ist meist eine Klärgrube mit anschließender V
 ## 7. Schütze dein Wasser
 
 - **Halte Abstand** zwischen jeder Versickerung und deinem Brunnen: Ein verschmutzter Brunnen lässt sich nicht mit einem billigen Filter retten.
-- **Wenn du einen Brunnen hast,** lass das Wasser jedes Jahr untersuchen: siehe den Ratgeber [Brunnenwasser prüfen und aufbereiten](/de/blog/brunnenwasser-pruefen-und-aufbereiten).
+- **Wenn du einen Brunnen hast,** lass das Wasser jedes Jahr untersuchen: siehe den Ratgeber [Brunnenwasser prüfen und aufbereiten](/de/ratgeber/brunnenwasser-pruefen-und-aufbereiten).
 
 ## 8. Häufigste Fehler
 
@@ -293,7 +293,7 @@ Mit Spültoilette und ohne Kanal ist meist eine Klärgrube mit anschließender V
 - **Feuchttücher und Öl** in die Klärgrube spülen.
 - **Die Grube nie leeren,** bis die Versickerung verstopft.
 
-Für das Wasser, das ins Haus kommt, siehe die Ratgeber zum [Regenwasser sammeln](/de/blog/regenwasser-sammeln-wie-viel) und zu [sicherem Trinkwasser ohne Strom](/de/blog/sicheres-trinkwasser-ohne-strom). Für andere organische Abfälle den zu [Kompost und Wurmkompost](/de/blog/kompost-und-wurmkompost).`,
+Für das Wasser, das ins Haus kommt, siehe die Ratgeber zum [Regenwasser sammeln](/de/ratgeber/regenwasser-sammeln-wie-viel) und zu [sicherem Trinkwasser ohne Strom](/de/ratgeber/sicheres-trinkwasser-ohne-strom). Für andere organische Abfälle den zu [Kompost und Wurmkompost](/de/ratgeber/kompost-und-wurmkompost).`,
 };
 
 export const SAFEWATER_DE: Body = {
@@ -302,7 +302,7 @@ export const SAFEWATER_DE: Body = {
   seoTitle: "Trinkwasser ohne Strom: Filter, Abkochen, Bevorratung | Selfree",
   meta: "Wie du ohne Strom an Trinkwasser kommst: wie viel bevorraten, abkochen, mit Chlorbleiche desinfizieren, was ein Schwerkraftfilter entfernt, UV-Licht, Handpumpe und Wasseranalyse.",
   excerpt: "Fällt der Strom aus, können Wasserhahn oder Brunnenpumpe ausfallen. Wie viel Wasser du bevorraten solltest, wie du es mit oder ohne Filter sicher machst und was jede Methode entfernt.",
-  content: `Wasser vermisst man im Notfall als Erstes. Fällt die Versorgung aus oder hängt dein Brunnen an einer **elektrischen Pumpe**, stehst du bei Stromausfall ohne Wasser da. Dieser Ratgeber erklärt, wie du Wasser bevorratest, wie du es **ohne Strom trinkbar machst** und was jede Methode entfernt, gestützt auf Gesundheitsbehörden und Nutzererfahrungen. Er ergänzt den Ratgeber [Brunnenwasser prüfen und aufbereiten](/de/blog/brunnenwasser-pruefen-und-aufbereiten), der Analyse und dauerhafte Aufbereitung behandelt.
+  content: `Wasser vermisst man im Notfall als Erstes. Fällt die Versorgung aus oder hängt dein Brunnen an einer **elektrischen Pumpe**, stehst du bei Stromausfall ohne Wasser da. Dieser Ratgeber erklärt, wie du Wasser bevorratest, wie du es **ohne Strom trinkbar machst** und was jede Methode entfernt, gestützt auf Gesundheitsbehörden und Nutzererfahrungen. Er ergänzt den Ratgeber [Brunnenwasser prüfen und aufbereiten](/de/ratgeber/brunnenwasser-pruefen-und-aufbereiten), der Analyse und dauerhafte Aufbereitung behandelt.
 
 ## 1. Wie viel Wasser bevorraten
 
@@ -317,7 +317,7 @@ export const SAFEWATER_DE: Body = {
 - **Wasser 1 Minute sprudelnd kochen.** Über etwa **2.000 m Höhe** 3 Minuten.
 - **Tötet Bakterien, Viren und Parasiten.** Entfernt keine Chemikalien, Metalle oder Nitrat.
 - **Ist es trüb,** absetzen lassen und vorher durch ein sauberes Tuch filtern.
-- **Du brauchst Brennstoff:** Ein [Holzherd oder Solarkocher](/de/blog/kochen-ohne-strom-holzherd-und-solarkocher) kocht ohne Netz.
+- **Du brauchst Brennstoff:** Ein [Holzherd oder Solarkocher](/de/ratgeber/kochen-ohne-strom-holzherd-und-solarkocher) kocht ohne Netz.
 
 ## 3. Chlorbleiche: die Alternative ohne Feuer
 
@@ -345,7 +345,7 @@ Er funktioniert ohne Strom: Das Wasser läuft durch sein Gewicht von einem obere
 ## 5. UV-Licht
 
 - **Was es tut:** macht Bakterien, Viren und Parasiten unschädlich, ohne etwas ins Wasser zu geben.
-- **Was es braucht:** **klares Wasser** (vorher gefiltert) und **etwas Strom**: Ein UV-Gerät für zu Hause läuft an einer [Powerstation](/de/blog/notstrom-bei-stromausfall), Taschengeräte mit Batterien.
+- **Was es braucht:** **klares Wasser** (vorher gefiltert) und **etwas Strom**: Ein UV-Gerät für zu Hause läuft an einer [Powerstation](/de/ratgeber/notstrom-bei-stromausfall), Taschengeräte mit Batterien.
 - **Entfernt keine** Chemikalien und keine Trübung.
 
 ## 6. Handpumpe für den Brunnen
@@ -367,5 +367,5 @@ Er funktioniert ohne Strom: Das Wasser läuft durch sein Gewicht von einem obere
 - **Keine Möglichkeit, bei Stromausfall Brunnenwasser zu fördern.**
 - **Vorräte nie austauschen.**
 
-Um eigenes Wasser zu sammeln, siehe den Ratgeber zum [Regenwasser sammeln](/de/blog/regenwasser-sammeln-wie-viel), und für Strom beim Ausfall den zu [Notstrom](/de/blog/notstrom-bei-stromausfall).`,
+Um eigenes Wasser zu sammeln, siehe den Ratgeber zum [Regenwasser sammeln](/de/ratgeber/regenwasser-sammeln-wie-viel), und für Strom beim Ausfall den zu [Notstrom](/de/ratgeber/notstrom-bei-stromausfall).`,
 };

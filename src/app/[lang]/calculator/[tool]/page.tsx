@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { and, eq } from "drizzle-orm";
 import { LOCALES, isLocale, path, type Locale } from "@/lib/i18n/config";
 import { countryName } from "@/lib/i18n";
-import { pageMeta } from "@/lib/seo";
+import { SITE_URL, pageMeta } from "@/lib/seo";
 import { getCountries } from "@/lib/data";
 import { db, schema } from "@/lib/db";
 import { marketFor } from "@/lib/amazon";
@@ -83,7 +83,20 @@ export default async function ToolPage({ params }: { params: Promise<{ lang: str
       <PageHero unfold title={x.title} sub={x.short} />
       <div className="container-x py-10 sm:py-14">
         <div className="mb-6">
-          <Breadcrumbs items={[{ href: path(lang, "calculator"), label: T.hubTitle }, { label: x.name }]} />
+          <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfree" }, { href: path(lang, "calculator"), label: T.hubTitle }, { label: x.name }]} current={path(lang, "calculator", TOOL_SLUGS[id][lang])} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: x.title,
+            description: x.meta,
+            url: SITE_URL + path(lang, "calculator", TOOL_SLUGS[id][lang]),
+            inLanguage: lang,
+            applicationCategory: "UtilitiesApplication",
+            operatingSystem: "Any",
+            isAccessibleForFree: true,
+            offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+            publisher: { "@type": "Organization", name: "Selfree", url: SITE_URL },
+          }) }} />
         </div>
         {id === "solar" && <SolarTool {...common} elec={elec} />}
         {id === "eggs" && <EggsTool {...common} />}

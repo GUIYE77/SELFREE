@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const d = getDict(lang);
-  return pageMeta({ lang, route: "blog", title: d.blog.title, description: d.blog.subtitle });
+  return pageMeta({ lang, route: "blog", title: d.seo.blog.title, description: d.seo.blog.description });
 }
 
 /** Guías en orden de lectura, con filtro por área como en Productos. */

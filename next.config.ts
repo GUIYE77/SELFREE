@@ -14,6 +14,14 @@ const config: NextConfig = {
     // Añade aquí los dominios de tu CDN / banco de imágenes con licencia.
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
+  // Las guías estaban en /blog: se redirigen para no perder enlaces ya compartidos.
+  async redirects() {
+    const to = { es: "guias", en: "guides", de: "ratgeber", fr: "guides" } as const;
+    return Object.entries(to).flatMap(([l, v]) => [
+      { source: `/${l}/blog`, destination: `/${l}/${v}`, permanent: true },
+      { source: `/${l}/blog/:slug*`, destination: `/${l}/${v}/:slug*`, permanent: true },
+    ]);
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

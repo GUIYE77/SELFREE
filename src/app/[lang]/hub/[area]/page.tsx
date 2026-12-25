@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang, area } = await params;
   if (!isLocale(lang) || !AREAS.includes(area as Area)) return {};
   const d = getDict(lang);
-  return pageMeta({ lang, route: `hub/${area}` as RouteKey, title: d.areas[area as Area].title, description: d.areas[area as Area].desc });
+  return pageMeta({ lang, route: `hub/${area}` as RouteKey, title: d.seo.areas[area as Area].title, description: d.seo.areas[area as Area].description });
 }
 
 export default async function Hub({ params }: { params: Promise<{ lang: string; area: string }> }) {

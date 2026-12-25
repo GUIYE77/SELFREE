@@ -74,7 +74,7 @@ Muchos propietarios tienen los dos: compost para el volumen y vermicompost para 
 - **Usar compost a medio hacer** junto a las semillas.
 - **Sobrealimentar a las lombrices:** la comida se pudre antes de que la coman.
 
-El compost es la base de un [huerto de autoconsumo](/es/blog/huerto-de-autoconsumo-cuanto-plantar) y de unos buenos [semilleros](/es/blog/semilleros-y-semillas-propias). Si tienes [gallinas](/es/blog/gallinas-en-casa-guia-para-empezar), su estiércol es uno de los mejores verdes.`,
+El compost es la base de un [huerto de autoconsumo](/es/guias/huerto-de-autoconsumo-cuanto-plantar) y de unos buenos [semilleros](/es/guias/semilleros-y-semillas-propias). Si tienes [gallinas](/es/guias/gallinas-en-casa-guia-para-empezar), su estiércol es uno de los mejores verdes.`,
 };
 
 export const COMPOST_EN: Body = {
@@ -150,7 +150,7 @@ Many owners keep both: compost for volume and vermicompost for the most delicate
 - **Using half-finished compost** next to seeds.
 - **Overfeeding the worms:** food rots before they eat it.
 
-Compost is the base of a [home vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) and of good [seed starting](/en/blog/seed-starting-and-seed-saving). If you keep [chickens](/en/blog/backyard-chickens-beginners-guide), their manure is one of the best greens.`,
+Compost is the base of a [home vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) and of good [seed starting](/en/guides/seed-starting-and-seed-saving). If you keep [chickens](/en/guides/backyard-chickens-beginners-guide), their manure is one of the best greens.`,
 };
 
 export const SEEDS_ES: Body = {
@@ -237,7 +237,7 @@ Son **medias, no garantías**. Antes de sembrar una semilla vieja, haz una **pru
 - **Guardar semillas de híbridos** o de calabazas cruzadas.
 - **Guardarlas en un sitio cálido y húmedo.**
 
-Para saber qué plantar y cuánto, mira la guía del [huerto de autoconsumo](/es/blog/huerto-de-autoconsumo-cuanto-plantar) y la de [hortalizas de verano](/es/blog/hortalizas-de-verano-tomate-pimiento-calabacin). Un buen [compost](/es/blog/compost-y-vermicompost-en-casa) mejora mucho los semilleros.`,
+Para saber qué plantar y cuánto, mira la guía del [huerto de autoconsumo](/es/guias/huerto-de-autoconsumo-cuanto-plantar) y la de [hortalizas de verano](/es/guias/hortalizas-de-verano-tomate-pimiento-calabacin). Un buen [compost](/es/guias/compost-y-vermicompost-en-casa) mejora mucho los semilleros.`,
 };
 
 export const SEEDS_EN: Body = {
@@ -324,7 +324,7 @@ These are **averages, not guarantees**. Before sowing old seed, do a **germinati
 - **Saving seed from hybrids** or from crossed squash.
 - **Storing seed somewhere warm and damp.**
 
-To decide what and how much to plant, see the guide to the [home vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) and the one on [summer vegetables](/en/blog/summer-vegetables-tomatoes-peppers-squash). Good [compost](/en/blog/composting-and-vermicomposting-at-home) makes a big difference to seedlings.`,
+To decide what and how much to plant, see the guide to the [home vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) and the one on [summer vegetables](/en/guides/summer-vegetables-tomatoes-peppers-squash). Good [compost](/en/guides/composting-and-vermicomposting-at-home) makes a big difference to seedlings.`,
 };
 
 export const HYDRO_ES: Body = {
@@ -377,7 +377,7 @@ export const HYDRO_ES: Body = {
 
 - **Dentro de casa** casi siempre hace falta una **luz LED de cultivo**: las hojas necesitan muchas horas de luz intensa.
 - **Junto a una ventana orientada al sol,** en primavera y otoño, puede bastar para lechugas.
-- **Cuenta el consumo:** una luz de cultivo encendida 14–16 horas al día gasta energía. Si tienes [paneles solares](/es/blog/como-dimensionar-instalacion-solar), aprovecha las horas de sol.
+- **Cuenta el consumo:** una luz de cultivo encendida 14–16 horas al día gasta energía. Si tienes [paneles solares](/es/guias/como-dimensionar-instalacion-solar), aprovecha las horas de sol.
 
 ## 6. Mantenimiento y limpieza
 
@@ -396,7 +396,7 @@ export const HYDRO_ES: Body = {
 - **Recipientes transparentes:** algas.
 - **Esperar comida de verdad:** la hidroponía da verdura de hoja, no la base de la dieta.
 
-Para lo que da calorías, mira la guía de [cultivos que dan calorías](/es/blog/cultivos-que-dan-calorias-patata-calabaza-judia). Si tienes [invernadero](/es/blog/invernadero-en-casa-como-elegirlo-y-cultivar), es un buen sitio para un sistema hidropónico.`,
+Para lo que da calorías, mira la guía de [cultivos que dan calorías](/es/guias/cultivos-que-dan-calorias-patata-calabaza-judia). Si tienes [invernadero](/es/guias/invernadero-en-casa-como-elegirlo-y-cultivar), es un buen sitio para un sistema hidropónico.`,
 };
 
 export const HYDRO_EN: Body = {
@@ -449,7 +449,7 @@ export const HYDRO_EN: Body = {
 
 - **Indoors** you almost always need an **LED grow light**: leafy greens need many hours of strong light.
 - **By a sunny window,** in spring and autumn, it can be enough for lettuce.
-- **Count the consumption:** a grow light on 14–16 hours a day uses energy. If you have [solar panels](/en/blog/how-to-size-a-home-solar-system), use the sunny hours.
+- **Count the consumption:** a grow light on 14–16 hours a day uses energy. If you have [solar panels](/en/guides/how-to-size-a-home-solar-system), use the sunny hours.
 
 ## 6. Maintenance and cleaning
 
@@ -468,5 +468,5 @@ export const HYDRO_EN: Body = {
 - **Clear containers:** algae.
 - **Expecting staple food:** hydroponics gives leafy greens, not the base of your diet.
 
-For calorie crops, see the guide to [calorie crops](/en/blog/calorie-crops-potatoes-squash-dry-beans). If you have a [greenhouse](/en/blog/home-greenhouse-how-to-choose-and-grow), it's a good place for a hydroponic system.`,
+For calorie crops, see the guide to [calorie crops](/en/guides/calorie-crops-potatoes-squash-dry-beans). If you have a [greenhouse](/en/guides/home-greenhouse-how-to-choose-and-grow), it's a good place for a hydroponic system.`,
 };

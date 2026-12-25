@@ -1,10 +1,23 @@
 const es = {
   meta: {
     siteName: "Selfree",
-    defaultTitle: "Selfree — Calcula y construye tu autosuficiencia",
+    defaultTitle: "Selfree: calculadoras y guías para ser autosuficiente",
     defaultDescription:
-      "Calcula cuánto cuesta vivir de forma autosuficiente en tu país, qué energía, agua y alimentos puedes producir y qué necesitas para empezar.",
+      "Calcula cuántas placas solares, gallinas o qué depósito de agua de lluvia necesitas, qué sembrar cada mes y cómo empezar a ser autosuficiente, con datos de tu país.",
     tagline: "Vive libre. Sé autosuficiente.",
+  },
+  seo: {
+    calculator: { title: "Calculadoras de autosuficiencia gratis", description: "Calculadoras gratis de placas solares y baterías, huevos de gallinas y patos, agua de lluvia y calendario de siembra, con el clima y los precios de tu zona." },
+    blog: { title: "Guías de autosuficiencia: huerto, solar y animales", description: "Guías prácticas para ser autosuficiente: placas solares, agua de lluvia, huerto y siembra, gallinas, patos, cabras, abejas, conservas y vivienda." },
+    products: { title: "Productos para ser autosuficiente: qué comprar", description: "Qué mirar antes de comprar placas solares, baterías, filtros de agua, depósitos, invernaderos, incubadoras y herramientas, con modelos recomendados por país." },
+    companies: { title: "Empresas de energía solar, agua y huerto", description: "Instaladores solares, sistemas de agua, huerto, ganadería y construcción sostenible que trabajan en tu zona. Los patrocinadores se identifican siempre." },
+    forCompanies: { title: "Publicidad para empresas de autosuficiencia", description: "Llega a personas que ya han calculado su instalación solar, su gallinero o su depósito de agua. Ficha en el directorio o patrocinio destacado en tu zona." },
+    areas: {
+      energy: { title: "Energía solar aislada y autoconsumo", description: "Guías, calculadora y productos para producir tu propia energía: placas solares, baterías, inversores, eólica, generadores y biomasa." },
+      water: { title: "Agua de lluvia, pozos y filtración", description: "Cómo recoger agua de lluvia, elegir depósito, sacar agua de un pozo y filtrar o potabilizar agua en casa, con calculadora, guías y productos." },
+      food: { title: "Huerto, gallinas y conservas en casa", description: "Calendario de siembra, huerto, frutales, gallinas, patos, cabras, abejas y conservas: guías, calculadoras y productos para producir tu comida." },
+      housing: { title: "Vivienda autosuficiente: calor, taller y seguridad", description: "Estufas de leña y biomasa, aislamiento, cocina sin red, taller, seguridad y oficios para una casa más autosuficiente." },
+    },
   },
   nav: {
     calculator: "Calculadora",

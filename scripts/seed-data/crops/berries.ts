@@ -7,7 +7,7 @@ export const BERRIES_ES: Body = {
   seoTitle: "Pequeños frutos en casa: fresa, frambuesa, arándano y uva | Selfree",
   meta: "Cómo cultivar fresas, frambuesas, grosellas, arándanos y uva en casa según tu clima: cuándo dan fruta, qué suelo necesitan, cómo podarlos y los errores más comunes.",
   excerpt: "Dan fruta en uno o dos años y en poco espacio: son el mejor primer paso antes de los frutales. Qué necesita cada uno, qué encaja en tu clima y cómo podarlos.",
-  content: `Un frutal tarda años en dar fruta; los pequeños frutos, **uno o dos**. Ocupan poco, se cultivan en un borde del huerto o en macetas grandes y, una vez plantados, producen muchos años. Son el mejor primer paso antes de plantar [árboles frutales](/es/blog/arboles-frutales-en-casa-como-elegirlos). Esta guía junta lo que recomiendan los servicios de extensión agraria y lo que cuentan los propietarios.
+  content: `Un frutal tarda años en dar fruta; los pequeños frutos, **uno o dos**. Ocupan poco, se cultivan en un borde del huerto o en macetas grandes y, una vez plantados, producen muchos años. Son el mejor primer paso antes de plantar [árboles frutales](/es/guias/arboles-frutales-en-casa-como-elegirlos). Esta guía junta lo que recomiendan los servicios de extensión agraria y lo que cuentan los propietarios.
 
 ## 1. Cada uno, en una tabla
 
@@ -78,7 +78,7 @@ export const BERRIES_ES: Body = {
 - **Dejar fructificar la vid el primer año.**
 - **Frambuesas pegadas a otros cultivos.**
 
-Si quieres fruta de árbol más adelante, mira la guía de [árboles frutales](/es/blog/arboles-frutales-en-casa-como-elegirlos). Y para guardar la cosecha en mermeladas o congelada, la de [conservar alimentos en casa](/es/blog/conservar-alimentos-en-casa-de-forma-segura).`,
+Si quieres fruta de árbol más adelante, mira la guía de [árboles frutales](/es/guias/arboles-frutales-en-casa-como-elegirlos). Y para guardar la cosecha en mermeladas o congelada, la de [conservar alimentos en casa](/es/guias/conservar-alimentos-en-casa-de-forma-segura).`,
 };
 
 export const BERRIES_EN: Body = {
@@ -87,7 +87,7 @@ export const BERRIES_EN: Body = {
   seoTitle: "Berries at home: strawberries, raspberries, blueberries and grapes | Selfree",
   meta: "How to grow strawberries, raspberries, currants, blueberries and grapes at home for your climate: when they fruit, what soil they need, how to prune them and the most common mistakes.",
   excerpt: "They fruit within one or two years in little space: the best first step before fruit trees. What each one needs, which suit your climate and how to prune them.",
-  content: `A fruit tree takes years to bear; berries take **one or two**. They need little room, grow along the edge of the garden or in large pots and, once planted, produce for many years. They're the best first step before planting [fruit trees](/en/blog/home-fruit-trees-how-to-choose). This guide brings together what extension services recommend and what home growers report.
+  content: `A fruit tree takes years to bear; berries take **one or two**. They need little room, grow along the edge of the garden or in large pots and, once planted, produce for many years. They're the best first step before planting [fruit trees](/en/guides/home-fruit-trees-how-to-choose). This guide brings together what extension services recommend and what home growers report.
 
 ## 1. Each one in a table
 
@@ -158,7 +158,7 @@ export const BERRIES_EN: Body = {
 - **Letting the vine fruit in its first year.**
 - **Raspberries right next to other crops.**
 
-If you want tree fruit later on, see the [fruit trees](/en/blog/home-fruit-trees-how-to-choose) guide. And to keep the harvest as jam or frozen, [preserving food at home](/en/blog/home-food-preservation-safely).`,
+If you want tree fruit later on, see the [fruit trees](/en/guides/home-fruit-trees-how-to-choose) guide. And to keep the harvest as jam or frozen, [preserving food at home](/en/guides/home-food-preservation-safely).`,
 };
 
 export const BERRIES_DE: Body = {
@@ -167,7 +167,7 @@ export const BERRIES_DE: Body = {
   seoTitle: "Beerenobst im Garten: Erdbeeren, Himbeeren, Heidelbeeren und Trauben | Selfree",
   meta: "So bauen Sie Erdbeeren, Himbeeren, Johannisbeeren, Heidelbeeren und Trauben passend zum Klima an: wann sie tragen, welchen Boden sie brauchen, wie man sie schneidet und häufigste Fehler.",
   excerpt: "Sie tragen nach ein bis zwei Jahren und brauchen wenig Platz: der beste erste Schritt vor Obstbäumen. Was jede Art braucht, was zu Ihrem Klima passt und wie man schneidet.",
-  content: `Ein Obstbaum braucht Jahre bis zur ersten Ernte, Beerenobst **ein bis zwei**. Es braucht wenig Platz, wächst am Rand des Gemüsegartens oder in großen Kübeln und trägt nach der Pflanzung viele Jahre. Es ist der beste erste Schritt, bevor Sie [Obstbäume](/de/blog/obstbaeume-im-garten-richtig-auswaehlen) pflanzen. Dieser Ratgeber fasst zusammen, was Beratungsdienste empfehlen und was Gärtnerinnen und Gärtner berichten.
+  content: `Ein Obstbaum braucht Jahre bis zur ersten Ernte, Beerenobst **ein bis zwei**. Es braucht wenig Platz, wächst am Rand des Gemüsegartens oder in großen Kübeln und trägt nach der Pflanzung viele Jahre. Es ist der beste erste Schritt, bevor Sie [Obstbäume](/de/ratgeber/obstbaeume-im-garten-richtig-auswaehlen) pflanzen. Dieser Ratgeber fasst zusammen, was Beratungsdienste empfehlen und was Gärtnerinnen und Gärtner berichten.
 
 ## 1. Jede Art in einer Tabelle
 
@@ -238,7 +238,7 @@ export const BERRIES_DE: Body = {
 - **Die Rebe im ersten Jahr tragen lassen.**
 - **Himbeeren direkt neben andere Kulturen setzen.**
 
-Wenn Sie später Baumobst möchten: der Ratgeber zu [Obstbäumen](/de/blog/obstbaeume-im-garten-richtig-auswaehlen). Und für Marmelade oder Tiefkühlvorrat: [Lebensmittel sicher haltbar machen](/de/blog/lebensmittel-sicher-haltbar-machen).`,
+Wenn Sie später Baumobst möchten: der Ratgeber zu [Obstbäumen](/de/ratgeber/obstbaeume-im-garten-richtig-auswaehlen). Und für Marmelade oder Tiefkühlvorrat: [Lebensmittel sicher haltbar machen](/de/ratgeber/lebensmittel-sicher-haltbar-machen).`,
 };
 
 export const BERRIES_FR: Body = {
@@ -247,7 +247,7 @@ export const BERRIES_FR: Body = {
   seoTitle: "Petits fruits au jardin : fraises, framboises, myrtilles et raisin | Selfree",
   meta: "Comment cultiver fraises, framboises, groseilles, myrtilles et raisin chez soi selon votre climat : quand ils produisent, quel sol il leur faut, comment les tailler et les erreurs fréquentes.",
   excerpt: "Ils produisent en un ou deux ans et dans peu de place : le meilleur premier pas avant les arbres fruitiers. Ce qu’il faut à chacun, lesquels conviennent à votre climat et comment les tailler.",
-  content: `Un arbre fruitier met des années à produire ; les petits fruits, **un ou deux ans**. Ils prennent peu de place, se cultivent en bordure du potager ou en grands pots et, une fois plantés, produisent de nombreuses années. C’est le meilleur premier pas avant de planter des [arbres fruitiers](/fr/blog/arbres-fruitiers-au-jardin-bien-choisir). Ce guide rassemble ce que recommandent les services de vulgarisation agricole et ce que racontent les jardiniers.
+  content: `Un arbre fruitier met des années à produire ; les petits fruits, **un ou deux ans**. Ils prennent peu de place, se cultivent en bordure du potager ou en grands pots et, une fois plantés, produisent de nombreuses années. C’est le meilleur premier pas avant de planter des [arbres fruitiers](/fr/guides/arbres-fruitiers-au-jardin-bien-choisir). Ce guide rassemble ce que recommandent les services de vulgarisation agricole et ce que racontent les jardiniers.
 
 ## 1. Chacun dans un tableau
 
@@ -318,5 +318,5 @@ export const BERRIES_FR: Body = {
 - **Laisser la vigne produire la première année.**
 - **Des framboisiers collés à d’autres cultures.**
 
-Si vous voulez des fruits d’arbre plus tard, voir le guide des [arbres fruitiers](/fr/blog/arbres-fruitiers-au-jardin-bien-choisir). Et pour garder la récolte en confitures ou au congélateur, [faire ses conserves en sécurité](/fr/blog/conserves-maison-en-securite).`,
+Si vous voulez des fruits d’arbre plus tard, voir le guide des [arbres fruitiers](/fr/guides/arbres-fruitiers-au-jardin-bien-choisir). Et pour garder la récolte en confitures ou au congélateur, [faire ses conserves en sécurité](/fr/guides/conserves-maison-en-securite).`,
 };

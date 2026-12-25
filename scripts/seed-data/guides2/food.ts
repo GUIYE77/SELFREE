@@ -7,7 +7,7 @@ export const PANTRY_ES: Body = {
   seoTitle: "Despensa de larga duración: cómo guardar grano y raíces | Selfree",
   meta: "Cómo guardar grano, legumbres y arroz durante años (cubos herméticos, absorbedores de oxígeno, temperatura) y cómo almacenar patatas, zanahorias, cebollas, calabazas y manzanas sin nevera.",
   excerpt: "Una despensa bien hecha te da meses de comida sin nevera. Cómo guardar grano y legumbres durante años, cómo molerlo y cómo conservar las raíces de la cosecha hasta primavera.",
-  content: `Conservar en tarros y congelar es solo una parte (lo cuenta la guía de [conservar alimentos en casa](/es/blog/conservar-alimentos-en-casa-de-forma-segura)). La otra es la **despensa seca**: grano, legumbres y arroz que duran **años**, y las **raíces y calabazas** de la cosecha, que aguantan meses sin nevera si les das el sitio adecuado. Esta guía junta lo que recomiendan los servicios de extensión agraria especializados en almacenamiento y la experiencia de los usuarios.
+  content: `Conservar en tarros y congelar es solo una parte (lo cuenta la guía de [conservar alimentos en casa](/es/guias/conservar-alimentos-en-casa-de-forma-segura)). La otra es la **despensa seca**: grano, legumbres y arroz que duran **años**, y las **raíces y calabazas** de la cosecha, que aguantan meses sin nevera si les das el sitio adecuado. Esta guía junta lo que recomiendan los servicios de extensión agraria especializados en almacenamiento y la experiencia de los usuarios.
 
 ## 1. Los enemigos de la comida guardada
 
@@ -54,7 +54,7 @@ No todo se guarda igual. Los servicios de extensión agrupan los cultivos así:
 | Templado y seco | 10–15 °C | 50–70 % | Calabaza de invierno, boniato |
 
 - **Bodega o sótano** fresco, una **caja aislada** en el garaje, un **hoyo en el suelo** con paja o un cajón con arena húmeda para las zanahorias: todo sirve si respetas su grupo.
-- **Cura primero:** las calabazas, las cebollas y las patatas aguantan mucho más si antes se dejan **curar** unos días o semanas (lo cuenta la guía de [cultivos que dan calorías](/es/blog/cultivos-que-dan-calorias-patata-calabaza-judia)).
+- **Cura primero:** las calabazas, las cebollas y las patatas aguantan mucho más si antes se dejan **curar** unos días o semanas (lo cuenta la guía de [cultivos que dan calorías](/es/guias/cultivos-que-dan-calorias-patata-calabaza-judia)).
 - **Solo lo sano:** un golpe o una herida pudre el resto. Revisa cada dos semanas y saca lo que empiece a estropearse.
 
 ## 6. Cuidado con el etileno
@@ -67,7 +67,7 @@ No todo se guarda igual. Los servicios de extensión agrupan los cultivos así:
 
 - **Empieza por lo que ya comes:** una despensa que no se rota acaba en la basura.
 - **Calcula por semanas:** apunta cuánto arroz, legumbres y harina usáis en una semana y multiplica.
-- **Agua:** una despensa seca no sirve sin agua para cocinarla. Mira la guía de [agua segura sin electricidad](/es/blog/agua-segura-sin-electricidad).
+- **Agua:** una despensa seca no sirve sin agua para cocinarla. Mira la guía de [agua segura sin electricidad](/es/guias/agua-segura-sin-electricidad).
 
 ## 8. Errores más comunes
 
@@ -77,7 +77,7 @@ No todo se guarda igual. Los servicios de extensión agrupan los cultivos así:
 - **Patatas junto a las manzanas** o a la luz.
 - **No rotar nunca.**
 
-Para cocinar sin red lo que guardas, mira la guía de [cocinar sin red](/es/blog/cocinar-sin-red-cocina-de-lena-y-horno-solar).`,
+Para cocinar sin red lo que guardas, mira la guía de [cocinar sin red](/es/guias/cocinar-sin-red-cocina-de-lena-y-horno-solar).`,
 };
 
 export const PANTRY_EN: Body = {
@@ -86,7 +86,7 @@ export const PANTRY_EN: Body = {
   seoTitle: "Long-term pantry: how to store grain and root crops | Selfree",
   meta: "How to store grain, beans and rice for years (airtight buckets, oxygen absorbers, temperature) and how to keep potatoes, carrots, onions, squash and apples without a fridge.",
   excerpt: "A well-planned pantry gives you months of food without a fridge. How to store grain and beans for years, how to mill it and how to keep root crops until spring.",
-  content: `Canning and freezing are only part of the picture (covered in the guide to [home food preservation](/en/blog/home-food-preservation-safely)). The other part is the **dry pantry**: grain, beans and rice that keep for **years**, and the harvest's **root crops and squash**, which last months without a fridge if you give them the right place. This guide combines advice from extension services that specialise in food storage with users' experience.
+  content: `Canning and freezing are only part of the picture (covered in the guide to [home food preservation](/en/guides/home-food-preservation-safely)). The other part is the **dry pantry**: grain, beans and rice that keep for **years**, and the harvest's **root crops and squash**, which last months without a fridge if you give them the right place. This guide combines advice from extension services that specialise in food storage with users' experience.
 
 ## 1. The enemies of stored food
 
@@ -133,7 +133,7 @@ Not everything keeps the same way. Extension services group crops like this:
 | Warm and dry | 50–60 °F (10–15 °C) | 50–70% | Winter squash, sweet potatoes |
 
 - **A cool cellar or basement,** an **insulated box** in the garage, a **pit in the ground** with straw, or a crate of damp sand for carrots: all work if you respect each group.
-- **Cure first:** squash, onions and potatoes keep much longer if they're **cured** for days or weeks first (see the guide to [calorie crops](/en/blog/calorie-crops-potatoes-squash-dry-beans)).
+- **Cure first:** squash, onions and potatoes keep much longer if they're **cured** for days or weeks first (see the guide to [calorie crops](/en/guides/calorie-crops-potatoes-squash-dry-beans)).
 - **Only sound produce:** a bruise or cut rots the rest. Check every two weeks and remove anything going off.
 
 ## 6. Watch out for ethylene
@@ -146,7 +146,7 @@ Not everything keeps the same way. Extension services group crops like this:
 
 - **Start with what you already eat:** a pantry you don't rotate ends up in the bin.
 - **Work in weeks:** note how much rice, beans and flour you use in a week and multiply.
-- **Water:** a dry pantry is no use without water to cook it. See the guide to [safe drinking water without power](/en/blog/safe-drinking-water-without-power).
+- **Water:** a dry pantry is no use without water to cook it. See the guide to [safe drinking water without power](/en/guides/safe-drinking-water-without-power).
 
 ## 8. Most common mistakes
 
@@ -156,7 +156,7 @@ Not everything keeps the same way. Extension services group crops like this:
 - **Potatoes next to apples** or in the light.
 - **Never rotating.**
 
-To cook what you store without the grid, see the guide to [off-grid cooking](/en/blog/off-grid-cooking-wood-cookstove-solar-oven).`,
+To cook what you store without the grid, see the guide to [off-grid cooking](/en/guides/off-grid-cooking-wood-cookstove-solar-oven).`,
 };
 
 export const INCUBATION_ES: Body = {
@@ -165,7 +165,7 @@ export const INCUBATION_ES: Body = {
   seoTitle: "Incubar huevos en casa: temperatura, humedad y volteo | Selfree",
   meta: "Cómo incubar huevos de gallina y pato en casa: temperatura, humedad, volteo, miraje, los últimos días antes de la eclosión, calibrar la incubadora y cuidar a los pollitos.",
   excerpt: "Incubar tus propios huevos te hace independiente para renovar el gallinero. Temperatura, humedad, volteo y miraje día a día, y los errores que más eclosiones arruinan.",
-  content: `Renovar las gallinas o los patos sin comprar aves es un paso grande hacia la autosuficiencia. Puedes hacerlo con una **gallina clueca** (que lo hace todo sola) o con una **incubadora**, que te deja elegir cuándo y cuántos. Esta guía junta lo que recomiendan los servicios de extensión avícola con la experiencia de los usuarios que incuban cada año. Si aún no tienes aves, empieza por las guías de [gallinas](/es/blog/gallinas-en-casa-guia-para-empezar) y [patos](/es/blog/patos-en-casa-guia-para-empezar).
+  content: `Renovar las gallinas o los patos sin comprar aves es un paso grande hacia la autosuficiencia. Puedes hacerlo con una **gallina clueca** (que lo hace todo sola) o con una **incubadora**, que te deja elegir cuándo y cuántos. Esta guía junta lo que recomiendan los servicios de extensión avícola con la experiencia de los usuarios que incuban cada año. Si aún no tienes aves, empieza por las guías de [gallinas](/es/guias/gallinas-en-casa-guia-para-empezar) y [patos](/es/guias/patos-en-casa-guia-para-empezar).
 
 ## 1. Los huevos
 
@@ -207,7 +207,7 @@ export const INCUBATION_ES: Body = {
 - **Primero picotean** un agujero y pueden pasar **12–24 horas** hasta que salen. **No los ayudes** salvo casos claros: casi siempre se hace más daño que bien.
 - **Déjalos secar** en la incubadora unas horas; no necesitan comer ni beber las primeras 24 horas.
 
-- **Si se va la luz:** no abras la incubadora y tápala con mantas para que pierda calor despacio. En cortes de **un par de horas** los huevos casi siempre aguantan; muchos usuarios cuentan eclosiones normales, solo algo retrasadas. Pasarse de calor es más peligroso que quedarse corto. Tras un corte largo, sigue incubando y haz un miraje a los 4–6 días antes de descartar nada. Una [estación de energía portátil](/es/blog/energia-de-respaldo-para-cortes-de-luz) mantiene una incubadora pequeña durante horas.
+- **Si se va la luz:** no abras la incubadora y tápala con mantas para que pierda calor despacio. En cortes de **un par de horas** los huevos casi siempre aguantan; muchos usuarios cuentan eclosiones normales, solo algo retrasadas. Pasarse de calor es más peligroso que quedarse corto. Tras un corte largo, sigue incubando y haz un miraje a los 4–6 días antes de descartar nada. Una [estación de energía portátil](/es/guias/energia-de-respaldo-para-cortes-de-luz) mantiene una incubadora pequeña durante horas.
 
 ## 6. Incubación seca
 
@@ -228,7 +228,7 @@ Muchos usuarios incuban con **poca humedad (30–40 %)** hasta los últimos día
 - **Guardar los huevos** demasiado tiempo antes de incubar.
 - **Olvidar que salen machos:** aproximadamente la mitad. Decide antes qué harás con ellos.
 
-Para protegerlos de zorros y otros animales cuando salgan al exterior, mira la guía para [proteger animales y huerto de depredadores](/es/blog/proteger-animales-y-huerto-de-depredadores).`,
+Para protegerlos de zorros y otros animales cuando salgan al exterior, mira la guía para [proteger animales y huerto de depredadores](/es/guias/proteger-animales-y-huerto-de-depredadores).`,
 };
 
 export const INCUBATION_EN: Body = {
@@ -237,7 +237,7 @@ export const INCUBATION_EN: Body = {
   seoTitle: "Incubating eggs at home: temperature, humidity and turning | Selfree",
   meta: "How to incubate chicken and duck eggs at home: temperature, humidity, turning, candling, lockdown before the hatch, calibrating the incubator and caring for chicks.",
   excerpt: "Hatching your own eggs makes you independent when renewing your flock. Temperature, humidity, turning and candling day by day, and the mistakes that ruin most hatches.",
-  content: `Renewing your hens or ducks without buying birds is a big step towards self-sufficiency. You can do it with a **broody hen** (who does it all herself) or with an **incubator**, which lets you choose when and how many. This guide combines advice from poultry extension services with the experience of users who hatch every year. If you don't have birds yet, start with the guides to [chickens](/en/blog/backyard-chickens-beginners-guide) and [ducks](/en/blog/backyard-ducks-beginners-guide).
+  content: `Renewing your hens or ducks without buying birds is a big step towards self-sufficiency. You can do it with a **broody hen** (who does it all herself) or with an **incubator**, which lets you choose when and how many. This guide combines advice from poultry extension services with the experience of users who hatch every year. If you don't have birds yet, start with the guides to [chickens](/en/guides/backyard-chickens-beginners-guide) and [ducks](/en/guides/backyard-ducks-beginners-guide).
 
 ## 1. The eggs
 
@@ -279,7 +279,7 @@ export const INCUBATION_EN: Body = {
 - **First they pip** a hole, and it can take **12–24 hours** before they're out. **Don't help them** except in clear cases: it nearly always does more harm than good.
 - **Let them dry** in the incubator for a few hours; they need no food or water for the first 24 hours.
 
-- **If the power goes out:** don't open the incubator and cover it with blankets so it loses heat slowly. Through outages of **a couple of hours** the eggs almost always survive; many users report normal hatches, just a little late. Overheating is more dangerous than cooling. After a long outage, keep incubating and candle 4–6 days later before throwing anything away. A [portable power station](/en/blog/backup-power-for-outages) runs a small incubator for hours.
+- **If the power goes out:** don't open the incubator and cover it with blankets so it loses heat slowly. Through outages of **a couple of hours** the eggs almost always survive; many users report normal hatches, just a little late. Overheating is more dangerous than cooling. After a long outage, keep incubating and candle 4–6 days later before throwing anything away. A [portable power station](/en/guides/backup-power-for-outages) runs a small incubator for hours.
 
 ## 6. Dry incubation
 
@@ -300,7 +300,7 @@ Many users incubate at **low humidity (30–40%)** until lockdown and raise it t
 - **Storing eggs** too long before setting.
 - **Forgetting that males hatch too:** about half. Decide beforehand what you'll do with them.
 
-To protect them from foxes and other animals once they go outside, see the guide to [protecting animals and garden from predators](/en/blog/protecting-animals-and-garden-from-predators).`,
+To protect them from foxes and other animals once they go outside, see the guide to [protecting animals and garden from predators](/en/guides/protecting-animals-and-garden-from-predators).`,
 };
 
 export const FENCE_ES: Body = {
@@ -373,7 +373,7 @@ Los técnicos coinciden: **una mala toma de tierra es la causa número uno de lo
 - **Hierba alta** tocando el cercado.
 - **Encender el cercado después** de que el depredador ya ha aprendido a saltarlo: ponlo antes de que haya problemas.
 
-Si incubas tus propias aves, mira la guía de [incubar huevos en casa](/es/blog/incubar-huevos-en-casa). Y para el huerto, la del [huerto de autoconsumo](/es/blog/huerto-de-autoconsumo-cuanto-plantar).`,
+Si incubas tus propias aves, mira la guía de [incubar huevos en casa](/es/guias/incubar-huevos-en-casa). Y para el huerto, la del [huerto de autoconsumo](/es/guias/huerto-de-autoconsumo-cuanto-plantar).`,
 };
 
 export const FENCE_EN: Body = {
@@ -446,7 +446,7 @@ Specialists agree: **poor grounding is the number-one cause of fences that don't
 - **Tall grass** touching the fence.
 - **Switching the fence on after** the predator has already learnt to jump it: put it up before there's trouble.
 
-If you hatch your own birds, see the guide to [incubating eggs at home](/en/blog/incubating-eggs-at-home). And for the garden, the one on the [home vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant).`,
+If you hatch your own birds, see the guide to [incubating eggs at home](/en/guides/incubating-eggs-at-home). And for the garden, the one on the [home vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant).`,
 };
 
 export const GOATS_ES: Body = {
@@ -527,7 +527,7 @@ export const GOATS_ES: Body = {
 - **Olvidar que sin partos no hay leche.**
 - **Hacer quesos curados** con leche cruda sin experiencia.
 
-Si también quieres huevos, mira la guía de [gallinas](/es/blog/gallinas-en-casa-guia-para-empezar). Para proteger a los animales, la de [depredadores y cercado eléctrico](/es/blog/proteger-animales-y-huerto-de-depredadores).`,
+Si también quieres huevos, mira la guía de [gallinas](/es/guias/gallinas-en-casa-guia-para-empezar). Para proteger a los animales, la de [depredadores y cercado eléctrico](/es/guias/proteger-animales-y-huerto-de-depredadores).`,
 };
 
 export const GOATS_EN: Body = {
@@ -608,5 +608,5 @@ export const GOATS_EN: Body = {
 - **Forgetting that no kidding means no milk.**
 - **Making aged raw-milk cheeses** without experience.
 
-If you also want eggs, see the guide to [backyard chickens](/en/blog/backyard-chickens-beginners-guide). To protect your animals, the one on [predators and electric fencing](/en/blog/protecting-animals-and-garden-from-predators).`,
+If you also want eggs, see the guide to [backyard chickens](/en/guides/backyard-chickens-beginners-guide). To protect your animals, the one on [predators and electric fencing](/en/guides/protecting-animals-and-garden-from-predators).`,
 };

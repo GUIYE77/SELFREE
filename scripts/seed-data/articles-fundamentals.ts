@@ -154,7 +154,7 @@ El error que más se repite en las comunidades de horticultores es empezar con u
 ## 3. Dónde ponerlo
 
 - **Sol**: al menos 6–8 horas de sol directo en temporada. La falta de luz es una de las causas más comunes de fracaso.
-- **Cerca de casa y del agua**: lo que está lejos se descuida. Si vas a regar con [agua de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar), coloca el depósito cerca.
+- **Cerca de casa y del agua**: lo que está lejos se descuida. Si vas a regar con [agua de lluvia](/es/guias/recogida-agua-de-lluvia-cuanta-puedes-captar), coloca el depósito cerca.
 - **Protección**: valla si hay conejos, corzos o tus propias gallinas.
 
 ## 4. El suelo se construye con paciencia
@@ -195,7 +195,7 @@ Junto con la falta de luz, regar de más o de menos es la causa más frecuente d
 - Regar a ojo y de forma irregular.
 - Querer eliminar todas las «plagas»: un huerto equilibrado convive con algunos insectos, y muchos son aliados.
 
-Cuando el huerto produzca más de lo que comes, el siguiente paso es [conservar la cosecha de forma segura](/es/blog/conservar-alimentos-en-casa-de-forma-segura).`,
+Cuando el huerto produzca más de lo que comes, el siguiente paso es [conservar la cosecha de forma segura](/es/guias/conservar-alimentos-en-casa-de-forma-segura).`,
     },
     en: {
       slug: "home-vegetable-garden-how-much-to-plant",
@@ -228,7 +228,7 @@ The mistake gardeners repeat most is starting with a huge plot that the weeds sw
 ## 3. Where to put it
 
 - **Sun**: at least 6–8 hours of direct sun in season. Too little light is one of the most common reasons crops fail.
-- **Close to the house and to water**: what's far away gets neglected. If you'll water with [harvested rain](/en/blog/rainwater-harvesting-how-much-can-you-collect), put the tank nearby.
+- **Close to the house and to water**: what's far away gets neglected. If you'll water with [harvested rain](/en/guides/rainwater-harvesting-how-much-can-you-collect), put the tank nearby.
 - **Protection**: fence if there are rabbits, deer or your own chickens.
 
 ## 4. Soil is built with patience
@@ -269,7 +269,7 @@ Along with poor light, over- and under-watering are the most frequent causes of 
 - Watering by eye and irregularly.
 - Trying to kill every "pest": a balanced garden lives with some insects, and many are allies.
 
-When the garden produces more than you eat, the next step is [preserving the harvest safely](/en/blog/home-food-preservation-safely).`,
+When the garden produces more than you eat, the next step is [preserving the harvest safely](/en/guides/home-food-preservation-safely).`,
     },
   },
 
@@ -348,7 +348,7 @@ Es el error más repetido: subestimar a zorros, garduñas, ratas, perros y aves 
 
 ## 7. Limpieza y salud
 
-- Cama seca (viruta o paja) y limpieza regular. El estiércol, compostado, es un abono excelente para el [huerto](/es/blog/huerto-de-autoconsumo-cuanto-plantar).
+- Cama seca (viruta o paja) y limpieza regular. El estiércol, compostado, es un abono excelente para el [huerto](/es/guias/huerto-de-autoconsumo-cuanto-plantar).
 - **Separa las aves nuevas** unas semanas antes de juntarlas con las demás.
 - Ten el gallinero **lejos del pozo** y de las zonas donde captas agua.
 
@@ -374,7 +374,7 @@ Si vives en un clima muy frío, elige razas pesadas de cresta pequeña; en clima
 - Esperar la misma puesta en invierno que en primavera.
 - Darles solo restos de cocina.
 
-Cuando las gallinas funcionen sin problemas, puedes plantearte otros animales, como [patos](/es/blog/patos-en-casa-guia-para-empezar) o [abejas](/es/blog/apicultura-para-empezar-colmenas-en-casa). Antes, ten agua, valla y pasto suficientes para ellos.`,
+Cuando las gallinas funcionen sin problemas, puedes plantearte otros animales, como [patos](/es/guias/patos-en-casa-guia-para-empezar) o [abejas](/es/guias/apicultura-para-empezar-colmenas-en-casa). Antes, ten agua, valla y pasto suficientes para ellos.`,
     },
     en: {
       slug: "backyard-chickens-beginners-guide",
@@ -444,7 +444,7 @@ This is the most repeated mistake: underestimating foxes, raccoons, weasels, rat
 
 ## 7. Cleaning and health
 
-- Dry bedding (shavings or straw) and regular cleaning. Composted manure is excellent for the [vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant).
+- Dry bedding (shavings or straw) and regular cleaning. Composted manure is excellent for the [vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant).
 - **Keep new birds apart** for a few weeks before mixing them with the flock.
 - Keep the coop **away from your well** and water catchment.
 
@@ -470,7 +470,7 @@ In very cold climates choose heavy breeds with small combs; in hot climates, lig
 - Expecting spring laying in winter.
 - Feeding only kitchen scraps.
 
-Once your chickens run smoothly, you can consider other animals, such as [ducks](/en/blog/backyard-ducks-beginners-guide) or [bees](/en/blog/beekeeping-for-beginners-backyard-hives). Before that, make sure you have enough water, fencing and pasture for them.`,
+Once your chickens run smoothly, you can consider other animals, such as [ducks](/en/guides/backyard-ducks-beginners-guide) or [bees](/en/guides/beekeeping-for-beginners-backyard-hives). Before that, make sure you have enough water, fencing and pasture for them.`,
     },
   },
 
@@ -507,7 +507,7 @@ Lo que cuentan quienes tienen ambos:
 | **Contención** | Las razas domésticas apenas vuelan: basta una valla baja | Algunas razas saltan vallas |
 
 **Conclusión de los usuarios:**
-- Elige **gallinas** si tienes poco espacio, poca agua o buscas el sistema más limpio y sencillo. Tienes su guía en [Gallinas en casa](/es/blog/gallinas-en-casa-guia-para-empezar).
+- Elige **gallinas** si tienes poco espacio, poca agua o buscas el sistema más limpio y sencillo. Tienes su guía en [Gallinas en casa](/es/guias/gallinas-en-casa-guia-para-empezar).
 - Elige **patos** si vives en un clima húmedo, tienes plaga de babosas o un huerto grande o un bosque comestible que mantener.
 - Con ambos, muchos usan las gallinas para preparar terreno nuevo y los patos para mantener zonas ya plantadas.
 - Bastantes personas prueban los patos y vuelven solo a las gallinas por el agua y el barro: empieza con pocos.
@@ -546,7 +546,7 @@ Las cifras son orientativas: varían mucho según la estirpe, la alimentación y
 - Beben aproximadamente **1 litro al día** cada uno, más con calor.
 - **No necesitan estanque**, pero sí un recipiente donde puedan **meter toda la cabeza** para limpiarse los ojos y las fosas nasales.
 - Pon el agua sobre **grava o un suelo que drene** y cámbiala de sitio con frecuencia para que no se forme un barrizal.
-- El agua sucia de los patos es un buen abono para el [huerto](/es/blog/huerto-de-autoconsumo-cuanto-plantar).
+- El agua sucia de los patos es un buen abono para el [huerto](/es/guias/huerto-de-autoconsumo-cuanto-plantar).
 
 ## 6. Alimentación
 
@@ -601,7 +601,7 @@ Here's what keepers of both report:
 | **Containment** | Domestic breeds barely fly: a low fence is enough | Some breeds jump fences |
 
 **What keepers conclude:**
-- Choose **chickens** if you have little space or water, or want the cleanest, simplest setup. See the [backyard chickens](/en/blog/backyard-chickens-beginners-guide) guide.
+- Choose **chickens** if you have little space or water, or want the cleanest, simplest setup. See the [backyard chickens](/en/guides/backyard-chickens-beginners-guide) guide.
 - Choose **ducks** if you live in a wet climate, have a slug problem or a large garden or food forest to maintain.
 - With both, many use chickens to prepare new ground and ducks to maintain planted areas.
 - Quite a few people try ducks and go back to chickens only because of the water and mud: start with a few.
@@ -640,7 +640,7 @@ Figures are approximate: they vary a lot with strain, feed and climate. For eggs
 - Each duck drinks about **1 litre (1 quart) a day**, more in hot weather.
 - **They don't need a pond**, but they do need a container deep enough to **dunk their whole head** to clean their eyes and nostrils.
 - Put the water on **gravel or free-draining ground** and move it often so it doesn't become a mud pit.
-- Dirty duck water is good fertiliser for the [vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant).
+- Dirty duck water is good fertiliser for the [vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant).
 
 ## 6. Feeding
 
@@ -782,7 +782,7 @@ Algunas universidades recomiendan ser más estrictos y mantenerse **por debajo d
 - Poner las colmenas en un sitio sombrío, húmedo o en mitad del paso.
 - Comprar abejas o material usado sin saber de dónde vienen.
 
-Unas colmenas cerca del [huerto](/es/blog/huerto-de-autoconsumo-cuanto-plantar) y los frutales mejoran la polinización. Y la miel, bien guardada, es uno de los alimentos que mejor se conservan; consulta la guía de [conservación de alimentos](/es/blog/conservar-alimentos-en-casa-de-forma-segura).`,
+Unas colmenas cerca del [huerto](/es/guias/huerto-de-autoconsumo-cuanto-plantar) y los frutales mejoran la polinización. Y la miel, bien guardada, es uno de los alimentos que mejor se conservan; consulta la guía de [conservación de alimentos](/es/guias/conservar-alimentos-en-casa-de-forma-segura).`,
     },
     en: {
       slug: "beekeeping-for-beginners-backyard-hives",
@@ -888,7 +888,7 @@ Some universities advise being stricter and staying **below 1 per 100 all year**
 - Siting hives somewhere shady, damp or in the middle of foot traffic.
 - Buying bees or used equipment without knowing where they come from.
 
-A few hives near the [vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) and fruit trees improve pollination. And honey, stored well, is one of the foods that keeps best; see the guide to [preserving food](/en/blog/home-food-preservation-safely).`,
+A few hives near the [vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) and fruit trees improve pollination. And honey, stored well, is one of the foods that keeps best; see the guide to [preserving food](/en/guides/home-food-preservation-safely).`,
     },
   },
 
@@ -957,7 +957,7 @@ La UV **no elimina nitratos, arsénico ni plomo**. Para eso hacen falta tratamie
 - Clorar sin arreglar el origen del problema.
 - Olvidar el mantenimiento: filtros y lámparas sin cambiar.
 
-Si también recoges lluvia, consulta la guía de [recogida de agua de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar).`,
+Si también recoges lluvia, consulta la guía de [recogida de agua de lluvia](/es/guias/recogida-agua-de-lluvia-cuanta-puedes-captar).`,
     },
     en: {
       slug: "private-well-water-testing-and-treatment",
@@ -1018,7 +1018,7 @@ UV **does not remove nitrate, arsenic or lead**. Those need specific treatment, 
 - Shock chlorinating without fixing the source.
 - Forgetting maintenance: filters and lamps left unchanged.
 
-If you also collect rain, see the guide to [rainwater harvesting](/en/blog/rainwater-harvesting-how-much-can-you-collect).`,
+If you also collect rain, see the guide to [rainwater harvesting](/en/guides/rainwater-harvesting-how-much-can-you-collect).`,
     },
   },
 
@@ -1042,7 +1042,7 @@ Las guías de conservación lo describen como el método **más fácil y rápido
 
 - Casi todas las **verduras** deben **escaldarse** (hervir unos minutos y enfriar en agua con hielo) antes de congelarlas, para que conserven color, textura y sabor.
 - Envasa sin aire y **etiqueta con fecha**.
-- Inconveniente: depende de la electricidad. Si tu casa es aislada, ten en cuenta el consumo del congelador al [dimensionar la instalación solar](/es/blog/como-dimensionar-instalacion-solar).
+- Inconveniente: depende de la electricidad. Si tu casa es aislada, ten en cuenta el consumo del congelador al [dimensionar la instalación solar](/es/guias/como-dimensionar-instalacion-solar).
 
 ## 2. Secar
 
@@ -1107,7 +1107,7 @@ Preservation guides describe it as the **easiest and quickest** method.
 
 - Most **vegetables** should be **blanched** (boiled briefly, then cooled in ice water) before freezing to keep colour, texture and flavour.
 - Pack without air and **label with the date**.
-- Downside: it depends on electricity. If you're off-grid, count the freezer when you [size your solar system](/en/blog/how-to-size-a-home-solar-system).
+- Downside: it depends on electricity. If you're off-grid, count the freezer when you [size your solar system](/en/guides/how-to-size-a-home-solar-system).
 
 ## 2. Drying
 

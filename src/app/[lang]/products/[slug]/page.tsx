@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
 
   return (
     <div className="container-x py-10">
-      <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfree" }, { href: path(lang, "products"), label: d.nav.products }, { label: p.name }]} />
+      <Breadcrumbs items={[{ href: `/${lang}`, label: "Selfree" }, { href: path(lang, "products"), label: d.nav.products }, { label: p.name }]} current={path(lang, "products", p.slug)} />
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         <div className="overflow-hidden rounded-xl bg-sand shadow-soft">
           <div className="aspect-[4/3]"><ProductVisual area={p.area} kind={p.kind} imageUrl={p.imageUrl} alt={p.name} /></div>

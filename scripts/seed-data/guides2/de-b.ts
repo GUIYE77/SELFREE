@@ -74,7 +74,7 @@ Viele Besitzer haben beides: Kompost für die Menge und Wurmkompost für das Fei
 - **Halbfertigen Kompost** neben Saatgut verwenden.
 - **Die Würmer überfüttern:** Das Futter fault, bevor sie es fressen.
 
-Kompost ist die Basis eines [Selbstversorgergartens](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen) und guter [Anzucht](/de/blog/anzucht-und-saatgut-selbst-gewinnen). Wenn du [Hühner](/de/blog/huehner-halten-anfaenger) hast, ist ihr Mist eines der besten Grünmaterialien.`,
+Kompost ist die Basis eines [Selbstversorgergartens](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen) und guter [Anzucht](/de/ratgeber/anzucht-und-saatgut-selbst-gewinnen). Wenn du [Hühner](/de/ratgeber/huehner-halten-anfaenger) hast, ist ihr Mist eines der besten Grünmaterialien.`,
 };
 
 export const SEEDS_DE: Body = {
@@ -161,7 +161,7 @@ Das sind **Durchschnittswerte, keine Garantien**. Vor dem Säen alter Samen eine
 - **Samen von Hybriden** oder gekreuzten Kürbissen aufbewahren.
 - **Saatgut warm und feucht lagern.**
 
-Was und wie viel du anbaust, steht im Ratgeber zum [Selbstversorgergarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen) und zum [Sommergemüse](/de/blog/sommergemuese-tomaten-paprika-zucchini). Guter [Kompost](/de/blog/kompost-und-wurmkompost) macht bei der Anzucht viel aus.`,
+Was und wie viel du anbaust, steht im Ratgeber zum [Selbstversorgergarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen) und zum [Sommergemüse](/de/ratgeber/sommergemuese-tomaten-paprika-zucchini). Guter [Kompost](/de/ratgeber/kompost-und-wurmkompost) macht bei der Anzucht viel aus.`,
 };
 
 export const HYDRO_DE: Body = {
@@ -214,7 +214,7 @@ export const HYDRO_DE: Body = {
 
 - **Drinnen** braucht es fast immer eine **LED-Pflanzenlampe**: Blattgemüse braucht viele Stunden starkes Licht.
 - **An einem sonnigen Fenster** kann es im Frühjahr und Herbst für Salat reichen.
-- **Rechne den Verbrauch mit:** Eine Pflanzenlampe 14–16 Stunden täglich kostet Energie. Mit [Solarmodulen](/de/blog/solaranlage-richtig-dimensionieren) die Sonnenstunden nutzen.
+- **Rechne den Verbrauch mit:** Eine Pflanzenlampe 14–16 Stunden täglich kostet Energie. Mit [Solarmodulen](/de/ratgeber/solaranlage-richtig-dimensionieren) die Sonnenstunden nutzen.
 
 ## 6. Pflege und Reinigung
 
@@ -233,7 +233,7 @@ export const HYDRO_DE: Body = {
 - **Durchsichtige Behälter:** Algen.
 - **Echte Grundnahrung erwarten:** Hydroponik liefert Blattgemüse, nicht die Basis der Ernährung.
 
-Für kalorienreiche Kulturen siehe den Ratgeber [kalorienreiche Kulturen](/de/blog/kalorienreiche-kulturen-kartoffeln-kuerbis-bohnen). Wenn du ein [Gewächshaus](/de/blog/gewaechshaus-im-garten-auswahl-und-anbau) hast, ist es ein guter Ort für ein Hydroponik-System.`,
+Für kalorienreiche Kulturen siehe den Ratgeber [kalorienreiche Kulturen](/de/ratgeber/kalorienreiche-kulturen-kartoffeln-kuerbis-bohnen). Wenn du ein [Gewächshaus](/de/ratgeber/gewaechshaus-im-garten-auswahl-und-anbau) hast, ist es ein guter Ort für ein Hydroponik-System.`,
 };
 
 export const PANTRY_DE: Body = {
@@ -242,7 +242,7 @@ export const PANTRY_DE: Body = {
   seoTitle: "Langzeitvorrat: Getreide und Wurzelgemüse richtig lagern | Selfree",
   meta: "Wie du Getreide, Hülsenfrüchte und Reis jahrelang lagerst (luftdichte Eimer, Sauerstoffabsorber, Temperatur) und Kartoffeln, Möhren, Zwiebeln, Kürbisse und Äpfel ohne Kühlschrank aufbewahrst.",
   excerpt: "Ein guter Vorrat liefert Monate an Essen ohne Kühlschrank. Wie du Getreide und Hülsenfrüchte jahrelang lagerst, es mahlst und das Wurzelgemüse der Ernte bis zum Frühjahr hältst.",
-  content: `Einkochen und Einfrieren sind nur ein Teil (siehe den Ratgeber [Lebensmittel sicher haltbar machen](/de/blog/lebensmittel-sicher-haltbar-machen)). Der andere ist der **Trockenvorrat**: Getreide, Hülsenfrüchte und Reis, die **Jahre** halten, und das **Wurzelgemüse und die Kürbisse** der Ernte, die monatelang ohne Kühlschrank halten, wenn sie den richtigen Platz haben. Dieser Ratgeber verbindet Empfehlungen von auf Lagerung spezialisierten Beratungsdiensten mit Nutzererfahrungen.
+  content: `Einkochen und Einfrieren sind nur ein Teil (siehe den Ratgeber [Lebensmittel sicher haltbar machen](/de/ratgeber/lebensmittel-sicher-haltbar-machen)). Der andere ist der **Trockenvorrat**: Getreide, Hülsenfrüchte und Reis, die **Jahre** halten, und das **Wurzelgemüse und die Kürbisse** der Ernte, die monatelang ohne Kühlschrank halten, wenn sie den richtigen Platz haben. Dieser Ratgeber verbindet Empfehlungen von auf Lagerung spezialisierten Beratungsdiensten mit Nutzererfahrungen.
 
 ## 1. Die Feinde des Vorrats
 
@@ -289,7 +289,7 @@ Nicht alles lagert gleich. Beratungsdienste teilen die Kulturen so ein:
 | Mild und trocken | 10–15 °C | 50–70 % | Winterkürbis, Süßkartoffel |
 
 - **Kühler Keller,** eine **isolierte Kiste** in der Garage, eine **Erdmiete** mit Stroh oder eine Kiste mit feuchtem Sand für Möhren: Alles funktioniert, wenn du die Gruppe beachtest.
-- **Erst aushärten lassen:** Kürbisse, Zwiebeln und Kartoffeln halten viel länger, wenn sie vorher Tage oder Wochen **nachreifen** (siehe Ratgeber [kalorienreiche Kulturen](/de/blog/kalorienreiche-kulturen-kartoffeln-kuerbis-bohnen)).
+- **Erst aushärten lassen:** Kürbisse, Zwiebeln und Kartoffeln halten viel länger, wenn sie vorher Tage oder Wochen **nachreifen** (siehe Ratgeber [kalorienreiche Kulturen](/de/ratgeber/kalorienreiche-kulturen-kartoffeln-kuerbis-bohnen)).
 - **Nur Einwandfreies:** Eine Druckstelle lässt den Rest faulen. Alle zwei Wochen kontrollieren und Verdorbenes aussortieren.
 
 ## 6. Vorsicht mit Ethylen
@@ -302,7 +302,7 @@ Nicht alles lagert gleich. Beratungsdienste teilen die Kulturen so ein:
 
 - **Mit dem anfangen, was du ohnehin isst:** Ein Vorrat, der nicht rotiert, landet im Müll.
 - **In Wochen rechnen:** Notiere, wie viel Reis, Hülsenfrüchte und Mehl ihr pro Woche braucht, und multipliziere.
-- **Wasser:** Ein Trockenvorrat nützt nichts ohne Wasser zum Kochen. Siehe den Ratgeber [sicheres Trinkwasser ohne Strom](/de/blog/sicheres-trinkwasser-ohne-strom).
+- **Wasser:** Ein Trockenvorrat nützt nichts ohne Wasser zum Kochen. Siehe den Ratgeber [sicheres Trinkwasser ohne Strom](/de/ratgeber/sicheres-trinkwasser-ohne-strom).
 
 ## 8. Häufigste Fehler
 
@@ -312,7 +312,7 @@ Nicht alles lagert gleich. Beratungsdienste teilen die Kulturen so ein:
 - **Kartoffeln neben Äpfeln** oder im Licht.
 - **Nie rotieren.**
 
-Um ohne Netz zu kochen, was du lagerst, siehe den Ratgeber [Kochen ohne Strom](/de/blog/kochen-ohne-strom-holzherd-und-solarkocher).`,
+Um ohne Netz zu kochen, was du lagerst, siehe den Ratgeber [Kochen ohne Strom](/de/ratgeber/kochen-ohne-strom-holzherd-und-solarkocher).`,
 };
 
 export const INCUBATION_DE: Body = {
@@ -321,7 +321,7 @@ export const INCUBATION_DE: Body = {
   seoTitle: "Eier ausbrüten im Brutapparat: Temperatur, Feuchte, Wenden | Selfree",
   meta: "Wie du Hühner- und Enteneier zu Hause ausbrütest: Temperatur, Luftfeuchte, Wenden, Schieren, die letzten Tage vor dem Schlupf, Brutapparat kalibrieren und Küken versorgen.",
   excerpt: "Eigene Eier auszubrüten macht dich beim Erneuern der Herde unabhängig. Temperatur, Luftfeuchte, Wenden und Schieren Tag für Tag und die Fehler, die die meisten Bruten ruinieren.",
-  content: `Hühner oder Enten zu erneuern, ohne Tiere zu kaufen, ist ein großer Schritt zur Selbstversorgung. Das geht mit einer **Glucke** (die alles selbst macht) oder mit einem **Brutapparat**, mit dem du bestimmst, wann und wie viele. Dieser Ratgeber verbindet Empfehlungen von Geflügel-Beratungsdiensten mit Erfahrungen von Nutzern, die jedes Jahr brüten. Wenn du noch keine Tiere hast, beginne mit den Ratgebern zu [Hühnern](/de/blog/huehner-halten-anfaenger) und [Enten](/de/blog/enten-halten-anfaenger).
+  content: `Hühner oder Enten zu erneuern, ohne Tiere zu kaufen, ist ein großer Schritt zur Selbstversorgung. Das geht mit einer **Glucke** (die alles selbst macht) oder mit einem **Brutapparat**, mit dem du bestimmst, wann und wie viele. Dieser Ratgeber verbindet Empfehlungen von Geflügel-Beratungsdiensten mit Erfahrungen von Nutzern, die jedes Jahr brüten. Wenn du noch keine Tiere hast, beginne mit den Ratgebern zu [Hühnern](/de/ratgeber/huehner-halten-anfaenger) und [Enten](/de/ratgeber/enten-halten-anfaenger).
 
 ## 1. Die Eier
 
@@ -363,7 +363,7 @@ export const INCUBATION_DE: Body = {
 - **Erst picken sie ein Loch,** und es kann **12–24 Stunden** dauern, bis sie draußen sind. **Nicht helfen** außer in klaren Fällen: Es schadet fast immer mehr.
 - **Abtrocknen lassen** im Brüter für ein paar Stunden; in den ersten 24 Stunden brauchen sie weder Futter noch Wasser.
 
-- **Bei Stromausfall:** den Brutapparat nicht öffnen und mit Decken abdecken, damit er langsam auskühlt. Ausfälle von **ein paar Stunden** überstehen die Eier fast immer; viele Nutzer berichten von normalen, nur etwas verspäteten Schlupfen. Überhitzung ist gefährlicher als Abkühlung. Nach einem langen Ausfall weiterbrüten und nach 4–6 Tagen schieren, bevor du etwas aussortierst. Eine [Powerstation](/de/blog/notstrom-bei-stromausfall) betreibt einen kleinen Brutapparat stundenlang.
+- **Bei Stromausfall:** den Brutapparat nicht öffnen und mit Decken abdecken, damit er langsam auskühlt. Ausfälle von **ein paar Stunden** überstehen die Eier fast immer; viele Nutzer berichten von normalen, nur etwas verspäteten Schlupfen. Überhitzung ist gefährlicher als Abkühlung. Nach einem langen Ausfall weiterbrüten und nach 4–6 Tagen schieren, bevor du etwas aussortierst. Eine [Powerstation](/de/ratgeber/notstrom-bei-stromausfall) betreibt einen kleinen Brutapparat stundenlang.
 
 ## 6. Trockenbrut
 
@@ -384,7 +384,7 @@ Viele Nutzer brüten mit **niedriger Feuchte (30–40 %)** bis kurz vor dem Schl
 - **Eier zu lange lagern** vor dem Einlegen.
 - **Vergessen, dass auch Hähne schlüpfen:** etwa die Hälfte. Vorher entscheiden, was mit ihnen geschieht.
 
-Um sie draußen vor Füchsen und anderen Tieren zu schützen, siehe den Ratgeber [Tiere und Garten vor Raubtieren schützen](/de/blog/tiere-und-garten-vor-raubtieren-schuetzen).`,
+Um sie draußen vor Füchsen und anderen Tieren zu schützen, siehe den Ratgeber [Tiere und Garten vor Raubtieren schützen](/de/ratgeber/tiere-und-garten-vor-raubtieren-schuetzen).`,
 };
 
 export const FENCE_DE: Body = {
@@ -457,7 +457,7 @@ Fachleute sind sich einig: **Schlechte Erdung ist die Ursache Nummer eins für Z
 - **Hohes Gras** am Zaun.
 - **Den Zaun erst einschalten,** wenn das Raubtier schon gelernt hat, darüberzuspringen: ihn aufstellen, bevor es Probleme gibt.
 
-Wenn du selbst brütest, siehe den Ratgeber [Eier ausbrüten](/de/blog/eier-ausbrueten-im-brutapparat). Für den Garten den zum [Selbstversorgergarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen).`,
+Wenn du selbst brütest, siehe den Ratgeber [Eier ausbrüten](/de/ratgeber/eier-ausbrueten-im-brutapparat). Für den Garten den zum [Selbstversorgergarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen).`,
 };
 
 export const GOATS_DE: Body = {
@@ -538,5 +538,5 @@ export const GOATS_DE: Body = {
 - **Vergessen, dass es ohne Lammen keine Milch gibt.**
 - **Gereiften Rohmilchkäse** ohne Erfahrung machen.
 
-Wenn du auch Eier willst, siehe den Ratgeber zu [Hühnern](/de/blog/huehner-halten-anfaenger). Zum Schutz der Tiere den zu [Raubtieren und Elektrozaun](/de/blog/tiere-und-garten-vor-raubtieren-schuetzen).`,
+Wenn du auch Eier willst, siehe den Ratgeber zu [Hühnern](/de/ratgeber/huehner-halten-anfaenger). Zum Schutz der Tiere den zu [Raubtieren und Elektrozaun](/de/ratgeber/tiere-und-garten-vor-raubtieren-schuetzen).`,
 };

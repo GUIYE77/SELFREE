@@ -36,7 +36,7 @@ export const COOKING_FR: Body = {
 - **La créosote** se forme avec du **bois humide, une combustion incomplète et des fumées froides**. Si elle s'accumule et s'enflamme, c'est le feu de cheminée.
 - **N'étouffe pas le feu** en fermant l'air pour le faire durer et ne charge pas le foyer d'un coup : les fumées refroidissent et la créosote augmente.
 - **Fais ramoner et contrôler le conduit** au moins une fois par an, plus souvent s'il sert beaucoup. Un bon ramoneur vérifie aussi l'installation.
-- **Détecteur de monoxyde** dans la cuisine et les chambres : voir le guide [sécurité dans une maison autonome](/fr/blog/securite-maison-autonome).
+- **Détecteur de monoxyde** dans la cuisine et les chambres : voir le guide [sécurité dans une maison autonome](/fr/guides/securite-maison-autonome).
 
 ## 4. Le four solaire : comment il fonctionne
 
@@ -61,7 +61,7 @@ export const COOKING_FR: Body = {
 
 ## 7. Faire bouillir l'eau et pasteuriser
 
-- **La cuisinière à bois** fait largement bouillir l'eau pour la rendre potable. Voir le guide de l'[eau potable sans électricité](/fr/blog/eau-potable-sans-electricite).
+- **La cuisinière à bois** fait largement bouillir l'eau pour la rendre potable. Voir le guide de l'[eau potable sans électricité](/fr/guides/eau-potable-sans-electricite).
 - **Le four solaire** peut pasteuriser l'eau s'il atteint la température nécessaire assez longtemps ; pour la faire bouillir, mieux vaut un feu.
 
 ## 8. Erreurs les plus courantes
@@ -72,7 +72,7 @@ export const COOKING_FR: Body = {
 - **Commencer à cuisiner au soleil trop tard,** en milieu d'après-midi.
 - **Laisser un plat tiède** dans le four solaire quand le ciel se couvre.
 
-Si la cuisinière à bois chauffe aussi la maison, consulte le guide du [chauffage biomasse](/fr/blog/chauffage-biomasse-buches-granules-plaquettes). Et pour ce que tu stockes, celui du [garde-manger longue durée](/fr/blog/garde-manger-longue-duree-grains-et-racines).`,
+Si la cuisinière à bois chauffe aussi la maison, consulte le guide du [chauffage biomasse](/fr/guides/chauffage-biomasse-buches-granules-plaquettes). Et pour ce que tu stockes, celui du [garde-manger longue durée](/fr/guides/garde-manger-longue-duree-grains-et-racines).`,
 };
 
 export const SAFETY_FR: Body = {
@@ -107,7 +107,7 @@ export const SAFETY_FR: Body = {
 - **Où :** **à un endroit central à l'extérieur de chaque zone de chambres** et **à chaque étage**. Et près, mais pas contre, du poêle ou de la chaudière (à **plus de 1,5 m** de la source).
 - **Symptômes :** maux de tête, vertiges, nausées, fatigue ; si plusieurs personnes (ou les animaux) les ont en même temps et vont mieux dehors, pense au monoxyde.
 - **S'il sonne :** sors, aère depuis l'extérieur et appelle les secours.
-- **Groupe électrogène :** jamais dans la maison, le garage ni l'abri. Voir le guide sur l'[énergie de secours](/fr/blog/energie-de-secours-coupure-de-courant).
+- **Groupe électrogène :** jamais dans la maison, le garage ni l'abri. Voir le guide sur l'[énergie de secours](/fr/guides/energie-de-secours-coupure-de-courant).
 
 ## 4. Extincteurs
 
@@ -152,7 +152,7 @@ export const SAFETY_FR: Body = {
 - **Jeter de l'eau** sur un feu d'huile.
 - **Extincteur rangé** là où personne ne le trouve, ou périmé.
 
-Pour utiliser le bois en sécurité, consulte les guides du [chauffage biomasse](/fr/blog/chauffage-biomasse-buches-granules-plaquettes) et [cuisiner sans réseau](/fr/blog/cuisiner-sans-reseau-cuisiniere-a-bois-four-solaire).`,
+Pour utiliser le bois en sécurité, consulte les guides du [chauffage biomasse](/fr/guides/chauffage-biomasse-buches-granules-plaquettes) et [cuisiner sans réseau](/fr/guides/cuisiner-sans-reseau-cuisiniere-a-bois-four-solaire).`,
 };
 
 export const WORKSHOP_FR: Body = {
@@ -220,7 +220,7 @@ Souder permet de réparer grilles, remorques et outils agricoles, mais comporte 
 - **Lunettes de protection** dès que tu coupes, meules ou perces.
 - **Protection auditive** avec la meuleuse et le compresseur.
 - **Rien qui pend :** ni vêtements amples, ni cheveux longs détachés, ni gants avec les outils qui tournent (perceuse, tour).
-- **Extincteur** à l'atelier : voir le guide [sécurité dans une maison autonome](/fr/blog/securite-maison-autonome).
+- **Extincteur** à l'atelier : voir le guide [sécurité dans une maison autonome](/fr/guides/securite-maison-autonome).
 
 ## 8. Erreurs les plus courantes
 
@@ -230,7 +230,7 @@ Souder permet de réparer grilles, remorques et outils agricoles, mais comporte 
 - **Souder dans un garage encombré** de choses inflammables.
 - **Partir juste après avoir soudé** sans surveiller.
 
-Pour ce qui se fait à la main à la maison, comme le savon, les bougies ou la réparation des vêtements et chaussures, consulte le guide des [savoir-faire domestiques](/fr/blog/savon-bougies-lessive-et-raccommodage).`,
+Pour ce qui se fait à la main à la maison, comme le savon, les bougies ou la réparation des vêtements et chaussures, consulte le guide des [savoir-faire domestiques](/fr/guides/savon-bougies-lessive-et-raccommodage).`,
 };
 
 export const CRAFTS_FR: Body = {
@@ -266,7 +266,7 @@ export const CRAFTS_FR: Body = {
 
 ## 4. Bougies en cire d'abeille
 
-- **Si tu as des ruches,** la cire des opercules est parfaite. Voir le guide de l'[apiculture](/fr/blog/apiculture-debutants).
+- **Si tu as des ruches,** la cire des opercules est parfaite. Voir le guide de l'[apiculture](/fr/guides/apiculture-debutants).
 - **Fais fondre au bain-marie,** jamais sur le feu direct : la cire est inflammable et ainsi elle ne dépasse pas environ 100 °C.
 - **Ne la laisse pas seule** pendant qu'elle fond et évite toute goutte d'eau dedans.
 - **Mèche en coton tressé** de la bonne épaisseur pour le diamètre de la bougie : trop fine, elle se noie ; trop épaisse, elle fume. Teste et ajuste.
@@ -279,7 +279,7 @@ export const CRAFTS_FR: Body = {
 - **Trempage d'abord :** une ou deux heures dans l'eau savonneuse épargnent beaucoup d'effort.
 - **Essorer :** une **essoreuse à rouleaux** retire bien plus d'eau que la torsion à la main et le linge sèche plus vite.
 - **Bien rincer :** le savon qui reste rend le linge raide.
-- **Eaux grises :** l'eau de lavage peut arroser les arbres si tu utilises un savon sans sel ni bore. Voir le guide de l'[assainissement autonome](/fr/blog/assainissement-autonome-toilettes-seches-eaux-grises).
+- **Eaux grises :** l'eau de lavage peut arroser les arbres si tu utilises un savon sans sel ni bore. Voir le guide de l'[assainissement autonome](/fr/guides/assainissement-autonome-toilettes-seches-eaux-grises).
 
 ## 6. Sécher au soleil
 
@@ -309,5 +309,5 @@ export const CRAFTS_FR: Body = {
 - **Faire fondre la cire sur le feu direct.**
 - **Jeter des vêtements ou des chaussures** qui se réparent en dix minutes.
 
-Pour les outils plus gros, consulte le guide de l'[atelier à la maison](/fr/blog/atelier-maison-reparer-plutot-qu-acheter).`,
+Pour les outils plus gros, consulte le guide de l'[atelier à la maison](/fr/guides/atelier-maison-reparer-plutot-qu-acheter).`,
 };

@@ -64,14 +64,14 @@ Les autorités de sécurité alimentaire donnent ces repères :
 
 - **N'utilise jamais un groupe électrogène à l'intérieur,** ni dans le garage, la cave ou un abri, **même portes et fenêtres ouvertes.**
 - **Place-le à au moins 6 mètres** des portes, fenêtres et entrées d'air, échappement vers l'extérieur.
-- **Installe des détecteurs de monoxyde** : voir le guide [sécurité dans une maison autonome](/fr/blog/securite-maison-autonome).
+- **Installe des détecteurs de monoxyde** : voir le guide [sécurité dans une maison autonome](/fr/guides/securite-maison-autonome).
 - **Une station portable n'émet aucun gaz :** elle s'utilise à l'intérieur, c'est ce qui la rend si pratique.
 
 ## 7. Un plan simple, par niveaux
 
 | Niveau | Ce qu'il couvre | Équipement |
 |---|---|---|
-| Base | Lumière, téléphone et radio pendant des jours | Lampes, piles, batterie externe et une [radio à manivelle](/fr/blog/securite-maison-autonome) |
+| Base | Lumière, téléphone et radio pendant des jours | Lampes, piles, batterie externe et une [radio à manivelle](/fr/guides/securite-maison-autonome) |
 | Intermédiaire | En plus, le frigo | Station de 1–2 kWh et panneau pliable de 200 W |
 | Complet | En plus, pompe et chauffage | Grande station ou groupe inverter, raccordé par un électricien |
 
@@ -83,7 +83,7 @@ Les autorités de sécurité alimentaire donnent ces repères :
 - **Brancher le groupe sur l'installation de la maison** avec un câble bricolé : cela peut électrocuter les agents qui travaillent sur la ligne. Il faut un inverseur posé par un professionnel.
 - **Ne rien tester avant le jour de la coupure.**
 
-Pour passer du secours à ta propre énergie toute l'année, poursuis avec le guide [dimensionner une installation solaire](/fr/blog/dimensionner-installation-solaire).`,
+Pour passer du secours à ta propre énergie toute l'année, poursuis avec le guide [dimensionner une installation solaire](/fr/guides/dimensionner-installation-solaire).`,
 };
 
 export const WIND_FR: Body = {
@@ -149,7 +149,7 @@ Sur un ruisseau qui coule toute l'année, une micro-turbine peut être la source
 - **Utiliser une conduite trop étroite** pour la micro-turbine.
 - **Oublier la charge de délestage.**
 
-Pour le reste de ton énergie, consulte le guide [dimensionner une installation solaire](/fr/blog/dimensionner-installation-solaire) et celui sur l'[énergie de secours](/fr/blog/energie-de-secours-coupure-de-courant).`,
+Pour le reste de ton énergie, consulte le guide [dimensionner une installation solaire](/fr/guides/dimensionner-installation-solaire) et celui sur l'[énergie de secours](/fr/guides/energie-de-secours-coupure-de-courant).`,
 };
 
 export const SOLARHW_FR: Body = {
@@ -215,7 +215,7 @@ C'est la panne dont parlent le plus les techniciens et les propriétaires :
 - **Capteurs à l'ombre en hiver.**
 - **Choisir le thermique par habitude** alors que des panneaux photovoltaïques avec chauffe-eau seraient plus simples dans ton cas.
 
-Pour dimensionner les panneaux, consulte le guide [dimensionner une installation solaire](/fr/blog/dimensionner-installation-solaire). Si tu chauffes au bois, celui sur le [chauffage biomasse](/fr/blog/chauffage-biomasse-buches-granules-plaquettes) explique comment le combiner avec l'eau chaude.`,
+Pour dimensionner les panneaux, consulte le guide [dimensionner une installation solaire](/fr/guides/dimensionner-installation-solaire). Si tu chauffes au bois, celui sur le [chauffage biomasse](/fr/guides/chauffage-biomasse-buches-granules-plaquettes) explique comment le combiner avec l'eau chaude.`,
 };
 
 export const SANITATION_FR: Body = {
@@ -283,7 +283,7 @@ Avec des toilettes à chasse et sans tout-à-l'égout, on installe en général 
 ## 7. Protège ton eau
 
 - **Garde une distance** entre toute zone d'infiltration et ton puits : un puits pollué ne se répare pas avec un filtre bon marché.
-- **Si tu as un puits,** fais analyser l'eau chaque année : voir le guide [eau de puits](/fr/blog/eau-de-puits-analyse-traitement).
+- **Si tu as un puits,** fais analyser l'eau chaque année : voir le guide [eau de puits](/fr/guides/eau-de-puits-analyse-traitement).
 
 ## 8. Erreurs les plus courantes
 
@@ -293,7 +293,7 @@ Avec des toilettes à chasse et sans tout-à-l'égout, on installe en général 
 - **Jeter lingettes et huile** dans la fosse.
 - **Ne jamais vidanger la fosse** jusqu'au colmatage de l'épandage.
 
-Pour l'eau qui entre dans la maison, consulte les guides sur la [récupération d'eau de pluie](/fr/blog/recuperer-eau-de-pluie-combien) et l'[eau potable sans électricité](/fr/blog/eau-potable-sans-electricite). Pour les autres déchets organiques, celui sur le [compost et lombricompost](/fr/blog/compost-et-lombricompost).`,
+Pour l'eau qui entre dans la maison, consulte les guides sur la [récupération d'eau de pluie](/fr/guides/recuperer-eau-de-pluie-combien) et l'[eau potable sans électricité](/fr/guides/eau-potable-sans-electricite). Pour les autres déchets organiques, celui sur le [compost et lombricompost](/fr/guides/compost-et-lombricompost).`,
 };
 
 export const SAFEWATER_FR: Body = {
@@ -302,7 +302,7 @@ export const SAFEWATER_FR: Body = {
   seoTitle: "Eau potable sans électricité : filtre, ébullition, stockage | Selfree",
   meta: "Comment avoir de l'eau potable sans courant : combien en stocker, la faire bouillir, la désinfecter à l'eau de Javel, ce qu'élimine un filtre par gravité, les UV, la pompe manuelle et l'analyse de l'eau.",
   excerpt: "Si le courant saute, le robinet ou la pompe du puits peuvent s'arrêter. Combien d'eau garder, comment la rendre sûre avec ou sans filtre et ce qu'élimine chaque méthode.",
-  content: `L'eau est la première chose qui manque en cas d'urgence. Si le réseau tombe en panne, ou si ton puits dépend d'une **pompe électrique**, une coupure te laisse sans eau. Ce guide explique comment stocker de l'eau, comment la **rendre potable sans électricité** et ce qu'élimine chaque méthode, d'après les autorités de santé publique et l'expérience des utilisateurs. Il complète le guide [eau de puits](/fr/blog/eau-de-puits-analyse-traitement), qui traite de l'analyse et du traitement permanent.
+  content: `L'eau est la première chose qui manque en cas d'urgence. Si le réseau tombe en panne, ou si ton puits dépend d'une **pompe électrique**, une coupure te laisse sans eau. Ce guide explique comment stocker de l'eau, comment la **rendre potable sans électricité** et ce qu'élimine chaque méthode, d'après les autorités de santé publique et l'expérience des utilisateurs. Il complète le guide [eau de puits](/fr/guides/eau-de-puits-analyse-traitement), qui traite de l'analyse et du traitement permanent.
 
 ## 1. Combien d'eau stocker
 
@@ -317,7 +317,7 @@ export const SAFEWATER_FR: Body = {
 - **Fais bouillir l'eau 1 minute** à gros bouillons. Au-dessus d'environ **2 000 m d'altitude**, 3 minutes.
 - **Tue bactéries, virus et parasites.** N'élimine ni produits chimiques, ni métaux, ni nitrates.
 - **Si elle est trouble,** laisse-la décanter et filtre-la d'abord à travers un linge propre.
-- **Il faut du combustible :** une [cuisinière à bois ou un four solaire](/fr/blog/cuisiner-sans-reseau-cuisiniere-a-bois-four-solaire) permettent de faire bouillir sans réseau.
+- **Il faut du combustible :** une [cuisinière à bois ou un four solaire](/fr/guides/cuisiner-sans-reseau-cuisiniere-a-bois-four-solaire) permettent de faire bouillir sans réseau.
 
 ## 3. L'eau de Javel : l'alternative sans feu
 
@@ -344,7 +344,7 @@ Il fonctionne sans courant : l'eau passe par son propre poids d'un réservoir su
 ## 5. Lumière ultraviolette
 
 - **Ce qu'elle fait :** inactive bactéries, virus et parasites sans rien ajouter à l'eau.
-- **Ce qu'il faut :** une **eau claire** (filtrée avant) et **un peu d'électricité** : un appareil UV domestique fonctionne sur une [station portable](/fr/blog/energie-de-secours-coupure-de-courant) ; ceux de poche, sur piles.
+- **Ce qu'il faut :** une **eau claire** (filtrée avant) et **un peu d'électricité** : un appareil UV domestique fonctionne sur une [station portable](/fr/guides/energie-de-secours-coupure-de-courant) ; ceux de poche, sur piles.
 - **N'élimine pas** les produits chimiques ni la turbidité.
 
 ## 6. Pompe manuelle de puits
@@ -366,5 +366,5 @@ Il fonctionne sans courant : l'eau passe par son propre poids d'un réservoir su
 - **Ne pas pouvoir tirer l'eau du puits** pendant une coupure.
 - **Oublier de renouveler** les réserves.
 
-Pour capter ta propre eau, consulte le guide sur la [récupération d'eau de pluie](/fr/blog/recuperer-eau-de-pluie-combien), et pour avoir du courant pendant la coupure, celui sur l'[énergie de secours](/fr/blog/energie-de-secours-coupure-de-courant).`,
+Pour capter ta propre eau, consulte le guide sur la [récupération d'eau de pluie](/fr/guides/recuperer-eau-de-pluie-combien), et pour avoir du courant pendant la coupure, celui sur l'[énergie de secours](/fr/guides/energie-de-secours-coupure-de-courant).`,
 };

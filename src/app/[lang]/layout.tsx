@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const d = getDict(lang);
-  return { metadataBase: new URL(SITE_URL), title: { default: d.meta.defaultTitle, template: "%s · Selfree" }, ...pageMeta({ lang }), other: { "mitgo-verification": "0a771a5e-cd98-4144-a780-5a36a44ee15c" } };
+  return { metadataBase: new URL(SITE_URL), ...pageMeta({ lang }), title: { default: d.meta.defaultTitle, template: "%s · Selfree" }, other: { "mitgo-verification": "0a771a5e-cd98-4144-a780-5a36a44ee15c" } };
 }
 
 export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
@@ -54,6 +54,14 @@ export default async function LangLayout({ children, params }: { children: React
         <Footer lang={lang} d={d} />
         <CookieConsent {...d.cookies} moreHref={path(lang, "cookies")} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Selfree",
+          url: `${SITE_URL}/${lang}`,
+          inLanguage: lang,
+          potentialAction: { "@type": "SearchAction", target: `${SITE_URL}${path(lang, "search")}?q={search_term_string}`, "query-input": "required name=search_term_string" },
+        }) }} />
       </body>
     </html>
   );

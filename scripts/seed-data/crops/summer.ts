@@ -30,7 +30,7 @@ Las fechas van en semanas respecto a tu **última helada de primavera** (puedes 
 | Siembra directa de calabacín, pepino, judía y maíz | 1–2 semanas después | Cuando la tierra pase de 15 °C | Desde la última helada hasta inicios del verano | Casi todo el año, salvo lo más caluroso |
 | Lo que más vigilar | Verano corto: variedades precoces | Hongos con la humedad | Calor: el tomate deja de cuajar con más de 35 °C | Calor y lluvias fuertes |
 
-- **En clima frío**, elige variedades precoces (que maduran en pocos días) y planta junto a una pared soleada o en [invernadero](/es/blog/invernadero-en-casa-como-elegirlo-y-cultivar).
+- **En clima frío**, elige variedades precoces (que maduran en pocos días) y planta junto a una pared soleada o en [invernadero](/es/guias/invernadero-en-casa-como-elegirlo-y-cultivar).
 - **En clima mediterráneo**, puedes hacer una **segunda siembra de calabacín y judía** a principios de verano para cosechar en otoño.
 - **Sin heladas**, la temporada «de verano» es en realidad la estación fresca: en pleno verano caluroso y húmedo casi nada de esto cuaja bien.
 
@@ -67,7 +67,7 @@ Las fechas van en semanas respecto a tu **última helada de primavera** (puedes 
 - **Plantar demasiados calabacines.**
 - **Repetir el tomate en el mismo sitio** año tras año: rota con otras familias.
 
-Para saber cuánta superficie te hace falta, mira la guía del [huerto de autoconsumo](/es/blog/huerto-de-autoconsumo-cuanto-plantar). Y para guardar lo que sobra, la de [conservar alimentos en casa](/es/blog/conservar-alimentos-en-casa-de-forma-segura).`,
+Para saber cuánta superficie te hace falta, mira la guía del [huerto de autoconsumo](/es/guias/huerto-de-autoconsumo-cuanto-plantar). Y para guardar lo que sobra, la de [conservar alimentos en casa](/es/guias/conservar-alimentos-en-casa-de-forma-segura).`,
 };
 
 export const SUMMER_EN: Body = {
@@ -99,7 +99,7 @@ Timings are in weeks relative to your **last spring frost** (the [planting calcu
 | Direct-sow zucchini, cucumbers, beans and corn | 1–2 weeks after | Once soil passes 15 °C | From the last frost to early summer | Almost year-round, except the hottest weeks |
 | Watch out for | Short summer: early varieties | Fungal disease in the damp | Heat: tomatoes stop setting fruit above 35 °C | Heat and heavy rain |
 
-- **In a cold climate**, choose early varieties (those that ripen in fewer days) and plant against a sunny wall or in a [greenhouse](/en/blog/home-greenhouse-how-to-choose-and-grow).
+- **In a cold climate**, choose early varieties (those that ripen in fewer days) and plant against a sunny wall or in a [greenhouse](/en/guides/home-greenhouse-how-to-choose-and-grow).
 - **In a Mediterranean climate**, you can make a **second sowing of zucchini and beans** in early summer for an autumn harvest.
 - **Frost-free**, the "summer" season is really the cool season: in the hottest, most humid months few of these set fruit well.
 
@@ -136,7 +136,7 @@ Timings are in weeks relative to your **last spring frost** (the [planting calcu
 - **Planting too many zucchini.**
 - **Growing tomatoes in the same spot** year after year: rotate with other families.
 
-To work out how much space you need, see the [home vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) guide. To keep the surplus, see [preserving food at home](/en/blog/home-food-preservation-safely).`,
+To work out how much space you need, see the [home vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) guide. To keep the surplus, see [preserving food at home](/en/guides/home-food-preservation-safely).`,
 };
 
 export const SUMMER_DE: Body = {
@@ -168,7 +168,7 @@ Die Zeiten sind in Wochen vor oder nach Ihrem **letzten Frühjahrsfrost** angege
 | Direktsaat von Zucchini, Gurken, Bohnen, Mais | 1–2 Wochen danach | Sobald der Boden über 15 °C hat | Vom letzten Frost bis Frühsommer | Fast ganzjährig, außer in der heißesten Zeit |
 | Worauf achten | Kurzer Sommer: frühe Sorten | Pilzkrankheiten bei Nässe | Hitze: über 35 °C setzen Tomaten keine Früchte an | Hitze und Starkregen |
 
-- **Im kalten Klima** frühe Sorten wählen (die in wenigen Tagen reifen) und an eine sonnige Wand oder ins [Gewächshaus](/de/blog/gewaechshaus-im-garten-auswahl-und-anbau) pflanzen.
+- **Im kalten Klima** frühe Sorten wählen (die in wenigen Tagen reifen) und an eine sonnige Wand oder ins [Gewächshaus](/de/ratgeber/gewaechshaus-im-garten-auswahl-und-anbau) pflanzen.
 - **Im mediterranen Klima** können Sie im Frühsommer **Zucchini und Bohnen ein zweites Mal säen** und im Herbst ernten.
 - **Ohne Frost** ist die „Sommer“-Saison eigentlich die kühle Jahreszeit: In den heißesten, feuchtesten Monaten setzt kaum etwas davon gut an.
 
@@ -205,7 +205,7 @@ Die Zeiten sind in Wochen vor oder nach Ihrem **letzten Frühjahrsfrost** angege
 - **Zu viele Zucchini pflanzen.**
 - **Tomaten Jahr für Jahr an dieselbe Stelle setzen:** mit anderen Familien wechseln.
 
-Wie viel Fläche Sie brauchen, steht im Ratgeber zum [Selbstversorger-Gemüsegarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen). Und für den Überschuss: [Lebensmittel sicher haltbar machen](/de/blog/lebensmittel-sicher-haltbar-machen).`,
+Wie viel Fläche Sie brauchen, steht im Ratgeber zum [Selbstversorger-Gemüsegarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen). Und für den Überschuss: [Lebensmittel sicher haltbar machen](/de/ratgeber/lebensmittel-sicher-haltbar-machen).`,
 };
 
 export const SUMMER_FR: Body = {
@@ -237,7 +237,7 @@ Les délais sont en semaines par rapport à votre **dernière gelée de printemp
 | Semis direct de courgettes, concombres, haricots et maïs | 1–2 semaines après | Quand la terre dépasse 15 °C | De la dernière gelée au début de l’été | Presque toute l’année, sauf au plus chaud |
 | À surveiller | Été court : variétés précoces | Maladies dues à l’humidité | Chaleur : la tomate ne noue plus au-dessus de 35 °C | Chaleur et fortes pluies |
 
-- **En climat froid**, choisissez des variétés précoces (qui mûrissent en peu de jours) et plantez contre un mur ensoleillé ou sous [serre](/fr/blog/serre-au-jardin-choisir-et-cultiver).
+- **En climat froid**, choisissez des variétés précoces (qui mûrissent en peu de jours) et plantez contre un mur ensoleillé ou sous [serre](/fr/guides/serre-au-jardin-choisir-et-cultiver).
 - **En climat méditerranéen**, vous pouvez faire un **second semis de courgettes et de haricots** au début de l’été pour récolter à l’automne.
 - **Sans gel**, la saison « d’été » est en réalité la saison fraîche : au cœur de l’été chaud et humide, peu de ces légumes nouent bien.
 
@@ -274,5 +274,5 @@ Les délais sont en semaines par rapport à votre **dernière gelée de printemp
 - **Planter trop de courgettes.**
 - **Remettre les tomates au même endroit** chaque année : faites tourner les familles.
 
-Pour savoir quelle surface il vous faut, voir le guide du [potager autosuffisant](/fr/blog/potager-autosuffisant-combien-planter). Et pour garder le surplus, [faire ses conserves en sécurité](/fr/blog/conserves-maison-en-securite).`,
+Pour savoir quelle surface il vous faut, voir le guide du [potager autosuffisant](/fr/guides/potager-autosuffisant-combien-planter). Et pour garder le surplus, [faire ses conserves en sécurité](/fr/guides/conserves-maison-en-securite).`,
 };

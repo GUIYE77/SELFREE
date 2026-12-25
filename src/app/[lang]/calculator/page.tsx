@@ -1,3 +1,4 @@
+import { getDict } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale, path } from "@/lib/i18n/config";
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const T = TOOL_TEXT[lang];
-  return pageMeta({ lang, route: "calculator", title: T.hubTitle, description: T.hubIntro });
+  return pageMeta({ lang, route: "calculator", title: getDict(lang).seo.calculator.title, description: getDict(lang).seo.calculator.description });
 }
 
 export default async function CalculatorHub({ params }: { params: Promise<{ lang: string }> }) {

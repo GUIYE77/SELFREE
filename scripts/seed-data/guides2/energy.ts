@@ -64,14 +64,14 @@ Los organismos de seguridad alimentaria dan estas referencias:
 
 - **Nunca uses un generador dentro de casa,** ni en el garaje, el sótano, un trastero o un cobertizo, **aunque abras puertas y ventanas.**
 - **Ponlo al menos a 6 metros** de puertas, ventanas y tomas de aire, con el escape hacia fuera.
-- **Instala detectores de monóxido** en casa: mira la guía de [seguridad en una casa autosuficiente](/es/blog/seguridad-en-una-casa-autosuficiente).
+- **Instala detectores de monóxido** en casa: mira la guía de [seguridad en una casa autosuficiente](/es/guias/seguridad-en-una-casa-autosuficiente).
 - **La estación portátil no emite gases:** se puede usar dentro, y es lo que la hace tan práctica.
 
 ## 7. Un plan sencillo, por niveles
 
 | Nivel | Qué cubre | Equipo |
 |---|---|---|
-| Básico | Luz, móvil y radio durante días | Linternas, pilas, power bank y una [radio de manivela](/es/blog/seguridad-en-una-casa-autosuficiente) |
+| Básico | Luz, móvil y radio durante días | Linternas, pilas, power bank y una [radio de manivela](/es/guias/seguridad-en-una-casa-autosuficiente) |
 | Intermedio | Además, la nevera | Estación de 1–2 kWh y panel plegable de 200 W |
 | Completo | Además, bomba y calefacción | Estación grande o generador inverter, con su conexión hecha por un electricista |
 
@@ -83,7 +83,7 @@ Los organismos de seguridad alimentaria dan estas referencias:
 - **Conectar el generador a la instalación de casa** con un cable improvisado: puede electrocutar a quien trabaje en la línea. Hace falta un conmutador instalado por un profesional.
 - **No probar nada hasta el día del corte.**
 
-Si quieres pasar de respaldo a producir tu propia energía todo el año, sigue con la guía para [dimensionar una instalación solar](/es/blog/como-dimensionar-instalacion-solar).`,
+Si quieres pasar de respaldo a producir tu propia energía todo el año, sigue con la guía para [dimensionar una instalación solar](/es/guias/como-dimensionar-instalacion-solar).`,
 };
 
 export const BACKUP_EN: Body = {
@@ -149,14 +149,14 @@ Food safety agencies give these benchmarks:
 
 - **Never run a generator indoors,** or in a garage, basement, crawlspace or shed, **even with doors and windows open.**
 - **Keep it at least 20 ft (6 m)** from doors, windows and vents, with the exhaust pointing away.
-- **Fit carbon monoxide alarms** at home: see the guide to [home safety in a self-sufficient house](/en/blog/home-safety-self-sufficient-house).
+- **Fit carbon monoxide alarms** at home: see the guide to [home safety in a self-sufficient house](/en/guides/home-safety-self-sufficient-house).
 - **A power station gives off no fumes:** it can be used indoors, which is what makes it so practical.
 
 ## 7. A simple plan in tiers
 
 | Tier | What it covers | Kit |
 |---|---|---|
-| Basic | Lights, phone and radio for days | Torches, batteries, power bank and a [crank radio](/en/blog/home-safety-self-sufficient-house) |
+| Basic | Lights, phone and radio for days | Torches, batteries, power bank and a [crank radio](/en/guides/home-safety-self-sufficient-house) |
 | Intermediate | Plus the fridge | 1–2 kWh station and 200 W folding panel |
 | Full | Plus pump and heating | Large station or inverter generator, connected by an electrician |
 
@@ -168,7 +168,7 @@ Food safety agencies give these benchmarks:
 - **Back-feeding the house wiring** with a home-made cable: it can electrocute line workers. You need a transfer switch fitted by a professional.
 - **Testing nothing until the day of the outage.**
 
-If you want to move from backup to producing your own power all year, continue with the guide on [how to size a home solar system](/en/blog/how-to-size-a-home-solar-system).`,
+If you want to move from backup to producing your own power all year, continue with the guide on [how to size a home solar system](/en/guides/how-to-size-a-home-solar-system).`,
 };
 
 export const WIND_ES: Body = {
@@ -234,7 +234,7 @@ En un arroyo que corre todo el año, una microturbina puede ser la fuente más r
 - **Usar una tubería demasiado estrecha** en la microturbina.
 - **Olvidar la carga de desvío.**
 
-Para el resto de tu energía, mira la guía para [dimensionar una instalación solar](/es/blog/como-dimensionar-instalacion-solar) y la de [energía de respaldo para cortes de luz](/es/blog/energia-de-respaldo-para-cortes-de-luz).`,
+Para el resto de tu energía, mira la guía para [dimensionar una instalación solar](/es/guias/como-dimensionar-instalacion-solar) y la de [energía de respaldo para cortes de luz](/es/guias/energia-de-respaldo-para-cortes-de-luz).`,
 };
 
 export const WIND_EN: Body = {
@@ -301,7 +301,7 @@ On a stream that runs all year, a micro-hydro turbine can be the steadiest sourc
 - **Using a pipe that's too narrow** for the micro-hydro.
 - **Forgetting the diversion load.**
 
-For the rest of your energy, see the guide on [how to size a home solar system](/en/blog/how-to-size-a-home-solar-system) and the one on [backup power for outages](/en/blog/backup-power-for-outages).`,
+For the rest of your energy, see the guide on [how to size a home solar system](/en/guides/how-to-size-a-home-solar-system) and the one on [backup power for outages](/en/guides/backup-power-for-outages).`,
 };
 
 export const SOLARHW_ES: Body = {
@@ -367,7 +367,7 @@ Es el fallo del que más hablan los técnicos y los propietarios:
 - **Captadores con sombra en invierno.**
 - **Elegir térmica por inercia** cuando unos paneles fotovoltaicos con termo serían más sencillos para tu caso.
 
-Para dimensionar los paneles, mira la guía para [dimensionar una instalación solar](/es/blog/como-dimensionar-instalacion-solar). Si calientas la casa con leña, la de [calefacción con biomasa](/es/blog/calefaccion-con-biomasa-lena-pellet-astilla) explica cómo combinarla con el agua caliente.`,
+Para dimensionar los paneles, mira la guía para [dimensionar una instalación solar](/es/guias/como-dimensionar-instalacion-solar). Si calientas la casa con leña, la de [calefacción con biomasa](/es/guias/calefaccion-con-biomasa-lena-pellet-astilla) explica cómo combinarla con el agua caliente.`,
 };
 
 export const SOLARHW_EN: Body = {
@@ -433,5 +433,5 @@ This is the failure technicians and owners talk about most:
 - **Collectors shaded in winter.**
 - **Choosing thermal out of habit** when PV panels with a water heater would be simpler for your situation.
 
-To size panels, see the guide on [how to size a home solar system](/en/blog/how-to-size-a-home-solar-system). If you heat with wood, the guide to [biomass heating](/en/blog/biomass-heating-firewood-pellets-wood-chips) explains how to combine it with hot water.`,
+To size panels, see the guide on [how to size a home solar system](/en/guides/how-to-size-a-home-solar-system). If you heat with wood, the guide to [biomass heating](/en/guides/biomass-heating-firewood-pellets-wood-chips) explains how to combine it with hot water.`,
 };

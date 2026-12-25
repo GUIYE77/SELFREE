@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!isLocale(lang)) return {};
   const a = getArticle(lang, slug);
   if (!a) return {};
-  return pageMeta({ lang, title: a.seoTitle, description: a.metaDescription, paths: translationPaths(a.translationKey), image: a.coverImage, type: "article" });
+  return pageMeta({ lang, title: a.seoTitle.replace(/\s*[|·–—-]\s*Selfree\s*$/i, ""), description: a.metaDescription, paths: translationPaths(a.translationKey), image: a.coverImage, type: "article" });
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
@@ -44,6 +44,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ lang: 
     dateModified: a.updatedAt.toISOString(),
     inLanguage: lang,
     mainEntityOfPage: url,
+    image: a.coverImage ? (a.coverImage.startsWith("http") ? a.coverImage : SITE_URL + a.coverImage) : `${SITE_URL}/brand/selfree-og.png`,
+    author: { "@type": "Organization", name: "Selfree", url: SITE_URL },
     publisher: { "@type": "Organization", name: "Selfree", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/selfree-wordmark.png` } },
   };
 

@@ -81,7 +81,7 @@ export const FRUIT_ES: Body = {
 - **Tratar la lepra cuando ya se ve.**
 - **Plantar cítricos en el suelo** en una zona de heladas fuertes.
 
-Para la fruta rápida de los primeros años, mira la guía de [pequeños frutos](/es/blog/pequenos-frutos-fresa-frambuesa-arandano-uva). Y para guardar la cosecha, la de [conservar alimentos en casa](/es/blog/conservar-alimentos-en-casa-de-forma-segura).`,
+Para la fruta rápida de los primeros años, mira la guía de [pequeños frutos](/es/guias/pequenos-frutos-fresa-frambuesa-arandano-uva). Y para guardar la cosecha, la de [conservar alimentos en casa](/es/guias/conservar-alimentos-en-casa-de-forma-segura).`,
 };
 
 export const FRUIT_EN: Body = {
@@ -164,7 +164,7 @@ export const FRUIT_EN: Body = {
 - **Treating leaf curl once it shows.**
 - **Planting citrus in the ground** where frosts are hard.
 
-For quick fruit in the first years, see the [berries](/en/blog/berries-strawberries-raspberries-blueberries-grapes) guide. And to keep the harvest, [preserving food at home](/en/blog/home-food-preservation-safely).`,
+For quick fruit in the first years, see the [berries](/en/guides/berries-strawberries-raspberries-blueberries-grapes) guide. And to keep the harvest, [preserving food at home](/en/guides/home-food-preservation-safely).`,
 };
 
 export const FRUIT_DE: Body = {
@@ -247,7 +247,7 @@ export const FRUIT_DE: Body = {
 - **Die Kräuselkrankheit erst behandeln, wenn sie sichtbar ist.**
 - **Zitrus ins Freiland setzen**, wo es stark friert.
 
-Für schnelles Obst in den ersten Jahren: der Ratgeber zum [Beerenobst](/de/blog/beerenobst-erdbeeren-himbeeren-heidelbeeren-trauben). Und für die Ernte: [Lebensmittel sicher haltbar machen](/de/blog/lebensmittel-sicher-haltbar-machen).`,
+Für schnelles Obst in den ersten Jahren: der Ratgeber zum [Beerenobst](/de/ratgeber/beerenobst-erdbeeren-himbeeren-heidelbeeren-trauben). Und für die Ernte: [Lebensmittel sicher haltbar machen](/de/ratgeber/lebensmittel-sicher-haltbar-machen).`,
 };
 
 export const FRUIT_FR: Body = {
@@ -330,5 +330,5 @@ export const FRUIT_FR: Body = {
 - **Traiter la cloque quand elle est visible.**
 - **Planter des agrumes en pleine terre** là où il gèle fort.
 
-Pour des fruits rapides les premières années, voir le guide des [petits fruits](/fr/blog/petits-fruits-fraises-framboises-myrtilles-raisin). Et pour garder la récolte, [faire ses conserves en sécurité](/fr/blog/conserves-maison-en-securite).`,
+Pour des fruits rapides les premières années, voir le guide des [petits fruits](/fr/guides/petits-fruits-fraises-framboises-myrtilles-raisin). Et pour garder la récolte, [faire ses conserves en sécurité](/fr/guides/conserves-maison-en-securite).`,
 };

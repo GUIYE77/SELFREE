@@ -78,7 +78,7 @@ export const PERENNIAL_ES: Body = {
 - **Plantar perennes en medio del huerto**, donde estorban al cavar y rotar.
 - **No proteger la alcachofa** en un invierno frío.
 
-Para el resto del huerto, mira las guías de [hortalizas de verano](/es/blog/hortalizas-de-verano-tomate-pimiento-calabacin) y de [temporada fresca](/es/blog/hortalizas-de-temporada-fresca-lechuga-col-ajo). Y para tus fechas, la [calculadora de siembra](/es/calculadora/siembra).`,
+Para el resto del huerto, mira las guías de [hortalizas de verano](/es/guias/hortalizas-de-verano-tomate-pimiento-calabacin) y de [temporada fresca](/es/guias/hortalizas-de-temporada-fresca-lechuga-col-ajo). Y para tus fechas, la [calculadora de siembra](/es/calculadora/siembra).`,
 };
 
 export const PERENNIAL_EN: Body = {
@@ -158,7 +158,7 @@ export const PERENNIAL_EN: Body = {
 - **Putting perennials in the middle of the garden**, where they get in the way of digging and rotation.
 - **Not protecting artichokes** in a cold winter.
 
-For the rest of the garden, see the [summer vegetables](/en/blog/summer-vegetables-tomatoes-peppers-squash) and [cool-season vegetables](/en/blog/cool-season-vegetables-lettuce-cabbage-garlic) guides. And for your dates, the [planting calculator](/en/calculator/planting).`,
+For the rest of the garden, see the [summer vegetables](/en/guides/summer-vegetables-tomatoes-peppers-squash) and [cool-season vegetables](/en/guides/cool-season-vegetables-lettuce-cabbage-garlic) guides. And for your dates, the [planting calculator](/en/calculator/planting).`,
 };
 
 export const PERENNIAL_DE: Body = {
@@ -238,7 +238,7 @@ export const PERENNIAL_DE: Body = {
 - **Mehrjährige mitten in den Gemüsegarten setzen**, wo sie beim Umgraben und beim Fruchtwechsel stören.
 - **Artischocken in kalten Wintern nicht schützen.**
 
-Für den Rest des Gartens: die Ratgeber zu [Sommergemüse](/de/blog/sommergemuese-tomaten-paprika-zucchini) und zum [Gemüse der kühlen Jahreszeit](/de/blog/kuehle-jahreszeit-gemuese-salat-kohl-knoblauch). Und für Ihre Termine der [Aussaatrechner](/de/rechner/aussaat).`,
+Für den Rest des Gartens: die Ratgeber zu [Sommergemüse](/de/ratgeber/sommergemuese-tomaten-paprika-zucchini) und zum [Gemüse der kühlen Jahreszeit](/de/ratgeber/kuehle-jahreszeit-gemuese-salat-kohl-knoblauch). Und für Ihre Termine der [Aussaatrechner](/de/rechner/aussaat).`,
 };
 
 export const PERENNIAL_FR: Body = {
@@ -318,5 +318,5 @@ export const PERENNIAL_FR: Body = {
 - **Mettre les vivaces au milieu du potager**, où elles gênent le bêchage et la rotation.
 - **Ne pas protéger l’artichaut** par hiver froid.
 
-Pour le reste du potager, voir les guides des [légumes d’été](/fr/blog/legumes-d-ete-tomates-poivrons-courgettes) et de [saison fraîche](/fr/blog/legumes-de-saison-fraiche-laitue-chou-ail). Et pour vos dates, le [calculateur de semis](/fr/calculateur/semis).`,
+Pour le reste du potager, voir les guides des [légumes d’été](/fr/guides/legumes-d-ete-tomates-poivrons-courgettes) et de [saison fraîche](/fr/guides/legumes-de-saison-fraiche-laitue-chou-ail). Et pour vos dates, le [calculateur de semis](/fr/calculateur/semis).`,
 };

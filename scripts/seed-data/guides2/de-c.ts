@@ -36,7 +36,7 @@ export const COOKING_DE: Body = {
 - **Glanzruß (Kreosot):** entsteht durch **nasses Holz, unvollständige Verbrennung und kalte Rauchgase**. Entzündet er sich, gibt es einen Schornsteinbrand.
 - **Das Feuer nicht ersticken,** indem man die Luft drosselt, damit es länger brennt, und den Feuerraum nicht überladen: Die Rauchgase kühlen ab und es bildet sich mehr Ruß.
 - **Schornstein reinigen und prüfen** lassen, mindestens einmal im Jahr, bei viel Nutzung öfter. Ein guter Schornsteinfeger prüft auch die Anlage.
-- **CO-Melder** in Küche und Schlafzimmern: siehe den Ratgeber [Sicherheit im Selbstversorgerhaus](/de/blog/sicherheit-im-selbstversorgerhaus).
+- **CO-Melder** in Küche und Schlafzimmern: siehe den Ratgeber [Sicherheit im Selbstversorgerhaus](/de/ratgeber/sicherheit-im-selbstversorgerhaus).
 
 ## 4. Solarkocher: so funktioniert er
 
@@ -61,7 +61,7 @@ export const COOKING_DE: Body = {
 
 ## 7. Wasser abkochen und pasteurisieren
 
-- **Der Holzherd** kocht reichlich Wasser, um es trinkbar zu machen. Siehe den Ratgeber [sicheres Trinkwasser ohne Strom](/de/blog/sicheres-trinkwasser-ohne-strom).
+- **Der Holzherd** kocht reichlich Wasser, um es trinkbar zu machen. Siehe den Ratgeber [sicheres Trinkwasser ohne Strom](/de/ratgeber/sicheres-trinkwasser-ohne-strom).
 - **Der Solarkocher** kann Wasser pasteurisieren, wenn er lange genug die nötige Temperatur erreicht; zum Abkochen ist ein Feuer besser.
 
 ## 8. Häufigste Fehler
@@ -72,7 +72,7 @@ export const COOKING_DE: Body = {
 - **Mit der Sonne zu spät,** am Nachmittag, anfangen.
 - **Essen lauwarm** im Solarkocher stehen lassen, wenn es bewölkt.
 
-Wenn der Holzherd auch das Haus heizen soll, siehe den Ratgeber zur [Biomasseheizung](/de/blog/biomasseheizung-scheitholz-pellets-hackschnitzel). Und für deine Vorräte den zum [Langzeitvorrat](/de/blog/langzeitvorrat-getreide-und-wurzelgemuese).`,
+Wenn der Holzherd auch das Haus heizen soll, siehe den Ratgeber zur [Biomasseheizung](/de/ratgeber/biomasseheizung-scheitholz-pellets-hackschnitzel). Und für deine Vorräte den zum [Langzeitvorrat](/de/ratgeber/langzeitvorrat-getreide-und-wurzelgemuese).`,
 };
 
 export const SAFETY_DE: Body = {
@@ -107,7 +107,7 @@ export const SAFETY_DE: Body = {
 - **Wohin:** **an eine zentrale Stelle vor jedem Schlafbereich** und **auf jede Etage**. Und in die Nähe, aber nicht direkt neben Ofen oder Kessel (**mehr als 1,5 m** von der Quelle).
 - **Symptome:** Kopfschmerzen, Schwindel, Übelkeit, Müdigkeit; haben mehrere Personen (oder Tiere) sie gleichzeitig und geht es draußen besser, an CO denken.
 - **Wenn er Alarm gibt:** Haus verlassen, von außen lüften, Notruf wählen.
-- **Generator:** nie im Haus, in der Garage oder im Schuppen. Siehe den Ratgeber [Notstrom](/de/blog/notstrom-bei-stromausfall).
+- **Generator:** nie im Haus, in der Garage oder im Schuppen. Siehe den Ratgeber [Notstrom](/de/ratgeber/notstrom-bei-stromausfall).
 
 ## 4. Feuerlöscher
 
@@ -152,7 +152,7 @@ export const SAFETY_DE: Body = {
 - **Wasser** auf einen Fettbrand.
 - **Ein Feuerlöscher,** den niemand findet oder der abgelaufen ist.
 
-Um Holz sicher zu nutzen, siehe die Ratgeber zur [Biomasseheizung](/de/blog/biomasseheizung-scheitholz-pellets-hackschnitzel) und zum [Kochen ohne Strom](/de/blog/kochen-ohne-strom-holzherd-und-solarkocher).`,
+Um Holz sicher zu nutzen, siehe die Ratgeber zur [Biomasseheizung](/de/ratgeber/biomasseheizung-scheitholz-pellets-hackschnitzel) und zum [Kochen ohne Strom](/de/ratgeber/kochen-ohne-strom-holzherd-und-solarkocher).`,
 };
 
 export const WORKSHOP_DE: Body = {
@@ -220,7 +220,7 @@ Schweißen ermöglicht Reparaturen an Toren, Anhängern und Geräten, hat aber R
 - **Schutzbrille** bei jedem Sägen, Schleifen und Bohren.
 - **Gehörschutz** bei Winkelschleifer und Kompressor.
 - **Nichts Lockeres:** keine weite Kleidung, keine offenen langen Haare und keine Handschuhe an rotierenden Werkzeugen (Bohrmaschine, Drehbank).
-- **Feuerlöscher** in der Werkstatt: siehe den Ratgeber [Sicherheit im Selbstversorgerhaus](/de/blog/sicherheit-im-selbstversorgerhaus).
+- **Feuerlöscher** in der Werkstatt: siehe den Ratgeber [Sicherheit im Selbstversorgerhaus](/de/ratgeber/sicherheit-im-selbstversorgerhaus).
 
 ## 8. Häufigste Fehler
 
@@ -230,7 +230,7 @@ Schweißen ermöglicht Reparaturen an Toren, Anhängern und Geräten, hat aber R
 - **In einer Garage voller Brennbarem** schweißen.
 - **Direkt nach dem Schweißen gehen,** ohne aufzupassen.
 
-Für Handarbeiten im Haus wie Seife, Kerzen und Flicken von Kleidung und Schuhen siehe den Ratgeber [Seife, Kerzen, Wäsche und Flicken](/de/blog/seife-kerzen-waesche-und-flicken).`,
+Für Handarbeiten im Haus wie Seife, Kerzen und Flicken von Kleidung und Schuhen siehe den Ratgeber [Seife, Kerzen, Wäsche und Flicken](/de/ratgeber/seife-kerzen-waesche-und-flicken).`,
 };
 
 export const CRAFTS_DE: Body = {
@@ -266,7 +266,7 @@ export const CRAFTS_DE: Body = {
 
 ## 4. Bienenwachskerzen
 
-- **Wenn du Bienen hast,** ist das Entdeckelungswachs perfekt. Siehe den Ratgeber zum [Imkern](/de/blog/imkern-fuer-anfaenger).
+- **Wenn du Bienen hast,** ist das Entdeckelungswachs perfekt. Siehe den Ratgeber zum [Imkern](/de/ratgeber/imkern-fuer-anfaenger).
 - **Im Wasserbad schmelzen,** nie direkt auf der Flamme: Wachs ist brennbar und kann so nicht viel über 100 °C steigen.
 - **Nicht allein lassen** beim Schmelzen und kein Wasser ins Wachs kommen lassen.
 - **Geflochtener Baumwolldocht** passend zum Durchmesser der Kerze: Zu dünn ertrinkt er, zu dick rußt er. Testen und anpassen.
@@ -279,7 +279,7 @@ export const CRAFTS_DE: Body = {
 - **Erst einweichen:** ein bis zwei Stunden in Seifenwasser sparen viel Kraft.
 - **Auswringen:** Eine **Wäschemangel mit Walzen** holt viel mehr Wasser heraus als Wringen von Hand, die Wäsche trocknet schneller.
 - **Gut spülen:** Seifenreste machen Wäsche steif.
-- **Grauwasser:** Das Waschwasser kann Bäume bewässern, wenn du eine Seife ohne Salz und Bor nimmst. Siehe den Ratgeber [Sanitär ohne Kanalanschluss](/de/blog/sanitaer-ohne-kanal-trockentoilette-grauwasser-klaeranlage).
+- **Grauwasser:** Das Waschwasser kann Bäume bewässern, wenn du eine Seife ohne Salz und Bor nimmst. Siehe den Ratgeber [Sanitär ohne Kanalanschluss](/de/ratgeber/sanitaer-ohne-kanal-trockentoilette-grauwasser-klaeranlage).
 
 ## 6. Mit der Sonne trocknen
 
@@ -309,5 +309,5 @@ export const CRAFTS_DE: Body = {
 - **Wachs direkt auf der Flamme** schmelzen.
 - **Kleidung oder Schuhe wegwerfen,** die sich in zehn Minuten reparieren ließen.
 
-Für größere Werkzeuge siehe den Ratgeber [Heimwerkstatt](/de/blog/heimwerkstatt-reparieren-statt-kaufen).`,
+Für größere Werkzeuge siehe den Ratgeber [Heimwerkstatt](/de/ratgeber/heimwerkstatt-reparieren-statt-kaufen).`,
 };

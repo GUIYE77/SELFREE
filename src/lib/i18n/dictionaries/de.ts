@@ -3,10 +3,23 @@ import type { Dictionary } from "./es";
 const de: Dictionary = {
   meta: {
     siteName: "Selfree",
-    defaultTitle: "Selfree — Plane und baue dein selbstversorgtes Leben",
+    defaultTitle: "Selfree: Rechner und Ratgeber für Selbstversorger",
     defaultDescription:
-      "Finde heraus, was ein selbstversorgtes Leben dort kostet, wo du wohnst, wie viel Energie, Wasser und Lebensmittel du selbst erzeugen könntest und was du für den Anfang brauchst.",
+      "Berechne, wie viele Solarmodule oder Hühner du brauchst, wie groß dein Regenwassertank sein sollte, was du wann säst und wie du als Selbstversorger startest.",
     tagline: "Frei leben. Selbst versorgen.",
+  },
+  seo: {
+    calculator: { title: "Kostenlose Rechner für Selbstversorger", description: "Kostenlose Rechner für Solaranlage und Speicher, Hühner und Enten, Regenwassernutzung und Aussaatkalender – mit dem Klima und den Preisen deiner Region." },
+    blog: { title: "Ratgeber für Selbstversorger: Garten, Solar, Tiere", description: "Praktische Ratgeber zur Selbstversorgung: Inselanlage, Regenwasser, Gemüsegarten, Hühner, Enten, Ziegen, Bienen, Einkochen und mehr." },
+    products: { title: "Ausrüstung für Selbstversorger: worauf achten", description: "Worauf du beim Kauf von Solarmodulen, Speichern, Wasserfiltern, Regentanks, Gewächshäusern, Brutapparaten und Werkzeug achten solltest, mit empfohlenen Modellen." },
+    companies: { title: "Firmen für Solar, Wasser und Garten", description: "Solarinstallateure, Wassertechnik, Garten, Tierhaltung und nachhaltiges Bauen in deiner Region. Sponsoren sind immer gekennzeichnet." },
+    forCompanies: { title: "Werbung bei Selbstversorgern", description: "Erreiche Menschen, die ihre Solaranlage, ihren Hühnerstall oder ihren Regenwassertank schon berechnet haben. Eintrag im Verzeichnis oder Top-Platzierung in deiner Region." },
+    areas: {
+      energy: { title: "Inselanlage und Solarstrom zu Hause", description: "Ratgeber, Rechner und Ausrüstung für deinen eigenen Strom: Solarmodule, Speicher, Wechselrichter, Wind, Generatoren und Holzheizung." },
+      water: { title: "Regenwasser, Brunnen und Wasserfilter", description: "Wie du Regenwasser sammelst, den Tank dimensionierst, einen Brunnen nutzt und Wasser zu Hause filterst, mit Rechner, Ratgebern und Ausrüstung." },
+      food: { title: "Gemüsegarten, Hühner und Einkochen", description: "Aussaatkalender, Gemüsegarten, Obstbäume, Hühner, Enten, Ziegen, Bienen und Einkochen: Ratgeber, Rechner und Ausrüstung für dein eigenes Essen." },
+      housing: { title: "Autarkes Haus: Heizen, Werkstatt, Sicherheit", description: "Holz- und Pelletöfen, Dämmung, Kochen ohne Netz, Werkstatt, Sicherheit und Handwerk für ein selbstständigeres Zuhause." },
+    },
   },
   nav: {
     calculator: "Rechner",

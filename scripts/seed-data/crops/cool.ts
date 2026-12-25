@@ -34,7 +34,7 @@ Las fechas van respecto a tu **última helada de primavera** y a tu **primera he
 | Época fuerte | Primavera y otoño cortos | Dos temporadas: primavera y otoño | Otoño, invierno y primavera | La estación fresca |
 
 - **En clima mediterráneo** la temporada principal de estas hortalizas es el otoño y el invierno. En pleno verano casi todas se suben a flor.
-- **En clima frío** hay dos ventanas cortas: primavera temprana y finales de verano para cosechar en otoño. Una manta térmica o un [invernadero](/es/blog/invernadero-en-casa-como-elegirlo-y-cultivar) alargan las dos.
+- **En clima frío** hay dos ventanas cortas: primavera temprana y finales de verano para cosechar en otoño. Una manta térmica o un [invernadero](/es/guias/invernadero-en-casa-como-elegirlo-y-cultivar) alargan las dos.
 - **Para el otoño**, sigue sembrando lechuga y verduras de hoja hasta unas **6 semanas antes de tu primera helada**.
 
 ## 3. Por qué se suben a flor y cómo evitarlo
@@ -78,7 +78,7 @@ La cebolla forma el bulbo cuando los días alcanzan cierta duración. Si eliges 
 - **Dejar las coles sin malla.**
 - **Olvidar la siembra de finales de verano**, que es la que da verdura en otoño e invierno.
 
-Para saber cuánta superficie necesitas, mira la guía del [huerto de autoconsumo](/es/blog/huerto-de-autoconsumo-cuanto-plantar), y para el verano, la de [hortalizas de verano](/es/blog/hortalizas-de-verano-tomate-pimiento-calabacin).`,
+Para saber cuánta superficie necesitas, mira la guía del [huerto de autoconsumo](/es/guias/huerto-de-autoconsumo-cuanto-plantar), y para el verano, la de [hortalizas de verano](/es/guias/hortalizas-de-verano-tomate-pimiento-calabacin).`,
 };
 
 export const COOL_EN: Body = {
@@ -114,7 +114,7 @@ Timings are relative to your **last spring frost** and your **first autumn frost
 | Main season | Short spring and autumn | Two seasons: spring and autumn | Autumn, winter and spring | The cool season |
 
 - **In a Mediterranean climate** the main season for these crops is autumn and winter. In high summer most of them bolt.
-- **In a cold climate** there are two short windows: early spring, and late summer for an autumn harvest. Row cover or a [greenhouse](/en/blog/home-greenhouse-how-to-choose-and-grow) stretches both.
+- **In a cold climate** there are two short windows: early spring, and late summer for an autumn harvest. Row cover or a [greenhouse](/en/guides/home-greenhouse-how-to-choose-and-grow) stretches both.
 - **For autumn**, keep sowing lettuce and leafy greens until about **6 weeks before your first frost**.
 
 ## 3. Why they bolt and how to stop it
@@ -158,7 +158,7 @@ Onions form bulbs once days reach a certain length. Pick a type that doesn't mat
 - **Leaving cabbages uncovered.**
 - **Forgetting the late-summer sowing**, which is what feeds you in autumn and winter.
 
-To work out how much space you need, see the [home vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) guide, and for summer crops, [summer vegetables](/en/blog/summer-vegetables-tomatoes-peppers-squash).`,
+To work out how much space you need, see the [home vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) guide, and for summer crops, [summer vegetables](/en/guides/summer-vegetables-tomatoes-peppers-squash).`,
 };
 
 export const COOL_DE: Body = {
@@ -194,7 +194,7 @@ Die Zeiten beziehen sich auf Ihren **letzten Frühjahrsfrost** und Ihren **erste
 | Hauptsaison | Kurzes Frühjahr und kurzer Herbst | Zwei Saisons: Frühjahr und Herbst | Herbst, Winter und Frühjahr | Die kühle Jahreszeit |
 
 - **Im mediterranen Klima** ist die Hauptsaison dieser Kulturen Herbst und Winter. Im Hochsommer schießen fast alle.
-- **Im kalten Klima** gibt es zwei kurze Fenster: zeitiges Frühjahr und Spätsommer für die Herbsternte. Vlies oder ein [Gewächshaus](/de/blog/gewaechshaus-im-garten-auswahl-und-anbau) verlängern beide.
+- **Im kalten Klima** gibt es zwei kurze Fenster: zeitiges Frühjahr und Spätsommer für die Herbsternte. Vlies oder ein [Gewächshaus](/de/ratgeber/gewaechshaus-im-garten-auswahl-und-anbau) verlängern beide.
 - **Für den Herbst** säen Sie Salat und Blattgemüse bis etwa **6 Wochen vor Ihrem ersten Frost**.
 
 ## 3. Warum sie schießen und was hilft
@@ -238,7 +238,7 @@ Zwiebeln bilden Knollen, sobald die Tage eine bestimmte Länge erreichen. Passt 
 - **Kohl ohne Netz.**
 - **Die Spätsommeraussaat vergessen**, die im Herbst und Winter für Gemüse sorgt.
 
-Wie viel Fläche Sie brauchen, steht im Ratgeber zum [Selbstversorger-Gemüsegarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen), und für den Sommer gibt es den Ratgeber zum [Sommergemüse](/de/blog/sommergemuese-tomaten-paprika-zucchini).`,
+Wie viel Fläche Sie brauchen, steht im Ratgeber zum [Selbstversorger-Gemüsegarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen), und für den Sommer gibt es den Ratgeber zum [Sommergemüse](/de/ratgeber/sommergemuese-tomaten-paprika-zucchini).`,
 };
 
 export const COOL_FR: Body = {
@@ -274,7 +274,7 @@ Les délais se comptent par rapport à votre **dernière gelée de printemps** e
 | Saison principale | Printemps et automne courts | Deux saisons : printemps et automne | Automne, hiver et printemps | La saison fraîche |
 
 - **En climat méditerranéen**, la saison principale de ces légumes est l’automne et l’hiver. En plein été, presque tous montent en graines.
-- **En climat froid**, il y a deux fenêtres courtes : début de printemps, et fin d’été pour récolter à l’automne. Un voile ou une [serre](/fr/blog/serre-au-jardin-choisir-et-cultiver) allongent les deux.
+- **En climat froid**, il y a deux fenêtres courtes : début de printemps, et fin d’été pour récolter à l’automne. Un voile ou une [serre](/fr/guides/serre-au-jardin-choisir-et-cultiver) allongent les deux.
 - **Pour l’automne**, continuez à semer laitues et légumes-feuilles jusqu’à environ **6 semaines avant votre première gelée**.
 
 ## 3. Pourquoi ils montent en graines et comment l’éviter
@@ -318,5 +318,5 @@ L’oignon forme son bulbe quand les jours atteignent une certaine durée. Avec 
 - **Laisser les choux sans filet.**
 - **Oublier le semis de fin d’été**, celui qui nourrit en automne et en hiver.
 
-Pour savoir quelle surface il vous faut, voir le guide du [potager autosuffisant](/fr/blog/potager-autosuffisant-combien-planter), et pour l’été, celui des [légumes d’été](/fr/blog/legumes-d-ete-tomates-poivrons-courgettes).`,
+Pour savoir quelle surface il vous faut, voir le guide du [potager autosuffisant](/fr/guides/potager-autosuffisant-combien-planter), et pour l’été, celui des [légumes d’été](/fr/guides/legumes-d-ete-tomates-poivrons-courgettes).`,
 };

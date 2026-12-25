@@ -3,10 +3,23 @@ import type { Dictionary } from "./es";
 const en: Dictionary = {
   meta: {
     siteName: "Selfree",
-    defaultTitle: "Selfree — Plan and build your self-sufficient life",
+    defaultTitle: "Selfree: calculators and guides for self-sufficient living",
     defaultDescription:
-      "Find out what it costs to live self-sufficiently where you are, how much energy, water and food you could produce, and what you need to get started.",
+      "Work out how many solar panels or chickens you need, how big a rainwater tank to get, what to plant each month and how to start homesteading where you live.",
     tagline: "Live freely. Be self-sufficient.",
+  },
+  seo: {
+    calculator: { title: "Free off-grid and homestead calculators", description: "Free calculators for solar panels and batteries, chickens and ducks, rainwater harvesting and planting dates, using your local climate and your country's prices." },
+    blog: { title: "Homesteading guides: garden, solar and livestock", description: "Practical guides to self-sufficient living: off-grid solar, rainwater harvesting, vegetable gardening, chickens, ducks, goats, bees, canning and more." },
+    products: { title: "Homesteading gear: what to buy and what to check", description: "What to check before buying solar panels, batteries, water filters, rain tanks, greenhouses, incubators and tools, with recommended models for your country." },
+    companies: { title: "Solar, water and garden companies near you", description: "Solar installers, water systems, gardening, livestock and sustainable building companies that serve your area. Sponsors are always labelled." },
+    forCompanies: { title: "Advertise to homesteaders and off-grid buyers", description: "Reach people who have already sized their solar system, chicken coop or rain tank. A directory listing or a featured sponsorship in your area." },
+    areas: {
+      energy: { title: "Off-grid solar and home energy", description: "Guides, a calculator and gear to make your own power: solar panels, batteries, inverters, wind, generators and wood heat." },
+      water: { title: "Rainwater harvesting, wells and filtration", description: "How to harvest rainwater, size a tank, use a well and filter or purify water at home, with a calculator, guides and gear." },
+      food: { title: "Vegetable garden, chickens and food preservation", description: "Planting calendar, vegetable garden, fruit trees, chickens, ducks, goats, bees and canning: guides, calculators and gear to grow your own food." },
+      housing: { title: "Self-sufficient home: heating, workshop and safety", description: "Wood and biomass stoves, insulation, off-grid cooking, workshop, home safety and practical skills for a more self-sufficient home." },
+    },
   },
   nav: {
     calculator: "Calculator",

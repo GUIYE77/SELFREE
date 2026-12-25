@@ -66,7 +66,7 @@ Si tienes inodoro de agua y no hay alcantarillado, lo habitual es una fosa sépt
 ## 7. Protege tu agua
 
 - **Mantén la distancia** entre cualquier zona de infiltración y tu pozo: el agua de un pozo contaminado no se arregla con un filtro barato.
-- **Si tienes pozo,** analiza el agua cada año: mira la guía de [agua de pozo](/es/blog/agua-de-pozo-potable-analisis-y-tratamiento).
+- **Si tienes pozo,** analiza el agua cada año: mira la guía de [agua de pozo](/es/guias/agua-de-pozo-potable-analisis-y-tratamiento).
 
 ## 8. Errores más comunes
 
@@ -76,7 +76,7 @@ Si tienes inodoro de agua y no hay alcantarillado, lo habitual es una fosa sépt
 - **Echar toallitas y aceite** a la fosa séptica.
 - **No vaciar nunca la fosa** hasta que se atasca el campo de infiltración.
 
-Para el agua que entra en casa, mira las guías de [recogida de agua de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar) y [agua segura sin electricidad](/es/blog/agua-segura-sin-electricidad). Y para el resto de residuos orgánicos, la de [compost y vermicompost](/es/blog/compost-y-vermicompost-en-casa).`,
+Para el agua que entra en casa, mira las guías de [recogida de agua de lluvia](/es/guias/recogida-agua-de-lluvia-cuanta-puedes-captar) y [agua segura sin electricidad](/es/guias/agua-segura-sin-electricidad). Y para el resto de residuos orgánicos, la de [compost y vermicompost](/es/guias/compost-y-vermicompost-en-casa).`,
 };
 
 export const SANITATION_EN: Body = {
@@ -144,7 +144,7 @@ If you have a flush toilet and no sewer, the usual setup is a septic tank follow
 ## 7. Protect your water
 
 - **Keep your distance** between any infiltration area and your well: a contaminated well isn't fixed with a cheap filter.
-- **If you have a well,** test the water every year: see the guide to [private well water](/en/blog/private-well-water-testing-and-treatment).
+- **If you have a well,** test the water every year: see the guide to [private well water](/en/guides/private-well-water-testing-and-treatment).
 
 ## 8. Most common mistakes
 
@@ -154,7 +154,7 @@ If you have a flush toilet and no sewer, the usual setup is a septic tank follow
 - **Flushing wipes and oil** into the septic tank.
 - **Never pumping the tank** until the drain field clogs.
 
-For the water coming in, see the guides to [rainwater harvesting](/en/blog/rainwater-harvesting-how-much-can-you-collect) and [safe drinking water without power](/en/blog/safe-drinking-water-without-power). And for other organic waste, the one on [composting and vermicomposting](/en/blog/composting-and-vermicomposting-at-home).`,
+For the water coming in, see the guides to [rainwater harvesting](/en/guides/rainwater-harvesting-how-much-can-you-collect) and [safe drinking water without power](/en/guides/safe-drinking-water-without-power). And for other organic waste, the one on [composting and vermicomposting](/en/guides/composting-and-vermicomposting-at-home).`,
 };
 
 export const SAFEWATER_ES: Body = {
@@ -163,7 +163,7 @@ export const SAFEWATER_ES: Body = {
   seoTitle: "Agua potable sin electricidad: filtro, hervir y almacenar | Selfree",
   meta: "Cómo tener agua potable sin luz: cuánta almacenar, hervirla, desinfectarla con lejía, qué elimina un filtro por gravedad, la luz UV, la bomba manual y cómo analizar el agua.",
   excerpt: "Si se va la luz, el grifo o la bomba del pozo pueden dejar de funcionar. Cuánta agua guardar, cómo hacerla segura con o sin filtro y qué elimina cada método.",
-  content: `El agua es lo primero que se echa en falta en una emergencia. Si la red falla, o si tu pozo depende de una **bomba eléctrica**, un corte de luz te deja sin agua. Esta guía explica cómo guardar agua, cómo **hacerla potable sin electricidad** y qué elimina cada método, según los organismos de salud pública y la experiencia de los usuarios. Complementa la guía de [agua de pozo](/es/blog/agua-de-pozo-potable-analisis-y-tratamiento), que trata el análisis y el tratamiento permanente.
+  content: `El agua es lo primero que se echa en falta en una emergencia. Si la red falla, o si tu pozo depende de una **bomba eléctrica**, un corte de luz te deja sin agua. Esta guía explica cómo guardar agua, cómo **hacerla potable sin electricidad** y qué elimina cada método, según los organismos de salud pública y la experiencia de los usuarios. Complementa la guía de [agua de pozo](/es/guias/agua-de-pozo-potable-analisis-y-tratamiento), que trata el análisis y el tratamiento permanente.
 
 ## 1. Cuánta agua guardar
 
@@ -178,7 +178,7 @@ export const SAFEWATER_ES: Body = {
 - **Hierve el agua 1 minuto** a borbotones. A más de unos **2.000 m de altitud**, 3 minutos.
 - **Mata bacterias, virus y parásitos.** No elimina productos químicos, metales ni nitratos.
 - **Si está turbia,** déjala reposar y fíltrala antes por un paño limpio.
-- **Necesitas combustible:** una [cocina de leña o un horno solar](/es/blog/cocinar-sin-red-cocina-de-lena-y-horno-solar) sirven para hervir sin red.
+- **Necesitas combustible:** una [cocina de leña o un horno solar](/es/guias/cocinar-sin-red-cocina-de-lena-y-horno-solar) sirven para hervir sin red.
 
 ## 3. Lejía: la alternativa sin fuego
 
@@ -205,7 +205,7 @@ Funciona sin luz: el agua pasa sola, por su peso, de un depósito superior a uno
 ## 5. Luz ultravioleta
 
 - **Qué hace:** inactiva bacterias, virus y parásitos sin añadir nada al agua.
-- **Qué necesita:** **agua clara** (filtrada antes) y **electricidad**, aunque sea poca: una lámpara UV de casa funciona con una [estación de energía portátil](/es/blog/energia-de-respaldo-para-cortes-de-luz); las de bolsillo, con pilas.
+- **Qué necesita:** **agua clara** (filtrada antes) y **electricidad**, aunque sea poca: una lámpara UV de casa funciona con una [estación de energía portátil](/es/guias/energia-de-respaldo-para-cortes-de-luz); las de bolsillo, con pilas.
 - **No quita** productos químicos ni turbidez.
 
 ## 6. Bomba manual de pozo
@@ -227,7 +227,7 @@ Funciona sin luz: el agua pasa sola, por su peso, de un depósito superior a uno
 - **No tener forma de sacar agua del pozo** cuando se va la luz.
 - **Olvidarse de rotar** las reservas.
 
-Para captar tu propia agua, mira la guía de [recogida de agua de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar), y para tener luz durante el corte, la de [energía de respaldo](/es/blog/energia-de-respaldo-para-cortes-de-luz).`,
+Para captar tu propia agua, mira la guía de [recogida de agua de lluvia](/es/guias/recogida-agua-de-lluvia-cuanta-puedes-captar), y para tener luz durante el corte, la de [energía de respaldo](/es/guias/energia-de-respaldo-para-cortes-de-luz).`,
 };
 
 export const SAFEWATER_EN: Body = {
@@ -236,7 +236,7 @@ export const SAFEWATER_EN: Body = {
   seoTitle: "Safe drinking water without power: filter, boil and store | Selfree",
   meta: "How to have drinking water without electricity: how much to store, boiling, disinfecting with bleach, what a gravity filter removes, UV light, hand pumps and testing.",
   excerpt: "When the power goes, the tap or the well pump can stop. How much water to keep, how to make it safe with or without a filter, and what each method removes.",
-  content: `Water is the first thing you miss in an emergency. If the mains fail, or your well relies on an **electric pump**, a power cut leaves you without water. This guide explains how to store water, how to **make it safe without electricity** and what each method removes, based on public health agencies and users' experience. It complements the guide to [private well water](/en/blog/private-well-water-testing-and-treatment), which covers testing and permanent treatment.
+  content: `Water is the first thing you miss in an emergency. If the mains fail, or your well relies on an **electric pump**, a power cut leaves you without water. This guide explains how to store water, how to **make it safe without electricity** and what each method removes, based on public health agencies and users' experience. It complements the guide to [private well water](/en/guides/private-well-water-testing-and-treatment), which covers testing and permanent treatment.
 
 ## 1. How much water to store
 
@@ -251,7 +251,7 @@ export const SAFEWATER_EN: Body = {
 - **Bring water to a rolling boil for 1 minute.** Above about **6,500 ft (2,000 m)**, 3 minutes.
 - **It kills bacteria, viruses and parasites.** It doesn't remove chemicals, metals or nitrates.
 - **If it's cloudy,** let it settle and strain it through a clean cloth first.
-- **You need fuel:** a [wood cookstove or a solar oven](/en/blog/off-grid-cooking-wood-cookstove-solar-oven) can boil without the grid.
+- **You need fuel:** a [wood cookstove or a solar oven](/en/guides/off-grid-cooking-wood-cookstove-solar-oven) can boil without the grid.
 
 ## 3. Bleach: the no-fire alternative
 
@@ -278,7 +278,7 @@ It works without power: water flows by its own weight from an upper chamber to a
 ## 5. Ultraviolet light
 
 - **What it does:** inactivates bacteria, viruses and parasites without adding anything to the water.
-- **What it needs:** **clear water** (filtered first) and **some electricity**: a home UV unit runs from a [portable power station](/en/blog/backup-power-for-outages); pocket units use batteries.
+- **What it needs:** **clear water** (filtered first) and **some electricity**: a home UV unit runs from a [portable power station](/en/guides/backup-power-for-outages); pocket units use batteries.
 - **It doesn't remove** chemicals or cloudiness.
 
 ## 6. Hand pump for the well
@@ -300,5 +300,5 @@ It works without power: water flows by its own weight from an upper chamber to a
 - **No way to draw water from the well** when the power goes.
 - **Forgetting to rotate** your reserves.
 
-To collect your own water, see the guide to [rainwater harvesting](/en/blog/rainwater-harvesting-how-much-can-you-collect), and for power during an outage, the one on [backup power](/en/blog/backup-power-for-outages).`,
+To collect your own water, see the guide to [rainwater harvesting](/en/guides/rainwater-harvesting-how-much-can-you-collect), and for power during an outage, the one on [backup power](/en/guides/backup-power-for-outages).`,
 };

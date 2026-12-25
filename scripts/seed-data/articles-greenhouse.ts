@@ -37,7 +37,7 @@ const ES: Body = {
   seoTitle: "Invernadero en casa: tamaño, material, ventilación y cultivos | Selfree",
   meta: "Cómo elegir y usar un invernadero para producir comida todo el año: tamaño, vidrio, policarbonato o plástico, ventilación, calor sin gastar, plagas y errores más comunes.",
   excerpt: "Un invernadero alarga la temporada varios meses, pero el problema número uno no es el frío, sino el calor. Qué tamaño, qué material y cómo manejarlo según técnicos y propietarios con años de experiencia.",
-  content: `Un invernadero te permite sembrar antes, cosechar más tarde y cultivar lo que al aire libre no madura en tu clima. Para una casa autosuficiente es la herramienta que más alarga la temporada del [huerto](/es/blog/huerto-de-autoconsumo-cuanto-plantar). Pero los propietarios con experiencia repiten lo mismo: **el primer problema no es el frío, es el calor**. Esta guía junta lo que recomiendan los servicios de extensión agraria y lo que cuentan quienes llevan años usando el suyo.
+  content: `Un invernadero te permite sembrar antes, cosechar más tarde y cultivar lo que al aire libre no madura en tu clima. Para una casa autosuficiente es la herramienta que más alarga la temporada del [huerto](/es/guias/huerto-de-autoconsumo-cuanto-plantar). Pero los propietarios con experiencia repiten lo mismo: **el primer problema no es el frío, es el calor**. Esta guía junta lo que recomiendan los servicios de extensión agraria y lo que cuentan quienes llevan años usando el suyo.
 
 ## 1. ¿Qué tamaño? Más grande de lo que crees
 
@@ -127,7 +127,7 @@ El calor y la falta de lluvia que favorecen a tus cultivos también favorecen a 
 - Repetir **tomates en el mismo suelo** año tras año.
 - Dejar **la puerta abierta en una tormenta**.
 
-Para saber cuánta superficie de cultivo necesita tu familia, consulta la guía del [huerto de autoconsumo](/es/blog/huerto-de-autoconsumo-cuanto-plantar). Para regar con agua propia, la de [recogida de agua de lluvia](/es/blog/recogida-agua-de-lluvia-cuanta-puedes-captar): el tejado del invernadero también capta agua.`,
+Para saber cuánta superficie de cultivo necesita tu familia, consulta la guía del [huerto de autoconsumo](/es/guias/huerto-de-autoconsumo-cuanto-plantar). Para regar con agua propia, la de [recogida de agua de lluvia](/es/guias/recogida-agua-de-lluvia-cuanta-puedes-captar): el tejado del invernadero también capta agua.`,
 };
 
 const EN: Body = {
@@ -136,7 +136,7 @@ const EN: Body = {
   seoTitle: "Home greenhouse: size, glazing, ventilation and crops | Selfree",
   meta: "How to choose and use a greenhouse to grow food all year: size, glass, polycarbonate or polythene, ventilation, low-cost winter heat, pests and the most common mistakes.",
   excerpt: "A greenhouse adds months to the growing season, but problem number one isn't the cold, it's the heat. What size, which glazing and how to run it, according to extension specialists and long-time owners.",
-  content: `A greenhouse lets you sow earlier, harvest later and grow crops that won't ripen outdoors in your climate. For a self-sufficient home it's the tool that stretches the [vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) season the most. But experienced owners all say the same thing: **the first problem isn't the cold, it's the heat**. This guide brings together what agricultural extension services recommend and what people who have used theirs for years report.
+  content: `A greenhouse lets you sow earlier, harvest later and grow crops that won't ripen outdoors in your climate. For a self-sufficient home it's the tool that stretches the [vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) season the most. But experienced owners all say the same thing: **the first problem isn't the cold, it's the heat**. This guide brings together what agricultural extension services recommend and what people who have used theirs for years report.
 
 ## 1. What size? Bigger than you think
 
@@ -226,7 +226,7 @@ The warmth and lack of rain that suit your crops also suit aphids, whitefly, spi
 - Growing **tomatoes in the same soil** year after year.
 - Leaving **the door open in a storm**.
 
-To work out how much growing space your family needs, see the [home vegetable garden](/en/blog/home-vegetable-garden-how-much-to-plant) guide. To water with your own supply, see [rainwater harvesting](/en/blog/rainwater-harvesting-how-much-can-you-collect): the greenhouse roof collects water too.`,
+To work out how much growing space your family needs, see the [home vegetable garden](/en/guides/home-vegetable-garden-how-much-to-plant) guide. To water with your own supply, see [rainwater harvesting](/en/guides/rainwater-harvesting-how-much-can-you-collect): the greenhouse roof collects water too.`,
 };
 
 export const GREENHOUSE_DE: Body = {
@@ -235,7 +235,7 @@ export const GREENHOUSE_DE: Body = {
   seoTitle: "Gewächshaus im Garten: Größe, Material, Lüftung und Kulturen | Selfree",
   meta: "So wählst und nutzt du ein Gewächshaus, um das ganze Jahr Gemüse zu ernten: Größe, Glas, Polycarbonat oder Folie, Lüftung, günstige Winterwärme, Schädlinge und häufige Fehler.",
   excerpt: "Ein Gewächshaus verlängert die Saison um Monate, doch das größte Problem ist nicht die Kälte, sondern die Hitze. Welche Größe, welches Material und wie man es führt – nach Fachberatern und langjährigen Besitzern.",
-  content: `Mit einem Gewächshaus säst du früher, erntest später und ziehst Kulturen, die draußen in deinem Klima nicht reif werden. Für einen selbstversorgenden Haushalt verlängert es die Saison des [Gemüsegartens](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen) am stärksten. Erfahrene Besitzer sagen aber alle dasselbe: **Das erste Problem ist nicht die Kälte, sondern die Hitze.** Dieser Leitfaden bündelt, was landwirtschaftliche Beratungsdienste empfehlen und was Menschen berichten, die ihr Gewächshaus seit Jahren nutzen.
+  content: `Mit einem Gewächshaus säst du früher, erntest später und ziehst Kulturen, die draußen in deinem Klima nicht reif werden. Für einen selbstversorgenden Haushalt verlängert es die Saison des [Gemüsegartens](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen) am stärksten. Erfahrene Besitzer sagen aber alle dasselbe: **Das erste Problem ist nicht die Kälte, sondern die Hitze.** Dieser Leitfaden bündelt, was landwirtschaftliche Beratungsdienste empfehlen und was Menschen berichten, die ihr Gewächshaus seit Jahren nutzen.
 
 ## 1. Welche Größe? Größer, als du denkst
 
@@ -325,7 +325,7 @@ Wärme und fehlender Regen, die deinen Kulturen guttun, gefallen auch Blattläus
 - **Tomaten Jahr für Jahr im selben Boden** ziehen.
 - **Die Tür bei Sturm offen lassen.**
 
-Wie viel Anbaufläche deine Familie braucht, steht im Leitfaden zum [Gemüsegarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen). Wer mit eigenem Wasser gießen will, findet Hilfe beim [Regenwassersammeln](/de/blog/regenwasser-sammeln-wie-viel): Auch das Gewächshausdach fängt Wasser auf.`,
+Wie viel Anbaufläche deine Familie braucht, steht im Leitfaden zum [Gemüsegarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen). Wer mit eigenem Wasser gießen will, findet Hilfe beim [Regenwassersammeln](/de/ratgeber/regenwasser-sammeln-wie-viel): Auch das Gewächshausdach fängt Wasser auf.`,
 };
 
 export const GREENHOUSE_FR: Body = {
@@ -334,7 +334,7 @@ export const GREENHOUSE_FR: Body = {
   seoTitle: "Serre au jardin : taille, matériau, aération et cultures | Selfree",
   meta: "Choisir et utiliser une serre pour produire toute l’année : taille, verre, polycarbonate ou bâche, aération, chaleur d’hiver économique, ravageurs et erreurs les plus fréquentes.",
   excerpt: "Une serre allonge la saison de plusieurs mois, mais le problème numéro un n’est pas le froid, c’est la chaleur. Quelle taille, quel matériau et comment la conduire, selon des conseillers agricoles et des propriétaires expérimentés.",
-  content: `Une serre permet de semer plus tôt, de récolter plus tard et de cultiver ce qui ne mûrit pas en plein air sous votre climat. Pour une maison autonome, c’est l’outil qui allonge le plus la saison du [potager](/fr/blog/potager-autosuffisant-combien-planter). Mais les propriétaires expérimentés le répètent : **le premier problème n’est pas le froid, c’est la chaleur**. Ce guide rassemble les recommandations des services de vulgarisation agricole et l’expérience de ceux qui utilisent leur serre depuis des années.
+  content: `Une serre permet de semer plus tôt, de récolter plus tard et de cultiver ce qui ne mûrit pas en plein air sous votre climat. Pour une maison autonome, c’est l’outil qui allonge le plus la saison du [potager](/fr/guides/potager-autosuffisant-combien-planter). Mais les propriétaires expérimentés le répètent : **le premier problème n’est pas le froid, c’est la chaleur**. Ce guide rassemble les recommandations des services de vulgarisation agricole et l’expérience de ceux qui utilisent leur serre depuis des années.
 
 ## 1. Quelle taille ? Plus grande que vous ne le pensez
 
@@ -424,7 +424,7 @@ La chaleur et l’absence de pluie qui profitent à vos cultures profitent aussi
 - Cultiver **des tomates dans la même terre** année après année.
 - Laisser **la porte ouverte pendant une tempête**.
 
-Pour savoir quelle surface de culture il faut à votre famille, voir le guide du [potager autosuffisant](/fr/blog/potager-autosuffisant-combien-planter). Pour arroser avec votre propre eau, voir [récupérer l’eau de pluie](/fr/blog/recuperer-eau-de-pluie-combien) : le toit de la serre capte aussi de l’eau.`,
+Pour savoir quelle surface de culture il faut à votre famille, voir le guide du [potager autosuffisant](/fr/guides/potager-autosuffisant-combien-planter). Pour arroser avec votre propre eau, voir [récupérer l’eau de pluie](/fr/guides/recuperer-eau-de-pluie-combien) : le toit de la serre capte aussi de l’eau.`,
 };
 
 export const GREENHOUSE_ARTICLE: A = {

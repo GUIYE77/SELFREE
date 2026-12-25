@@ -44,11 +44,11 @@ Die am häufigsten wiederholte Regel: Fang mit dem an, was du jeden Tag siehst, 
 
 ## 5. Wasser vor Essen, Zäune vor Tieren
 
-- Ohne verlässliches Wasser gibt es keinen Sommergarten. Richte zuerst die [Regenwassernutzung](/de/blog/regenwasser-sammeln-wie-viel) und die Bewässerung ein.
+- Ohne verlässliches Wasser gibt es keinen Sommergarten. Richte zuerst die [Regenwassernutzung](/de/ratgeber/regenwasser-sammeln-wie-viel) und die Bewässerung ein.
 - Erfahrene Selbstversorger sind sich einig: **zuerst der Zaun**. Ausbrechende Tiere und eindringende Raubtiere sorgen für den meisten Kummer.
-- Fang mit **Hühnern** an: Sie verzeihen beim Lernen am meisten. Halte im ersten Jahr nicht zu viele, das ist einer der häufigsten Fehler. Siehe [Hühner halten](/de/blog/huehner-halten-anfaenger).
-- Wenn du einen Brunnen hast, [lass das Wasser untersuchen](/de/blog/brunnenwasser-pruefen-und-aufbereiten), bevor du es trinkst.
-- Für den Garten siehe [wie viel du anbauen solltest](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen) und, sobald es Überschüsse gibt, wie du sie [sicher haltbar machst](/de/blog/lebensmittel-sicher-haltbar-machen).
+- Fang mit **Hühnern** an: Sie verzeihen beim Lernen am meisten. Halte im ersten Jahr nicht zu viele, das ist einer der häufigsten Fehler. Siehe [Hühner halten](/de/ratgeber/huehner-halten-anfaenger).
+- Wenn du einen Brunnen hast, [lass das Wasser untersuchen](/de/ratgeber/brunnenwasser-pruefen-und-aufbereiten), bevor du es trinkst.
+- Für den Garten siehe [wie viel du anbauen solltest](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen) und, sobald es Überschüsse gibt, wie du sie [sicher haltbar machst](/de/ratgeber/lebensmittel-sicher-haltbar-machen).
 
 ## 6. Geduld mit dem Boden
 
@@ -263,7 +263,7 @@ Der Fehler, den Gärtner am häufigsten wiederholen, ist ein riesiges Beet, das 
 ## 3. Wo du ihn anlegst
 
 - **Sonne**: mindestens 6–8 Stunden direkte Sonne in der Saison. Zu wenig Licht ist einer der häufigsten Gründe für Ausfälle.
-- **Nah am Haus und am Wasser**: Was weit weg ist, wird vernachlässigt. Wenn du mit [gesammeltem Regenwasser](/de/blog/regenwasser-sammeln-wie-viel) gießt, stell den Tank in die Nähe.
+- **Nah am Haus und am Wasser**: Was weit weg ist, wird vernachlässigt. Wenn du mit [gesammeltem Regenwasser](/de/ratgeber/regenwasser-sammeln-wie-viel) gießt, stell den Tank in die Nähe.
 - **Schutz**: Zaun, wenn es Kaninchen, Rehe oder deine eigenen Hühner gibt.
 
 ## 4. Boden baut man mit Geduld auf
@@ -304,7 +304,7 @@ Neben zu wenig Licht sind zu viel und zu wenig Wasser die häufigsten Ursachen f
 - Nach Gefühl und unregelmäßig gießen.
 - Jeden „Schädling“ bekämpfen wollen: Ein ausgewogener Garten lebt mit einigen Insekten, und viele davon sind Verbündete.
 
-Wenn der Garten mehr liefert, als du isst, ist der nächste Schritt, [die Ernte sicher haltbar zu machen](/de/blog/lebensmittel-sicher-haltbar-machen).`,
+Wenn der Garten mehr liefert, als du isst, ist der nächste Schritt, [die Ernte sicher haltbar zu machen](/de/ratgeber/lebensmittel-sicher-haltbar-machen).`,
   },
   "backyard-chickens": {
     slug: "huehner-halten-anfaenger",
@@ -374,7 +374,7 @@ Das ist der häufigste Fehler: Füchse, Marder, Wiesel, Ratten, Hunde und Greifv
 
 ## 7. Sauberkeit und Gesundheit
 
-- Trockene Einstreu (Hobelspäne oder Stroh) und regelmäßiges Ausmisten. Kompostierter Mist ist ausgezeichnet für den [Gemüsegarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen).
+- Trockene Einstreu (Hobelspäne oder Stroh) und regelmäßiges Ausmisten. Kompostierter Mist ist ausgezeichnet für den [Gemüsegarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen).
 - **Halte neue Tiere einige Wochen getrennt**, bevor du sie zur Gruppe lässt.
 - Stell den Stall **weit weg von deinem Brunnen** und der Regenwassersammlung.
 
@@ -400,7 +400,7 @@ In sehr kalten Gegenden wähle schwere Rassen mit kleinem Kamm; in heißen Gegen
 - Im Winter die Legeleistung des Frühlings erwarten.
 - Nur mit Küchenresten füttern.
 
-Wenn deine Hühner rund laufen, kannst du an andere Tiere denken, etwa [Enten](/de/blog/enten-halten-anfaenger) oder [Bienen](/de/blog/imkern-fuer-anfaenger). Stell vorher sicher, dass du genug Wasser, Zäune und Weide für sie hast.`,
+Wenn deine Hühner rund laufen, kannst du an andere Tiere denken, etwa [Enten](/de/ratgeber/enten-halten-anfaenger) oder [Bienen](/de/ratgeber/imkern-fuer-anfaenger). Stell vorher sicher, dass du genug Wasser, Zäune und Weide für sie hast.`,
   },
   "backyard-ducks": {
     slug: "enten-halten-anfaenger",
@@ -428,7 +428,7 @@ Das berichten Halter, die beides haben:
 | **Einzäunung** | Hausrassen fliegen kaum: Ein niedriger Zaun reicht | Manche Rassen springen über Zäune |
 
 **Was Halter daraus schließen:**
-- Wähle **Hühner**, wenn du wenig Platz oder Wasser hast oder die sauberste, einfachste Haltung willst. Siehe den Leitfaden [Hühner halten](/de/blog/huehner-halten-anfaenger).
+- Wähle **Hühner**, wenn du wenig Platz oder Wasser hast oder die sauberste, einfachste Haltung willst. Siehe den Leitfaden [Hühner halten](/de/ratgeber/huehner-halten-anfaenger).
 - Wähle **Enten**, wenn du in feuchtem Klima lebst, ein Schneckenproblem hast oder einen großen Garten oder Waldgarten pflegen musst.
 - Wer beides hat, nutzt oft Hühner, um neue Flächen vorzubereiten, und Enten, um bepflanzte Flächen zu pflegen.
 - Nicht wenige probieren Enten aus und kehren nur wegen Wasser und Schlamm zu Hühnern zurück: Fang mit wenigen an.
@@ -467,7 +467,7 @@ Die Zahlen sind Richtwerte: Sie schwanken stark je nach Linie, Futter und Klima.
 - Jede Ente trinkt etwa **1 Liter pro Tag**, bei Hitze mehr.
 - **Einen Teich brauchen sie nicht**, aber ein Gefäß, tief genug, um **den ganzen Kopf einzutauchen**, damit sie Augen und Nasenlöcher reinigen können.
 - Stell das Wasser auf **Kies oder gut durchlässigen Boden** und versetze es oft, damit kein Schlammloch entsteht.
-- Schmutziges Entenwasser ist guter Dünger für den [Gemüsegarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen).
+- Schmutziges Entenwasser ist guter Dünger für den [Gemüsegarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen).
 
 ## 6. Fütterung
 
@@ -600,7 +600,7 @@ Manche Universitäten raten zu mehr Strenge und dazu, **das ganze Jahr unter 1 p
 - Beuten an einen schattigen, feuchten Ort oder mitten in einen Laufweg stellen.
 - Bienen oder gebrauchtes Material unbekannter Herkunft kaufen.
 
-Ein paar Völker in der Nähe von [Gemüsegarten](/de/blog/gemuesegarten-selbstversorgung-wie-viel-anbauen) und Obstbäumen verbessern die Bestäubung. Und Honig ist, gut gelagert, eines der am besten haltbaren Lebensmittel; siehe den Leitfaden zum [Haltbarmachen](/de/blog/lebensmittel-sicher-haltbar-machen).`,
+Ein paar Völker in der Nähe von [Gemüsegarten](/de/ratgeber/gemuesegarten-selbstversorgung-wie-viel-anbauen) und Obstbäumen verbessern die Bestäubung. Und Honig ist, gut gelagert, eines der am besten haltbaren Lebensmittel; siehe den Leitfaden zum [Haltbarmachen](/de/ratgeber/lebensmittel-sicher-haltbar-machen).`,
   },
   "well-water": {
     slug: "brunnenwasser-pruefen-und-aufbereiten",
@@ -661,7 +661,7 @@ UV **entfernt weder Nitrat noch Arsen oder Blei**. Dafür braucht es eine eigene
 - Stoßchloren, ohne die Ursache zu beheben.
 - Die Wartung vergessen: Filter und Lampen werden nicht gewechselt.
 
-Wenn du auch Regen sammelst, sieh dir den Leitfaden zur [Regenwassernutzung](/de/blog/regenwasser-sammeln-wie-viel) an.`,
+Wenn du auch Regen sammelst, sieh dir den Leitfaden zur [Regenwassernutzung](/de/ratgeber/regenwasser-sammeln-wie-viel) an.`,
   },
   "food-preservation": {
     slug: "lebensmittel-sicher-haltbar-machen",
@@ -677,7 +677,7 @@ Leitfäden zum Haltbarmachen beschreiben es als die **einfachste und schnellste*
 
 - Die meisten **Gemüse** sollten vor dem Einfrieren **blanchiert** werden (kurz kochen, dann in Eiswasser abkühlen), damit Farbe, Konsistenz und Geschmack erhalten bleiben.
 - Luftdicht verpacken und **mit Datum beschriften**.
-- Nachteil: Es hängt vom Strom ab. Wenn du netzunabhängig lebst, rechne die Gefriertruhe ein, wenn du [deine Solaranlage dimensionierst](/de/blog/solaranlage-richtig-dimensionieren).
+- Nachteil: Es hängt vom Strom ab. Wenn du netzunabhängig lebst, rechne die Gefriertruhe ein, wenn du [deine Solaranlage dimensionierst](/de/ratgeber/solaranlage-richtig-dimensionieren).
 
 ## 2. Trocknen
 

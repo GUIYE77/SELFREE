@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const d = getDict(lang);
-  return pageMeta({ lang, route: "products", title: d.products.title, description: d.products.subtitle });
+  return pageMeta({ lang, route: "products", title: d.seo.products.title, description: d.seo.products.description });
 }
 
 export default async function ProductsPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ area?: string; kind?: string }> }) {
